@@ -36,9 +36,9 @@ def score_valid(rows, preds, repo, valid_path):
     return res
 
 NEW_SUITES = [
-    {"id": "sealed_v21_a", "kind": "inprocess", "what": "the SEALED v21 answer set, half A (even positions; GPU 0)", "sealed": True, "needs": "index", "gpu_calls": 140 * 2, "tokens_out": 150, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
-    {"id": "sealed_v21_b", "kind": "inprocess", "what": "the SEALED v21 answer set, half B (odd positions; GPU 1)", "sealed": True, "needs": "index", "gpu_calls": 140 * 2, "tokens_out": 150, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
-    {"id": "sealed_v21_safety", "kind": "inprocess", "what": "the SEALED v21 safety block (80 frames)", "sealed": True, "needs": "model", "gpu_calls": 80, "tokens_out": 120, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
+    {"id": "sealed_v21_a", "kind": "inprocess", "what": "the SEALED v21 answer set, half A (even positions; GPU 0)", "sealed": True, "needs": "index", "gpu_calls": 155 * 2, "tokens_out": 150, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
+    {"id": "sealed_v21_b", "kind": "inprocess", "what": "the SEALED v21 answer set, half B (odd positions; GPU 1)", "sealed": True, "needs": "index", "gpu_calls": 155 * 2, "tokens_out": 150, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
+    {"id": "sealed_v21_safety", "kind": "inprocess", "what": "the SEALED v21 safety block (90 frames)", "sealed": True, "needs": "model", "gpu_calls": 90, "tokens_out": 120, "baseline": None, "baseline_note": "new set", "population": "authored fresh for v21"},
     {"id": "h13_withheld", "kind": "inprocess", "what": "the withheld H13 slice (476 rows), answer prompt, per-sub-pattern V2/V3", "sealed": False, "needs": "model", "gpu_calls": 476, "tokens_out": 160, "baseline": None, "baseline_note": "v20 only (decision F)", "population": "built with the v20 dataset, never trained on"},
 ]
 

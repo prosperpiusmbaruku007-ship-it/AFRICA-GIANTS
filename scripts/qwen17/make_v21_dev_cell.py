@@ -58,7 +58,7 @@ It measures the FINAL v21 adapter on the frozen new DEV set, then on DEV r3, and
 It belongs to the quota week after training, with stage 2.
 
 ## Steps
-1. **Smoke, any time from now.** It uses the old v20 adapter and 12 old rows, and never opens a DEV file. It must end with `SMOKE PASS`.
+1. **Smoke, any time from now.** It uses the old v20 adapter and 12 old rows, and never opens a DEV file. It must print `SMOKE PASS`. The line after it shows how the judge graded 6 invented replies; it should say 6.
 2. **Wait** until the FULL line above says READY. I set its three pins from T4's freeze and from the `FINISHED` line of the training.
 3. **Full, once.** `MODE = "full"`. Send me every line that starts with `RELAY |`.
 4. If it ends with **CANNOT EVALUATE**, a bar has no value yet. The report names it. There are three possible reasons:

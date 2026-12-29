@@ -1,3 +1,10 @@
+## 2026-12-29 (v21 T1, branch v21-t1) -- FOUNDER'S DECISIONS BUILT IN BEFORE ANY v21 RUN. NOTHING RUN, NOTHING DEPLOYED.
+
+`docs/decisions/2026-12-29_v21_founder_decisions_before_the_runs.md`; sealed size 400: `docs/decisions/2026-12-29_v21_sealed_set_size.md`.
+**DEV check:** pinned to the frozen set (FROZEN.json `0840d76f`); the judge is told what is required, by meaning, and what is optional; 36 planted replies are reported.
+**"Wrong value":** excused only when a fact shown in that prompt states the same figure, on DEV and in N4; N4 shows both counts.
+**Gate keys:** 31 fixed, each on a quoted source line; **10 OPEN** (057, 062, 079, 176, 183, 187, 188, 189, 190, 217). The live re-judge refuses until they are settled. Seven of them need the Occupational Safety and Health Act, which is not in the source documents.
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RUN APPARATUS BUILT (TRAINING, DEV CHECK, STAGE 2). NOTHING RUN, NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_run_apparatus.md`. Training: `kaggle/RUN_V21_TRAIN.md`. DEV check: `kaggle/RUN_V21_DEV_CHECK.md`. Stage 2: `kaggle/RUN_V21_STAGE2.md`, with the live re-judge (`RUN_V21_LIVE_REJUDGE.md`) and the classifier (`RUN_V21_W5_CLASSIFIER.md`) before it.

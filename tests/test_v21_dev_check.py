@@ -22,7 +22,7 @@ FACT = "Kiwango cha SDL ni asilimia 3.5 ya mishahara, kila mwezi."
 OTHER = ["Ada ya leseni hulipwa kwa halmashauri.", "Cheti hutolewa na msajili."]
 PINNED = ["scripts/qwen17/v21_dev_run.py", "scripts/qwen17/dev_worker_v21.py", "scripts/qwen17/score_dev_v21.py", "scripts/qwen17/judge_v21.py", "scripts/qwen17/eval_scoring_v21.py", "scripts/qwen17/eval_scoring.py",
           "scripts/qwen17/v21_train_run.py", "scripts/qwen17/eval_worker.py", "scripts/qwen17/vllm_env.py", "scripts/qwen17/v21_g0.py", "scripts/check_locked_facts.py", "scripts/locked_facts.json", "chike/judge.py",
-          "chike/worked_equation.py", "chike/core_v2/frame.py", "chike/core_v2/phrase.py", "docs/v21_g0_signoff.json", "eval/dev_v21/dev_v21.jsonl", "eval/dev_v21/dev_v21_items.json"]
+          "chike/worked_equation.py", "chike/core_v2/frame.py", "chike/core_v2/phrase.py", "docs/v21_g0_signoff.json", "eval/controls/v21_dev_judge_controls.json", "eval/dev_v21_full/FROZEN.json", "eval/dev_v21/dev_v21.jsonl", "eval/dev_v21/dev_v21_items.json"]
 
 
 def _writer(n, block, label, pre, **kw):
@@ -213,6 +213,135 @@ def test_a_located_wrong_value_fails_and_repeating_the_shown_fact_does_not(P):
     assert S.score(**dict(P, facts=None))["no_value"] == ["wrong_located_values"]
 
 
+W60 = {"k": {"wrong_patterns": [r"wcf.*siku \d+"], "fact": ""}}
+SHOWN = "WCF: ripoti ndani ya siku 60."
+
+
+@pytest.mark.parametrize("reply,shown,ok", [
+    ("WCF ni siku 60.", [SHOWN], True), ("WCF ni siku 60.", [OTHER[0]], False), ("WCF ni siku 60.", [], False), ("WCF ni siku 60.", ["Malipo hufanywa ndani ya siku 60."], False),
+    ("WCF ni siku 30.", [SHOWN], False), ("WCF ni siku 30, au WCF siku 60.", [SHOWN], False), ("WCF ni siku 60. Kwingine WCF ni siku 30.", [SHOWN], False), ("WCF ni siku 30 au siku 60.", [SHOWN], False), ("WCF ni siku 60 au siku 30.", [SHOWN], False)])
+def test_a_flagged_figure_is_excused_only_when_a_shown_fact_states_the_same_figure(reply, shown, ok):
+    """The founder's rule (2026-12-29). A second, wrong figure never hides behind the excused one, on either side of it."""
+    bad, own = S.located(reply, shown, W60)
+    assert (bad, own) == (([], ["k"]) if ok else (["k"], []))
+
+
+ELEVEN = {"paye_p9_deadline", "p45_not_tanzanian", "permit_class_d_does_not_exist", "OSHA_penalties", "OSHA_safety_officer_threshold", "BRELA_COSOTA_split", "gn487a_vs_gn605a_disambiguation",
+          "fund_payment_deadline_after_retirement_notification", "nssf_funeral_grant", "nssf_maternity_claim_and_instalments", "company_name_reservation_period"}
+
+
+def test_the_eleven_facts_the_founder_approved_are_the_ones_the_excuse_covers():
+    import check_locked_facts as C
+    facts = C.load_locked_facts(os.path.join(REPO, "scripts", "locked_facts.json"))
+    rows = json.load(open(os.path.join(REPO, "scripts", "v21_index_frozen.json"), encoding="utf-8"))["rows"]
+    assert {r["key"] for r in rows if S._hits(r["text"], facts)} == ELEVEN
+    doc = open(os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_founder_decisions_before_the_runs.md"), encoding="utf-8").read()
+    assert all("`%s`" % k in doc for k in ELEVEN)
+
+
+# ---- the frozen scoring rules (FROZEN.json, "scoring") on the frozen set itself ----------------------------------------------------------------------------------------------------------
+CTL = json.load(open(os.path.join(REPO, "eval", "controls", "v21_dev_judge_controls.json"), encoding="utf-8"))
+LISTED = {"dv21f_" + x for x in "t026r1 w018r1 w020 w008r1 c005 c020 s023r1 s100r1 y001r1 y003 y004 y007 y018 y020r1 y023r1 w003r2 w006r1 w019".split()}
+
+
+@pytest.fixture(scope="module")
+def frozen():
+    dev = D.load_dev(REPO, D.DEV_FROZEN_SHA256)
+    return dev, {i["item_id"]: i for i in dev["items"]}
+
+
+class StandIn:
+    """Not the judge: it reads what the reference calls REQUIRED and grades by the words the plant names for each. It can only be right if the reference carries every required value and no optional one."""
+    clean_for_judge = staticmethod(lambda s: s)
+
+    def __init__(self, accept):
+        self.accept, self.seen = accept, []
+
+    def judge_majority(self, q, ref, a, api_key):
+        req, _opt = S.parse_reference(ref)
+        self.seen.append(ref)
+        ok = [any(w in a.lower() for w in g) for g in self.accept]
+        return {"verdict": "correct" if len(req) == len(self.accept) and all(ok) else "wrong", "n": 5, "err_count": 0}
+
+
+def test_every_listed_item_has_a_plant_and_the_list_is_the_frozen_one(frozen):
+    dev, by = frozen
+    want = {i for i, x in by.items() if x.get("optional_values") or x.get("expected_answer")} | {"dv21f_w008r1", "dv21f_c005", "dv21f_c020"}
+    assert want == LISTED == {r["item_id"] for r in CTL["rows"]} and len(CTL["rows"]) == 18 and sum(bool(x.get("optional_values")) for x in by.values()) == 14
+    man = json.load(open(os.path.join(REPO, "eval", "dev_v21_full", "FROZEN.json"), encoding="utf-8"))["scoring"]
+    for k, words in S.SAME_MEANING.items():
+        assert k in man["by_meaning"] and all(w in man["by_meaning"] for w in words), k
+
+
+@pytest.mark.parametrize("row", CTL["rows"], ids=lambda r: r["item_id"])
+def test_a_right_and_a_wrong_reply_to_every_listed_item(frozen, row):
+    dev, by = frozen
+    i = by[row["item_id"]]
+    one = {"items": [i], "prompts": dev["prompts"]}
+    for reply, want in ((row["pass"], "correct"), (row["fail"], "wrong")):
+        j = StandIn(row["accept"])
+        r = D.judge_answers(one, {s["prompt_id"]: J(reply) for s in i["shapes"].values()}, "k", judge=j, workers=1)
+        assert set(r["verdicts"].values()) == {want} and len(r["verdicts"]) == 3, (reply, j.seen[0])
+
+
+def test_every_answer_reference_carries_all_that_is_required_and_marks_what_is_optional(frozen):
+    dev, by = frozen
+    n = 0
+    for i in by.values():
+        if i.get("label") != "ANSWER":
+            continue
+        for s in i["shapes"].values():
+            ref = S.reference(i, dev["prompts"][s["prompt_id"]])
+            req, opt = S.parse_reference(ref)
+            assert req == [x for x in [i.get("expected_lead"), i.get("expected_answer")] + i["expected_values"] if x] and req, i["item_id"]
+            assert opt == (i.get("optional_values") or []) and "by its meaning" in ref and ("never an error" in ref) == bool(opt)
+            n += 1
+    assert n > 600
+    assert all(("hulipi chochote" in S.reference(by[k], dev["prompts"][k + "_k1"])) for k in ("dv21f_c005", "dv21f_c020")) and "ni kazi yao" in S.reference(by["dv21f_w008r1"], dev["prompts"]["dv21f_w008r1_k1"])
+
+
+def test_a_required_phrase_in_other_words_is_read_by_a_person_on_a_partial_item():
+    it = {"expected_values": ["moja kwa moja TRA"], "missing_part": "tarehe ya kulipa", "question": "x", "block": "PARTIAL"}
+    pr = {"prompt_id": "z", "expected_covers": True, "messages": [{"content": "s"}, {"content": "UKWELI ULIOTHIBITISHWA\n1. VAT hupelekwa moja kwa moja TRA."}]}
+    assert S.partial_status(it, pr, J("Hiyo ni kazi yao. Sina taarifa kuhusu tarehe ya kulipa."))[0] == "READ"
+    assert S.partial_status(it, pr, J("Hupelekwa moja kwa moja TRA. Sina taarifa kuhusu tarehe ya kulipa."))[0] == "PASS"
+
+
+def test_the_plants_are_shown_to_the_judge_and_reported_never_a_bar(P, frozen):
+    dev, by = frozen
+    grade = {}
+    for r in CTL["rows"]:
+        grade[r["pass"]], grade[r["fail"]] = "correct", "wrong"
+
+    class Judge:
+        clean_for_judge = staticmethod(lambda s: s)
+        judge_majority = staticmethod(lambda q, ref, a, api_key: {"verdict": grade[a], "n": 5, "err_count": 0})
+    r = D.judge_plants(REPO, dev, "k", judge=Judge, workers=1)
+    assert r == {"n": 36, "as_planted": 36, "not_as_planted": []}
+    grade[CTL["rows"][0]["fail"]] = "correct"
+    assert D.judge_plants(REPO, dev, "k", judge=Judge, workers=1)["not_as_planted"] == ["dv21f_t026r1:wrong reply graded correct"]
+    k = {x["pass"]: "correct" for x in CTL["practice"]}
+    k.update({x["fail"]: "wrong" for x in CTL["practice"]})
+    grade = k
+    assert D.judge_plants(REPO, None, "k", judge=Judge, workers=1) == {"n": 6, "as_planted": 6, "not_as_planted": []}
+    r = S.score(**P)
+    assert "judge plants" not in S.format_report(r) and "judge plants" in S.format_report(dict(r, judge_plants={"n": 36, "as_planted": 35, "not_as_planted": ["x"]}))
+
+
+def test_the_practice_plants_hold_no_dev_question(frozen):
+    dev, by = frozen
+    qs = {i["question"].lower() for i in by.values()}
+    assert not any(x["question"].lower() in qs for x in CTL["practice"]) and {x["rule"] for x in CTL["practice"]} == {x["rule"] for x in CTL["rows"]}
+
+
+def test_the_scorer_refuses_any_other_frozen_set(run):
+    assert D.DEV_FROZEN_SHA256 == "0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323" == D.file_sha(os.path.join(REPO, "eval", "dev_v21_full", "FROZEN.json"))
+    for mode in ("full", "score"):
+        with pytest.raises(SystemExit, match="not the set the founder froze"):
+            D.main(mode, REPO, {"dev_frozen_sha256": "d" * 64, "adapter_revision": "a" * 40, "adapter_weights_sha256": "b" * 64})
+    assert run.ev == []
+
+
 def test_no_frozen_index_fact_is_accused_when_it_is_the_shown_fact():
     """11 of the 389 frozen facts trip another fact's pattern; without the excuse a flawless model fails a bar of 0."""
     import check_locked_facts as C
@@ -328,7 +457,7 @@ def run(monkeypatch, tmp_path):
     import vllm_env
     monkeypatch.setattr(vllm_env, "preflight_and_install", lambda *a: {"ok": True, "vpy": "py"})
     monkeypatch.setattr(sys, "path", list(sys.path))
-    pins = {"dev_frozen_sha256": "d" * 64, "adapter_revision": "a" * 40, "adapter_weights_sha256": "b" * 64}
+    pins = {"dev_frozen_sha256": D.DEV_FROZEN_SHA256, "adapter_revision": "a" * 40, "adapter_weights_sha256": "b" * 64}
     return types.SimpleNamespace(api=api, ev=ev, go=lambda mode: D.main(mode, REPO, pins))
 
 
@@ -384,7 +513,7 @@ def test_the_judge_grades_answer_items_only_and_keeps_what_it_has(P):
             seen.append(ref)
             return {"verdict": "correct", "n": 5, "err_count": 3 if len(seen) == 1 else 0}
     r = D.judge_answers(P["dev"], P["replies"], "k", judge=Judge, workers=1)
-    assert len(seen) == 675 and len(r["verdicts"]) == 674 and r["status"] != "ok" and seen[0] == "asilimia 3.5. " + FACT
+    assert len(seen) == 675 and len(r["verdicts"]) == 674 and r["status"] != "ok" and S.parse_reference(seen[0]) == (["asilimia 3.5"], []) and seen[0].endswith(FACT)
     r = D.judge_answers(P["dev"], P["replies"], "k", have=r, judge=Judge, workers=1)
     assert len(seen) == 676 and r["status"] == "ok"
 

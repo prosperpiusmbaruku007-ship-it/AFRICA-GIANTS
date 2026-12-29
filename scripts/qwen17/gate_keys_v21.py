@@ -35,6 +35,9 @@ def questions(repo=REPO, verdicts=None):
     odd = sorted(i for i, c in v.items() if c.get("founder") not in ("fix", "keep"))
     if odd or not v:
         raise ValueError("REFUSED: %d gate-key conflicts have no founder answer (%s): see docs/review/v21_gate_key_conflicts.md" % (len(odd), ", ".join(odd[:6])))
+    bare = sorted(i for i, c in v.items() if c["founder"] == "fix" and not c.get("quotes"))
+    if bare:
+        raise ValueError("REFUSED: %d keys are fixed without a quoted primary-source line (%s)" % (len(bare), ", ".join(bare[:6])))
     rows, seen = [], set()
     for r in G.load_questions(repo):
         c = v.get(r["id"])

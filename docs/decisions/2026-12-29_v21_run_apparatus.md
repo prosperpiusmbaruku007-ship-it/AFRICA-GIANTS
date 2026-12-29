@@ -1,5 +1,7 @@
 # v21: the run apparatus (G4 training, G5 DEV check, G6 stage 2), 2026-12-29
 
+**Changed later the same day by the founder's decisions:** the DEV reference, the "wrong value" excuse, N4, the gate keys (`2026-12-29_v21_founder_decisions_before_the_runs.md`) and the sealed sizes, now 400 (`2026-12-29_v21_sealed_set_size.md`). Where this page differs, those two govern.
+
 Built before the dataset is frozen, so nothing in it was shaped by a v21 number. **Nothing has been run. Nothing is deployed.** The signed plan and pre-registration are unchanged; this file records only what they leave open.
 
 ## 1. Training (G4): `kaggle/RUN_V21_TRAIN.md`

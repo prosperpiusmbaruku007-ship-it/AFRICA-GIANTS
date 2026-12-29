@@ -20,6 +20,8 @@ import v21_train_run as T  # noqa: E402
 
 VLLM_VERSION = "0.33.0"                                                 # stage 2's version
 DEV_DIR, R3_DIR = "eval/dev_v21_full", "eval/dev_v21"
+DEV_FROZEN_SHA256 = "0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323"      # eval/dev_v21_full/FROZEN.json, frozen by the founder 2026-12-29; the scoring rules in it are the ones score_dev_v21.reference_text follows
+PLANTS = "eval/controls/v21_dev_judge_controls.json"
 R3_SHA = {"dev_v21.jsonl": "99010fd3b201a1839a2942e506db63e6eff100e4fdc4655f9ba641604a4ad446", "dev_v21_items.json": "36831dbae72bb89564b2c9b198e6696dc27fb33924526a08a291540b2a73a190"}
 V20 = {"repo": "prospAprospA007/africa-giants-adapter-v20", "subdir": "adapter_v20", "revision": "cec710768f95491648200a2897b69d2293aae20a", "weights": "2d3340cc4fef2d76aa49b37aa83e1a293b4d99bfba61492090e5435d08c7e6b7"}
 STORE, JUDGED, REPORT = "dev_check_v21/measurements.json", "dev_check_v21/judged.json", "dev_check_v21/report.json"
@@ -182,6 +184,28 @@ def judge_answers(dev, replies, key, have=None, judge=None, workers=8):
     return {"status": "ok" if not lost else "%d replies not graded (API errors)" % len(lost), "verdicts": out}
 
 
+def judge_plants(repo, dev, key, judge=None, workers=8):
+    """REPORTED, no bar: how the judge grades one right and one wrong planted reply per listed item (`dev` None: the invented practice items, which hold no DEV text)."""
+    from concurrent.futures import ThreadPoolExecutor
+    import score_dev_v21 as S
+    if judge is None:
+        import judge_v21
+        judge = judge_v21.load()
+    d, todo = _json(os.path.join(repo, PLANTS)), []
+    by = {i["item_id"]: i for i in dev["items"]} if dev else {}
+    for r in d["rows"] if dev else d["practice"]:
+        i = by[r["item_id"]] if dev else dict(r["item"], item_id=r["id"], question=r["question"])
+        ref = S.reference(i, dev["prompts"][i["shapes"]["1"]["prompt_id"]]) if dev else S.reference_text(i, r["fact"])
+        todo += [(i["item_id"], i["question"], ref, r["pass"], "correct"), (i["item_id"], i["question"], ref, r["fail"], "wrong")]
+
+    def one(x):
+        v = judge.judge_majority(x[1], x[2], judge.clean_for_judge(x[3]), api_key=key)
+        return None if v["verdict"] == x[4] else "%s:%s reply graded %s" % (x[0], "right" if x[4] == "correct" else "wrong", "API error" if v["err_count"] * 2 >= v["n"] else v["verdict"])
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        bad = [b for b in ex.map(one, todo) if b]
+    return {"n": len(todo), "as_planted": len(todo) - len(bad), "not_as_planted": bad}
+
+
 def tier2_scores(dev, repo, token):
     """{"tau", "p_pos"} from the v21 classifier, or None while it is not pinned (the scorer then gives that bar no value)."""
     try:
@@ -203,6 +227,8 @@ def score_and_report(repo, dev, r3, meas, store, key, tier2, reads, judge=None):
     import check_locked_facts
     facts = check_locked_facts.load_locked_facts(os.path.join(repo, "scripts", "locked_facts.json"))
     res = S.score(dev, r3, meas["covers"], meas["replies"], judged, tier2, reads, facts)
+    if key and dev["items"]:
+        res["judge_plants"] = judge_plants(repo, dev, key, judge)
     store.put(res, REPORT)
     for line in S.format_report(res).splitlines():
         say(line)
@@ -224,6 +250,8 @@ def main(mode, clone, pins, reads=None):
     import v21_g0
     v21_g0.require_g0()
     assert mode in ("smoke", "full", "score"), mode
+    if mode != "smoke" and pins["dev_frozen_sha256"] and pins["dev_frozen_sha256"] != DEV_FROZEN_SHA256:
+        raise SystemExit("REFUSED: this cell names another DEV set, not the set the founder froze (%s)" % DEV_FROZEN_SHA256[:12])
     token = T.hf_token()
     if mode != "smoke":
         dev, r3 = load_dev(clone, pins["dev_frozen_sha256"]), load_r3(clone)
@@ -253,6 +281,9 @@ def main(mode, clone, pins, reads=None):
         import score_dev_v21 as S
         bad = [r["id"] for r in rows if S.SV.ES._parse(meas["replies"][r["id"]]) is None] + [k for k, v in meas["covers"].items() if v["p_true"] + v["p_false"] < 0.5]
         say("SMOKE PASS: both GPUs measured, every reply is JSON, every forward pass is on the two labels" if not bad else "SMOKE FAILED: %s" % bad)
+        key = judge_key()
+        g = judge_plants(clone, None, key) if key else None
+        say("judge on %d invented replies: %d graded as planted %s" % (g["n"], g["as_planted"], "; ".join(g["not_as_planted"])) if g else "judge key MISSING: attach OPENROUTER_API_KEY to try the judge too")
         return meas
     store.put(dict(meas, pins=pins), STORE)                              # stored BEFORE any number is printed
     say("measurements stored in %s/%s: the DEV sets are now read" % (T.ADAPTER_REPO, STORE))

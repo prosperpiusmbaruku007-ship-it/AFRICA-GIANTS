@@ -1,0 +1,22 @@
+{
+ "what": "every quote of verdicts.json was found in its source file, whose edition and sha256 match data/source_documents/MANIFEST.json",
+ "quotes": 54,
+ "found": 54,
+ "files": [
+  "brela/brela_services_registration-of-business-names_20261216T0118Z.html",
+  "immigration/gn487a_official_gazette.pdf",
+  "labour/gn605a_2025_kazi_go_tz_official.pdf",
+  "nssf/nssf_act_cap50_re2023.pdf",
+  "tra/finance_act_2025_no11.pdf",
+  "tra/finance_act_2026_no2.pdf",
+  "tra/gn101_2016_tax_administration_general_regulations.doc",
+  "tra/gn352j_2025_tax_administration_general_amendment_regulations.pdf",
+  "tra/gn352k_2025_vat_general_amendment_regulations.pdf",
+  "tra/income_tax_act_cap332_re2023.pdf",
+  "tra/interest-penalties_20261215T105827Z.html",
+  "tra/starting-business_20261215T105854Z.html",
+  "tra/tax_administration_act_cap438_re2023.pdf",
+  "tra/tra_act_cap399_re2019_mof.pdf"
+ ],
+ "quotes_sha256": "31e23251de603a118638f9897b686a21fa2cb65a6e05bda43e7e21c0a5be9bc0"
+}

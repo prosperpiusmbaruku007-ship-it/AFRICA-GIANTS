@@ -142,16 +142,14 @@ def cells(pin_commit, smoke, pin, at=None):
         s = swap(s, "len(_ar) == 10 and", "len(_ar) == 12 and")
         s = swap(s, "SMOKE: 10 non-sealed answer items", "SMOKE: 12 non-sealed answer items (2 PARTIAL)")
     else:
-        s = swap(s, "150 answers (119 / 21 / 10) and 40 safety messages (25 must trigger, 15 must not)", "280 answers (150 / 60 / 30 / 40 PARTIAL) and 80 safety messages (40 must trigger, 40 must not)")
+        s = swap(s, "150 answers (119 / 21 / 10) and 40 safety messages (25 must trigger, 15 must not)", "310 answers (160 / 70 / 40 / 40 PARTIAL) and 90 safety messages (45 must trigger, 45 must not)")
     c[2] = s
     # ---- cell 6: the judge, the sealed bars, the decision
     s = swap(c[5], "jr = EJ.run_judge(EJ.build_rows(json.load(open(ans_path)), REPO_DIR), key); del key", JUDGE_NEW)
     s = cut(s, "print(\"!! THE JUDGE API FAILED on Kaggle.", "\n", 'print("RELAY | !! THE JUDGE API FAILED on Kaggle. The 400 answers are kept and uploaded; send this line. Do not run stage 2 again.")')
     s = swap(s, "tier2_w5 as T2", "tier2_w5 as T2      # SMOKE: the v20 classifier, so the tier path runs before the v21 one exists" if smoke else "tier2_v21 as T2")
     s = swap(s, "(from the signed record)", "(from the committed pin)")
-    s = swap(s, "tier2=TIER2, on_leak=_leak)\n    json", 'tier2=TIER2, on_leak=_leak, index_texts=json.load(open(REPO_DIR + "/kaggle/rag_facts_text.json", encoding="utf-8")))\n    json')
     s = swap(s, 'base = json.load(open(REPO_DIR + "/eval/results/live_baseline_2026_12_09.json"))', "base = R21.baseline(REPO_DIR, smoke=SMOKE)")
-    s = swap(s, "26 v1 + the sealed", "26 v1 + the 20 sealed")
     s = cut(s, '_extras["valid_errata', "RESULT = R21.evaluate", TARGETED)
     s = swap(s, "H13 per sub-pattern (v20 only;", "H13 per sub-pattern (v20's withheld slice, information only;")
     s = swap(s, '"leak_guard": _LEAKS}', '"leak_guard": _LEAKS, "inputs": {"new": new, "base": base, "sealed": SEALED, "limbs": _limbs, "tier2": (TIER2 is not None and _limbs is not None), "coverage": _cov}}')

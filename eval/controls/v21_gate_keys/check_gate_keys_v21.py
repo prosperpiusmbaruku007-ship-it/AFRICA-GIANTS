@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 REPLAY = os.path.join(REPO, "eval", "controls", "v21_phase1", "retrieval_replay_v21_v2.json")
 CANDIDATES, VERDICTS = os.path.join(HERE, "candidates.json"), os.path.join(HERE, "verdicts.json")
+MANIFEST = os.path.join(REPO, "data", "source_documents", "MANIFEST.json")
 SHEET = os.path.join(REPO, "docs", "review", "v21_gate_key_conflicts.md")
 NEAR = 4
 
@@ -177,12 +178,23 @@ def audit():
     with io.open(VERDICTS, encoding="utf-8") as f:
         v = json.load(f)
     by, bad = {r["id"]: r for r in rows}, []
+    with io.open(MANIFEST, encoding="utf-8") as f:
+        man = json.load(f)["files"]
     read = set(v["conflicts"]) | set(v["not_conflicts"]) | set(v["reported_only"])
     bad += ["no reading: %s (%s)" % (i, ", ".join(sorted({x["detector"] for x in cand if x["id"] == i}))) for i in sorted({x["id"] for x in cand} - read)]
     for i, c in v["conflicts"].items():
         bad += ["%s: %s is not in the frozen index" % (i, k) for k in c["facts"] if k not in facts]
         if c["founder"] not in ("", "fix", "keep"):
             bad.append("%s: founder must be fix, keep or empty" % i)
+        # the founder's rule of 2026-12-29: a key is fixed only on a quoted primary-source line; without one the row says why it is open
+        if c["founder"] == "fix" and not c.get("quotes"):
+            bad.append("%s: fixed without a quoted source line" % i)
+        if c["founder"] == "" and not (c.get("open_because") or "").strip():
+            bad.append("%s: open, and nothing says why" % i)
+        for q in c.get("quotes", []):
+            m = man.get(q["file"])
+            if not m or (m["sha256"], m["edition"]) != (q["sha256"], q["edition"]) or not q["quote"].strip():
+                bad.append("%s: %s is not in the manifest with this edition and hash" % (i, q["file"]))
         if not c["proposed_key"].strip() or c["proposed_key"] == by[i]["correct_answer_sw"]:
             bad.append("%s: no change proposed" % i)
         # the proposed key must not itself trip a wrong pattern of a locked fact, unless the old key or the fact it comes from trips the same one (a pattern written for another subject) or the row says why
@@ -195,17 +207,21 @@ def audit():
 
 def sheet(cand, v, by, facts):
     found = {i: "".join(sorted({x["detector"] for x in cand if x["id"] == i})) for i in v["conflicts"]}
+    open_, fixed = [i for i, c in v["conflicts"].items() if not c["founder"]], [i for i, c in v["conflicts"].items() if c["founder"] == "fix"]
     L = ["# Gate answer keys that disagree with the frozen v21 index", "",
+         "**State (founder's rule, 2026-12-29: a key is changed only on a quoted line of a primary source): %d fixed with a quote, %d open for the advisor.** Open: %s." % (len(fixed), len(open_), ", ".join(open_) or "none"), "",
          "**For the founder's read, before the live re-judge.** All 400 answer keys were compared with the 389 frozen facts: six mechanical checks (%d hits on %d questions), then a full read of every key beside its two nearest facts. "
          "**%d keys disagree with the index.** The other %d questions the checks hit are not conflicts. The gate files are not edited: approved fixes go into a separate file that the re-judge and stage 2 both load, so the live system and v21 are graded by the same keys." % (len(cand), len({x["id"] for x in cand}), len(v["conflicts"]), len({x["id"] for x in cand} - set(v["conflicts"]))), "",
          "A clean row is not a proof: a disagreement worded in a way neither the checks nor the read caught can remain.", "",
-         "**How to answer:** \"fix all\", or \"fix all except\" and the ids to keep as they are. The re-judge refuses to run until every row below has an answer.", "",
-         "| id | the key says | the index says | fact |", "|---|---|---|---|"]
-    L += ["| %s | %s | %s | `%s` |" % (i, c["key_says"], c["fact_says"], "`, `".join(c["facts"])) for i, c in v["conflicts"].items()]
+         "**How to settle an open row:** a source line that supports a key (\"fix\"), or \"keep\" for the old key. The re-judge refuses to run until every row has an answer.", "",
+         "| id | state | the key says | the index says | fact |", "|---|---|---|---|---|"]
+    L += ["| %s | %s | %s | %s | `%s` |" % (i, c["founder"] or "**OPEN**", c["key_says"], c["fact_says"], "`, `".join(c["facts"])) for i, c in v["conflicts"].items()]
     L += ["", "## Each one in full", ""]
     for i, c in v["conflicts"].items():
         L += ["### %s" % i, "", "- **Question:** %s" % by[i]["question_sw"], "- **Old key:** %s" % by[i]["correct_answer_sw"], "- **Proposed key:** %s" % c["proposed_key"]]
         L += ["- **Index, `%s`:** %s" % (k, facts[k]) for k in c["facts"]]
+        L += ["- **Source line, `%s` (%s):** \"%s\"" % (q["file"], q["edition"], q["quote"]) for q in c.get("quotes", [])]
+        L += ["- **Why it is open:** %s" % c["open_because"]] if c.get("open_because") else []
         L += ["- **Note:** %s" % c["note"]] if c["note"] else []
         L += ["- **Found by:** %s" % ("check " + ", ".join(found[i]) if found[i] else "the read only"), "- **Founder:** %s" % (c["founder"] or "(open)"), ""]
     L += ["## No answer needed", ""] + ["- **%s:** %s" % x for x in v["reported_only"].items()]

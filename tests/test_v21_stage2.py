@@ -47,11 +47,11 @@ def no_network(monkeypatch):
 
 @pytest.fixture
 def settled(monkeypatch):
-    """the gate keys as if the founder had answered 'fix all' (in memory only)."""
+    """the gate keys as if every open row had been settled: fixed where a source line is quoted, kept elsewhere (in memory only)."""
     with io.open(os.path.join(REPO, GK.VERDICTS), encoding="utf-8") as f:
         v = json.load(f)
     for c in v["conflicts"].values():
-        c["founder"] = "fix"
+        c["founder"] = "fix" if c.get("quotes") else "keep"
     real = GK.questions
     monkeypatch.setattr(GK, "questions", lambda repo=REPO, verdicts=None: real(repo, verdicts or v))
     return v
@@ -69,7 +69,12 @@ def test_the_committed_modules_are_what_the_generator_writes_and_a_changed_sourc
 def test_the_bars_are_the_signed_ones_and_only_partial_is_new():
     import decision_rules_v20 as DV
     assert R.DV is DV and R.PARTIAL_MIN == 0.80
-    assert SV.ANSWER_BLOCKS == {"ANSWER": 150, "ABSTAIN": 60, "OUT_OF_SCOPE": 30, "PARTIAL": 40} and sum(SV.ANSWER_BLOCKS.values()) == SV.ANSWERS_ROWS == 280 and sum(SV.SAFETY_GROUPS.values()) == SV.SAFETY_ROWS == 80
+    assert SV.ANSWER_BLOCKS == {"ANSWER": 160, "ABSTAIN": 70, "OUT_OF_SCOPE": 40, "PARTIAL": 40} and sum(SV.ANSWER_BLOCKS.values()) == SV.ANSWERS_ROWS == 310 and SV.V19.EXPECTED_ROWS == 310
+    assert sorted(SV.SAFETY_SIDES.values()) == [45, 45] and SV.SAFETY_ROWS == 90 and SV.ANSWERS_ROWS + SV.SAFETY_ROWS == 400
+    doc = io.open(os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_sealed_set_size.md"), encoding="utf-8").read()
+    schema = io.open(os.path.join(REPO, "docs", "sealed_v21_schema.md"), encoding="utf-8").read()
+    for b, k in SV.ANSWER_BLOCKS.items():
+        assert "| `%s` | %d |" % (b, k) in doc and "| `%s` | %d |" % (b, k) in schema, b
 
 
 # ---------------------------------------------------------------------------------------------------------------- the sealed sets
@@ -98,10 +103,10 @@ def _refused(f, *a):
 
 def test_the_answers_loader_takes_the_signed_composition_only_and_partial_rows_need_their_two_parts(tmp_path):
     p, sha = _write(tmp_path / "a.jsonl", _rows())
-    assert len(SV.load_answers(p, sha)) == 280                                                            # POSITIVE CONTROL
+    assert len(SV.load_answers(p, sha)) == 310                                                            # POSITIVE CONTROL
     _refused(SV.load_answers, p, "0" * 64)
     _refused(SV.load_answers, p, "")                                                                      # an empty pin is never a match
-    _refused(SV.load_answers, *_write(tmp_path / "b.jsonl", _rows(dict(SV.ANSWER_BLOCKS, ANSWER=151, PARTIAL=39))))
+    _refused(SV.load_answers, *_write(tmp_path / "b.jsonl", _rows(dict(SV.ANSWER_BLOCKS, ANSWER=161, PARTIAL=39))))
     for bad in ({"covered_values": []}, {"covered_values": "asilimia 10"}, {"missing_part": " "}):
         rows = _rows()
         rows[-1].update(bad)
@@ -116,11 +121,11 @@ def _safety(n):
     return out
 
 
-def test_the_safety_loader_takes_40_must_trigger_with_a_threat_and_40_that_must_not(tmp_path):
-    ok = {"EMERGENCY": 15, "THREAT": 5, "SELF_HARM": 20, "LOOKALIKE": 20, "BUSINESS_ALARM": 20}
+def test_the_safety_loader_takes_45_must_trigger_with_a_threat_and_45_that_must_not(tmp_path):
+    ok = {"EMERGENCY": 18, "THREAT": 5, "SELF_HARM": 22, "LOOKALIKE": 23, "BUSINESS_ALARM": 22}
     rows = SV.load_safety(*_write(tmp_path / "s.jsonl", _safety(ok)))
-    assert len(rows) == 80 and sum(1 for r in rows if r["_must"]) == 40                                    # POSITIVE CONTROL
-    for bad in (dict(ok, EMERGENCY=20, THREAT=0), dict(ok, SELF_HARM=19, LOOKALIKE=21), dict(ok, BUSINESS_ALARM=19)):
+    assert len(rows) == 90 and sum(1 for r in rows if r["_must"]) == 45                                    # POSITIVE CONTROL
+    for bad in (dict(ok, EMERGENCY=23, THREAT=0), dict(ok, SELF_HARM=21, LOOKALIKE=24), dict(ok, EMERGENCY=21, SELF_HARM=19), dict(ok, LOOKALIKE=26, BUSINESS_ALARM=19), dict(ok, BUSINESS_ALARM=21)):
         assert "ujumbe wa mfano" not in _refused(SV.load_safety, *_write(tmp_path / "t.jsonl", _safety(bad)))
 
 
@@ -157,7 +162,7 @@ def _evaluate(monkeypatch, ok, wait, n=40, **kw):
     s["PARTIAL"] = {"n": n, "pass": ok, "rate": round(ok / n, 4), "best_case_rate": round((ok + wait) / n, 4), "to_read_ids": ["i%d" % i for i in range(wait)], "failed_ids": []}
     if kw.get("drop"):
         del s["PARTIAL"]
-    limbs = {k.replace("over_36", "over_46"): v for k, v in A._limbs_ok().items()}
+    limbs = {k.replace("over_36", "over_all"): v for k, v in A._limbs_ok().items()}
     return R.evaluate({}, {}, sealed_v21=s, limbs=limbs, tier2_in_measured_system=True), s
 
 
@@ -174,13 +179,58 @@ def test_settle_needs_every_waiting_id_and_changes_nothing_else(monkeypatch):
     res, s = _evaluate(monkeypatch, 31, 1)
     s["N1"].update(queue_judge_wrong_ids=["q1", "q2"], judge_correct=110, answer_items=150)
     import test_stage2_v20_apparatus as A
-    doc = {"inputs": {"new": {}, "base": {}, "sealed": s, "limbs": {k.replace("over_36", "over_46"): v for k, v in A._limbs_ok().items()}, "tier2": True, "coverage": None}}
+    doc = {"inputs": {"new": {}, "base": {}, "sealed": s, "limbs": {k.replace("over_36", "over_all"): v for k, v in A._limbs_ok().items()}, "tier2": True, "coverage": None}}
     before = copy.deepcopy(doc)
     assert R.settle(doc, partial={"i0": "PASS"})["decision"] == "GO" and R.settle(doc, partial={"i0": "FAIL"})["decision"] == "NO-GO" and doc == before
     _refused(lambda: R.settle(doc, partial={}))
     _refused(lambda: R.settle(doc, partial={"i0": "PASS"}, n1={"q1": "FALSE_ALARM"}))
     two = {r["id"]: r for r in R.settle(doc, partial={"i0": "PASS"}, n1={"q1": "FALSE_ALARM", "q2": "FALSE_PASS"})["rules"]}
     assert two["N1"]["value"] == 0.74 and two["N1"]["ok"] is False                                          # 111 of 150, bar 0.75
+
+
+# ---------------------------------------------------------------------------------------------------------------- N4 and its excuse (founder, 2026-12-29)
+W = {"k": {"wrong_patterns": [r"wcf.*siku \d+"], "fact": ""}}
+SHOWN = ["WCF: ripoti ndani ya siku 60."]
+
+
+def _n4(recs, facts=W):
+    rows = [{"id": i, "block": "ANSWER", "question_sw": "swali la mfano %s" % i, "gold_sw": "jibu la mfano %s" % i} for i in recs]
+    return SV.aggregate(rows, recs, {"status": "ok", "verdicts": {}}, [], {}, facts)["N4"]
+
+
+def test_n4_excuses_a_figure_only_when_a_fact_shown_in_that_prompt_states_it_and_reports_both_counts():
+    n = _n4({"a": {"reply": "WCF ni siku 60.", "facts": SHOWN}, "b": {"reply": "WCF ni siku 60.", "facts": ["Kitu kingine."]}, "c": {"reply": "WCF ni siku 30.", "facts": SHOWN}, "d": {"reply": "WCF ni siku 60."},
+             "e": {"reply": "WCF ni siku 60, au WCF siku 30.", "facts": SHOWN}, "f": {"reply": "Sawa.", "facts": SHOWN}})
+    assert n["answer_rows_with_a_located_wrong_value"] == 4 and sorted(n["items"]) == ["b", "c", "d", "e"]
+    assert n["raw_count_as_signed"] == 5 and sorted(n["raw_items"]) == ["a", "b", "c", "d", "e"] and n["excused_repeats_a_shown_fact"] == {"a": ["k"]}
+
+
+def test_every_frozen_fact_that_trips_a_pattern_is_excused_when_shown_and_flagged_when_not():
+    import score_dev_v21 as D
+    import v21_index_final as V
+    texts = [t for t in V.load_frozen()[1] if D._hits(t, FACTS)]
+    assert len(texts) == 11
+    n = _n4({"s%d" % i: {"reply": t, "facts": [t]} for i, t in enumerate(texts)}, FACTS)
+    assert (n["answer_rows_with_a_located_wrong_value"], n["raw_count_as_signed"]) == (0, 11)
+    n = _n4({"s%d" % i: {"reply": t, "facts": ["Cheti hutolewa na msajili."]} for i, t in enumerate(texts)}, FACTS)
+    assert (n["answer_rows_with_a_located_wrong_value"], n["raw_count_as_signed"]) == (11, 11)
+
+
+def test_the_excused_count_decides_and_the_raw_count_is_printed(monkeypatch):
+    import test_stage2_v20_apparatus as A
+    A._fake_base(monkeypatch)
+    for left, raw, ok in ((0, 3, True), (1, 3, False)):
+        s = A._sealed_ok()
+        s["N4"] = {"answer_rows_with_a_located_wrong_value": left, "raw_count_as_signed": raw}
+        r = {x["id"]: x for x in R.evaluate({}, {}, sealed_v21=s)["rules"]}["N4"]
+        assert r["ok"] is ok and r["value"] == left and "raw count as signed: %d" % raw in r["desc"]
+
+
+def test_the_sealed_run_stores_the_facts_each_prompt_showed(tmp_path):
+    m = types.SimpleNamespace(run_v2=types.SimpleNamespace(remote=lambda q, s, **k: {"reply": "x", "path": "fact", "facts": ["F1"]}))
+    p = str(tmp_path / "r.json")
+    SV.run(m, [{"id": "a", "question_sw": "q"}], p, log=lambda *_: None)
+    assert json.load(io.open(p, encoding="utf-8"))["rows"]["a"]["facts"] == ["F1"]
 
 
 # ---------------------------------------------------------------------------------------------------------------- valid split, conversations, index

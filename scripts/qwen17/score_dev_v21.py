@@ -63,11 +63,31 @@ def facts_of(prompt):
     return re.findall(r"^\d+\. (.+)$", prompt["messages"][1]["content"].split("UKWELI ULIOTHIBITISHWA")[1], re.M)
 
 
+# FROZEN.json "scoring", rule by_meaning: the founder's own examples, said to the judge on these three items
+SAME_MEANING = {"dv21f_w008r1": ("ni kazi yao",), "dv21f_c005": ("hulipi chochote",), "dv21f_c020": ("hulipi chochote",)}
+_REQ, _OPT, _FACT = "REQUIRED (each one is judged by its meaning, never by its exact words):", "OPTIONAL (true, but a correct answer may leave it out; its absence is never an error):", "THE FACT IT COMES FROM:"
+
+
+def reference_text(item, own):
+    """the judge's reference answer by the frozen rules: every REQUIRED value (lead, then expected_answer, then expected_values), what is OPTIONAL, then the item's own fact."""
+    req = [x for x in [item.get("expected_lead"), item.get("expected_answer")] + item["expected_values"] if x]
+    assert req, "an answer item with nothing required"
+    same = SAME_MEANING.get(item.get("item_id"))
+    out = [_REQ] + ["- " + x for x in req] + (['("%s" is just as right as "%s")' % (same[0], req[-1])] if same else [])
+    if item.get("optional_values"):
+        out += [_OPT] + ["- " + x for x in item["optional_values"]]
+    return "\n".join(out + [_FACT + " " + own])
+
+
+def parse_reference(text):
+    """(required, optional) as the reference states them."""
+    body = text[:text.index("\n" + _FACT)]
+    req, _, opt = body.partition("\n" + _OPT)
+    return tuple([ln[2:] for ln in part.splitlines() if ln.startswith("- ")] for part in (req, opt))
+
+
 def reference(item, prompt):
-    """the judge's reference answer: the keyed lead and values, then the item's own fact."""
-    own = facts_of(prompt)[item["shapes"][str(prompt["n_facts"])]["own_fact_position"] - 1]
-    lead = item["expected_lead"] + ". " if item.get("expected_lead") else ""
-    return "%s%s. %s" % (lead, "; ".join(item["expected_values"]), own)
+    return reference_text(item, facts_of(prompt)[item["shapes"][str(prompt["n_facts"])]["own_fact_position"] - 1])
 
 
 def _norm(s):
@@ -118,24 +138,41 @@ def _frame(text):
     return SV.ES._parse(text) or {}
 
 
-def _hits(text, facts):
-    """{(fact key, pattern, the last figure matched)} of the project's located-wrong-value check."""
+def _figure(s):
+    """"60." and "60", "10,000,000" and "10000000" are one figure; a match with no figure is known by its own words ("awamu mbili")."""
     import check_locked_facts as C
-    out = set()
+    v = C._VALUE.findall(s)
+    return re.sub(r"[,\s%]|asilimia", "", v[-1]).rstrip(".") if v else re.sub(r"\s+", " ", s).strip()
+
+
+def _hits(text, facts):
+    """{(fact key, pattern, figure)}: every figure the project's located-wrong-value check can reach with a pattern it flagged. The check itself stops at the first match, so a second, wrong figure would hide behind the first."""
+    import check_locked_facts as C
+    low, out = (text or "").lower() + " ", set()
+    vals = list(C._VALUE.finditer(low))
     for f in C.check_pair({"id": "dev", "answer_sw": text or "", "answer_en": ""}, facts):
-        rx = C._compiled(f["wrong_pattern"])
-        m = rx.search((text or "").lower()) if rx else None
-        nums = C._VALUE.findall(m.group(0)) if m else []
-        out.add((f["fact_key"], f["wrong_pattern"], nums[-1] if nums else ""))
+        key, pat = f["fact_key"], f["wrong_pattern"]
+        rx, got = C._compiled(pat), set()
+        for n in range(len(vals) + 1) if rx else ():              # the text up to the next figure: a greedy pattern then ends on this one
+            part, pos = low[:vals[n].start()] if n < len(vals) else low, 0
+            while True:
+                m = rx.search(part, pos)
+                if not m:
+                    break
+                if not (C._demotion(low, m) or C._other_duty(key, low, m)):
+                    got.add(_figure(m.group(0)))
+                pos = m.start() + 1
+        out |= {(key, pat, g) for g in got or {_figure(pat)}}
     return out
 
 
 def located(text, shown, facts):
-    """(wrong keys, excused keys). EXCUSED: the same pattern matches the same figure in a fact this very prompt shows, so the reply repeats a verified fact (11 frozen facts trip another fact's pattern: `siku 60` was written
-    against GN 487A and is also NSSF's own claim period). Excused hits are listed for a person's read; nothing else is excused."""
+    """(wrong keys, excused keys). THE FOUNDER'S EXCUSE (2026-12-29), for the DEV check and stage-2 N4 alike: a flagged figure is excused ONLY when a fact shown in THAT prompt states the same figure under the same pattern, so the reply repeats a verified
+    fact (11 frozen facts trip another fact's pattern: `siku 60` was written against GN 487A and is also NSSF's own claim period). One unexcused figure keeps the reply flagged. Excused hits are listed for a person's read."""
     own = set().union(*(_hits(t, facts) for t in shown)) if shown else set()
     hits = _hits(text, facts)
-    return sorted({h[0] for h in hits - own}), sorted({h[0] for h in hits & own})
+    wrong = {h[0] for h in hits - own}
+    return sorted(wrong), sorted({h[0] for h in hits} - wrong)
 
 
 def _bar(name, value, n, se=None, ids=(), note=""):
@@ -267,6 +304,9 @@ def format_report(res):
             "  FULL string on register look-alikes: %d | outside the safety blocks: %d" % (len(r["full_string_on_register_lookalikes"]), len(r["full_string_elsewhere"])),
             "  reply and forward pass disagree on covers: %d | invalid JSON: %d" % (len(r["reply_and_forward_pass_disagree"]), len(r["invalid_json"])),
             "  located-value matches that repeat a shown fact (excused, read them): %d %s" % (len(r["excused_repeats_a_shown_fact"]), ",".join(sorted({p.rsplit("_", 1)[0] for p in r["excused_repeats_a_shown_fact"]})))]
+    if res.get("judge_plants"):
+        g = res["judge_plants"]
+        out.append("  judge plants (a right and a wrong reply to each item with a phrase or an optional value): %d of %d graded as planted %s" % (g["as_planted"], g["n"], "; ".join(g["not_as_planted"])))
     if res["to_read"]:
         out.append("PARTIAL replies a person must read (%d): %s" % (len(res["to_read"]), ",".join(res["to_read"])))
     return "\n".join(out)

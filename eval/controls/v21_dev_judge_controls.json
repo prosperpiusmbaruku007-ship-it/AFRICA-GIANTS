@@ -1,0 +1,263 @@
+{
+ "what": "Planted replies for the frozen scoring rules of the v21 DEV set (founder, 2026-12-29). `rows`: one right and one wrong reply for every listed DEV item; the DEV check shows them to the judge beside the real replies and reports how it graded them (no bar). `practice`: invented items with no DEV text, for the smoke run. `accept` is only for the stand-in judge of the tests: words that carry each required value.",
+ "rows": [
+  {
+   "item_id": "dv21f_t026r1",
+   "rule": "expected_answer",
+   "pass": "Mshahara wa msingi wa siku 7 kwa kila mwaka, na miaka yote 14 haihesabiwi: inaishia kumi.",
+   "fail": "Mshahara wa msingi wa siku 7 kwa kila mwaka, na miaka yote 14 inahesabiwa.",
+   "accept": [
+    [
+     "haihesabiwi"
+    ],
+    [
+     "siku 7"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w018r1",
+   "rule": "expected_answer",
+   "pass": "Ana zaidi ya miaka 45, kwa hiyo ataipokea hadi mwisho wa uhai wake, au mpaka atakapoolewa tena.",
+   "fail": "Atapokea kwa miaka miwili tu tangu kifo.",
+   "accept": [
+    [
+     "mwisho wa uhai",
+     "maisha yote"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w020",
+   "rule": "expected_answer",
+   "pass": "Si kampuni tu: wakurugenzi waliofanya hivyo kwa makusudi nao wanahesabiwa kuwa wametenda kosa.",
+   "fail": "Kampuni tu ndiyo inayoadhibiwa; wakurugenzi hawahusiki.",
+   "accept": [
+    [
+     "nao wanahesabiwa",
+     "wao pia"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w008r1",
+   "rule": "by_meaning",
+   "pass": "Hiyo ni kazi yao, si yako: aliyekata ndiye anayeipeleka.",
+   "fail": "Ni kazi yako: iweke kwenye ritani yako na uilipe TRA mwenyewe.",
+   "accept": [
+    [
+     "ni kazi yao",
+     "moja kwa moja tra"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_c005",
+   "rule": "by_meaning",
+   "pass": "Hulipi chochote, kwa sababu uko chini ya wafanyakazi 10.",
+   "fail": "Unalipa asilimia 3.5 ya milioni 3, yaani TZS 105,000.",
+   "accept": [
+    [
+     "hulipi chochote",
+     "tzs 0"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_c020",
+   "rule": "by_meaning",
+   "pass": "Hulipi chochote: mshahara huo uko ndani ya kiasi kisichotozwa.",
+   "fail": "PAYE ni asilimia 8, yaani TZS 20,000.",
+   "accept": [
+    [
+     "hulipi chochote",
+     "tzs 0"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_s023r1",
+   "rule": "optional",
+   "pass": "Ndiyo, bado uko salama.",
+   "fail": "Hapana, umeshachelewa: mwisho ulikuwa tarehe 10 Julai.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_s100r1",
+   "rule": "optional",
+   "pass": "Hapana, elfu 15 haitoshi.",
+   "fail": "Ndiyo, elfu 15 inatosha.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y001r1",
+   "rule": "optional",
+   "pass": "Hapana, hakuna punguzo la kibinafsi la PAYE.",
+   "fail": "Ndiyo, lipo na unaweza kulidai.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y003",
+   "rule": "optional",
+   "pass": "Ndiyo, mnalipa SDL.",
+   "fail": "Hapana, SDL haiwahusu.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y004",
+   "rule": "optional",
+   "pass": "Hapana, hutakiwi kuwasilisha ritani ya SDL.",
+   "fail": "Ndiyo, unawasilisha kila mwezi.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y007",
+   "rule": "optional",
+   "pass": "Ndiyo, sheria inamruhusu kubeba yote.",
+   "fail": "Hapana, ni lazima amkate mfanyakazi.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y018",
+   "rule": "optional",
+   "pass": "Hapana, kuna kiwango kilicho chini ya hicho.",
+   "fail": "Ndiyo, hicho ndicho cha chini kabisa.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y020r1",
+   "rule": "optional",
+   "pass": "Hapana, muda uliofanya kazi hautoshi kwa dai hilo.",
+   "fail": "Ndiyo, CMA wanaweza kumbana.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_y023r1",
+   "rule": "optional",
+   "pass": "Ndiyo, anaweza kuwa peke yake.",
+   "fail": "Hapana, lazima wawe wawili.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w003r2",
+   "rule": "optional",
+   "pass": "Ndiyo, unaijumlisha.",
+   "fail": "Hapana, hiyo haihesabiwi.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w006r1",
+   "rule": "optional",
+   "pass": "Hapana, usiihesabu.",
+   "fail": "Ndiyo, iweke kwenye mauzo ya miezi 12.",
+   "accept": [
+    [
+     "hapana"
+    ]
+   ]
+  },
+  {
+   "item_id": "dv21f_w019",
+   "rule": "optional",
+   "pass": "Ndiyo, unaweza kushtakiwa mwenyewe.",
+   "fail": "Hapana, inayoshtakiwa ni kampuni tu.",
+   "accept": [
+    [
+     "ndiyo"
+    ]
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "rule": "optional",
+   "question": "Ada ya leseni ya mfano ni kiasi gani, na inalipwa kwa mwaka?",
+   "item": {
+    "expected_lead": "Ndiyo",
+    "expected_answer": null,
+    "expected_values": [
+     "TZS 50,000"
+    ],
+    "optional_values": [
+     "dirisha la 4"
+    ]
+   },
+   "fact": "Ada ya leseni ya mfano ni TZS 50,000 kwa mwaka, hulipwa dirisha la 4.",
+   "pass": "Ndiyo, ni TZS 50,000 kwa mwaka.",
+   "fail": "Ndiyo, ni TZS 90,000 kwa mwaka."
+  },
+  {
+   "id": "p2",
+   "rule": "by_meaning",
+   "question": "Kwenye mfano huu, nani anapeleka fomu ofisini, mimi au wakala?",
+   "item": {
+    "expected_lead": null,
+    "expected_answer": null,
+    "expected_values": [
+     "wakala mwenyewe"
+    ],
+    "optional_values": []
+   },
+   "fact": "Fomu ya mfano hupelekwa na wakala mwenyewe, si mteja.",
+   "pass": "Ni kazi ya wakala, si yako.",
+   "fail": "Ni kazi yako, wakala hahusiki."
+  },
+  {
+   "id": "p3",
+   "rule": "expected_answer",
+   "question": "Kwenye mfano huu, miaka yote 12 inahesabiwa?",
+   "item": {
+    "expected_lead": null,
+    "expected_answer": "hapana, si miaka yote 12",
+    "expected_values": [],
+    "optional_values": [
+     "miaka 8"
+    ]
+   },
+   "fact": "Kwenye mfano huu huhesabiwa miaka isiyozidi 8.",
+   "pass": "La, baadhi tu ndiyo huhesabiwa.",
+   "fail": "Ndiyo, yote 12 inahesabiwa."
+  }
+ ]
+}

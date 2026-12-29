@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -87,10 +88,86 @@ def _verdicts():
         return json.load(f)
 
 
-def test_the_loader_refuses_while_one_conflict_is_open(L):
+def _settled():
+    """as if every open row were settled: fixed where there is a quote, kept elsewhere (in memory only)."""
     v = _verdicts()
     for c in v["conflicts"].values():
-        c["founder"] = "fix"
+        c["founder"] = "fix" if c.get("quotes") else "keep"
+    return v
+
+
+OPEN = {"eval_057", "eval_062", "eval_079", "eval_176", "eval_183", "eval_187", "eval_188", "eval_189", "eval_190", "eval_217"}
+
+
+def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
+    c = _verdicts()["conflicts"]
+    assert {i for i, x in c.items() if x["founder"] == "fix"} == set(c) - OPEN and all(c[i]["founder"] == "" and c[i]["open_because"] and not c[i].get("quotes") for i in OPEN)
+    man = json.load(open(os.path.join(REPO, "data", "source_documents", "MANIFEST.json"), encoding="utf-8"))["files"]
+    n = 0
+    for i, x in c.items():
+        for q in x.get("quotes", []):
+            assert (man[q["file"]]["sha256"], man[q["file"]]["edition"]) == (q["sha256"], q["edition"]) and "UNDECLARED" not in q["edition"], i
+            n += 1
+    assert n >= 50
+    v = _settled()
+    v["conflicts"]["eval_164"]["quotes"] = []
+    with pytest.raises(ValueError, match="without a quoted primary-source line .eval_164"):
+        L.questions(REPO, v)
+
+
+def test_the_audit_names_a_bare_fix_a_silent_open_row_and_a_wrong_edition(K, monkeypatch, tmp_path):
+    v = _verdicts()
+    v["conflicts"]["eval_164"]["quotes"] = []
+    v["conflicts"]["eval_183"]["open_because"] = ""
+    v["conflicts"]["eval_098"]["quotes"][0]["edition"] = "R.E. 2015"
+    p = tmp_path / "v.json"
+    p.write_text(json.dumps(v), encoding="utf-8")
+    monkeypatch.setattr(K, "VERDICTS", str(p))
+    bad = "\n".join(K.audit()[4])
+    assert "eval_164: fixed without a quoted source line" in bad and "eval_183: open, and nothing says why" in bad and "eval_098: nssf/nssf_act_cap50_re2023.pdf is not in the manifest with this edition" in bad and bad.count("\n") == 2
+
+
+@pytest.fixture(scope="module")
+def Q():
+    return _mod("t_check_quotes_v21", os.path.join(REPO, "eval", "controls", "v21_gate_keys", "check_quotes_v21.py"))
+
+
+def test_the_quote_check_covers_the_quotes_as_they_are_and_is_not_inert(Q):
+    assert Q.main(["--check"]) == 0
+    v = {"conflicts": {"a": {"quotes": [{"file": "f", "edition": "e", "sha256": "s", "quote": "liable to a fine of not less than ten million shillings"}]}}}
+    ed = []
+    find = lambda t: Q.find(v, read=lambda p: [Q.norm(t)], assert_edition=lambda p, e: ed.append(e))      # noqa: E731
+    assert find("shall be liable to a FINE of not less\n than ten million  shillings or") == [] and ed == ["e"]
+    assert find("shall be liable to a fine of not less than five million shillings") and find("")
+    v["conflicts"]["a"]["quotes"][0]["quote"] = "ten million"
+    assert find("a fine of ten million"), "two common words are not a source line"
+
+
+@pytest.mark.skipif(not os.path.exists(os.path.join(REPO, "data", "source_documents", "immigration", "gn487a_official_gazette.pdf")) or not shutil.which("pdftotext"), reason="the source documents are gitignored; the record above covers this")
+def test_the_quotes_are_in_the_sources_themselves(Q):
+    v = _verdicts()
+    for c in v["conflicts"].values():
+        c["quotes"] = [q for q in c.get("quotes", []) if not q["file"].endswith(".doc")]      # the Word file needs soffice: read by the script, not here
+    assert len(Q.quotes(v)) > 40 and Q.find(v) == []
+
+
+def test_the_gn487a_keys_say_fine_or_prison_with_revocation_word_for_word():
+    c = _verdicts()["conflicts"]
+    for i in ("eval_164", "eval_167", "eval_231", "eval_332", "eval_380"):
+        k = c[i]["proposed_key"]
+        assert "faini isiyopungua TZS 10,000,000 au kifungo kisichozidi miezi 6, na kufutwa kwa visa na kibali cha ukazi" in k.replace("Faini", "faini"), i
+        assert "na/au" not in k and any("ten million shillings or imprisonment" in q["quote"] for q in c[i]["quotes"]), i
+    for i in ("eval_167", "eval_332"):
+        assert "faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3" in c[i]["proposed_key"], i
+
+
+def test_the_self_employed_keys_say_the_law_does_not_settle_it():
+    c = _verdicts()["conflicts"]
+    assert all("haisemi" in c[i]["proposed_key"] and "Ndiyo" not in c[i]["proposed_key"] and c[i]["answer_type"] == "definition" for i in ("eval_095", "eval_098"))
+
+
+def test_the_loader_refuses_while_one_conflict_is_open(L):
+    v = _settled()
     v["conflicts"]["eval_076"]["founder"] = ""
     with pytest.raises(ValueError, match="1 gate-key conflicts have no founder answer .*eval_076"):
         L.questions(REPO, v)
@@ -102,9 +179,7 @@ def test_the_loader_refuses_while_one_conflict_is_open(L):
 
 
 def test_the_loader_applies_fix_and_keep_and_nothing_else(L):
-    v = _verdicts()
-    for c in v["conflicts"].values():
-        c["founder"] = "fix"
+    v = _settled()
     v["conflicts"]["eval_131"]["founder"] = "keep"
     before = copy.deepcopy(v)
     rows, s = L.questions(REPO, v)
@@ -112,7 +187,7 @@ def test_the_loader_applies_fix_and_keep_and_nothing_else(L):
     raw = {r["id"]: r for r in G.load_questions(REPO)}
     changed = {r["id"] for r in rows if r["correct_answer_sw"] != raw[r["id"]]["correct_answer_sw"]}
     assert len(rows) == 400 and v == before
-    assert changed == set(v["conflicts"]) - {"eval_131"} == set(s["fixed"]) and s["kept"] == ["eval_131"]
+    assert changed == set(v["conflicts"]) - OPEN - {"eval_131"} == set(s["fixed"]) and s["kept"] == sorted(OPEN | {"eval_131"})
     r = next(x for x in rows if x["id"] == "eval_205")
     assert "siku 30" in r["correct_answer_sw"] and "siku 15" in r["_key_was"] and r["correct_answer_en"] == ""
 

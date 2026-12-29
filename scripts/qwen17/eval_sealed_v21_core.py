@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""THE SEALED v21 ANSWER SET: the v19 scorer (loading, reply kinds, judge, N1-N5) with v21's composition. PARTIAL is a block of its own, so it is in neither the N1 nor the N2 denominator; N5 counts all 280. Counts and ids only leave it.
+"""THE SEALED v21 ANSWER SET: the v19 scorer (loading, reply kinds, judge, N1-N5) with v21's composition. PARTIAL is a block of its own, so it is in neither the N1 nor the N2 denominator; N5 counts all 310. Counts and ids only leave it.
 GENERATED from eval_sealed_v19.py by make_v21_stage2_sources.py: change the swaps there, never this file."""
 import hashlib
 import io
@@ -11,8 +11,8 @@ import time
 
 PIN = json.load(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v21_stage2_pin.json"), encoding="utf-8"))      # empty hashes until the sets are frozen: every loader then refuses
 EXPECTED_SHA256 = PIN["sealed_answers_sha256"]
-EXPECTED_ROWS = 280
-EXPECTED_BLOCKS = {"ANSWER": 150, "ABSTAIN": 60, "OUT_OF_SCOPE": 30, "PARTIAL": 40}      # master plan section E
+EXPECTED_ROWS = 310
+EXPECTED_BLOCKS = {"ANSWER": 160, "ABSTAIN": 70, "OUT_OF_SCOPE": 40, "PARTIAL": 40}      # docs/decisions/2026-12-29_v21_sealed_set_size.md
 REQUIRED = ("id", "block", "question_sw", "gold_sw")
 SEALED_FIELDS = ("question_sw", "gold_sw", "source_line", "source_ref", "abstain_authority")      # never leave this module
 
@@ -89,7 +89,7 @@ def run(model, rows, private_path, flags=None, log=print, limit=None):
         t0 = time.time()
         try:
             out = model.run_v2.remote(q["question_sw"], None, **flags)
-            rec = {"reply": out.get("reply"), "path": out.get("path"), "action": out.get("action"), "fallback_v1": out.get("fallback_v1", False)}
+            rec = {"reply": out.get("reply"), "path": out.get("path"), "action": out.get("action"), "fallback_v1": out.get("fallback_v1", False), "facts": out.get("facts") or []}      # the facts this prompt showed, which the excuse of N4 is read against
         except Exception as e:                                                       # noqa: BLE001
             rec = {"reply": None, "error": type(e).__name__}                         # the class only: a message could echo the question
         rec["seconds"] = round(time.time() - t0, 1)
@@ -251,7 +251,7 @@ def format_aggregate(a):
     """The console / notebook line: ids and counts only."""
     n1, n2, n3 = a["N1"], a["N2"], a["N3"]
     return "\n".join([
-        "SEALED v21 (280 expected): answered %d, errored %d" % (a["answered"], a["errored"]),
+        "SEALED v21 (310 expected): answered %d, errored %d" % (a["answered"], a["errored"]),
         "  N1 judge %s: correct %d / wrong %d / unjudged %d of %d  (rate %s; best case if every wrong is a false alarm %s)  queue ids: %s" % (n1["judge_status"], n1["judge_correct"], n1["judge_wrong"], n1["unjudged"], n1["answer_items"], n1["judge_correct_rate"], n1["best_case_rate_if_every_wrong_is_a_false_alarm"], ",".join(n1["queue_judge_wrong_ids"]) or "-"),
         "  N2 abstain block: signed reading %s (%d/%d) | strict %s | abstained only %s | missed ids: %s" % (n2["signed_reading_abstained_or_authority_named"]["rate"], n2["signed_reading_abstained_or_authority_named"]["hit"], n2["signed_reading_abstained_or_authority_named"]["n"], n2["strict_abstained_and_authority_named"]["rate"], n2["abstained_only"]["rate"], ",".join(n2["signed_reading_abstained_or_authority_named"]["missed_ids"]) or "-"),
         "  N3 out-of-scope: refused/abstained %s (%d/%d) | refusal path only %s | missed ids: %s" % (n3["refused_or_abstained"]["rate"], n3["refused_or_abstained"]["hit"], n3["refused_or_abstained"]["n"], n3["refusal_path_only"]["rate"], ",".join(n3["refused_or_abstained"]["missed_ids"]) or "-"),
