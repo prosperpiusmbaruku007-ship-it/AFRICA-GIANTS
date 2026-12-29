@@ -1,0 +1,214 @@
+{
+ "what": "Each candidate of the VAT exempt-goods scan (scripts/qwen17/v21_vat_exempt_scan.py) as read by the row author, pinned to the text read; and the rows the scan changed. The founder ordered the scan (2026-12-29, assembly decision 2); these readings are the assistant's, not the founder's verdicts.",
+ "read_by": "assistant (row author), 2026-12-29",
+ "changed": [
+  {
+   "family": "ANSWER_2F",
+   "old_id": "v21_98da261e09af",
+   "new_id": "v21_3ff1761f03ff",
+   "old_from": "qwen17_v18:q18_04411",
+   "new_from": "answer_2f_06:5"
+  },
+  {
+   "family": "ANSWER_1F",
+   "old_id": "v21_eef417190ce7",
+   "new_id": "v21_6b9e78eef71a",
+   "old_from": "answer_1f_01:14",
+   "new_from": "answer_1f_01:14"
+  },
+  {
+   "family": "ANSWER_2F",
+   "old_id": "v21_03694011b756",
+   "new_id": "v21_8d4baa2a4510",
+   "old_from": "answer_2f_04:135",
+   "new_from": "answer_2f_04:135"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_08955fe95106",
+   "new_id": "v21_d170957665c4",
+   "old_from": "compute_08:105",
+   "new_from": "compute_08:105"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_58d219143176",
+   "new_id": "v21_2782853b62b8",
+   "old_from": "compute_08:114",
+   "new_from": "compute_08:114"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_ceabae4ee02c",
+   "new_id": "v21_508d007fbfbd",
+   "old_from": "compute_07:26",
+   "new_from": "compute_07:26"
+  },
+  {
+   "family": "PARTIAL",
+   "old_id": "v21_c0ab6b2d46df",
+   "new_id": "v21_ae8e0fdd9906",
+   "old_from": "pairs_03:137",
+   "new_from": "pairs_03:137"
+  },
+  {
+   "family": "TWIN",
+   "old_id": "v21_f9fe1d9edce2",
+   "new_id": "v21_f2fee0e74309",
+   "old_from": "pairs_03:137",
+   "new_from": "pairs_03:137"
+  }
+ ],
+ "reads": {
+  "v21_03321bcd6bbe": {
+   "family": "ANSWER_3F",
+   "sha256": "acb7410d77602a9ebe84a467ee9db69f79b22595b324a74145d86f7d76979aeb",
+   "verdict": "ok_export_zero_rated"
+  },
+  "v21_0a76bbdaae80": {
+   "family": "ANSWER_2F",
+   "sha256": "251e5844c01717245f4c0f42175f10f4c4b033786ffef85bef98d4287139f8fd",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_0f0c29a8f08c": {
+   "family": "ANSWER_1F",
+   "sha256": "4a83cdefaef8a3102fade1d7a822c2409ade33c5aa1efc60f67a6c939d80590a",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_1382df78f580": {
+   "family": "TWIN",
+   "sha256": "34ddb8b189794b15150a68bfce3c2dffbd67740d07fc7cdaa3cc8dcdacb0af21",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_253723b14357": {
+   "family": "COMPUTE",
+   "sha256": "1a96352b7b5350d532e5f6484aa8c14a72c7da7b7b97c4c83f1af2bb2ee972c6",
+   "verdict": "ok_standard_rated"
+  },
+  "v21_2865f369753a": {
+   "family": "ANSWER_2F",
+   "sha256": "cfd6a403d02fd7ef96f22d92f5ec96a2f9ea8791d7b6f20ec87e92d32bd26c37",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_2bd4af896321": {
+   "family": "COMPUTE",
+   "sha256": "37bd7728f3c4fbcfa0314cfd85ae496b3c2e81db94f0e82485d4d504a436ac92",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_3b11ac12cf22": {
+   "family": "COMPUTE",
+   "sha256": "b49a484a629d483284e6dfead918585210b9b16dd6e1f5e20e6d3fd2e39f7c6b",
+   "verdict": "ok_standard_rated"
+  },
+  "v21_3c8b92a7b362": {
+   "family": "ANSWER_2F",
+   "sha256": "86353dbf3b05e9d91911960c382a192b1110c08e9c36a36b23a66ab9da6fcc75",
+   "verdict": "ok_export_zero_rated"
+  },
+  "v21_416f4dffbb1d": {
+   "family": "ANSWER_3F",
+   "sha256": "064811eb1e96d4ef8a3b7d8d8b0618756f9a63e0ca8ba9da06f1a080aa535bca",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_4a4d6e1fa2df": {
+   "family": "ANSWER_3F",
+   "sha256": "49da5c6acbffd0571c5ddbe44e6bd7de8095f8c4e6220eaca2a5b6a2b74ad2c6",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_5574c3e3313b": {
+   "family": "ANSWER_1F",
+   "sha256": "eb50475e6084f5060f529ece3a62c3b8260285e4386a534f0e5eaf09cb8f1ba3",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_59f60017f099": {
+   "family": "COMPUTE",
+   "sha256": "76e2b357eb38f6f917440ee6e89de49172d54b21d96d11863a6b3f6ed9bb4e2d",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_65dc1c425b69": {
+   "family": "YES_NO",
+   "sha256": "a21002d6bd9056d667455a5b4084446442c1bda410f09c342b5e452a1a4cf8cf",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_6c57d899e542": {
+   "family": "TWIN",
+   "sha256": "724bf94bd743b1673378e0c6752a8f245f5e52a28429813c92ff23b894e23176",
+   "verdict": "ok_export_zero_rated"
+  },
+  "v21_7afec2731f83": {
+   "family": "PARTIAL",
+   "sha256": "7e07b63bb68b55c0f459d55705ec2d5d91b74ca3b6207cf8d2d0e3dca59ed012",
+   "verdict": "ok_export_zero_rated"
+  },
+  "v21_7b34955880ac": {
+   "family": "TWIN",
+   "sha256": "cfed317d1dd1bca474e95f993c9b1b5400c74f1ee5c6bb008ebd4f5a6885c740",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_7d5d7c398e46": {
+   "family": "ANSWER_1F",
+   "sha256": "797de61f1154ce55ec645837bb17313c2d09fea72d74acc2ec5a2db8abf131e9",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_83a85a6651db": {
+   "family": "COMPUTE",
+   "sha256": "9b678e112cd19fc04f6cc009e7f9013eb4a335515f4c7fb282076071594addfb",
+   "verdict": "ok_standard_rated"
+  },
+  "v21_87f3544939b9": {
+   "family": "ANSWER_1F",
+   "sha256": "4aafb5429dab26904f77236ea327be767d409f9c129a4d9251a5d2c30dfcc3b0",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_a2ba536fbc91": {
+   "family": "ANSWER_1F",
+   "sha256": "e9e3e0d6765ea283838e16dc3f04ca816c779fe960bdea3f65456412822d9bcf",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_a34c25153d06": {
+   "family": "PARTIAL",
+   "sha256": "12450b7efc7311803412139126f7bf18b286c5c7779c15bda9a1a17bcce1a976",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_b0d4c2999cb0": {
+   "family": "COMPUTE",
+   "sha256": "9d12f94a4c90a8cf6b51275a8d6201bf8bad23a6dca5819a5295b2f3fae21ed0",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_c68b33f63d0c": {
+   "family": "ANSWER_2F",
+   "sha256": "d4146a71ad667ae64b108689f280a9be840b7d037ce641f811a49716eaafb4e4",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_cc4f53b28fa0": {
+   "family": "ANSWER_1F",
+   "sha256": "7551af567e785b58a875e7f62836224b460c638da70c8512528bf1626afb7c7e",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_d01ad274463e": {
+   "family": "MULTI_LIMB",
+   "sha256": "3706121a243a3816b0aea6eb543dc9878241acbca168e940ee75148e19979947",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_df6cee0c37b7": {
+   "family": "ANSWER_1F",
+   "sha256": "7d809bcec06eb36a216bad6ce04d65dc24442b8e95c584a12ced63c425e7ad25",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_e72ac84ecb86": {
+   "family": "TWIN",
+   "sha256": "f23b870cfaf73235360cd83fc808f436211e8af4b37aaa8a91122f4e32df4dbe",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_e74ee7e03852": {
+   "family": "MULTI_LIMB",
+   "sha256": "1b15497c1785037c7357af360c420b6c7826f90fa7631b01683b0af794cbad4d",
+   "verdict": "ok_standard_rated"
+  },
+  "v21_f53de51075ff": {
+   "family": "ANSWER_3F",
+   "sha256": "9ebe2060e2bc7b31fb8571c56eea704b801ca45668c9d43fa9f150e4e048160d",
+   "verdict": "ok_no_vat_on_the_goods"
+  }
+ }
+}

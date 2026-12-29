@@ -41,3 +41,7 @@ datasets/v21_parts/*.jsonl text eol=lf
 datasets/v21_parts/*.json text eol=lf
 datasets/v21_parts/drafts/*.jsonl text eol=lf
 datasets/v21_parts/drafts/*.json text eol=lf
+# v21 assembled set and its reading sheets (2026-12-29): pinned by sha256 and rebuilt byte for byte
+datasets/qwen17_v21/*.jsonl text eol=lf
+datasets/qwen17_v21/*.json text eol=lf
+docs/founder_sample_v21_30.json text eol=lf

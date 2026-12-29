@@ -1,27 +1,27 @@
 {
  "what": "v21 reserve rows per family (scripts/qwen17/build_v21_reserve.py); near-duplicate reading A",
- "rows": 6772,
+ "rows": 6770,
  "families": {
   "ANSWER_1F": {
    "target": 2316,
    "carried": 961,
-   "re_rendered": 440,
-   "real_user": 417,
-   "still_to_write": 915
+   "re_rendered": 438,
+   "real_user": 415,
+   "still_to_write": 917
   },
   "ANSWER_2F": {
    "target": 1553,
    "carried": 500,
-   "re_rendered": 215,
+   "re_rendered": 214,
    "real_user": 98,
-   "still_to_write": 838
+   "still_to_write": 839
   },
   "ANSWER_3F": {
    "target": 776,
    "carried": 80,
-   "re_rendered": 121,
-   "real_user": 16,
-   "still_to_write": 575
+   "re_rendered": 122,
+   "real_user": 17,
+   "still_to_write": 574
   },
   "COMPUTE": {
    "target": 700,

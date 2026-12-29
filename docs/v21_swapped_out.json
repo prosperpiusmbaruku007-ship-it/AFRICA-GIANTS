@@ -1,6 +1,13 @@
 {
- "what": "formal reserve rows swapped out for new real-user rows of the same rule and topic (founder, 2026-12-29, point C): U 26, ABSTAIN_H08 22 (19 short, 22 once address-word rows beyond 20% count as formal). Chosen by a fixed hash, one per cell for U and at most two for H08; scripts/qwen17/build_v21_reserve.py refuses a name that is no longer such a row.",
+ "what": "formal reserve rows swapped out for new real-user rows of the same rule and topic (founder, 2026-12-29, point C): U 26, ABSTAIN_H08 22 (19 short, 22 once address-word rows beyond 20% count as formal). Chosen by a fixed hash, one per cell for U and at most two for H08; scripts/qwen17/build_v21_reserve.py refuses a name that is no longer such a row. ANSWER_2F 1: a row that put VAT on rice, found by the VAT exempt-goods scan (founder, 2026-12-29, assembly decision 2).",
  "rows": [
+  {
+   "row": "qwen17_v18:q18_04411",
+   "kind": "answer",
+   "family": "ANSWER_2F",
+   "rule": "AN12",
+   "topic": "vat"
+  },
   {
    "row": "qwen17_v18:q18_01914",
    "kind": "answer",

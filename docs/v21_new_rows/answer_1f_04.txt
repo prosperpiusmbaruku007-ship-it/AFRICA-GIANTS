@@ -6,7 +6,7 @@ AN01|unpaid_contribution_penalty_rate|p|Mchango wa NSSF ukichelewa, kiwango cha 
 AN01|unpaid_contribution_penalty_rate|p|NSSF wameniletea bill yenye penalty, kiwango cha kisheria ni kipi|Adhabu (penalty) ni asilimia 5 ya kiasi kisicholipwa.
 AN01|unpaid_contribution_penalty_rate|p|employer akichelewa kulipa NSSF anaongezewa percent ngapi juu ya deni|Adhabu (penalty) ni asilimia 5 ya kiasi kisicholipwa.
 AN01|unpaid_contribution_penalty_rate|p|employer amesahau NSSF ya staff, adhabu juu ya kiasi kisicholipwa ni percent ngapi|Adhabu (penalty) ni asilimia 5 ya kiasi kisicholipwa.
-AN01|unpaid_contribution_penalty_frequency|p|nikichelewa NSSF wiki mbili tu, penalty inahesabiwa kama mwezi mzima|Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa.
+AN01|unpaid_contribution_penalty_frequency|p|nikichelewa NSSF wiki mbili tu, penalty inahesabiwa kama mwezi mzima|Sehemu ya mwezi wa kuchelewa nayo inahesabiwa kwenye adhabu ya NSSF.
 AN01|minimum_monthly_contributions_for_retirement_pension|t|nimechangia NSSF miaka 12, bado nahitaji idadi gani ya michango ili nipate pensheni|Angalau michango 180 ya kila mwezi.
 AN01|minimum_monthly_contributions_maternity_benefit|t|mke wangu ana miaka miwili kazini, fao la uzazi la NSSF linahitaji michango kiasi gani|Angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe ndani ya miezi 36 kabla ya tarehe ya kujifungua.
 AN01|fund_payment_deadline_after_retirement_notification|d|baba amestaafu wiki iliyopita, NSSF ina siku ngapi kuanza kumlipa pensheni, account yake ipo tayari|Ndani ya siku 60 baada ya tarehe ya kustaafu.
@@ -53,7 +53,7 @@ AN01|vat_withholding_remittance_deadline|d|taarifa ya VAT ya zuio ina siku ngapi
 AN01|vat_withholding_formula_correct|r|VAT ya zuio inapigwa kwenye total ya invoice yenye VAT au bei kabla ya VAT|Kiwango cha zuio kinatumika kwa thamani ya mauzo (ankara bila VAT).
 AN01|vat_withholding_formula_correct|r|Mauzo ya huduma yana hesabu gani ya VAT ya zuio?|Huduma: asilimia 6 × thamani ya mauzo inazuiwa, na muuzaji anapokea asilimia 12 × thamani ya mauzo.
 AN01|vat_withholding_formula_correct|r|supplier wa bidhaa anabaki na sehemu gani ya VAT baada ya zuio, naomba hesabu|Bidhaa: asilimia 3 × thamani ya mauzo inazuiwa, na muuzaji anapokea asilimia 15 × thamani ya mauzo.
-AN01|VAT_zero_rated_vs_exempt_input_VAT|o|bidhaa zangu zote ni exempt, VAT niliyolipa kwa supplier naidai TRA au imekufa|Anayeuza bidhaa za zero-rated (kiwango 0%) anaweza kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) hawezi kudai input VAT.
+AN01|VAT_zero_rated_vs_exempt_input_VAT|o|bidhaa zangu zote ni exempt, VAT niliyolipa kwa supplier naidai TRA au imekufa|Anayeuza bidhaa za msamaha (exempt) hawezi kudai input VAT.
 AN01|vat_registration_threshold_annual|t|sales za supermarket yangu zinakaribia, VAT inaanzia mauzo ya sh ngapi kwa mwaka|Mauzo ya TZS 200,000,000 kwa miezi 12.
 AN01|vat_registration_threshold_annual|t|mwaka mzima business inatakiwa iuze kiasi gani ndio niwe wa VAT|Mauzo ya TZS 200,000,000 kwa miezi 12.
 AN01|vat_registration_threshold_six_months|t|nina miezi sita tu ya business na sales kubwa, VAT inataka kiasi gani kwa kipindi hicho cha nusu mwaka|Kizingiti cha kusajili VAT ni mauzo ya TZS 100,000,000 kwa miezi 6.

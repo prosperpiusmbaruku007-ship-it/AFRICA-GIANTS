@@ -291,7 +291,7 @@ class Draw:
                 return False
         if u.kind == "answer" and "d" not in self.opts:                                  # an abstain row has no reply text (its answer is ""), so (d) has nothing to compare there
             w = frozenset(norm(u.answer).split())
-            if sum(jaccard(w, x) >= 0.8 for x in self.answers[self.shown(u, n)]) >= SAME_REPLY.get(n, 1):
+            if reply_shared_too_often(w, self.answers[self.shown(u, n)], n):
                 return False
         return True
 
@@ -303,6 +303,13 @@ class Draw:
 
     def order(self, units):
         return sorted(units, key=lambda u: (len(self.nb.get(u.nq, ())), H("v21fit|" + u.id)))
+
+
+def reply_shared_too_often(w, others, n):
+    """B5(d) with the point-3 cap, read both ways: refuse a reply (word set) that would be shared by more than SAME_REPLY[n] rows, itself included, OR that would push a row already there over that number. Likeness is not transitive, so
+    checking only the joining row let a row in the middle of a group collect a 7th, 8th and up to an 11th sharer (found by the assembly gate, 2026-12-29)."""
+    cap, near = SAME_REPLY.get(n, 1), [x for x in others if jaccard(w, x) >= 0.8]
+    return len(near) >= cap or any(sum(jaccard(x, y) >= 0.8 for y in others) >= cap for x in near)
 
 
 def need(target, floor="writer"):

@@ -8,15 +8,15 @@ AN11|sdl|t|Mradi unaofadhiliwa na msaada wa kimataifa una wafanyakazi 25; je, un
 AN11|sdl|r|interns wa TaESA 12 wako ofisini kwetu, SDL yao kwenye payroll ni asilimia ngapi|shown=sdl_rate;why=sdl_exemption_categories (TaESA students)
 AN11|sdl|w|Mamlaka ya maji ina vibarua 40 wa mradi; nani hulipa SDL yao?|shown=sdl_payer;why=sdl_exemption_categories (project labourers of water authorities)
 AN11|vat|r|clinic yangu ya meno, invoice ya mgonjwa naweka VAT ya asilimia ngapi|shown=vat_standard_rate;why=medical_services_vat_exempt (approved institution and registered professional)
-AN11|vat|r|Hospitali ya mifugo inayouza chanjo inatoza VAT ya kiwango gani?|shown=vat_standard_rate;why=medicines_vat_exempt (approved veterinary medicines are exempt)
+AN11|nssf|t|mwanachama wa NSSF mwenye ulemavu wa kudumu hajafika 60, anahitaji kuwa amechangia miezi mingapi|shown=minimum_monthly_contributions_for_retirement_pension;why=nssf_invalidity_pension (its own contribution condition)
 AN11|vat|r|nauza mahindi na maharage gunia zima sokoni, VAT kwenye receipt ni ngapi|shown=vat_standard_rate;why=vat_exempt_unprocessed_agricultural_produce
 AN11|vat|r|mfugaji anauza maziwa ya ng'ombe kwa hoteli, invoice iwe na VAT ngapi|shown=vat_standard_rate;why=vat_exempt_unprocessed_agricultural_produce (milk)
 AN11|vat|r|Mwenye nyumba za kupangisha familia atoze VAT ya asilimia ngapi kwenye kodi ya nyumba?|shown=vat_standard_rate;why=vat_residential_property_exempt (letting of a dwelling)
-AN11|vat|r|insurance ya afya tunayouza kwa company, VAT yake ni asilimia ngapi|shown=vat_standard_rate;why=vat_insurance_exempt_kinds (health insurance)
-AN11|vat|r|chekechea yangu inatoza ada ya laki 3, VAT ni kiasi gani kwenye invoice|shown=vat_standard_rate;why=vat_education_services_exempt (nursery schools)
-AN11|vat|r|exporter wa kahawa kwenda Ujerumani aandike VAT ngapi kwenye invoice|shown=vat_standard_rate;why=vat_exports_zero_rated
+AN11|nssf|o|mimi ni bodaboda najitegemea sina boss, NSSF wananipokea|shown=nssf_employer_registration_deadline;why=nssf_coverage_scope (the self-employed)
+AN11|wcf|o|fundi wetu aliumia akiwa amelewa makusudi site, WCF bado itamlipa|shown=wcf_temporary_disablement_pay;why=wcf_serious_misconduct_exception
+AN11|nssf|o|mzee wetu amefika 60 na michango ya miezi 90 tu, NSSF inampa nini sasa|shown=fund_payment_deadline_after_retirement_notification;why=nssf_retirement_special_lump_sum (under 180 contributions)
 AN11|vat|r|Chuo cha ufundi stadi kinachotoza ada kiongeze VAT ya asilimia ngapi?|shown=vat_standard_rate;why=vat_education_services_exempt (vocational training)
-AN11|vat|r|duty free shop ya airport, VAT ya watalii ni asilimia ngapi kwa kila order|shown=vat_standard_rate;why=vat_exports_zero_rated (licensed duty-free sales to tourists)
+AN11|nssf|t|mjane wa miaka 38 bila watoto, pesa ya NSSF ya marehemu itaendelea kwa muda gani|shown=nssf_benefit_types;why=nssf_survivors_pension_duration (under 45 without children)
 AN11|paye|r|mzungu asiye mkazi amefanya kazi kwetu miezi 2, salary yake ikatwe PAYE ngapi|shown=paye_bands_monthly_2025_26;why=paye_nonresident_flat_rate
 AN11|paye|o|Mwalimu wa shule ya serikali analipwa posho ya mazingira magumu; inakatwa PAYE?|shown=paye_base_employment_income;why=paye_government_employee_allowances
 AN11|paye|o|niko wizarani, housing allowance ya laki 4 inakatwa PAYE kwenye payslip|shown=paye_base_employment_income;why=paye_government_employee_allowances (housing allowance)
@@ -24,16 +24,16 @@ AN11|paye|o|daktari wa hospitali ya mkoa analipwa honoraria ya laki 5, PAYE ipo 
 AN11|income_tax|p|company yetu ya kilimo cha parachichi ina loss miaka 3, tunalipa tax ipi ya chini|shown=corporate_tax_rate;why=minimum_turnover_tax (agriculture companies are outside the AMT)
 AN11|income_tax|o|Kiwanda cha kusindika chai chenye hasara miaka mitatu kinalipa kodi gani ya chini?|shown=corporate_tax_rate;why=minimum_turnover_tax (tea processing is outside the AMT until June 2027)
 AN11|income_tax|o|hospitali binafsi ni company yenye loss tangu 2023, tax ya mauzo inatugusa|shown=corporate_tax_rate;why=minimum_turnover_tax (health companies are outside the AMT)
-AN11|income_tax|r|SACCOS yetu ya wakulima wa kahawa inalipa income tax ya asilimia ngapi, sales ni milioni 70|shown=corporate_tax_rate;why=exempt_primary_cooperative
+AN11|wcf|t|kampuni imeanza mwezi wa tano, taarifa za business WCF tuzipeleke ndani ya siku ngapi|shown=wcf_annual_return_of_earnings;why=wcf_particulars_after_february (a business begun after February)
 AN11|income_tax|r|Chama cha msingi cha ushirika wa korosho kinatozwa kodi ya mapato ya kiwango gani?|shown=corporate_tax_rate;why=exempt_primary_cooperative
 AN11|income_tax|o|mimi ni consultant wa IT peke yangu, sales milioni 40, presumptive tax inanihusu|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (technical services and professions)
 AN11|income_tax|o|Wakili anayejitegemea mwenye mapato ya milioni 60 anaweza kutumia kodi ya makadirio?|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (independent professions)
 AN11|income_tax|o|fundi ujenzi anayechukua contract za nyumba, mapato milioni 50, anaingia presumptive tax|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (construction)
 AN11|income_tax|r|kampuni ya shule yetu imepata loss tena, huu ni mwaka wa sita, tax inahesabu loss hiyo hadi asilimia ngapi|shown=loss_carryforward_finance_act_2024;why=loss_relief_floor_exceptions (education)
 AN11|income_tax|r|Kampuni ya kilimo yenye hasara miaka mitano inaruhusiwa kupunguza mapato kwa asilimia ngapi?|shown=loss_carryforward_finance_act_2024;why=loss_relief_floor_exceptions (agriculture)
-AN11|income_tax|r|banda la kuku la kudumu la company linashuka thamani asilimia ngapi kwa mwaka|shown=depreciation_classes_rates;why=depreciation_buildings_intangibles (class 5: livestock buildings)
+AN11|wcf|o|kibarua alipumzika siku 2 tu baada ya kuteguka mguu, WCF inarudisha hizo siku kwenye salary|shown=wcf_temporary_disablement_pay;why=wcf_temporary_disablement_duration (three days or less)
 AN11|income_tax|r|Jengo la ghala la shamba la mifugo hushuka thamani kwa asilimia ngapi?|shown=depreciation_classes_rates;why=depreciation_buildings_intangibles (class 5)
-AN11|minimum_wage|r|house girl wa balozi analipwa salary ya chini ya sh ngapi|shown=gn605a_effective_date;why=domestic_worker_minimum_wage (employed by a diplomat)
+AN11|wcf|o|marehemu alikuwa single na hana mtoto, mama yake anapata nini kutoka WCF|shown=wcf_death_benefit_spouse;why=wcf_death_benefit_other_dependants
 AN11|minimum_wage|r|mfanyakazi wa nyumbani asiyelala kwangu alipwe kuanzia sh ngapi kwa mwezi|shown=gn605a_increment_range;why=domestic_worker_minimum_wage (not living in)
 AN11|minimum_wage|r|Mfanyakazi wa hoteli ya nyota tano analipwa kima cha chini cha kiasi gani?|shown=gn605a_effective_date;why=GN605A_key_sector_rates (4 and 5 star hotels)
 AN11|minimum_wage|r|receptionist wa guest house ya nyota moja minimum salary yake ni sh ngapi|shown=gn605a_increment_range;why=GN605A_key_sector_rates (one and two star hotels and guest houses)

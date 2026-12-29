@@ -10,8 +10,8 @@ H09|nssf|o|mjamzito asiye na miezi ya kutosha NSSF anapata fao la uzazi
 H09|wcf|r|payroll ya milioni 20, WCF tunatoa sh ngapi
 H09|wcf|d|Daktari amegundua ugonjwa unaotokana na kazi; mwajiri anaarifu WCF kwa muda gani?
 H09|wcf|w|fidia ya staff aliyevunjika mkono, mwezi wa kwanza ni bill ya nani
-H09|vat|r|nauza viatu bara, invoice niandike VAT ya asilimia ngapi
-H09|vat|o|input VAT ya mafuta ya gari la business naruhusiwa kudai
+H09|minimum_wage|r|mlinzi wa usiku wa shop, minimum salary yake kisheria ni ngapi
+H09|business_licence_levies|o|nahamisha shop mtaa mwingine, license ya zamani inatumika huko|n=1
 H09|vat|t|Kizingiti cha VAT kwa miezi 6 ni shilingi ngapi?
 H09|vat|w|nani anapeleka VAT iliyozuiwa kwenye invoice ya serikali
 H09|efd|p|kuuza bila receipt ya fiscal kunaweza kunigharimu milioni ngapi

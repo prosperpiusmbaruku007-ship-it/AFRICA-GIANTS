@@ -97,7 +97,7 @@ def test_do_not_carry_rows_are_absent_and_the_counts_match_the_report_and_the_fi
     assert rep["rows"] == len(rows) and rep["families"] == json.loads(json.dumps(R.counts(rows)))
     fit = json.load(open(V.OUT, encoding="utf-8"))["modes"]["strict"]["families"]
     out = collections.Counter(s["family"] for s in R.load_swaps())                                           # the formal rows that left for new real-user rows (founder, 2026-12-29, C)
-    assert set(out) == {"U", "ABSTAIN_H08"}
+    assert out == {"U": 26, "ABSTAIN_H08": 22, "ANSWER_2F": 1}
     for f, c in rep["families"].items():
         assert (c["carried"] + c["re_rendered"] + out[f], c["real_user"], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
         if not out[f]:
@@ -127,5 +127,5 @@ def test_every_swapped_cell_has_its_new_real_user_rows(rows):
     new = [r for n in ("new_understand.jsonl", "new_writer.jsonl") for r in _rows(os.path.join("drafts", n))]
     have = collections.Counter((r["v21_family"], r["rule_id"], r["topic"]) for r in new if r["v21_real_user"])
     need = collections.Counter((s["family"], s["rule"], s["topic"]) for s in R.load_swaps())
-    assert sum(need.values()) == 48 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
-    assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08")}
+    assert sum(need.values()) == 49 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
+    assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08", "ANSWER_2F")}

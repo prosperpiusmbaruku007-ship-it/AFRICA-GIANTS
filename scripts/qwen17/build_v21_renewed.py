@@ -108,7 +108,7 @@ def build():
                 blocked.add("fact_cell_full")
             elif n not in sets:
                 blocked.add("no_distractor")
-            elif sum(V.jaccard(w, a) >= 0.8 for a in answers[frozenset(sets[n])]) >= V.SAME_REPLY.get(n, 1):
+            elif V.reply_shared_too_often(w, answers[frozenset(sets[n])], n):
                 blocked.add("same_reply_same_facts")
             else:
                 y = J.render(x, sets[n])

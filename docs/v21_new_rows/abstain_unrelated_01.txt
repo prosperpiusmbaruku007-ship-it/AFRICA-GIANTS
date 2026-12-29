@@ -10,7 +10,7 @@ H09|nssf|t|ili nipate pensheni ya NSSF nichangie miezi mingapi
 H09|wcf|w|shop yangu ina mtu mmoja, WCF nalipa au nasubiri waongezeke
 H09|wcf|o|staff wetu amefariki kazini, mke wake WCF wanampa nini
 H09|vat|t|je nikifikisha sales za milioni 105 ndani ya miezi 6 VAT inanihusu bro
-H09|vat|o|nauza maziwa na mayai tu, VAT naiweka kwenye invoice
+H09|efd|o|customer amekataa receipt ya EFD, bado niitoe au niache|n=1
 H09|vat|d|wakala amenizuia VAT, cheti chake anipe lini
 H09|efd|o|supplier wa EFD halali namtambuaje mzee
 H09|efd|t|risiti ya EFD kwa biskuti ya mia 5 ni lazima kweli

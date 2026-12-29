@@ -272,7 +272,7 @@ def problems(J, BD, batch, rows, others, answers=(), cells=()):
         why += (["eval_overlap"] if J.ev.hit(t) else []) + (["dev_overlap"] if V.qsha(t) in J.near_dev else []) + row_problems(J, BD, b, r)
         if b["keys"]:
             w, s = RN.words(b["reply"]), frozenset(r["facts"])
-            if sum(V.jaccard(w, x) >= 0.8 for x in seen[s]) >= V.SAME_REPLY.get(len(s), 1):
+            if V.reply_shared_too_often(w, seen[s], len(s)):
                 why.append("same_reply_same_facts")
             seen[s].append(w)
             if b["family"] in FIXED or b["family"] == "YES_NO":

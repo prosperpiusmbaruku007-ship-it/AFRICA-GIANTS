@@ -1,6 +1,6 @@
 # ANSWER_1F batch 03: rule|key|ask|question|reply
 AN01|brela_striking_off_non_filing|h|kurejesha company iliyofutwa BRELA kunahitaji nini|Kurejesha kampuni iliyofutwa kunahitaji Mahakama Kuu.
-AN01|company_name_change_fee|r|tunataka kurename company yetu, BRELA wanachaji sh ngapi|Kubadilisha jina la kampuni ni TZS 22,000.
+AN01|company_name_change_fee|r|tunataka kurename company yetu, BRELA wanachaji sh ngapi|BRELA inatoza TZS 22,000 kwa kubadilisha jina la kampuni.
 AN01|act_section_12|o|company yetu imesajiliwa Dubai na inafanya business hapa, sheria gani inatuhusu|Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania (Companies Incorporated Outside Tanzania).
 AN01|minimum_directors|t|nafungua company na mke wangu, directors ni lazima wawe wawili|Wakurugenzi wasiopungua wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mkurugenzi mmoja.
 AN01|minimum_directors|o|director anatakiwa awe staff wa company au anaweza kuwa mtu wa nje|Mkurugenzi ni mtu aliyeteuliwa kwenye bodi; si lazima awe mfanyakazi wa kampuni.
@@ -171,11 +171,11 @@ AN01|gn487a_prohibited_activity_12|o|company ya mzambia inataka kufanya clearing
 AN01|gn487a_prohibited_activity_12|o|Wakala wa forodha asiye raia anaweza kutoa huduma za clearing and forwarding?|Huduma za clearing and forwarding zimezuiwa kwa wasio raia chini ya GN 487A.
 AN01|gn487a_prohibited_activity_12|o|agent wetu wa clearing ni mgeni, business yake iko kwenye list iliyozuiwa|Huduma za clearing and forwarding zimezuiwa kwa wasio raia chini ya GN 487A.
 AN01|gn487a_prohibited_activity_12|o|Shughuli ya 12 iliyozuiwa ni huduma gani?|Huduma za clearing and forwarding zimezuiwa kwa wasio raia chini ya GN 487A.
-AN01|gn487a_prohibited_activity_15|o|mchina anataka kiwanda kidogo cha viatu vya plastiki, GN 487A inamruhusu kumiliki company hiyo|Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) umezuiwa kwa wasio raia chini ya GN 487A.
-AN01|gn487a_prohibited_activity_15|o|kiwanda kidogo sana kinaweza kumilikiwa na mgeni, staff ni watatu tu|Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) umezuiwa kwa wasio raia chini ya GN 487A.
-AN01|gn487a_prohibited_activity_15|o|partner wa nje na mimi tunaanza kiwanda kidogo cha sabuni, yeye awe owner wa company|Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) umezuiwa kwa wasio raia chini ya GN 487A.
-AN01|gn487a_prohibited_activity_15|o|small industry ya kubangua karanga ikiendeshwa na mrundi, iko kwenye marufuku|Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) umezuiwa kwa wasio raia chini ya GN 487A.
-AN01|gn487a_prohibited_activity_15|o|Shughuli ya 15 ya GN 487A inahusu viwanda vya ukubwa gani?|Umiliki na uendeshaji wa viwanda vidogo na vidogo sana (micro and small industries) umezuiwa kwa wasio raia chini ya GN 487A.
+AN01|gn487a_prohibited_activity_15|o|mchina anataka kiwanda kidogo cha viatu vya plastiki, GN 487A inamruhusu kumiliki company hiyo|Umiliki wa viwanda vidogo umezuiwa kwa wasio raia chini ya GN 487A.
+AN01|gn487a_prohibited_activity_15|o|kiwanda kidogo sana kinaweza kumilikiwa na mgeni, staff ni watatu tu|Umiliki wa viwanda vidogo sana umezuiwa kwa wasio raia chini ya GN 487A.
+AN01|gn487a_prohibited_activity_15|o|partner wa nje na mimi tunaanza kiwanda kidogo cha sabuni, yeye awe owner wa company|Umiliki na uendeshaji wa viwanda vidogo umezuiwa kwa wasio raia chini ya GN 487A.
+AN01|gn487a_prohibited_activity_15|o|small industry ya kubangua karanga ikiendeshwa na mrundi, iko kwenye marufuku|Ndiyo, kimo: kuendesha kiwanda kidogo ni shughuli ya 15 iliyozuiwa kwa wasio raia kwenye GN 487A.
+AN01|gn487a_prohibited_activity_15|o|Shughuli ya 15 ya GN 487A inahusu viwanda vya ukubwa gani?|Inahusu viwanda vidogo na vidogo sana (micro and small industries).
 AN01|gn487a_total_prohibited_activities|t|list ya business zilizofungwa kwa wageni ina items ngapi|Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.
 AN01|penalty_fine_tanzanian_citizen|p|mtanzania aliyemfungulia mgeni shop iliyozuiwa anapigwa fine ya sh ngapi|Faini ya raia anayemsaidia mgeni kuvunja GN 487A ni TZS 5,000,000.
 AN01|penalty_imprisonment_tanzanian_citizen|p|raia aliyempa mgeni msaada wa business iliyozuiwa anafungwa miezi mingapi|Ni kisichozidi miezi 3, kama mbadala wa faini ya TZS 5,000,000.

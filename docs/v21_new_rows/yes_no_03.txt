@@ -1,6 +1,6 @@
 # YES_NO batch 03 (the founder's move of 2026-12-29 among them): rule|key|ask|question|reply|options
 AN08|brela_striking_off_non_filing|p|BRELA wanaweza kuifuta company yangu kwa kutopeleka annual returns|Ndiyo. Kampuni isipowasilisha ritani za mwaka inaweza kuhesabiwa haifanyi kazi (defunct) na kufutwa: Msajili hutoa notisi ya siku 30, kisha jina hufutwa.|n=3
-AN08|company_name_change_fee|r|kubadili jina la company ni chini ya elfu 50 kweli|Ndiyo. Kubadilisha jina la kampuni ni TZS 22,000.|n=1
+AN08|company_name_change_fee|r|kubadili jina la company ni chini ya elfu 50 kweli|Ndiyo, ni chini ya hapo: BRELA inatoza TZS 22,000.|n=1
 AN08|act_section_12|o|company ya kigeni nayo inapeleka mizania kwa Msajili|Ndiyo. Kampuni ya kigeni ina wajibu wa kuwasilisha nyaraka na mizania kwa Msajili.|n=1
 AN08|minimum_directors|o|director lazima awe employee wa company|Hapana. Mkurugenzi ni mtu aliyeteuliwa kwenye bodi; si lazima awe mfanyakazi wa kampuni.|n=1
 AN08|minimum_shareholders|o|Kila mwanahisa lazima awe mfanyakazi wa kampuni?|Hapana. Mwanahisa ni mtu au mwanachama; si lazima awe mfanyakazi wa kampuni.|n=1
@@ -15,7 +15,7 @@ AN08|company_registration_who_needs_what|h|director wa company lazima awe na TIN
 AN08|company_registration_online_steps|h|BRELA wanaanza kushughulikia company yangu hata kabla ya payment|Hapana. Ombi linashughulikiwa baada ya malipo kupokelewa.|n=1
 AN08|company_minimum_directors_and_members|o|Mwanachama aliyebaki peke yake anaweza kuwajibika binafsi kwa madeni ya kampuni?|Ndiyo. Kampuni ikibaki na wanachama chini ya wawili na kuendelea na biashara zaidi ya miezi sita, mwanachama anayejua hilo anawajibika binafsi pamoja na kampuni kwa madeni ya kipindi hicho.|n=1
 AN08|company_registration_statement_contents|h|Taarifa za wakurugenzi wa kwanza zinajumuisha TIN?|Ndiyo. Unawasilisha taarifa ya wakurugenzi wa kwanza na katibu wa kwanza: namba ya NIDA, TIN, barua pepe, anwani, simu (pasi ya kusafiria kwa wageni), na ofisi iliyosajiliwa.|n=2
-AN08|company_private_company_meaning|o|private company inaweza kuita umma wote kununua hisa zake|Hapana. Kampuni binafsi ni kampuni ambayo kwa katiba yake inazuia uhamishaji wa hisa, inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake), na inakataza mwaliko wa umma kununua hisa au hati fungani.|n=1
+AN08|company_private_company_meaning|o|private company inaweza kuita umma wote kununua hisa zake|Hapana. Kampuni binafsi (private company) inakataza mwaliko wa umma kununua hisa au hati fungani.|n=1
 AN08|business_name_who_can_register|w|kikundi cha watu 35 kinaweza kusajili jina la business moja|Hapana. Mtu mmoja au kikundi cha watu wasiozidi 20 wanaweza kusajili jina la biashara.|n=1
 AN08|business_name_registration_steps|h|Malipo ya kusajili jina la biashara yanafanyika kwa simu au benki?|Ndiyo. Ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki.|n=1
 AN08|industrial_licence_small_or_large|t|kiwanda chenye uwekezaji wa milioni 180 ni kiwanda kidogo kwa BRELA|Hapana. BRELA inaainisha viwanda kuwa vidogo (uwekezaji usiozidi shilingi 100,000,000) na vikubwa (uwekezaji unaozidi shilingi 100,000,000).|n=1
@@ -104,7 +104,7 @@ AN08|patent_term|t|patent naweza kuiongezea muda milele kila deadline ikifika|Ha
 AN08|trademark_fees|r|renewal ya trademark ni laki moja|Hapana. Kuhuisha (renewal) alama ya biashara ni TZS 30,000.|n=3
 AN08|trademark_fees|r|Ada ya kusajili alama moja ya biashara ni TZS 60,000?|Ndiyo. Kusajili alama moja ya biashara ni TZS 60,000.|n=2
 AN08|trademark_registration_steps|h|BRELA wataanza process ya trademark yangu kabla sijafanya payment|Hapana. Ombi linashughulikiwa baada ya malipo kupokelewa.|n=1
-AN08|trademark_registration_steps|h|Malipo ya ombi la alama ya biashara yanaweza kufanyika kwa simu?|Ndiyo. Ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma; jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki.|n=1
+AN08|trademark_registration_steps|h|Malipo ya ombi la alama ya biashara yanaweza kufanyika kwa simu?|Ndiyo. Jaza taarifa za alama; pakia viambatisho; lipa kwa simu au benki.|n=1
 AN08|trademark_foreigners_and_companies|o|NIDA ya employee inatumika kufungua account ya company kwa ajili ya trademark|Ndiyo. Kampuni au shirika linalomiliki alama hutumia kitambulisho cha NIDA cha mmoja wa wafanyakazi wake kufungua akaunti.|n=1
 AN08|trademark_stages_after_filing|h|Ombi la alama lililokubaliwa hutangazwa kabla ya cheti kutolewa?|Ndiyo. Ombi lililokubaliwa hutangazwa kwenye jarida la BRELA kuruhusu pingamizi.|n=3
 AN08|trademark_stages_after_filing|h|certificate ya trademark inakuja kwa posta ofisini kwangu|Hapana. Bila pingamizi, mwombaji hulipa ada ya usajili na kupata cheti kupitia akaunti yake ya mtandaoni.|n=1

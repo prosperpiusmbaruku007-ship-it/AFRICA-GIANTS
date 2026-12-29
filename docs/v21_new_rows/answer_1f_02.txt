@@ -32,7 +32,7 @@ AN01|sdl_no_return_if_not_required|o|Mwajiri mwenye wafanyakazi wanane anapaswa 
 AN01|nssf_retirement_age|t|nina miaka 52 na michango 200 ya NSSF kwenye account, kustaafu mapema naruhusiwa kuanzia umri gani|Kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliyelipa angalau michango 180 ya kila mwezi.
 AN01|unpaid_contribution_penalty_rate|p|Kiwango cha adhabu ya kuchelewesha mchango wa NSSF ni kipi?|Adhabu ya kuchelewesha mchango wa NSSF ni asilimia 5 ya kiasi kisicholipwa.
 AN01|unpaid_contribution_penalty_frequency|p|nimechelewa NSSF kwa wiki moja tu baada ya mwezi, ile fine inahesabu mwezi mzima|Adhabu inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa.
-AN01|unpaid_contribution_penalty_frequency|p|adhabu ya kuchelewa NSSF inakuja mara moja au inajirudia kila mwezi kwenye account yangu|Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa.
+AN01|unpaid_contribution_penalty_frequency|p|adhabu ya kuchelewa NSSF inakuja mara moja au inajirudia kila mwezi kwenye account yangu|Adhabu inahesabiwa kila mwezi wa kuchelewa.
 AN01|minimum_monthly_contributions_for_retirement_pension|t|nimefanya kazi vipande vipande, contributions kiasi gani ndio zinafungua pension ya NSSF kwenye account yangu|Pensheni ya kustaafu ya NSSF inahitaji angalau michango 180 ya kila mwezi.
 AN01|minimum_monthly_contributions_for_retirement_pension|t|Kiwango cha chini cha michango kwa pensheni ya kustaafu ya NSSF ni kipi?|Angalau michango 180 ya kila mwezi.
 AN01|minimum_monthly_contributions_maternity_benefit|t|mke wangu ana michango 20 tu ya NSSF na anajifungua March, benefit ya uzazi atapata|Fao la uzazi linahitaji angalau michango 36 ya kila mwezi, ambayo 12 lazima iwe ndani ya miezi 36 kabla ya tarehe ya kujifungua.
