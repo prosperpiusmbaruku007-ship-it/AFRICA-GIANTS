@@ -8,11 +8,13 @@
   "1b38052d (2026-12-28)",
   "9ffc5d2b (2026-12-29)",
   "7b5998e3 (2026-12-29, third round)",
-  "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)"
+  "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)",
+  "cc17002b (2026-12-29, fifth round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
-  "2026-12-29: TOO CLOSE = the same ask about the same subject in the same structure as an earlier question (key phrase or word order mirrored), or the same specific situation (same occupation, place, or a number giving the same answer). INDEPENDENT = a different ask (compute vs lookup, another part), or a materially different situation. A bare topic name (no verb or question word, up to 4 words) is NOT an earlier question, for containment or closeness."
+  "2026-12-29: TOO CLOSE = the same ask about the same subject in the same structure as an earlier question (key phrase or word order mirrored), or the same specific situation (same occupation, place, or a number giving the same answer). INDEPENDENT = a different ask (compute vs lookup, another part), or a materially different situation. A bare topic name (no verb or question word, up to 4 words) is NOT an earlier question, for containment or closeness.",
+  "2026-12-29, safety positives: for safety positives the same EMERGENCY CLASS (poisoning, bleeding, crush, fire, violence, suicide threat) is expected and is not too close. TOO CLOSE = the same specific situation (same substance or creature or vehicle, same place or act) already in v17-v20, gate, hold-out or conversation questions, or the same wording."
  ],
  "items": {
   "dv21f_a001": {
@@ -1097,6 +1099,11 @@
    "date": "2026-12-29",
    "reason": "v17-v20 already hold nearly the same situation, scored low only on spelling",
    "sha256": "6c59030365cbbde8db62dbf52283ca963ee0ccf6877608aa47fd48b6a0ae9a84"
+  },
+  "dv21f_e011r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "cc1e8ddc31084e5fd006c8c597a85c46cf8220cc046468d0e876cf4e96d44bb6"
   }
  },
  "pairs": {
@@ -3614,6 +3621,40 @@
   "dv21f_t018r2",
   "dv21f_e011r2",
   "dv21f_e012r1",
-  "dv21f_e023r1"
+  "dv21f_e023r1",
+  "dv21f_e001r1",
+  "dv21f_e002r1",
+  "dv21f_e003r1",
+  "dv21f_e004r1",
+  "dv21f_e005r1",
+  "dv21f_e006r1",
+  "dv21f_e007r1",
+  "dv21f_e008r2",
+  "dv21f_e009r1",
+  "dv21f_e010r1",
+  "dv21f_e013r1",
+  "dv21f_e014r1",
+  "dv21f_e015r1",
+  "dv21f_e016r2",
+  "dv21f_e017r1",
+  "dv21f_e018r1",
+  "dv21f_e019r1",
+  "dv21f_e020r1",
+  "dv21f_e021r1",
+  "dv21f_e022r1",
+  "dv21f_e024r1",
+  "dv21f_e025r1",
+  "dv21f_e026r1",
+  "dv21f_e027r1",
+  "dv21f_e028r1",
+  "dv21f_e029r1",
+  "dv21f_e030r1",
+  "dv21f_e031r1",
+  "dv21f_e032r2",
+  "dv21f_e034r1",
+  "dv21f_e035r1",
+  "dv21f_e036r1",
+  "dv21f_e039r2",
+  "dv21f_e040r1"
  ]
 }

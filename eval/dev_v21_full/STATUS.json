@@ -3,9 +3,10 @@
  "why": "run freeze_dev_v21_full.py --check for what still blocks the freeze",
  "review_items": 171,
  "review_batches": 5,
- "waiting_items": 26,
+ "waiting_items": 151,
  "independence_pairs": 27,
  "same_fact_items": 29,
- "verdict_fields_empty": 0,
- "draft_sha256": "244dfcfddbcd2cd9efbbbfec05f51103de9afaa81043435647970f3f7a34e70b"
+ "safety_rewrites": 34,
+ "verdict_fields_empty": 34,
+ "draft_sha256": "e341b3f6f14e82f13540f64d1a627d5ab17bbb446229ac321fe7bc8e2228a6b4"
 }

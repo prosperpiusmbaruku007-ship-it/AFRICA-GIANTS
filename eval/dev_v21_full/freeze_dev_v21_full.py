@@ -52,7 +52,7 @@ def manifest(texts):
             "items": comp["items"], "prompts": comp["prompts"], "by_block": comp["by_block"]}
 
 
-def blockers(sheet, waiting, index, texts, draft, now, same_prompts, unread=()):
+def blockers(sheet, waiting, index, texts, draft, now, same_prompts, unread=(), older=()):
     """every reason not to freeze, in words; [] only when all conditions hold. Pure: the caller reads the files."""
     out, fields = [], re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
     empty = sum(not v.strip() for v in fields)
@@ -61,7 +61,9 @@ def blockers(sheet, waiting, index, texts, draft, now, same_prompts, unread=()):
     if empty:
         out.append("%d empty verdict fields on the review sheet" % empty)
     if unread:
-        out.append("no recorded OK for the current wording of %s" % ", ".join(unread))
+        out.append("no recorded OK for the current wording of %d items: %s" % (len(unread), ", ".join(unread)))
+    if older:
+        out.append("%d verdicts were given on an older fact text: %s" % (len(older), ", ".join(older)))
     if index.get("frozen") is not True:
         out.append("T1's index is not frozen (index_freeze.json)")
     elif index.get("index_facts_sha256") != texts_sha(texts):
@@ -103,7 +105,7 @@ def main(argv=None):
     with io.open(os.path.join(HERE, "dev_v21_full.jsonl"), encoding="utf-8") as f:
         same = [json.loads(l) for l in f] == B.prompt_rows(writer, frames, chk.T)
     why = blockers(sheet, B.waiting_list(writer, waiting, _json("index_freeze.json")), _json("index_freeze.json"), chk.T, _json(DRAFT) if os.path.exists(os.path.join(HERE, DRAFT)) else None, now, same,
-                   B.V.required_without_verdict(B.V.load(), writer + frames))
+                   B.V.required_without_verdict(B.V.load(), writer + frames), B.V.read_on_an_older_text(B.V.load(), writer, _json("index_freeze.json")["text_sha256_when_read"], chk.T))
     if why:
         print("NOT FROZEN. %d blockers:\n%s" % (len(why), "\n".join("  - " + w for w in why)))
         return 1

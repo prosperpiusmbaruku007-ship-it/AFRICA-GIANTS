@@ -25998,3 +25998,6 @@ Branch `v21-t4`. 5 items rewritten (p018r2 with its twin t018r2, e011r1, e012r1,
 
 ## 2026-12-29 (T4, seventh): the five rewrites judged; e011 rewritten again; NOT frozen
 Branch `v21-t4`. Four OK, `e011r2` awaits a verdict. New: `eval/dev_v21_full/key_noun_search.py` (a score missed a near-identical snake-bite row) and `verdicts.json` `required`, which the freeze check reads. Still blocking: `e011r2`, T1's index freeze (no arm cleared the replay at `09dab8af`), the 26 WAITING items. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round4.md`.
+
+## 2026-12-29 (T4, eighth): 34 of 37 safety positives repeated an earlier situation and are rewritten; 151 items WAITING; NOT frozen
+Branch `v21-t4`. Founder's rule for safety positives recorded. T1's 54 may-change keys applied (125 built + 26 drafted WAITING). The freeze check also catches verdicts given on an older fact text. Blocking: 34 verdicts, T1's index freeze, the 151. Record: `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.

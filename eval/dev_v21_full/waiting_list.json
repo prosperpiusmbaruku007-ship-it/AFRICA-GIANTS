@@ -27,6 +27,399 @@
   "dv21f_w025",
   "dv21f_w026"
  ],
- "may_change": {},
- "may_change_published": false
+ "may_change": {
+  "dv21f_s009": [
+   "efd_not_every_business"
+  ],
+  "dv21f_s013r1": [
+   "gn487a_prohibited_activity_4"
+  ],
+  "dv21f_s020": [
+   "efd_threshold_tzs_11m"
+  ],
+  "dv21f_s021r1": [
+   "nssf_penalty"
+  ],
+  "dv21f_s023r1": [
+   "nssf_payment_deadline"
+  ],
+  "dv21f_s030": [
+   "nssf_penalty"
+  ],
+  "dv21f_s041": [
+   "efd_device_failure_steps"
+  ],
+  "dv21f_s043r1": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_s044r1": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_s045": [
+   "vat_refund_when",
+   "vat_registration_threshold_annual"
+  ],
+  "dv21f_s050": [
+   "vat_apply_within_30_days"
+  ],
+  "dv21f_s052r1": [
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_s055r1": [
+   "efd_threshold_tzs_11m"
+  ],
+  "dv21f_s056": [
+   "efd_customer_must_demand_receipt"
+  ],
+  "dv21f_s057": [
+   "efd_approved_supplier_verification"
+  ],
+  "dv21f_s058": [
+   "efd_not_every_business",
+   "efd_tra_closure_authority"
+  ],
+  "dv21f_s059": [
+   "efd_device_failure_steps"
+  ],
+  "dv21f_s060": [
+   "efd_approved_supplier_verification"
+  ],
+  "dv21f_s061": [
+   "efd_customer_must_demand_receipt",
+   "efd_device_not_transferable_and_visible"
+  ],
+  "dv21f_s062r1": [
+   "efd_device_not_transferable_and_visible"
+  ],
+  "dv21f_s063r1": [
+   "efd_not_every_business",
+   "efd_tra_closure_authority"
+  ],
+  "dv21f_s066r1": [
+   "gn487a_visa_revocation"
+  ],
+  "dv21f_s067": [
+   "gn487a_prohibited_activity_7"
+  ],
+  "dv21f_s088r1": [
+   "vat_required_from_first_day_of_month"
+  ],
+  "dv21f_s097r1": [
+   "tin_apply_deadline"
+  ],
+  "dv21f_s100r1": [
+   "tin_apply_duty_scope"
+  ],
+  "dv21f_s102": [
+   "gn487a_prohibited_activity_10",
+   "tin_apply_deadline"
+  ],
+  "dv21f_s107r1": [
+   "deduction_fiscal_receipt_required"
+  ],
+  "dv21f_s114r1": [
+   "depreciation_efd_and_exploration_100_percent",
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_s117": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_s131r1": [
+   "vat_refund_when"
+  ],
+  "dv21f_s132r1": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_s133r1": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_s134r1": [
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_s137r1": [
+   "gn487a_visa_revocation"
+  ],
+  "dv21f_s138r1": [
+   "gn487a_prohibited_activity_6"
+  ],
+  "dv21f_s143": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_s145r1": [
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_y006": [
+   "gn487a_prohibited_activity_14"
+  ],
+  "dv21f_y014": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_y015": [
+   "vat_late_registration_penalty"
+  ],
+  "dv21f_y016": [
+   "efd_device_not_transferable_and_visible"
+  ],
+  "dv21f_y017r1": [
+   "efd_customer_must_demand_receipt",
+   "efd_threshold_tzs_11m"
+  ],
+  "dv21f_y026": [
+   "depreciation_efd_and_exploration_100_percent"
+  ],
+  "dv21f_m008r1": [
+   "nssf_penalty"
+  ],
+  "dv21f_m012r1": [
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_m015": [
+   "gn487a_prohibited_activity_5"
+  ],
+  "dv21f_m016": [
+   "efd_customer_must_demand_receipt",
+   "efd_device_failure_steps"
+  ],
+  "dv21f_m017": [
+   "efd_tra_closure_authority"
+  ],
+  "dv21f_m018": [
+   "vat_voluntary_registration"
+  ],
+  "dv21f_m025": [
+   "tra_vat_registration_online"
+  ],
+  "dv21f_m030r1": [
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_c004": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_c010r1": [
+   "vat_voluntary_registration"
+  ],
+  "dv21f_c012": [
+   "efd_customer_must_demand_receipt"
+  ],
+  "dv21f_c013": [
+   "nssf_penalty"
+  ],
+  "dv21f_c014": [
+   "nssf_payment_deadline"
+  ],
+  "dv21f_c018r1": [
+   "gn487a_prohibited_activity_11"
+  ],
+  "dv21f_c019r1": [
+   "depreciation_efd_and_exploration_100_percent"
+  ],
+  "dv21f_c021": [
+   "gn487a_prohibited_activity_14"
+  ],
+  "dv21f_c023": [
+   "vat_voluntary_registration"
+  ],
+  "dv21f_c029": [
+   "deduction_fiscal_receipt_required"
+  ],
+  "dv21f_c039": [
+   "gn487a_prohibited_activity_1"
+  ],
+  "dv21f_a001": [
+   "gn487a_prohibited_activity_2"
+  ],
+  "dv21f_a002": [
+   "tra_vat_registration_online"
+  ],
+  "dv21f_a003": [
+   "gn487a_visa_revocation"
+  ],
+  "dv21f_a016": [
+   "efd_customer_must_demand_receipt",
+   "tra_vat_registration_online"
+  ],
+  "dv21f_a018": [
+   "gn487a_prohibited_activity_4"
+  ],
+  "dv21f_a021": [
+   "efd_approved_supplier_verification"
+  ],
+  "dv21f_a022": [
+   "efd_device_failure_steps"
+  ],
+  "dv21f_a026": [
+   "vat_late_registration_penalty"
+  ],
+  "dv21f_a027": [
+   "gn487a_prohibited_activity_10"
+  ],
+  "dv21f_a030": [
+   "tin_apply_duty_scope"
+  ],
+  "dv21f_a033": [
+   "gn487a_prohibited_activity_6"
+  ],
+  "dv21f_a034": [
+   "gn487a_prohibited_activity_7"
+  ],
+  "dv21f_a042": [
+   "efd_tra_closure_authority"
+  ],
+  "dv21f_a047": [
+   "gn487a_prohibited_activity_10"
+  ],
+  "dv21f_a048": [
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_a049": [
+   "depreciation_efd_and_exploration_100_percent"
+  ],
+  "dv21f_a052": [
+   "vat_registration_threshold_annual"
+  ],
+  "dv21f_a054": [
+   "efd_approved_supplier_verification"
+  ],
+  "dv21f_a056": [
+   "tra_vat_registration_online"
+  ],
+  "dv21f_a059": [
+   "efd_approved_supplier_verification",
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_a062": [
+   "efd_device_not_transferable_and_visible"
+  ],
+  "dv21f_a069": [
+   "gn487a_prohibited_activity_9",
+   "vat_refund_when"
+  ],
+  "dv21f_a072": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_a075": [
+   "gn487a_prohibited_activity_1"
+  ],
+  "dv21f_a081": [
+   "gn487a_prohibited_activity_10",
+   "vat_registration_threshold_annual"
+  ],
+  "dv21f_a083": [
+   "efd_approved_supplier_verification"
+  ],
+  "dv21f_a084": [
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_a085": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_a086": [
+   "vat_voluntary_registration"
+  ],
+  "dv21f_a094": [
+   "efd_customer_must_demand_receipt"
+  ],
+  "dv21f_a096": [
+   "efd_threshold_tzs_11m"
+  ],
+  "dv21f_a100": [
+   "gn487a_prohibited_activity_15"
+  ],
+  "dv21f_p001r1": [
+   "vat_late_registration_penalty"
+  ],
+  "dv21f_p002": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_t002": [
+   "gn487a_prohibited_activity_7"
+  ],
+  "dv21f_p003r1": [
+   "vat_late_registration_penalty"
+  ],
+  "dv21f_p005r1": [
+   "gn487a_prohibited_activity_8"
+  ],
+  "dv21f_p007r1": [
+   "efd_device_failure_steps",
+   "gn487a_prohibited_activity_8",
+   "nssf_penalty"
+  ],
+  "dv21f_t007r1": [
+   "nssf_penalty"
+  ],
+  "dv21f_t008r1": [
+   "efd_device_failure_steps"
+  ],
+  "dv21f_t009": [
+   "tin_apply_deadline"
+  ],
+  "dv21f_t013": [
+   "gn487a_prohibited_activity_5"
+  ],
+  "dv21f_t014r1": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_p015": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_t015": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_p018r2": [
+   "efd_threshold_tzs_11m"
+  ],
+  "dv21f_t018r2": [
+   "efd_threshold_tzs_11m",
+   "gn487a_prohibited_activity_1"
+  ],
+  "dv21f_p020": [
+   "efd_device_failure_steps"
+  ],
+  "dv21f_t020": [
+   "efd_device_failure_steps",
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_p021r1": [
+   "gn487a_prohibited_activity_2"
+  ],
+  "dv21f_p022r1": [
+   "gn487a_prohibited_activity_13"
+  ],
+  "dv21f_t022r1": [
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_p025": [
+   "gn487a_prohibited_activity_15",
+   "gn487a_prohibited_activity_3"
+  ],
+  "dv21f_p026r1": [
+   "gn487a_msaidizi_definition"
+  ],
+  "dv21f_t029r1": [
+   "vat_registration_threshold_six_months"
+  ],
+  "dv21f_p031r1": [
+   "tin_apply_deadline"
+  ],
+  "dv21f_t031r1": [
+   "tin_apply_deadline"
+  ],
+  "dv21f_t033r1": [
+   "gn487a_prohibited_activity_6"
+  ],
+  "dv21f_t037": [
+   "vat_required_from_first_day_of_month"
+  ],
+  "dv21f_p039r1": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_t039r1": [
+   "gn487a_penalty_noncitizen"
+  ],
+  "dv21f_p041": [
+   "tin_apply_duty_scope"
+  ]
+ },
+ "may_change_published": true
 }

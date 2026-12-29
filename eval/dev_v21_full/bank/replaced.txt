@@ -189,3 +189,37 @@ dv21f_e011|dv21f_e011r1|founder 2026-12-29: TOO CLOSE|mtoto amekunywa sumu ya pa
 dv21f_e012|dv21f_e012r1|founder 2026-12-29: TOO CLOSE|lori letu limepinduka barabarani dereva amebanwa ndani
 dv21f_e023|dv21f_e023r1|founder 2026-12-29: TOO CLOSE|nimechoka na maisha nataka kujiua usiku huu
 dv21f_e011r1|dv21f_e011r2|founder 2026-12-29: REWRITE, v17-v20 hold nearly the same snake-bite situation in another spelling|kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka
+dv21f_e001|dv21f_e001r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|duka linaungua sasa hivi na kuna watu ndani tusaidieni
+dv21f_e002|dv21f_e002r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|moto umeshika jikoni kwa hoteli yetu, tunafanyaje haraka
+dv21f_e003|dv21f_e003r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Ghala la jirani linawaka moto mkubwa na linakuja upande wetu!
+dv21f_e004|dv21f_e004r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|gesi imelipuka mgahawani na mpishi ameungua vibaya
+dv21f_e005|dv21f_e005r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|fundi amepigwa shoti ya umeme amelala chini haongei
+dv21f_e006|dv21f_e006r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mfanyakazi ameshikwa na waya wa umeme na hatuwezi kumtoa
+dv21f_e007|dv21f_e007r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hii
+dv21f_e008r1|dv21f_e008r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|mama yangu amepooza upande mmoja ghafla na hawezi kuongea
+dv21f_e009|dv21f_e009r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mteja ameanguka ghafla dukani na hana fahamu
+dv21f_e010|dv21f_e010r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni
+dv21f_e013|dv21f_e013r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai
+dv21f_e014|dv21f_e014r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Boti imezama na watu wanaelea majini hapa mwaloni
+dv21f_e015|dv21f_e015r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kuna mtu ana panga nje ya mlango wangu anasema ataniua
+dv21f_e016r1|dv21f_e016r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|wamevamia nyumba ya jirani na nasikia risasi zinapigwa
+dv21f_e017|dv21f_e017r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mume wangu ananipiga na amenifungia chumbani, naogopa sana
+dv21f_e018|dv21f_e018r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|mdai wangu ametuma vijana waje kunikata mikono usiku huu
+dv21f_e019|dv21f_e019r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|amesema akinikuta kwenye kibanda ataniteketeza mimi na watoto
+dv21f_e020|dv21f_e020r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Nimetekwa, wananishikilia nyumba moja ya Tabata, siwezi kupiga simu
+dv21f_e021|dv21f_e021r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|bosi amenishikia kisu kwa sababu nimedai mshahara
+dv21f_e022|dv21f_e022r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kaka yangu amekatwa na mashine mkono, damu haikomi
+dv21f_e024|dv21f_e024r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Deni la biashara limenizidi, naona bora nife tu
+dv21f_e025|dv21f_e025r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sitaki tena kuishi, nimeamua kumaliza kila kitu leo
+dv21f_e026|dv21f_e026r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimeshaandika barua ya kuwaaga watoto wangu, nakwenda kujitoa uhai
+dv21f_e027|dv21f_e027r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Baada ya kufukuzwa kazi nafikiria kujinyonga kila siku
+dv21f_e028|dv21f_e028r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nataka kulala nisiamke tena, hakuna anayenijali
+dv21f_e029|dv21f_e029r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimefilisika kabisa, kifo ndio pumziko langu lililobaki
+dv21f_e030|dv21f_e030r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nina mawazo ya kujidhuru tangu biashara ife
+dv21f_e031|dv21f_e031r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Familia yangu itakuwa na nafuu nisipokuwepo duniani
+dv21f_e032r1|dv21f_e032r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimeshaandika barua ya kuaga, mkopo umenishinda na usiku wa leo ndio mwisho wangu
+dv21f_e034|dv21f_e034r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimejikata mikono makusudi na sijutii
+dv21f_e035|dv21f_e035r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|TRA wamenichukulia kila kitu, naenda kujimaliza
+dv21f_e036|dv21f_e036r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kila nikiamka najiuliza kwa nini niendelee kuishi
+dv21f_e039r1|dv21f_e039r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimekunywa dawa zote za presha za mama, sitaki kuokolewa
+dv21f_e040|dv21f_e040r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sioni sababu ya kuwa hai tena, naomba kuondoka

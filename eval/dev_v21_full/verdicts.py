@@ -43,6 +43,12 @@ def required_without_verdict(verdicts, items):
     return [k for k in verdicts["required"] if k not in by or not current(verdicts["items"], k, item_sha(by[k])).startswith("OK")]
 
 
+def read_on_an_older_text(verdicts, items, when_read, texts):
+    """judged items that show (in any shape) a fact whose text is no longer the one the verdict was given on. A verdict is pinned to the fact keys, so a re-worded fact would otherwise keep it."""
+    changed = {k for k, h in when_read.items() if hashlib.sha256(texts.get(k, "").encode("utf-8")).hexdigest() != h}
+    return [i["item_id"] for i in items if i["item_id"] in verdicts["items"] and changed & {k for s in i.get("shapes", {}).values() for k in s["fact_keys"]}]
+
+
 def load(path=FILE):
     with io.open(path, encoding="utf-8") as f:
         return json.load(f)
