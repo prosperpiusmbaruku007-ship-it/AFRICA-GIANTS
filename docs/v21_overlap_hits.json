@@ -64,6 +64,7 @@
   "docs/v21_new_rows/compute_04.txt": "1810da60c864306a7295a32db46daa9cd5a6004502bded41ca6b6782f0cd58e1",
   "docs/v21_new_rows/compute_05.txt": "3e68fb785ffdf4a2a58d5fc22ccfe43a5ca3c61b3131c29d1f25975f2314d6d7",
   "docs/v21_new_rows/compute_06.txt": "ce151b2f248f95b022e4da48c90e174fd15fc610b2e30766db5dc7f4243c243a",
+  "docs/v21_new_rows/compute_07.txt": "da81c3886dfe9ee5efb39a608da624ec46ad961a535a78d2de5af97b964c2927",
   "docs/v21_new_rows/cv_01.txt": "eb0ed6bb84178294bc5cd5a85c35cb1a42af1bdb85d3cff08ab9fd3a998e5980",
   "docs/v21_new_rows/cv_02.txt": "e4665bb12b5e838cd8e3d394314c35cf5401c895236f24cbcef9ad4d63c4adfb",
   "docs/v21_new_rows/multi_limb_01.txt": "966014b4589053cb6e5a34d73f5508460a91e5732bf8478881b3bf1cd57afe32",
@@ -90,7 +91,7 @@
   "docs/v21_new_rows/yes_no_05.txt": "8b6c2927f6a13dcbeea97898a64f4c26ab2cb6f94bb26743ac603faccb255f40",
   "docs/v21_new_rows/yes_no_06.txt": "195bf5e4806f6aefa4e2311bc8618b55623db7a3608cceecbbd20b51045df921"
  },
- "questions_checked": 18796,
+ "questions_checked": 18982,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",
