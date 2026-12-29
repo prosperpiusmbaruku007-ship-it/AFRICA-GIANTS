@@ -1,5 +1,5 @@
 # topic|index key|lead|expected value(s)|question (yes/no and false-premise)
-paye|paye_personal_relief|Hapana|270,000|eti kuna relief ya mtu binafsi unaidai kwenye PAYE kila mwezi, ni kweli hiyo aisee
+paye|paye_personal_relief|Hapana|270,000|Mshauri wa kodi anataka nimlipe anidai relief yangu binafsi ya PAYE; kuna kitu kama hicho bongo?
 paye|p45_not_tanzanian|Hapana|cheti cha zuio|Mfanyakazi aliyeondoka anataka nimjazie P45, hiyo fomu ipo kwa hapa kwetu?
 sdl|sdl_threshold|Ndiyo|10|tuko kumi kamili kazini, SDL inatugusa kweli bana
 sdl|sdl_no_return_if_not_required|Hapana|chini ya 10|nina vijana wanne tu dukani, bado natakiwa kujaza return ya SDL kila mwezi
@@ -7,7 +7,7 @@ sdl|sdl_deductible_for_income_tax|Ndiyo|inaondolewa kama gharama|SDL tuliyolipa 
 nssf|nssf_employer_rate|Hapana|HAIKATWI|bosi wetu anakata na ile 10 yake kutoka kwenye mishahara yetu, hiyo ni sawa kaka?
 nssf|NSSF_split_triggers|Ndiyo|asilimia 20|Mwajiri akiamua kulipa NSSF yote mwenyewe bila kumkata mfanyakazi, sheria inamruhusu?
 nssf|nssf_deducted_but_not_remitted_benefits|Hapana|kama imelipwa|Nakatwa NSSF ila mwajiri hapeleki; je mafao yangu yamepotea moja kwa moja?
-wcf|wcf_threshold_no_minimum|Ndiyo|mfanyakazi wa kwanza|nna msaidizi mmoja tu wa dukani, WCF inanihusu kweli jamani
+wcf|wcf_threshold_no_minimum|Ndiyo|mfanyakazi wa kwanza|Nimemwajiri shamba boy ndio mtu wangu pekee, WCF nao wananitaka?
 wcf|wcf_paid_to_fund_not_tra|Hapana|kosa la jinai|naruhsiwa kugawana mchango wa WCF nusu kwa nusu na mfanyakzi wangu
 vat|input_vat_passenger_vehicle|Hapana|gari la abiria|tumenunua saloon car ya mkurugenzi, input VAT yake tunaidai kwenye return?
 vat|VAT_zero_rated_vs_exempt_input_VAT|Hapana|HAWEZI|Shemeji anauza vitu vya msamaha, mimi vya kiwango 0%. Anasema sote wawili TRA itatupa ile VAT ya stoku. Ndivyo ilivyo?
@@ -15,17 +15,17 @@ vat|vat_return_due_and_payment|Ndiyo|hata kama hana VAT ya kulipa|mwezi huu sija
 vat|vat_withholding_certificate_needed_to_subtract|Hapana|cheti halali|Halmashauri ilinizuia VAT lakini hawajanipa cheti. Naweza kuipunguza kwenye ritani hivyo hivyo?
 vat|vat_withholding_only_when_buyer_is_agent|Hapana|si wakala|nimemuuzia jirani mwenye duka mifuko ya simenti ya milioni mbili, naye anapaswa kunizuia VAT?
 efd|efd_device_not_transferable_and_visible|Hapana|hahamishi|braza hana EFD, naweza kumwazima yangu kwa wiki moja tu?
-efd|efd_customer_must_demand_receipt|Ndiyo|kuidai|Mimi mteja tu, kuna wajibu wowote wa kudai risiti ya mashine nikinunua?
+efd|efd_customer_must_demand_receipt|Ndiyo|kuidai|Muuzaji wa simu kaniambia risiti sio lazima nichukue; mimi mnunuzi sheria inanibana kweli?
 minimum_wage|GN605A_rate_range|Hapana|80,000|175,000 ndio mshahara wa chini kabisa kuliko wote chini ya amri mpya, si ndio mdau
 minimum_wage|GN605A_effective_date|Hapana|halina nguvu|Bado natumia viwango vya mishahara vya 2022, viko sawa mpaka sasa?
-employment_terms|elra_unfair_termination_six_months|Hapana|chini ya miezi 6|dah nimefanya kazi miezi minne tu wakanifukuza, naweza kudai nimefukuzwa isivyo haki?
+employment_terms|elra_unfair_termination_six_months|Hapana|chini ya miezi 6|Boss alinipa mkataba wa miezi miwili mara mbili kisha akaniondoa bila sababu; CMA wanaweza kumbana kweli?
 employment_terms|unfair_termination_reasons_not_fair|Hapana|ujauzito|Meneja anataka kumwondoa keshia wetu kwa sababu ni mjamzito, inaruhusiwa?
 company_registration|company_annual_return_deadline|Hapana|maadhimisho|Annual return ya BRELA mwisho wake ni 30 Septemba kwa kampuni zote, nimeelewa sawa?
-company_registration|minimum_shareholders|Ndiyo|mwanahisa 1|nataka company ya peke yangu bila mshirika, inawezekana
+company_registration|minimum_shareholders|Ndiyo|mwanahisa 1|Kaka hataki partner kwenye company yake ya IT; BRELA watamkubalia mwanahisa akiwa yeye tu?
 tax_administration|objection_extension_statutory_right|Ndiyo|sababu za msingi|Siku 30 za kupinga kodi zimenipita kwa sababu nililazwa hospitali. Naweza kuomba muda zaidi?
 tax_administration|tax_late_payment_interest|Hapana|hakuondoi riba|TRA wakinikubalia kuongeza muda wa kulipa, riba nayo inasimama?
 income_tax|presumptive_excluded_services|Hapana|taaluma huru|mimi ni engineer wa kujitegemea mauzo milioni 40, naweza kutumia kodi ya makadirio kama wenye maduka?
-business_licence_levies|business_licence_one_per_place|Ndiyo|leseni nyingine|nimefungua duka la pili mtaa wa jirani, linahtaji lesni yake
+business_licence_levies|business_licence_one_per_place|Ndiyo|leseni nyingine|Pharmacy yangu ya Kariakoo ina licence, sasa nafungua tawi Mbagala. Nalipia tena licence?
 non_citizen_rules|gn487a_marriage_no_exemption|Hapana|bado ni mgeni|Mume wangu ni Mnigeria, tumefunga ndoa hapa. Sasa anaweza kuuza duka la rejareja?
 non_citizen_rules|permit_class_d_does_not_exist|Hapana|Class C|kuna agent ananiuzia kibali cha ukazi Class D kwa laki tano, kipo kweli hicho?
 osha|osha_registration_threshold_b004|Ndiyo|bila kikomo|ofisi yetu ina watu watatu tu wa kompyuta, OSHA nayo inatuhusu jamani?

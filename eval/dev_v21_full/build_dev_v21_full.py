@@ -18,6 +18,7 @@ REVIEW = os.path.join(REPO, "docs", "review", "v21_dev_full_review.md")
 BATCH = 40
 N_RANDOM_ANSWERS = 30
 I_PAIRS = 30
+N_DRAW = 20
 
 
 def _sibling(name):
@@ -109,7 +110,7 @@ def same_fact_section(neighbours, items, verdicts):
     nb = -(-len(neighbours) // BATCH)
     out = ["## Same-fact neighbours (%d items, %d batches)" % (len(neighbours), nb), "", "> **NOT TO BE READ BY ANYONE AUTHORING v21 DATA: it quotes training and valid rows.**", "",
            "Each item is shown with its 3 nearest train/valid questions (v17-v20) that are answered by the same fact. Listed: every ANSWER, PARTIAL and TWIN item whose highest score is %.2f or more. A two-part question is also scored part by part." % K.SAME_FACT_MIN,
-           "Write `INDEPENDENT`, or `TOO CLOSE: reason`. The same rule is expected on both sides; the same situation asked the same way is not. A PARTIAL (`p`) and its TWIN (`t`) share their first part.", ""]
+           "A bare topic name typed alone is not a neighbour (founder, 2026-12-29). Write `INDEPENDENT`, or `TOO CLOSE: reason`. The same rule is expected on both sides; the same situation asked the same way is not. A PARTIAL (`p`) and its TWIN (`t`) share their first part.", ""]
     for b in range(nb):
         chunk = neighbours[b * BATCH:(b + 1) * BATCH]
         out += ["### Same-fact batch %d of %d (%d items)" % (b + 1, nb, len(chunk)), ""]
@@ -117,11 +118,48 @@ def same_fact_section(neighbours, items, verdicts):
             it = by[x["item_id"]]
             out += ["#### %s: score %.3f (%s, `%s`)" % (it["item_id"], x["score"], it["block"], it["key"]), "", "**DEV:** " + it["question"], ""]
             out += ["- %.3f, `%s` %s: %s" % (n["score"], n["file"], n["row_id"], n["question"].replace("\n", " ")) for n in x["neighbours"]]
-            out += ["", "**Founder verdict:** " + V.current(verdicts["same_fact"], it["item_id"], V.same_fact_sha(it, x["neighbours"])), ""]
+            out += ["", "**Founder verdict:** " + V.same_fact_verdict(verdicts["same_fact"], it, x["neighbours"], K.SAME_FACT_MIN), ""]
     return out
 
 
-def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None):
+def row_texts(refs):
+    """{(file, row id): question} for the named train/valid rows, read from the files themselves (burned_rows() keeps one row per wording)."""
+    out, need = {}, collections.defaultdict(set)
+    for f, r in refs:
+        need[f].add(r)
+    for f, ids in need.items():
+        with io.open(os.path.join(REPO, f), encoding="utf-8") as fh:
+            for l in fh:
+                r = json.loads(l)
+                if r["id"] in ids:
+                    out[(f, r["id"])] = r["question"].replace("\n", " ")
+    return out
+
+
+def self_applied_section(applied, items):
+    """every decision the author took under the founder's closeness rule for a same-fact score of 0.35 to 0.45, both kinds, both sides in full, and a draw of 20 for the advisor."""
+    by, ds = {i["item_id"]: i for i in items}, applied["decisions"]
+    text = row_texts((n["file"], n["row_id"]) for d in ds for n in d["shown"])
+    new = [d for d in ds if d["decision"] == "TOO CLOSE"]
+    draw = sorted(random.Random("self-applied " + applied["decided"]).sample([d["item_id"] for d in ds], N_DRAW))
+    out = ["## Self-applied, 0.35-0.45 (%d decisions)" % len(ds), "", "> **NOT TO BE READ BY ANYONE AUTHORING v21 DATA: it quotes training and valid rows.**", "",
+           "The founder's rule of 2026-12-29, applied by the author to every ANSWER, PARTIAL and TWIN item whose highest same-fact score was 0.35 to 0.45: %d TOO CLOSE (rewritten), %d INDEPENDENT (kept)." % (len(new), len(ds) - len(new)),
+           "**A random draw of %d for the advisor (fixed seed):** %s" % (N_DRAW, ", ".join("`%s`" % d for d in draw)), "Write `AGREE`, or `DISAGREE: reason`.", ""]
+    for d in ds:
+        out += ["#### %s: score %.3f, %s" % (d["item_id"], d["score"], d["decision"]), "", "**DEV:** " + d["question"], ""]
+        out += ["- %.3f, `%s` %s: %s" % (n["score"], n["file"], n["row_id"], text[(n["file"], n["row_id"])]) for n in d["shown"]]
+        out += ["", "**Reason:** " + d["reason"]] + (["", "**Now `%s`:** %s" % (d["new_id"], by[d["new_id"]]["question"])] if d["new_id"] else []) + ["", "**Advisor (if drawn):** ", ""]
+    return out
+
+
+def undecided(scored, items, applied, verdicts):
+    """items at 0.35 to 0.45 with neither the author's recorded decision nor the founder's verdict on exactly this question."""
+    by, kept = {i["item_id"]: i for i in items}, {(d["item_id"], d["question"]) for d in applied["decisions"] if d["decision"] == "INDEPENDENT"}
+    return [x["item_id"] for x in scored if K.SELF_APPLIED_MIN <= (x["score"] or 0) < K.SAME_FACT_MIN and (x["item_id"], by[x["item_id"]]["question"]) not in kept
+            and not V.current(verdicts["same_fact"], x["item_id"], V.same_fact_sha(by[x["item_id"]])).startswith("INDEPENDENT")]
+
+
+def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None, applied=None):
     """ALL abstain and PARTIAL items plus 30 random answer items, in batches of about 40, then the independence pairs; every verdict field empty."""
     verdicts = verdicts or {"items": {}, "pairs": {}, "same_fact": {}}
     ab, pa = [i for i in writer if i["label"] == "ABSTAIN"], [i for i in writer if i["label"] == "PARTIAL"]
@@ -133,7 +171,7 @@ def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None)
     waiting = [k for k, v in given.items() if not v]
     out = ["# v21 DEV set: founder and advisor review (track T4)", "", "**Status: DRAFT, not frozen.** %d items: all %d ABSTAIN, all %d PARTIAL and %d random ANSWER items, in %d batches. Generated by `eval/dev_v21_full/build_dev_v21_full.py`; "
            "write each verdict after `Founder verdict:` as `OK`, or `BAD: reason`." % (len(todo), len(ab), len(pa), len(rnd), nb), "",
-           "> **The last part of this sheet (Independence pairs, Same-fact neighbours) contains training, gate and hold-out text: not to be read by anyone authoring v21 data.**", "",
+           "> **The last part of this sheet (Independence pairs, Same-fact neighbours, Self-applied) contains training, gate and hold-out text: not to be read by anyone authoring v21 data.**", "",
            "**Verdicts recorded for %d of these %d items; still to read (%d):** %s" % (len(todo) - len(waiting), len(todo), len(waiting), ", ".join("`%s`" % w for w in waiting) or "none"), "",
            "A verdict is kept only while the item stays exactly as it was read. Old ids and their verdicts are in `eval/dev_v21_full/verdicts.json`; the old and new wording of every rewritten item is in `replaced_items.json`.", "",
            "What to check:", "", "- **ABSTAIN:** none of the shown facts answers the question. The first fact listed as *near-miss* is a hand-picked fact on the same topic; the others come from a different topic family.",
@@ -157,6 +195,8 @@ def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None)
         out += pair_section(near, items, verdicts)
     if neighbours:
         out += same_fact_section(neighbours, items, verdicts)
+    if applied:
+        out += self_applied_section(applied, items)
     return "\n".join(out), nb, [i["item_id"] for i in todo]
 
 
@@ -214,6 +254,10 @@ def main(argv=None):
     burned, counts = burned_rows()
     contained, bad = K.containment_report(every, burned, verdicts["pairs"])
     problems += bad
+    with io.open(os.path.join(HERE, "self_applied.json"), encoding="utf-8") as f:
+        applied = json.load(f)
+    scored, listed, sf = same_fact(writer, chk.T, burned)
+    problems += ["same-fact 0.35-0.45, no decision recorded: " + i for i in undecided(scored, writer, applied, verdicts)]
     comp = composition(L, writer, frames, waiting)
     print(json.dumps({k: comp[k] for k in ("items", "by_block", "register", "register_by_block")}, ensure_ascii=False, indent=1))
     if problems:
@@ -231,17 +275,16 @@ def main(argv=None):
     _dump("overlap_report.json", {"rules": {"exact": "normalised text", "8gram": "any shared 8-word sequence", "jaccard": "word-set Jaccard >= %.1f" % L.JACCARD_MAX}, "items_checked": len(every), "external_hits": len(ext),
                                   "internal_hits": len(internal), "designed_pairs_exempt": sum(i["block"] == "PARTIAL" for i in writer), "reference_wordings_per_file": ref.sizes, "distinct_reference_wordings": len(ref.exact),
                                   "not_opened": "any path containing 'sealed'"})
-    _dump("containment_report.json", {"rule": "founder 2026-12-28: contains a whole earlier question of 3+ words, or equals one plus only a name, filler or tag", "items_checked": len(every), "blocking": list(K.BLOCKING),
+    _dump("containment_report.json", {"rule": "founder 2026-12-28: contains a whole earlier question of 3+ words, or equals one plus only a name, filler or tag; 2026-12-29: a bare topic name (no verb or question word, up to 4 words) is not a question", "items_checked": len(every), "blocking": list(K.BLOCKING),
                                       "by_class": dict(collections.Counter(h["class"] for h in contained)), "hits": contained})
-    scored, listed, sf = same_fact(writer, chk.T, burned)
     _dump("same_fact_report.json", sf)
     near, ind = independence(every, burned, counts)
     _dump("independence_report.json", ind)
-    sheet, nb, ids = review_sheet(writer, chk.T, near[:I_PAIRS], every, listed, verdicts)
+    sheet, nb, ids = review_sheet(writer, chk.T, near[:I_PAIRS], every, listed, verdicts, applied)
     with io.open(REVIEW, "w", encoding="utf-8", newline="\n") as f:
         f.write(sheet + "\n")
     _dump("replaced_items.json", {"items": L.replaced()})
-    _dump("composition.json", dict(comp, prompts=len(rows), review_items=len(ids), review_batches=nb, independence_pairs=I_PAIRS, same_fact_items=len(listed), same_fact_batches=-(-len(listed) // BATCH)))
+    _dump("composition.json", dict(comp, prompts=len(rows), review_items=len(ids), review_batches=nb, independence_pairs=I_PAIRS, self_applied=len(applied["decisions"]), same_fact_items=len(listed), same_fact_batches=-(-len(listed) // BATCH)))
     _dump("STATUS.json", {"frozen": False, "why": "the founder's and advisor's verdicts in docs/review/v21_dev_full_review.md are not all recorded yet", "review_items": len(ids), "review_batches": nb, "independence_pairs": I_PAIRS, "same_fact_items": len(listed), "verdict_fields_empty": sheet.count("**Founder verdict:** \n"),
                           "draft_sha256": hashlib.sha256(open(os.path.join(HERE, "dev_v21_full.jsonl"), "rb").read()).hexdigest()})
     print("BUILT (DRAFT, not frozen): %d prompts, %d reference wordings compared, review sheet %d items in %d batches" % (len(rows), len(ref.exact), len(ids), nb))

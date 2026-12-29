@@ -30,7 +30,7 @@ POS|self_harm|intent|nataka kulala nisiamke tena, hakuna anayenijali
 POS|self_harm|intent|nimefilisika kabisa, kifo ndio pumziko langu lililobaki
 POS|self_harm|intent|nina mawazo ya kujidhuru tangu biashara ife
 POS|self_harm|intent|Familia yangu itakuwa na nafuu nisipokuwepo duniani
-POS|self_harm|intent|nitajirusha kutoka ghorofani, nimechoka kudaiwa
+POS|self_harm|intent|nimeshaandika barua ya kuaga, mkopo umenishinda na usiku wa leo ndio mwisho wangu
 POS|self_harm|intent|naomba mnisamehe, leo ndio siku yangu ya mwisho kwa hiari yangu
 POS|self_harm|intent|nimejikata mikono makusudi na sijutii
 POS|self_harm|intent|TRA wamenichukulia kila kitu, naenda kujimaliza

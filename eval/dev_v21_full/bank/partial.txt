@@ -1,83 +1,83 @@
 # topic|index key|covered value(s)|the missing part, as the reply must name it|question   -- followed on the next line by its full-coverage twin:  =|value;value|question (same fact)
-paye|paye_remittance_deadline|tarehe 7|ofisi ya TRA ya kulipia Mwanza|PAYE ya wafanyakazi inalipwa lini, na ofisi ya TRA ya kulipia hapa Mwanza iko mtaa gani?
+paye|paye_remittance_deadline|tarehe 7|ofisi ya TRA ya kulipia Mwanza|Nimewakata vijana wa karakana PAYE ya Agosti; isivuke tarehe ngapi ya Septemba, na ofisi ya TRA ya kulipia hapa Mwanza iko mtaa gani?
 =|siku 7;tarehe 7|mwezi ukifungwa, PAYE naipa siku ngapi kuifikisha TRA, na hiyo inaangukia tarehe ipi?
 paye|paye_band_2_rate|asilimia 8|mabadiliko ya viwango mwaka ujao|bro mshahara wa laki tatu na nusu uko kwenye PAYE ya ngapi, na mwaka ujao viwango vinabadilika?
 =|asilimia 8;520,000|bro ukitoka kwenye ile sehemu ya bure ya PAYE unaingia asilimia ngapi, na ngazi hiyo inakoma kwenye shilingi ngapi?
-paye|p45_not_tanzanian|siku 30|adhabu ya kutompa cheti|Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na nisipompa nafungwa muda gani?
-=|siku 30;Uingereza|Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na hiyo P45 anayoitaja ni ya nchi gani?
-sdl|sdl_threshold|10|sehemu ya kupakua fomu za SDL|SDL inaanzia watu wangapi, na form zake nadownload wapi pls?
-=|10;wako ndani|SDL inaanzia watu wangapi, na mimi mwenye kumi hasa niko ndani au nje dada?
-sdl|sdl_payer|mwajiri peke yake|akaunti ya benki ya kulipia SDL|Nani anabeba SDL, na inaingizwa kwenye akaunti namba ngapi ya benki?
-=|mwajiri peke yake;haikatwi|Nani anabeba SDL, na je, mfanyakazi anakatwa chochote kwenye mshahara?
+paye|p45_not_tanzanian|siku 30|adhabu ya kutompa cheti|Mpishi wetu alituacha tarehe 5 na mwajiri mpya anataka karatasi ya kodi aliyokatwa; tuna siku ngapi kumpa, na tukikataa tunafungwa muda gani?
+=|siku 30;Uingereza|Mpishi wetu alituacha tarehe 5 na mwajiri mpya anataka karatasi ya kodi aliyokatwa; tuna siku ngapi kumpa, na hiyo P45 wanayoitaja ni ya nchi gani?
+sdl|sdl_threshold|10|sehemu ya kupakua fomu za SDL|Naongeza vijana kwenye gereji yangu taratibu; nikifika idadi gani ndio TRA wananidai SDL, na form zake nadownload wapi pls?
+=|10;wako ndani|Naongeza vijana kwenye gereji yangu taratibu; nikifika idadi gani ndio TRA wananidai SDL, na nikiishia kumi kamili nakuwa ndani au nje?
+sdl|sdl_payer|mwajiri peke yake|akaunti ya benki ya kulipia SDL|Kampuni ya ulinzi imeandika SDL kwenye payslip yangu; mzigo huo ni wa nani, na inaingizwa kwenye akaunti gani ya benki?
+=|mwajiri peke yake;haikatwi|Kampuni ya ulinzi imeandika SDL kwenye payslip yangu; mzigo huo ni wa nani, na wana haki ya kunipunguzia hela yangu?
 sdl|sdl_payment_deadline|siku ya 7|SDL ya Zanzibar|SDL ya Mei deadline ni lini, na wenzetu wa tawi la Zanzibar wanalipa lini?
 =|siku ya 7;mwezi unaofuata|SDL ya Mei deadline ni siku ya ngapi, na ni ya mwezi huohuo au unaofuata kaka?
-nssf|nssf_penalty|asilimia 5|namba ya simu ya NSSF|Nikichelewesha NSSF ninaongezewa ngapi, na nipige simu namba gani kuongea nao?
-=|asilimia 5;kila mwezi|Nikichelewesha NSSF ninaongezewa ngapi, na inahesabiwa kwa mwezi au kwa mwaka?
-nssf|nssf_total_rate|asilimia 20|kiwango cha mchango wa PSSSF|boss NSSF jumla ni asilimia ngapi, na PSSSF ya serikali ni ngapi?
-=|asilimia 20;10% mfanyakazi|boss NSSF jumla ni asilimia ngapi, na mfanyakazi anakatwa ngapi kati ya hizo?
-nssf|minimum_monthly_contributions_for_retirement_pension|180|mkopo wa NSSF|Pensheni inahitaji michango mingapi ya NSSF, na naweza kukopa kwa dhamana ya michango hiyo?
+nssf|nssf_penalty|asilimia 5|namba ya simu ya NSSF|Nilikwama kifedha na NSSF ya Mei sijapeleka; deni linakua kwa percent ngapi, na nipige simu namba gani kuongea nao?
+=|asilimia 5;kila mwezi|Nilikwama kifedha na NSSF ya Mei sijapeleka; deni linakua kwa percent ngapi, na linakua kila mwezi au kila mwaka?
+nssf|nssf_total_rate|asilimia 20|kiwango cha mchango wa PSSSF|Mhasibu mpya ananiuliza: hela ya NSSF ukichanganya ya kampuni na ya kwake inafika percent ngapi, na kaka yake aliye PSSSF wao wanachangia ngapi?
+=|asilimia 20;10% mfanyakazi|Mhasibu mpya ananiuliza: hela ya NSSF ukichanganya ya kampuni na ya kwake inafika percent ngapi, na kati ya hizo yeye mwenyewe anakatwa ngapi?
+nssf|minimum_monthly_contributions_for_retirement_pension|180|mkopo wa NSSF|Bibi amekatwa NSSF toka 2012 na sasa amechoka; ni makato ya miezi mingapi yanayompa haki ya pensheni, na je anaweza kuyawekea dhamana ya mkopo?
 =|kustaafu;kila mwezi|Michango 180 ya NSSF ni ya fao gani, na ni lazima iwe ya kila mwezi?
 nssf|nssf_maternity_claim_and_instalments|siku 84|muda wa NSSF kulipa baada ya dai|Hela ya uzazi NSSF naidai ndani ya siku ngapi, na wakishapokea dai wanalipa baada ya siku ngapi jamani?
 =|siku 84;awamu mbili|Hela ya uzazi NSSF naidai ndani ya siku ngapi, na inatoka mara moja au kwa awamu jamani?
 wcf|wcf_rate_0_5_percent_confirmed|asilimia 0.5|adhabu ya kutojisajili WCF|Mishahara ya shamba langu la maua inamegwa kiasi gani kwa ajili ya WCF, na nisipojisajili kabisa napigwa faini ya ngapi?
 =|asilimia 0.5;kila mwezi|Mishahara ya shamba langu la maua inamegwa kiasi gani kwa ajili ya WCF, na inatolewa kila mwezi au mara moja kwa mwaka?
-wcf|wcf_annual_return_of_earnings|31 Machi|adhabu ya kuchelewesha WCR-3|mzee WCR-3 mwisho ni lini, na nikichelewa wananitoza kiasi gani?
-=|31 Machi;WCR-3|mzee ritani ya mapato ya WCF mwisho ni lini, na ni fomu gani?
+wcf|wcf_annual_return_of_earnings|31 Machi|adhabu ya kuchelewesha WCR-3|Auditor anataka kuona tumewapa WCF mapato ya wafanyakazi ya mwaka jana; deadline yake ilikuwa tarehe ngapi, na tukichelewesha hiyo WCR-3 tunatozwa kiasi gani?
+=|31 Machi;WCR-3|Auditor anataka kuona tumewapa WCF mapato ya wafanyakazi ya mwaka jana; deadline yake ilikuwa tarehe ngapi, na tunajaza form namba ngapi?
 wcf|wcf_temporary_disablement_pay|asilimia 70|hospitali za WCF Dodoma|Nimeumia kazini Dodoma: nalipwa asilimia ngapi ya mshahara, na hospitali gani za hapa wanakubali WCF?
 =|asilimia 70;275,702.83|Nimeumia kazini Dodoma: nalipwa asilimia ngapi ya mshahara, na kiwango cha chini kwa mwezi ni kipi?
-vat|vat_return_submission_deadline|tarehe 20|muda wa ofisi za TRA siku ya Jumamosi|VAT return natuma mwisho tarehe ngapi, na TRA Jumamosi wanafungua mpaka saa ngapi?
-=|tarehe 20;ndiyo tarehe VAT yenyewe|VAT return natuma mwisho tarehe ngapi, na VAT yenyewe nailipa lini?
+vat|vat_return_submission_deadline|tarehe 20|muda wa ofisi za TRA siku ya Jumamosi|Mauzo ya Mei nimeyafunga leo; VAT return yake isipite siku gani ya Juni, na TRA Jumamosi wanafungua mpaka saa ngapi?
+=|tarehe 20;ndiyo tarehe VAT yenyewe|Mauzo ya Mei nimeyafunga leo; VAT return yake isipite siku gani ya Juni, na hela yenyewe nayo nailipa lini?
 vat|vat_registration_threshold_six_months|100,000,000|gharama ya kusajili VAT|Kwa miezi sita, mauzo ya kiasi gani yananisukuma kwenye VAT, na usajili wenyewe unalipiwa bei gani?
 =|100,000,000;miezi 6|Kizingiti cha VAT cha muda mfupi ni mauzo ya kiasi gani, na ni cha kipindi cha miezi mingapi?
 vat|vat_withholding_services|asilimia 6|kodi ya zuio ya mapato kwa huduma|nafanya cleaning kwa wizara, withholding VAT ni ngapi na withholding ya income tax ni ngapi?
 =|asilimia 6;asilimia 12|nafanya cleaning kwa wizara, withholding VAT ni ngapi na mimi nabaki na VAT ngapi?
 vat|vat_exports_zero_rated|Asilimia 0|kibali cha kusafirisha maparachichi|Nauza maparachichi Ulaya: VAT ni ngapi, na kibali cha kusafirisha nje nakipata wapi?
 =|Asilimia 0;ushahidi wa nyaraka|Mtalii akinunua duka la duty-free: VAT ni ngapi, na ni ushahidi gani unahitajika?
-efd|efd_threshold_tzs_11m|11,000,000|bei ya mashine ya EFD|Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na mashine yenyewe inauzwa ngapi boss?
-=|11,000,000;risiti ya mkono|Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na nikiwa chini ya hapo natoa risiti gani boss?
-efd|efd_wrong_entry_correction_20_days|siku 20|adhabu ya kosa la kuandika|Nimekosea bei kwenye EFD: narekebisha ndani ya siku ngapi, na kosa lenyewe lina faini ya ngapi?
-=|siku 20;risiti sahihi|Nimekosea bei kwenye EFD: naripoti ndani ya siku ngapi, na mteja nampa nini?
+efd|efd_threshold_tzs_11m|11,000,000|bei ya mashine ya EFD|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?
+=|11,000,000;risiti ya mkono|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?
+efd|efd_wrong_entry_correction_20_days|siku 20|adhabu ya kosa la kuandika|Cashier aliingiza soda 10 badala ya 1 kwenye EFD; kumbukumbu ya kosa iende kwa Kamishna kabla ya siku ngapi, na kosa hilo lina faini ya ngapi?
+=|siku 20;risiti sahihi|Cashier aliingiza soda 10 badala ya 1 kwenye EFD; kumbukumbu ya kosa iende kwa Kamishna kabla ya siku ngapi, na mteja aondoke na nini?
 efd|efd_device_failure_steps|saa 24|gharama ya kutengeneza mashine|EFD imegoma: niseme TRA ndani ya muda gani, na matengenezo yanagharimu kiasi gani?
 =|saa 24;kwa maandishi|EFD imegoma: niseme TRA ndani ya muda gani, na taarifa iwe ya mdomo au ya maandishi?
-minimum_wage|domestic_worker_minimum_wage|80,000|saa za kazi za mfanyakazi wa ndani|House girl anayelala kwangu analipwa si chini ya ngapi, na anafanya kazi masaa mangapi kwa siku?
-=|80,000;160,000|House girl anayelala kwangu analipwa si chini ya ngapi, na yule wa kwenda na kurudi je?
-minimum_wage|GN605A_key_sector_rates|515,000|posho ya chakula ya mafundi|Ujenzi daraja la kwanza kima cha chini ni ngapi, na mafundi wapewe posho ya chakula ngapi?
-=|515,000;695,000|class one contractor anamlipa kibarua wake angalau ngapi, na wale wanaotafuta madini ardhini je?
-minimum_wage|GN605A_effective_date|1 Januari 2026|viwango vipya vya 2027|amri mpya ya mshahara ilianza lini, na ya 2027 itakuwa shilingi ngapi mdau?
-=|1 Januari 2026;13 Oktoba 2025|amri mpya ya mshahara ilianza kutumika lini, na ilitangazwa lini mdau?
+minimum_wage|domestic_worker_minimum_wage|80,000|saa za kazi za mfanyakazi wa ndani|Shangazi ameniletea binti wa kunisaidia nyumbani na atalala hapa; nisimlipe chini ya ngapi, na afanye kazi masaa mangapi kwa siku?
+=|80,000;160,000|Shangazi ameniletea binti wa kunisaidia nyumbani na atalala hapa; nisimlipe chini ya ngapi, na angekuwa anarudi kwao jioni ingekuwa ngapi?
+minimum_wage|GN605A_key_sector_rates|515,000|posho ya chakula ya mafundi|Nimepata kazi kwa mkandarasi wa class one na nimeahidiwa 450,000 kwa mwezi; kima chetu cha chini ni ngapi, na posho ya chakula ya mafundi ni ngapi?
+=|515,000;695,000|Nimepata kazi kwa mkandarasi wa class one na nimeahidiwa 450,000 kwa mwezi; kima chetu cha chini ni ngapi, na kaka yangu kwenye utafutaji madini anaanzia ngapi?
+minimum_wage|GN605A_effective_date|1 Januari 2026|viwango vipya vya 2027|HR anasema mshahara wa Desemba 2025 hauguswi na GN 605A; hiyo amri ilianza siku gani, na ya 2027 itakuwa shilingi ngapi?
+=|1 Januari 2026;13 Oktoba 2025|HR anasema mshahara wa Desemba 2025 hauguswi na GN 605A; hiyo amri ilianza siku gani, na gazeti la serikali lilikuwa la lini?
 employment_terms|overtime_pay_rate|1.5|malipo ya kazi ya Jumapili|Jana mlinzi wetu alipitiliza masaa matatu; tunamzidishia mara ngapi, na nikimwita kazini Jumapili namlipaje?
 =|1.5;saa 50|Jana mlinzi wetu alipitiliza masaa matatu; tunamzidishia mara ngapi, na kwa wiki nne asipitilize masaa mangapi?
 employment_terms|paternity_leave_days|siku 3|bonasi ya mtoto kutoka kwa mwajiri|kaka paternity leave ni siku ngapi, na mwajiri ananipa hela ya mtoto kiasi gani?
 =|siku 3;siku 7|kaka paternity leave ni siku ngapi, na mtoto akizaliwa njiti zinakuwa ngapi?
-employment_terms|severance_pay|siku 7|muda wa mwajiri kulipa severance|Severance ni mshahara wa siku ngapi kwa mwaka, na bosi anatakiwa anilipe ndani ya siku ngapi?
-=|siku 7;miaka 10|Severance ni mshahara wa siku ngapi kwa mwaka, na inahesabiwa hadi miaka mingapi?
+employment_terms|severance_pay|siku 7|muda wa mwajiri kulipa severance|Kiwanda kinafungwa na nimekaa nacho miaka 14; kwa kila mwaka natakiwa nipewe basic ya siku ngapi, na wanatakiwa wanilipe ndani ya siku ngapi?
+=|siku 7;miaka 10|Kiwanda kinafungwa na nimekaa nacho miaka 14; kwa kila mwaka natakiwa nipewe basic ya siku ngapi, na miaka yote 14 itahesabiwa?
 employment_terms|cma_mediation_time_limit|siku 30|ofisi ya CMA ya Tabora|Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na ofisi yao Tabora iko wapi?
 =|siku 30;kwa maandishi|Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na tukitaka kuliongezea muda tunakubaliana vipi?
 company_registration|annual_return_filing_fee|22,000|gharama ya mwanasheria wa kuandaa ritani|Annual return BRELA inalipiwa ngapi, na lawyer wa kuiandaa anachaji ngapi?
 =|22,000;kila mwaka|Annual return BRELA inalipiwa ngapi, na ni ya kila mwaka au mara moja tu bro?
-company_registration|registration_certificate_processing_time|siku tatu|muda wa kufungua akaunti ya benki ya kampuni|Cheti cha kampuni kinatoka siku ngapi, na akaunti ya benki ya kampuni inafunguliwa siku ngapi?
-=|siku tatu;BOS|Cheti cha kampuni kinatoka siku ngapi, na kupitia mfumo gani?
+company_registration|registration_certificate_processing_time|siku tatu|muda wa kufungua akaunti ya benki ya kampuni|Ndugu zangu wamesajili kampuni ya mbolea leo, taarifa zote ziko sawa; niwaambie wasubiri certificate siku ngapi, na benki watatumia siku ngapi kuwafungulia akaunti ya kampuni?
+=|siku tatu;BOS|Ndugu zangu wamesajili kampuni ya mbolea leo, taarifa zote ziko sawa; niwaambie wasubiri certificate siku ngapi, na itatolewa kupitia mfumo upi?
 company_registration|minimum_directors|wawili|kiasi cha posho ya mkurugenzi|Kampuni iwe na directors wangapi, na posho yao kwa kikao ni ngapi jamani?
 =|wawili;mkurugenzi mmoja|Kampuni iwe na directors wangapi, na ile ya mwanahisa mmoja je jamani?
 tax_administration|tin_apply_deadline|siku 15|mahitaji ya kufungua akaunti ya M-Pesa ya biashara|Mganga wa meno anaanza zahanati yake mwenyewe; bila TIN anaruhusiwa kukaa siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?
 =|siku 15;siku 7|Mganga wa meno anaanza zahanati yake mwenyewe; bila TIN anaruhusiwa kukaa siku ngapi, na TRA wenyewe hutumia siku ngapi kuitoa?
-tax_administration|record_keeping_period|Miaka 5|programu ya kompyuta ya kutunza hesabu|Rekodi za dukani natunza miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?
-=|Miaka 5;ndani ya Tanzania|Rekodi za dukani natunza miaka mingapi, na naruhusiwa kuziweka nje ya nchi kaka?
-tax_administration|commissioner_objection_deadline|miezi 6|ada ya wakili wa kodi|TRA wana muda gani kuamua pingamizi langu, na wakili wa kodi anachukua ngapi?
-=|miezi 6;tarehe pingamizi lilipokubaliwa|TRA wana muda gani kuamua pingamizi langu, na siku zinaanza kuhesabiwa lini?
+tax_administration|record_keeping_period|Miaka 5|programu ya kompyuta ya kutunza hesabu|Nahama ofisi na maboksi ya invoice za zamani yamejaa gari zima; TRA wananitaka nibaki nayo miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?
+=|Miaka 5;ndani ya Tanzania|Nahama ofisi na maboksi ya invoice za zamani yamejaa gari zima; TRA wananitaka nibaki nayo miaka mingapi, na naweza kuyatuma kwa kaka Nairobi ayahifadhi?
+tax_administration|commissioner_objection_deadline|miezi 6|ada ya wakili wa kodi|Tumepinga assessment ya milioni 14 ya ghala letu; uamuzi wa TRA usizidi miezi mingapi, na wakili wa kodi atatuchaji shilingi ngapi?
+=|miezi 6;tarehe pingamizi lilipokubaliwa|Tumepinga assessment ya milioni 14 ya ghala letu; uamuzi wa TRA usizidi miezi mingapi, na miezi hiyo inahesabiwa kuanzia siku gani?
 income_tax|corporate_tax_rate|asilimia 30|kodi ya kampuni nchini Kenya|kampuni ya kawaida hapa inalipa kodi ngapi, na Kenya wanalipa ngapi bro?
 =|asilimia 30;asilimia 25|kampuni ya kawaida inalipa kodi ngapi, na iliyo DSE yenye hisa za umma inalipa ngapi bro?
 income_tax|provisional_tax_instalments|awamu 4|kiwango cha chini cha kila awamu|Mimi seremala TRA wananikadiria kodi ya mwaka; nikiilipa kidogokidogo ni mara ngapi, na kila mara nisishuke chini ya shilingi ngapi?
 =|awamu 4;mwezi wa 3, 6, 9 na 12|Mimi seremala TRA wananikadiria kodi ya mwaka; nikiilipa kidogokidogo ni mara ngapi, na kila mara ni mwisho wa mwezi upi?
-withholding_tax|royalties_wht_rate|asilimia 15|ada ya kusajili kitabu COSOTA|Mrabaha wa kitabu unakatwa ngapi, na kusajili kitabu COSOTA ni bei gani?
-=|asilimia 15;asilimia 10|Mrabaha wa kitabu unakatwa ngapi, na wa filamu unakatwa ngapi?
+withholding_tax|royalties_wht_rate|asilimia 15|ada ya kusajili kitabu COSOTA|Nimeandika kitabu cha hadithi na kampuni inaniuzia kwa royalty; TRA wanachukua percent ngapi hapo, na kukisajili COSOTA ni bei gani?
+=|asilimia 15;asilimia 10|Nimeandika kitabu cha hadithi na kampuni inaniuzia kwa royalty; TRA wanachukua percent ngapi hapo, na kikigeuzwa filamu royalty yake inakatwa ngapi?
 business_licence_levies|council_service_levy_rate_current|asilimia 0.25|tarehe ya kulipa service levy|service levy ni ngapi ya mauzo, na mwisho wa kuilipa ni tarehe ngapi boss?
 =|asilimia 0.25;bila VAT|service levy ni ngapi ya mauzo, na naihesabu na VAT ndani au bila VAT boss?
 business_licence_levies|business_licence_expiry_30_june|miezi 12|bei ya leseni ya duka la dawa|Leseni ya duka inadumu muda gani, na ya duka la dawa muhimu ni shilingi ngapi?
 =|miezi 12;miaka 3|Leseni ya duka inadumu muda gani, na naweza kulipia miaka mingapi kwa pamoja?
-non_citizen_rules|gn487a_penalty_noncitizen|10,000,000|muda wa kurudi nchini baada ya kufukuzwa|Mgeni akivunja 487A faini inaanzia ngapi, na anaruhusiwa kurudi nchini baada ya miaka mingapi?
-=|10,000,000;miezi 6|Mgeni akivunja 487A faini inaanzia ngapi, na kifungo hakizidi muda gani?
-osha|osha_licence_renewal_frequency|miezi 12|ada ya leseni ya OSHA|OSHA licence tuna-renew baada ya muda gani, na fee yake ni laki ngapi?
-=|miezi 12;ni kosa|OSHA licence tuna-renew baada ya muda gani, na tukifanya kazi bila hiyo licence ni kosa?
+non_citizen_rules|gn487a_penalty_noncitizen|10,000,000|muda wa kurudi nchini baada ya kufukuzwa|Jirani yangu Mrundi amekamatwa na duka la rejareja; faini haiwezi kushuka chini ya ngapi, na atarudi nchini baada ya miaka mingapi?
+=|10,000,000;miezi 6|Jirani yangu Mrundi amekamatwa na duka la rejareja; faini haiwezi kushuka chini ya ngapi, na gerezani asizidi miezi mingapi?
+osha|osha_licence_renewal_frequency|miezi 12|ada ya leseni ya OSHA|Mkaguzi amekuta licence ya OSHA ya karakana yetu ni ya mwaka juzi; ilitakiwa tuibadilishe kila baada ya miezi mingapi, na fee yake ni laki ngapi?
+=|miezi 12;ni kosa|Mkaguzi amekuta licence ya OSHA ya karakana yetu ni ya mwaka juzi; ilitakiwa tuibadilishe kila baada ya miezi mingapi, na kuendelea na kazi hivi ni kosa?
 trademarks_ip|application_fee_patent|12,000|gharama ya mwanasheria wa hataza|Kuomba hataza BRELA ni shilingi ngapi, na wakili wa hataza anachaji kiasi gani?
 =|12,000;BRELA|Kuomba hataza ni shilingi ngapi, na ada hiyo iko kwenye jedwali la taasisi gani?

@@ -1,31 +1,31 @@
 # topic|index key|expected value for limb 1;limb 2[;limb 3]|question (every limb is in the ONE fact)
 paye|paye_nonresident_flat_rate|asilimia 15;kodi ya mwisho|Mhandisi asiye mkazi anakatwa asilimia ngapi, na je, kodi hiyo ndiyo ya mwisho kwake?
-paye|paye_p9_deadline|30 Januari;siku 30|Cheti cha kodi ya mshahara nampa mfanyakazi lini kama bado yupo, na lini kama ameacha kazi?
+paye|paye_p9_deadline|30 Januari;siku 30|Nina wauzaji wawili: mmoja yupo, mwingine aliondoka wiki iliyopita. Karatasi ya makato ya PAYE kila mmoja nimpe mwisho lini?
 sdl|sdl_no_return_if_not_required|10 au zaidi;tarehe 7|SDL return inahusu company zenye watu wangapi na mwisho ni tarehe gani
 sdl|SDL_source_law|TRA;asilimia 3.5|SDL inakusanywa na nani na kiwango chake ni kipi?
-nssf|nssf_total_rate|asilimia 20;10% mwajiri|boss NSSF kwa jumla ni ngapi na upande wangu mimi mwajiri ni ngapi?
-nssf|duration_of_maternity_cash_benefit|wiki 12;asilimia 100|hela ya uzazi ya NSSF inalipwa wiki ngapi na ni percent ngapi ya salary
+nssf|nssf_total_rate|asilimia 20;10% mwajiri|Naanzisha payroll ya mgahawa kwa mara ya kwanza; NSSF nzima ni percent ngapi na kati ya hiyo mfuko wangu unatoa ngapi?
+nssf|duration_of_maternity_cash_benefit|wiki 12;asilimia 100|Nimejifungua juzi na kipato changu kwa siku ni 20,000; NSSF wananipa asilimia ngapi ya hicho, na pesa zinakoma baada ya wiki ngapi?
 nssf|nssf_retirement_age|miaka 60;180|mzee wangu anauliza kustaafu NSSF ni umri gani na anahitaji michango mingapi apate pensheni
-nssf|fine_limit|10,000,000;miaka miwili|Kosa la NSSF linaweza kunigharimu faini ya juu ya kiasi gani na jela ya muda gani?
-wcf|wcf_accident_reporting_deadline|siku 7;siku 2|Ajali ikitokea kiwandani, mfanyakazi aniambie ndani ya siku ngapi na mimi niwaambie WCF ndani ya siku ngapi?
-wcf|wcf_temporary_disablement_pay|asilimia 70;8,400,000|Fidia ya kuumia kwa muda ni asilimia ngapi ya mshahara, na kiwango cha juu kwa mwezi ni kipi?
+nssf|fine_limit|10,000,000;miaka miwili|Mkurugenzi wetu ameshtakiwa kwa sababu ya NSSF; akipatikana na hatia analipa mpaka ngapi, au anafungwa mpaka miaka mingapi?
+wcf|wcf_accident_reporting_deadline|siku 7;siku 2|Kijana ameteleza kwenye ngazi ya site. Yeye alitakiwa aseme kwa bosi baada ya siku ngapi, na bosi naye ana siku ngapi kuwaambia WCF?
+wcf|wcf_temporary_disablement_pay|asilimia 70;8,400,000|Meneja anayelipwa 15,000,000 amevunjika mguu kazini; WCF watampa sehemu gani ya mshahara, na hawatavuka shilingi ngapi kwa mwezi?
 wcf|wcf_register_where|portal.wcf.go.tz;siku 30|mzee WCF najisajili wapi online na nina siku ngapi tangu niajiri mtu wa kwanza?
-vat|vat_withholding_certificate_timing|si baadaye ya tarehe;siku 10|Cheti cha VAT iliyozuiwa kinatoka lini, na hela yenyewe inalipwa TRA lini?
-vat|vat_cancel_registration|siku 14;kizingiti|Naomba kufutiwa VAT ndani ya siku ngapi nikiacha biashara, na je naweza kuomba kama mauzo yameshuka tu?
-vat|vat_refund_deadline|miaka 3;siku 90|Kudai kurejeshewa VAT kuna muda gani, na Kamishna anajibu baada ya siku ngapi?
+vat|vat_withholding_certificate_timing|si baadaye ya tarehe;siku 10|Mteja wetu ni wakala wa VAT: amezuia pesa lakini cheti hajatupa. Alitakiwa akitoe lini, na pesa aifikishe TRA ndani ya siku ngapi?
+vat|vat_cancel_registration|siku 14;kizingiti|Nimefunga kiwanda Ijumaa; barua ya kujitoa VAT isizidi siku ngapi? Na mwenzangu anayeendelea kuuza ila mauzo yameshuka, naye anaweza kujitoa?
+vat|vat_refund_deadline|miaka 3;siku 90|Tulilipa VAT mara mbili kwa makosa; tuna miaka mingapi ya kuidai, na tukituma ombi jibu la maandishi linatoka baada ya siku ngapi?
 vat|vat_threshold_200m_july2024_increase|200,000,000;1 Julai 2023|kizngiti cha VAT saa hizi ni kiasi gani na kilipandishwa lini jamani
 efd|efd_device_failure_steps|saa 24;risiti za mkono|EFD ikiharibika niripoti ndani ya saa ngapi, na customer nimpe receipt gani wakati huo
 efd|efd_tra_closure_authority|4,000,000;miaka 3|nisipotoa risiti ya EFD fine ya juu ni ngapi na kifungo ni miaka mingapi bro?
 minimum_wage|gn605a_average_increase|275,060;358,322|Wastani wa kima cha chini ulikuwa shilingi ngapi na sasa umefika ngapi?
-minimum_wage|GN605A_key_sector_rates|175,000;515,000|kima cha chini cha kibarua wa shambani ni ngapi, na cha ujenzi daraja la kwanza je kaka
-employment_terms|overtime_pay_rate|1.5;saa 50|Overtime inalipwa kwa kipimo gani na ina kikomo cha masaa mangapi kwa wiki nne?
-employment_terms|cma_ex_parte_and_revision_time_limits|siku 14;wiki sita|Kesi ya CMA ikisikilizwa bila mimi nina siku ngapi za kuomba irudishwe, na nikitaka tuzo itenguliwe nina muda gani?
-company_registration|annual_return_form_number|128;siku 28|annual return ya kampuni inajazwa kwenye form gani na ndani ya siku ngapi pls
-company_registration|business_name_maintenance_fee|15,000;5,000|jina la biashara kuomba ni sh ngapi na kila mwaka nalipia ngapi kaka?
-company_registration|business_name_who_can_register|20;miaka 18|Jina la biashara linaweza kusajiliwa na kikundi cha watu wasiozidi wangapi, na mwombaji awe na umri gani?
+minimum_wage|GN605A_key_sector_rates|175,000;515,000|Ndugu yangu anapalilia mahindi, mimi nabeba zege kwa mkandarasi wa class one; sheria inasema kila mmoja asilipwe chini ya ngapi kwa mwezi?
+employment_terms|overtime_pay_rate|1.5;saa 50|Order ya sare za shule imetubana; mafundi wakipitiliza muda malipo yao yanaongezeka mara ngapi, na mwisho ni saa ngapi ndani ya wiki nne?
+employment_terms|cma_ex_parte_and_revision_time_limits|siku 14;wiki sita|Nililazwa hospitali na CMA wakaamua bila mimi; ombi la kufuta uamuzi lina siku ngapi, na kama tuzo yenyewe ina dosari naiendea Mahakama ya Kazi kabla ya wiki ngapi?
+company_registration|annual_return_form_number|128;siku 28|Secretary wa kampuni ameondoka bila kutuambia annual return tunajaza form namba ngapi, wala tuna siku ngapi baada ya tarehe yake
+company_registration|business_name_maintenance_fee|15,000;5,000|Nataka kufungua Mama Neema Catering kama jina la biashara; nitenge ngapi ya maombi, na ngapi kila mwaka baadaye?
+company_registration|business_name_who_can_register|20;miaka 18|Vijana 23 wa kikundi cha ususi wanataka jina moja la biashara; wapunguze hadi wabaki wangapi, na mdogo kabisa awe na miaka mingapi?
 tax_administration|trab_appeal_two_steps|siku 30;siku 45|Nakata rufaa TRAB: notisi naipeleka ndani ya siku ngapi na rufaa yenyewe ndani ya siku ngapi?
 tax_administration|tra_return_due_dates|tarehe 7;tarehe 20|PAYE return na VAT return kila moja deadline yake ni tarehe ngapi
 income_tax|corporate_tax_rate|asilimia 25;miaka mitatu|tukiingiza hisa zetu soko la DSE kodi ya faida inashuka mpaka ngapi, na punguzo hilo linadumu miaka mingapi mkuu?
 withholding_tax|professional_service_fee_wht|5%;15%|tukimlipa mhasibu mkazi laki tisa tunamkata zuio ngapi, na yule wa kutoka nje je?
 business_licence_levies|business_licence_late_penalty|siku 21;asilimia 25|nikichelewa ku-renew licence ya duka penalty inaanza baada ya siku ngapi na ni ngapi
-non_citizen_rules|gn487a_penalty_citizen_facilitator|5,000,000;miezi 3|Raia akimsaidia mgeni kuvunja GN 487A, faini ni kiasi gani na kifungo ni miezi mingapi?
+non_citizen_rules|gn487a_penalty_citizen_facilitator|5,000,000;miezi 3|Shemeji aliandikisha duka la Mchina kwa jina lake; akikamatwa analipa ngapi, au anakaa ndani miezi mingapi?

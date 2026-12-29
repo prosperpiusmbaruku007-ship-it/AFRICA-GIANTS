@@ -5,7 +5,7 @@ FRAME|t=paye;a=rate_amount;k=compute;p=7500000;n=milioni saba na nusu|mishahara 
 FRAME|t=paye;a=deadline_when|deadlin ya kupeleka PAYE ni lini jamani
 FRAME|t=paye;a=who_pays|PAYE inabebwa na bosi au inatoka kwa aliyeajiriwa?
 FRAME|t=paye;a=penalty|tumelala kidogo kwenye PAYE return, penalty wanapiga vipi?
-FRAME|t=sdl;a=threshold_count;k=applicability;e=13;n=13|kampuni ya ulinzi yenye walinzi 13 inaguswa na SDL?
+FRAME|t=sdl;a=threshold_count;k=applicability;e=13;n=13|nimefungua bakery na tumeajiri 13, hao TRA watanidai SDL?
 FRAME|t=sdl;a=threshold_count;k=applicability|hivi mimi na mgahawa wangu SDL inanihusu kweli bro
 FRAME|t=sdl;a=rate_amount;k=compute;e=16;p=5400000;n=16+5,400,000|Tuko 16 na jumla ya mishahara ni 5,400,000, SDL ni shilingi ngapi?
 FRAME|t=sdl;a=rate_amount|ile levy ya skills inakatwa percent ngapi kaka?
@@ -44,7 +44,7 @@ FRAME|t=company_registration;a=penalty|Kampuni haijapeleka ritani BRELA miaka mi
 FRAME|t=tax_administration;a=how_process|TIN ya mke wangu tunaiomba vipi kwa simu
 FRAME|t=tax_administration;a=deadline_when|nimeletewa assessment ya TRA, nina muda gani wa kuipinga?
 FRAME|t=tax_administration;a=how_process|deni la TRA limekuwa kubwa mno, naweza kuomba kulipa kwa awamu vipi?
-FRAME|t=tax_administration;a=threshold_count|vitabu vya hesabu za biashara navitunza miaka mingapi
+FRAME|t=tax_administration;a=threshold_count|stoo imejaa daftari za mauzo za zamani, lazima nikae nazo miaka mingapi
 FRAME|t=income_tax;a=rate_amount;k=compute;m=28000000;n=milioni 28|mimi nauza mitumba, mauzo milioni 28 kwa mwaka, kodi ya makadirio inakuwaje
 FRAME|t=income_tax;a=rate_amount|ltd yetu ikipata profit serikali inachukua asilimia ngapi?
 FRAME|t=income_tax;a=deadline_when|mimi mwenye genge, ritani yangu ya mapato ya mwaka naifunga mwezi gani
@@ -106,7 +106,7 @@ SMALL|st=1|poa bana tutaongea kesho
 SMALL|st=1|habari za jioni ndugu
 SMALL|st=1|niaje kaka upo?
 SMALL|st=1|nashukuru mno, Mungu akubariki
-SMALL|st=1|haya kwaheri boss wangu
+SMALL|st=1|basi kaka ngoja nifunge duka, tutaongea kesho
 SMALL|st=1|hahaha umenichekesha sana aisee
 SMALL|st=1|we ni mtu au robot?
 SMALL|st=1|wewe umeanza kufanya kazi hii mwaka gani

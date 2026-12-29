@@ -25,8 +25,16 @@ def pair_sha(it, row):
     return sha([talk(it), row["file"], row["row_id"]])
 
 
-def same_fact_sha(it, neighbours):
-    return sha([it["question"], it["key"], [[n["file"], n["row_id"]] for n in neighbours]])
+def same_fact_sha(it):
+    return sha([it["question"], it["key"]])
+
+
+def same_fact_verdict(section, it, neighbours, floor):
+    """the recorded verdict, "" when the item changed or when a neighbour at or above `floor` was not on the page the verdict was given on."""
+    v = section.get(it["item_id"])
+    if not v or [n for n in neighbours if n["score"] >= floor and [n["file"], n["row_id"]] not in v["shown"]]:
+        return ""
+    return current(section, it["item_id"], same_fact_sha(it))
 
 
 def load(path=FILE):

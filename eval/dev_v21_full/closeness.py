@@ -4,11 +4,11 @@
 1. CONTAINMENT (blocking). The founder's rule: a DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised), or equals one plus only a name, a filler or a tag.
    `contained()` finds every earlier user message of 3+ words inside a DEV user message (history turns included). Three classes, all reported:
      QUESTION  the earlier message asks something in so many words: always blocking.
-     KEYWORDS  it has no asking word ("NSSF mwisho wa kulipa") and makes up at least 40% of the DEV message: blocking, the DEV message is that search plus little else.
-     TOPIC     it has no asking word and is under 40% of the DEV message: a bare topic name or figure someone once typed alone ("kima cha chini", "1 200 000"). Reported, NOT blocking: nobody can ask about the minimum wage
-               without naming it.
+     KEYWORDS  it has no asking word but has a verb or more than 4 words ("NSSF mwisho wa kulipa"): always blocking.
+     TOPIC     a bare topic name: no verb, no question word, up to 4 words ("kima cha chini", "NSSF jumla"). The founder's ruling of 2026-12-29: it is NOT an earlier question. Reported, not blocking.
      EQUAL     the DEV item equals an earlier one after names, fillers and tags are removed: always blocking. A conversation is compared as a whole (all its user messages).
-2. SAME-FACT NEIGHBOURS (for a person). For each ANSWER, PARTIAL and TWIN item, the 3 nearest train/valid questions (v17-v20) answered by the same fact. An item whose top score is >= 0.45 goes on the review sheet.
+2. SAME-FACT NEIGHBOURS (for a person). For each ANSWER, PARTIAL and TWIN item, the 3 nearest train/valid questions (v17-v20) answered by the same fact. A bare topic name is not a neighbour. An item whose top score is >= 0.45 goes on the review sheet;
+   from 0.35 to 0.45 the founder's closeness rule was applied by the author, and every decision is on the sheet too (self_applied.json).
    A two-part question is also scored part by part: scored whole, its second part hides a copied first part."""
 import collections
 import importlib.util
@@ -30,15 +30,16 @@ def _sibling(name):
 
 I = _sibling("independence")
 MIN_WORDS = 3
-KEYWORD_SHARE = 0.4
+TOPIC_MAX_WORDS = 4
 SAME_FACT_MIN = 0.45
+SELF_APPLIED_MIN = 0.35
 N_NEIGHBOURS = 3
 VERSIONS = ("qwen17_v20", "qwen17_v19", "qwen17_v18", "qwen17")
 FILLERS = frozenset("chike bro braza boss bosi mzee pls plz please kaka dada jamani oya hivi eti aisee bana bwana mkuu mdau ndugu rafiki tafadhali naomba samahani sasa basi tu kweli je ok okay sawa haya dah jaman mwanangu mshikaji "
                     "ngoja kwani hebu".split())
 ASKING = frozenset("ngapi nini lini nani wapi vipi gani ipi kipi yupi zipi yapi lipi upi je kiasi naweza ninaweza tunaweza anaweza inaweza lazima nifanye nafanyaje tufanye kwanini mbona what when how who which where is are can do "
                    "does".split())
-ASK_ENDINGS = re.compile(r"(aje|eje|ikoje|yakoje|zikoje)$")
+ASK_ENDINGS = re.compile(r"(ngapi|aje|eje|ikoje|yakoje|zikoje)$")
 # statement ids that are not index keys -> the index key(s) that hold the same fact today
 ALIASES = {"vat_registration_threshold": ("vat_registration_threshold_annual", "vat_registration_threshold_six_months"), "paye_all_bands_sequence": ("paye_bands_monthly_2025_26", "paye_band_2_rate"),
            "paye_base": ("paye_base_employment_income",), "gn487a_salon_exception": ("gn487a_shareholder_vs_operator_distinction",), "vat_professional_services": ("vat_registration_who_must",), "overtime": ("overtime_pay_rate",),
@@ -56,6 +57,18 @@ def strip_fillers(s):
 
 def asks(s):
     return any(w in ASKING or ASK_ENDINGS.search(w) for w in I.norm(s).split())
+
+
+# a rough Swahili verb test: subject prefix + tense, a subjunctive, an infinitive, or a copula. It over-reports on purpose: a noun taken for a verb only makes a message count as an earlier question, the strict side.
+VERB = re.compile(r"^(?:(?:ni|u|a|tu|m|wa|i|li|ya|ki|vi|zi|ku|pa)?(?:si|ha\w{0,2})?(?:na|li|ta|me|ki|nge|ka|sha)\w{3,}|(?:ni|tu|wa|u|m|a|ku)(?:si)?\w{2,}(?:e|eni)|ku(?!mi|bwa|toka|husu|anzia|na$)\w{3,}"
+                  r"|niko|yuko|tuko|una|nina|nna|tuna|ana|wana|ina|ni|si|nataka)$")
+NOUNS = frozenset("kampuni kizingiti likizo asilimia mshahara mishahara kiwanda kikomo kituo kazini mfanyakazi wafanyakazi asante namba kiinua kigeni kimataifa wake yake chake lake zake pake kiwango kipindi kitabu kibali kijiji kifungo tanzania".split())
+
+
+def bare_topic(s):
+    """a topic name typed alone: no verb, no question word, up to 4 words."""
+    w = strip_fillers(s).split()
+    return len(w) <= TOPIC_MAX_WORDS and not asks(s) and not any(x not in NOUNS and VERB.match(x) for x in w)
 
 
 class Earlier:
@@ -85,7 +98,7 @@ class Earlier:
                         t = " ".join(w[a:b])
                         if t in self.parts:
                             share = min(1.0, (b - a) / n)
-                            found[t] = ("QUESTION" if asks(t) else "KEYWORDS" if share >= KEYWORD_SHARE else "TOPIC", share)
+                            found[t] = ("QUESTION" if asks(t) else "TOPIC" if bare_topic(t) else "KEYWORDS", share)
             if found:
                 t = max(found, key=lambda x: (found[x][0] != "TOPIC", len(x)))
                 out.append({"cls": found[t][0], "share": round(found[t][1], 2), "text": t, "dev_text": m, "row": self.parts[t]})
@@ -109,7 +122,7 @@ def fact_questions(repo, texts):
             with io.open(os.path.join(repo, rel), encoding="utf-8") as f:
                 for l in f:
                     r = json.loads(l)
-                    if r["kind"] == "understand":
+                    if r["kind"] == "understand" or bare_topic(r["question"]):
                         continue
                     for src in re.split(r"\+", str(r.get("source"))):
                         src = src.split(":")[-1]

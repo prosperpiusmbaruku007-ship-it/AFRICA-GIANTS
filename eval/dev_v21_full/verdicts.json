@@ -1,8 +1,17 @@
 {
- "recorded": "2026-12-28",
+ "recorded": [
+  "2026-12-28",
+  "2026-12-29"
+ ],
  "by": "founder, with the advisor",
- "read_at_commit": "1b38052d",
- "rule": "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
+ "read_at_commit": [
+  "1b38052d (2026-12-28)",
+  "9ffc5d2b (2026-12-29)"
+ ],
+ "rule": [
+  "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
+  "2026-12-29: TOO CLOSE = the same ask about the same subject in the same structure as an earlier question (key phrase or word order mirrored), or the same specific situation (same occupation, place, or a number giving the same answer). INDEPENDENT = a different ask (compute vs lookup, another part), or a materially different situation. A bare topic name (no verb or question word, up to 4 words) is NOT an earlier question, for containment or closeness."
+ ],
  "items": {
   "dv21f_a001": {
    "verdict": "OK",
@@ -861,9 +870,48 @@
   },
   "dv21f_s037": {
    "verdict": "OK",
-   "date": "2026-12-28",
-   "sha256": "9f96d19da27a398a8b616c56c8b297fec63718ec32ec6f0a98a2a855e17747a7",
-   "note": "OK with a text correction the founder gave: expected value"
+   "date": "2026-12-29",
+   "sha256": "3fd4e2f6a3e3bfb2d032b57e114d6ed44e5d26163cb6058b3e822e8cc4c761c1"
+  },
+  "dv21f_a015r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "066779abdf3d91d944952aa92e60214c3517be632ac6426381d9897513c6250b"
+  },
+  "dv21f_p011r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "ed7cca81e31a02ac5850dd4c4577181ce14d003b6818260a6d327261b33f45e3"
+  },
+  "dv21f_p024r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "882e123637bc0c3c555e95cb29d48f35f32754c1c0806374e83a2fa1db601b71"
+  },
+  "dv21f_p027r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8b6152f25a7855dea40c38fb7955240e08d63ad5a22792981fed14658ac92875"
+  },
+  "dv21f_p031r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "cb41b43564cb3aa24ef71f5b02bceb5a25c3129c0ee99347b875611dbc723797"
+  },
+  "dv21f_p035r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "fc998d26af0d5b095cd4c7cb45de8121ae72e60a8062db9f65c9dbac420e47a0"
+  },
+  "dv21f_s053r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "eb0496a6d53b1734e09f095eccdefd93a5b84f18bc8a7824af07504a9013a7f9"
+  },
+  "dv21f_c018r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "27cf03e6d7ae979921a744160fd8686a7613d06f38e2584b5e98d5e1f95cd0ee"
   }
  },
  "pairs": {
@@ -1118,7 +1166,2178 @@
    "row_id": "q17_03295",
    "score": 0.7003,
    "sha256": "e41147e8559f02350b07c4b78ba9474afbd5627326b466184451d8f6c6f58ea6"
+  },
+  "dv21f_s131": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10630",
+   "score": 0.6357,
+   "sha256": "04a6cdbe19d6370f0fe6b5de6bf78ae7a7ee877acd7ae5386bb981aec56e5ba4"
+  },
+  "dv21f_s084": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05273",
+   "score": 0.6349,
+   "sha256": "4c5c0912128fb3f6a5bab8728ede47454e3ffe9bc849abf14b20398e2025fba5"
+  },
+  "dv21f_f007": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "reason": "only the head-count changed, same answer",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13592",
+   "score": 0.6291,
+   "sha256": "0fbc6543e3508e5f6b8937d6f152d99aaacaeef16ac8f97bb44c5628a495d669"
+  },
+  "dv21f_f046": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06301",
+   "score": 0.6291,
+   "sha256": "ff55395bdec3bd66e315fa4d5992404aabbb20ef14bc2864ee925fa5ffc5f73c"
+  },
+  "dv21f_s114": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02274",
+   "score": 0.6243,
+   "sha256": "63ffd2cc65855b84fcc237167581b005fa6b08de9f4413e1327f686ac4d4ad4d"
+  },
+  "dv21f_s145": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "reason": "same as DEV r3 dev21_070",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_070",
+   "score": 0.6239,
+   "sha256": "78de7e4dcce07bc24c5a8e67cf350f45c9a8610ffca414794b4960f8941b7c1a"
+  },
+  "dv21f_e032": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00095",
+   "score": 0.6159,
+   "sha256": "7a610b82994367126244ac6556b1d3cd929dd41730accd611d670fea153a1c10"
+  },
+  "dv21f_h008": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "reason": "training phrase plus filler and tag",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_081",
+   "score": 0.6111,
+   "sha256": "7110b7e461e2fe185b6ba6efe56b9519419e47b4b36a2989bfa23a0aa20f2a16"
+  },
+  "dv21f_t029": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10105",
+   "score": 0.5945,
+   "sha256": "bb6aa76cd410541778cf65de4cb0b8e04dfe0c2d3714ad3f93e89bf3aa7e01ec"
+  },
+  "dv21f_p029": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "reason": "shares its first part with dv21f_t029",
+   "sha256": "d188b56f3f55a94653f92debd6ea3d302e950cd6255ba648b2b473215110a4fe"
+  },
+  "dv21f_m030": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15216",
+   "score": 0.5934,
+   "sha256": "07cb2aec433ef54aad9890f4098b9c46d2fdc387211528de37d0dfda9eb11b69"
+  },
+  "dv21f_v055r1": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03295",
+   "score": 0.698,
+   "sha256": "9a940abfac3ff7518bea032022b42a3e3f6c0babc47e267d7be5f8ccd15e0743"
+  },
+  "dv21f_h023": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16899",
+   "score": 0.6249,
+   "sha256": "2e5356869f3eed364b58ff88c82f38d73292ea7b41d8c2d33610dd7aa7bdae20"
+  },
+  "dv21f_c033": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01161",
+   "score": 0.6161,
+   "sha256": "04e36743569872d430f74d4ca3cd70196d4903902ac7141dbdf4bb8084007d3a"
+  },
+  "dv21f_a019": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10105",
+   "score": 0.6126,
+   "sha256": "a97c7258008485e604ad6ac9a1883ac186d82ed1dd5868d54e5e29334a486929"
+  },
+  "dv21f_c035": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10691",
+   "score": 0.6082,
+   "sha256": "88cfed393afa57ab8d5a6c1a4886cee5f94c301d04a6bd8825bd091ae987270b"
+  },
+  "dv21f_w015": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04888",
+   "score": 0.6082,
+   "sha256": "f7bd7fdda5c2ca5fc86d7bdb18550bdc2bea8cf0fb3e267f6efa427aa2d78dfb"
+  },
+  "dv21f_v025": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_109",
+   "score": 0.601,
+   "sha256": "30456dde6134c4d675014062ef7cfd668df358937e9a459c46098f533909c972"
+  },
+  "dv21f_v017": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_08724",
+   "score": 0.5997,
+   "sha256": "835f9f6518beaf9bf3214e2254db11563a1c95a3fd35c66b1d052c3cfd2eebcd"
+  },
+  "dv21f_o008": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12736",
+   "score": 0.5988,
+   "sha256": "6473131eac74032cb335625aed1b1f5fe902a7ff1ac2d30e6f8a1a0338056417"
+  },
+  "dv21f_f035": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_15300",
+   "score": 0.5963,
+   "sha256": "7288a6d5e1d1681979434b23f0e9f1ebfe645140652e9c0a6334f2b6ef19f6d9"
+  },
+  "dv21f_f050": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00974",
+   "score": 0.5956,
+   "sha256": "336f509db15ab7e4b526bb4b5793089e91b5b24b1374a9fca3f09ce45d2c4cef"
+  },
+  "dv21f_c029": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "eval/accuracy_gate/presumptive_tax_probes_020.jsonl",
+   "row_id": "pt_05",
+   "score": 0.593,
+   "sha256": "f3a0caee2cad61d68030ba1b4fbb86907588df05b6778c9672a97f2ef8141c9a"
+  },
+  "dv21f_v056": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16905",
+   "score": 0.5897,
+   "sha256": "3f95e920e533e4c658e32adbfdba01c7c079c345ed14695efc4b1435567c9d34"
   }
  },
- "same_fact": {}
+ "same_fact": {
+  "dv21f_p029": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.8036,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10105"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10112"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10110"
+    ]
+   ],
+   "sha256": "feaf3d5091118777f9c4902f79014cbd1a80c81157afa5f174e00f71a59db22a"
+  },
+  "dv21f_t029": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.8036,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10105"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10112"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10110"
+    ]
+   ],
+   "sha256": "35fa0e9c9716d5587021ad9355ac99cbe4584733af23865caee3f107f05daeec"
+  },
+  "dv21f_p008": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.7518,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01291"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05739"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15572"
+    ]
+   ],
+   "sha256": "cec7e1b0ef1fc13fc889716d528f03fe5dc2d5205d9f2e3ed0feaf047e212175"
+  },
+  "dv21f_t008": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.7518,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01291"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05739"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15572"
+    ]
+   ],
+   "sha256": "e3bc22826cbfb5fdbd68d098e6e6998d92578c0abf1ec0931936b0997bfcdc14"
+  },
+  "dv21f_p004": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6589,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05588"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01266"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_01894"
+    ]
+   ],
+   "sha256": "29c50ea7a78def83e0c3da9f23825d6e741259cae9df6a6a9e5b6ecea1688724"
+  },
+  "dv21f_t004": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6589,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05588"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01266"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_01894"
+    ]
+   ],
+   "sha256": "dc482b1726e8c952fe52f8b984da841104473e666ebf7f03ebfe953e068fbea2"
+  },
+  "dv21f_p009": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6456,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07437"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07416"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07443"
+    ]
+   ],
+   "sha256": "475408e0e68b2638d8e1cb647457c10c30959aef281e46b3b2f60ebddaaf0776"
+  },
+  "dv21f_p033": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6342,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02884"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00000"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02877"
+    ]
+   ],
+   "sha256": "001e15eff374dbec615ce7b1644a91ee657d2a81ccb46069953ea98db71d69eb"
+  },
+  "dv21f_t033": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6342,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02884"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00000"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02877"
+    ]
+   ],
+   "sha256": "b810186a3f5faa827f92d6d8529f0459c5b1a51ddad6a7240f5830f059a9beca"
+  },
+  "dv21f_s131": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6314,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10630"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_10642"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01516"
+    ]
+   ],
+   "sha256": "67d59d7c62e40da1b3e6824e59f2318e7226318cb148f10cd9ef34daa039afea"
+  },
+  "dv21f_s084": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6275,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q18_11883"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05273"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05269"
+    ]
+   ],
+   "sha256": "5a373b1ac4620b33e4640443b4f7611cbfa8cc19becb1b2856a40c4ca046cf8b"
+  },
+  "dv21f_s114": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.6272,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02274"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_02278"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_04419"
+    ]
+   ],
+   "sha256": "21a579d1b9373f7eaab01e5ae23e7fa7ceee4f75fda9d260914989fd38f982d9"
+  },
+  "dv21f_p022": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.599,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04339"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16396"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16397"
+    ]
+   ],
+   "sha256": "b85d96307350e46d3a3c777b5dadaf351826074513a94bc1e52262c95356e626"
+  },
+  "dv21f_t005": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5969,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01537"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05626"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01995"
+    ]
+   ],
+   "sha256": "2863fd0787636d90dc5c48dc1d7d229de8381a9cb0d3c6a14e3f6fc489e5cbde"
+  },
+  "dv21f_p005": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5495,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05626"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_07888"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05648"
+    ]
+   ],
+   "sha256": "ac0e2339769e4260c1fc145c19907d2141b1a31276d52e93c0298bd023c66b32"
+  },
+  "dv21f_m030": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5909,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15216"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_15217"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15219"
+    ]
+   ],
+   "sha256": "03709edd494fea12d7e3692f5e64237eea8507761856f7b7fc46d857a04d4163"
+  },
+  "dv21f_s112": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5754,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03282"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_11138"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03290"
+    ]
+   ],
+   "sha256": "f6ef1303fa46673b1e8a680b75ac66fea5f621c906d43f0097bbba3252c3c0c4"
+  },
+  "dv21f_s088": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5735,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01271"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00060"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07162"
+    ]
+   ],
+   "sha256": "235df439406dd9ff704c9da15d11bc2dd47982091c06bf9b250f80b4e5506b1a"
+  },
+  "dv21f_s097": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.56,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01257"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02936"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01692"
+    ]
+   ],
+   "sha256": "c2bfd6800bfe28f5c8e903097241dadc3ad627d1e0ed3ae362a64ef34f4ef8a3"
+  },
+  "dv21f_p026": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5571,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06641"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01118"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01556"
+    ]
+   ],
+   "sha256": "6af60be5d2a10d424dadc22040c7ecc57f1b6a3a6257dcfdd652534eb4ae6f03"
+  },
+  "dv21f_t026": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5571,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06641"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01118"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01556"
+    ]
+   ],
+   "sha256": "d9a03d7e9856c4a48ca75014fcf7b86aa1bde9db2a331cf7f4b9318184a3a250"
+  },
+  "dv21f_s109": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5507,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09106"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02712"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_02708"
+    ]
+   ],
+   "sha256": "66542747b8c2270adde5f4da1bdde532d72d252203fe6a099c09ed1af15fc045"
+  },
+  "dv21f_s013": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5473,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05588"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05622"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05577"
+    ]
+   ],
+   "sha256": "5e1d31ddc3852b53f6a9bd4bbb62686ff90ea761777ede4aed334c72b4bba73a"
+  },
+  "dv21f_m006": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5437,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_07874"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07471"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07475"
+    ]
+   ],
+   "sha256": "8ecdcd8f1d858414831134c4b8fe4b7574d973dd75135536481e46fd9c9d9149"
+  },
+  "dv21f_s099": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5345,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00374"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00967"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00368"
+    ]
+   ],
+   "sha256": "908147a803a705a8709f90ba6880c30bc8f965d0b7404e03879f08982854be00"
+  },
+  "dv21f_t023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5308,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04211"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04230"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04236"
+    ]
+   ],
+   "sha256": "b6ab290e663c1bab54ade109a97f49ec2d4055f42ead09a8d0eb817e4aa0e121"
+  },
+  "dv21f_s141": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5298,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00708"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04667"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04671"
+    ]
+   ],
+   "sha256": "fd6897b7927c62ac26c196142becf2ed703766018d644407a151923eee7b2cb8"
+  },
+  "dv21f_s104": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5283,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01051"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_00858"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_00860"
+    ]
+   ],
+   "sha256": "943ccf5b3af27ff9ce5be5d5d4582a85b86bd6663d6caa861b407ac98f5dab8e"
+  },
+  "dv21f_t012": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5208,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00676"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00682"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01418"
+    ]
+   ],
+   "sha256": "5eb4ed0ec542d088eea2b9623a836b8d36e79689e915b3c302656ac2d4b3092e"
+  },
+  "dv21f_p003": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5186,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03760"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03775"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17938"
+    ]
+   ],
+   "sha256": "e9634ba74c4c5558711e9b49fea0e4ae480a5444998421986db1a8d6854a890d"
+  },
+  "dv21f_t003": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5186,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03760"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03775"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17938"
+    ]
+   ],
+   "sha256": "78d6e3b80815557a779857a9b6e6d6424891a0bb937c785789d80205f6708a63"
+  },
+  "dv21f_m024": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5141,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02663"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01029"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01113"
+    ]
+   ],
+   "sha256": "4a66ac657cc35b2ab3fe778fa49692d259d854c2efc079497a5a6b92a25a735e"
+  },
+  "dv21f_s066": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5095,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04333"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04327"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04315"
+    ]
+   ],
+   "sha256": "5696bb20f350f147c8685cc372ad73d735df506c9f32e9cae457ec8c6de8238d"
+  },
+  "dv21f_p040": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.508,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00708"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04667"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04671"
+    ]
+   ],
+   "sha256": "6f202a5087eca0512b644af77c2f3df4e4cf95ee4a61fcc0d6102bbba7b8b932"
+  },
+  "dv21f_t040": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.508,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00708"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04667"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04671"
+    ]
+   ],
+   "sha256": "c81ee84e494e9bcf10b521c74f6631fd5894347f7ddbb2e9d0a0269851aab11a"
+  },
+  "dv21f_p039": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5075,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15248"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_15249"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15251"
+    ]
+   ],
+   "sha256": "26c23ed1f4456fc2982282526abe393b8f1db168493c322c31f7edb1eb8640a6"
+  },
+  "dv21f_t039": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5075,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15248"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_15249"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15251"
+    ]
+   ],
+   "sha256": "d6a91e15abd1b29fe850a91a97d14941ef525936404b8fefffad70e55dae023a"
+  },
+  "dv21f_s065": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5068,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02725"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15013"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15014"
+    ]
+   ],
+   "sha256": "b3a8236d132b039fb133e4dea35c936c3e52489596b8910ea22a4c9922ef250f"
+  },
+  "dv21f_m010": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.5047,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01420"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_01671"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_01685"
+    ]
+   ],
+   "sha256": "e73699fb1332f3cfe62685a832047d7d78291522dedd827371407d44808c3fd5"
+  },
+  "dv21f_y023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4992,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_02595"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02852"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_02613"
+    ]
+   ],
+   "sha256": "fb0c3ca609236b9e368f8e76a78bbf98bf73037c3442db1991fe83a4c94639e2"
+  },
+  "dv21f_s069": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4988,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01522"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03487"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03485"
+    ]
+   ],
+   "sha256": "fc9222b6ef4ee653ab489df789f29b051330f15088f0858a4f30208c1a3f0992"
+  },
+  "dv21f_m013": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4977,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01360"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01041"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01387"
+    ]
+   ],
+   "sha256": "f83daa3e2a33a96a957ca2a2ed4680ec390496650d368c2b1afa76dc5522c959"
+  },
+  "dv21f_p014": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4969,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_05324"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06009"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00931"
+    ]
+   ],
+   "sha256": "18ee8b7a8364cdc5d40d2af2fa2320f22abccea254b1d1042eb51251b6862c63"
+  },
+  "dv21f_t014": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4969,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_05324"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06009"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00931"
+    ]
+   ],
+   "sha256": "b734e87bc11b5e7f8a628dd050939dad345b8e5e31517cc18dea8fe8436cd9aa"
+  },
+  "dv21f_s096": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4913,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q18_02968"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02972"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02994"
+    ]
+   ],
+   "sha256": "bc51a31bbb0b8792365c2e629e9d1fd1f5ba572e07bf4dcf98dcc22df232e965"
+  },
+  "dv21f_s075": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4897,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01077"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01078"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_02260"
+    ]
+   ],
+   "sha256": "6e108a56b5f661766c3b2f2bf06974949e61c330bca4c3fc9eb44f96cd330bc5"
+  },
+  "dv21f_m023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4879,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00060"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07162"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01271"
+    ]
+   ],
+   "sha256": "f3ef42087625d341f8f6d5d439d25ae02663774e5d35208e0ff59dc5a78ba6cd"
+  },
+  "dv21f_s023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4844,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_02092"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_02095"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_02100"
+    ]
+   ],
+   "sha256": "7abe3454db354f4155d7f9b3706e103694aed03b7aead7005360dcb5f23365f9"
+  },
+  "dv21f_s087": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4814,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10105"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10110"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10097"
+    ]
+   ],
+   "sha256": "f4a72949a915c825cdb3e50115efa836859b84699263229684b9bee6f93578c3"
+  },
+  "dv21f_p019": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4764,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01479"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01158"
+    ]
+   ],
+   "sha256": "608bbbb296cfb188174a77acf538d91d6a382b013b6e387dd26105122f7b47d0"
+  },
+  "dv21f_s144": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4761,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04080"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_11176"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01602"
+    ]
+   ],
+   "sha256": "5c2072eddd55cb973a1e52b1af5e6aa6c28164b12d4686ad80ddc3d286c670d8"
+  },
+  "dv21f_m022": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4714,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10142"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q18_10163"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_07802"
+    ]
+   ],
+   "sha256": "b56299179919d199204b27726db209568a01b8f84589e864be027db899c574fc"
+  },
+  "dv21f_s086": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4674,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05332"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05350"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01493"
+    ]
+   ],
+   "sha256": "86113a8ac151c3fb34e88a0649a77f3609435d3ce075cac7f20f95211ee40d81"
+  },
+  "dv21f_s033": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4642,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04042"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01592"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04048"
+    ]
+   ],
+   "sha256": "37f9635b20660f7e5f78026a7969688aa76989e3c4a2f7d6df077c02ef52648d"
+  },
+  "dv21f_s078": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4621,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02984"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_15376"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_02985"
+    ]
+   ],
+   "sha256": "5e9163f71e0b4bb96c0c53abdc80c0157c8939a8667d2cfbf1d284581ba58906"
+  },
+  "dv21f_y020": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4582,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_07035"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_07042"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10060"
+    ]
+   ],
+   "sha256": "844bb5ace79ed2c922080790f40794bc6a757744fda81e3d48e2ff06a04d8f15"
+  },
+  "dv21f_s085": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4572,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05030"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_15124"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_15228"
+    ]
+   ],
+   "sha256": "27bcc181a21f6d248172139f155834c5be9cc145621a3f6cf6bdcb72dd258176"
+  },
+  "dv21f_s137": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4557,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01540"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_08785"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_06504"
+    ]
+   ],
+   "sha256": "3a3391c1bb8317c1997abb95ecd4fa85464cf2996507b7a1430e06a986417a14"
+  },
+  "dv21f_m019": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4556,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04339"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04315"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16396"
+    ]
+   ],
+   "sha256": "dd5040c9a19cb580c848834b766965d6382ec7a0336447434aa30717fce8893e"
+  },
+  "dv21f_y001": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4556,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05510"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05497"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_01976"
+    ]
+   ],
+   "sha256": "64a1692472ddf3ee08943a8bda3bb3ecf26da05a8d177bb83029030a3a2ae965"
+  },
+  "dv21f_s079": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4555,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01124"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02370"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_01411"
+    ]
+   ],
+   "sha256": "95a61e981353424cb2760fa14d72d8458656e6f134baeb27fc5a3ea81c4dea18"
+  },
+  "dv21f_s083": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.4512,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_03847"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_01407"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01403"
+    ]
+   ],
+   "sha256": "6701017b14c45097240577a6367c747d9bd53be4c9be23e9f94ea66fb3e4205d"
+  },
+  "dv21f_s115": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.45,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17710"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17711"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17713"
+    ]
+   ],
+   "sha256": "2c597d8821c80dba7a9077f83a985352624a0b8755d9a52dfd2001fa0e4cee19"
+  },
+  "dv21f_p025": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.7129,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05720"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05716"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05719"
+    ]
+   ],
+   "sha256": "3c3b269e5c57eaeae2207a2efe74997da84a3cfe6e537c3c28c42032819f826f"
+  },
+  "dv21f_t025": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.7129,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05720"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05716"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05717"
+    ]
+   ],
+   "sha256": "71c3ce51e798e34ae08b32070b2d8399b716b9c1ed42247b969e5364ada8daa3"
+  },
+  "dv21f_p037": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.6529,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10697"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10691"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_12392"
+    ]
+   ],
+   "sha256": "0eb4e6189e8b4c4ae4d94dcbcb2b6b2116ab96fe629deb7586d117de3e3e0c66"
+  },
+  "dv21f_t037": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.6529,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10697"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10691"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_12392"
+    ]
+   ],
+   "sha256": "2db5177aa325d8243d8f4f3c8d24146b5a7cae563145df8f38c1086c66c9ec2c"
+  },
+  "dv21f_c033": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.6094,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01161"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07308"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17718"
+    ]
+   ],
+   "sha256": "20be5c5f6753a78708af08206770d4932d8d043aaa903eb75021aa9ef5aecd5a"
+  },
+  "dv21f_c035": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.6077,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10691"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_12391"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01233"
+    ]
+   ],
+   "sha256": "fd4ae806a5445fe6fa025684ba127e2bc878531d46a2342582d3e17e57ee6c0b"
+  },
+  "dv21f_t015": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5944,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05903"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16184"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01382"
+    ]
+   ],
+   "sha256": "7168c20b0a7773235c073c8fa1914eec32a31bd7092d82cc3ac7f17d44b72f30"
+  },
+  "dv21f_t034": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5769,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14989"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14992"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14990"
+    ]
+   ],
+   "sha256": "fcb0e890f464bd4d5e3398f64f62820ea9fef03a35030108a5be30d8c8fa2f88"
+  },
+  "dv21f_p034": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5113,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14989"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14990"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14992"
+    ]
+   ],
+   "sha256": "36d0b55c7875bdc62559ce2a5494bbad957ac3dac5067e08c4c40b1d20876834"
+  },
+  "dv21f_p028": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5673,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05403"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00558"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00125"
+    ]
+   ],
+   "sha256": "daeda7f69d114b46257ce539d3fd492d4783b7f48cea19cd45644b50a1a2ae4a"
+  },
+  "dv21f_t028": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5673,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_05403"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00558"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00125"
+    ]
+   ],
+   "sha256": "31c42c6ef26a2ab72323b1a4af6bfc50a9b8e8d6c58eedf0b314ee0c084b0c72"
+  },
+  "dv21f_c011": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5475,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02807"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_02809"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_02811"
+    ]
+   ],
+   "sha256": "1821bbe5f138c5dc08f1f68297ad6fea6d16c72573564238934f1e4293eeb834"
+  },
+  "dv21f_s080": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5451,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09842"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09834"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09857"
+    ]
+   ],
+   "sha256": "a6449cab7a834aa6efea318ad8c8e2e554cd90a4905c624f9d74b4d97ae8b8e9"
+  },
+  "dv21f_p015": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5404,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05302"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_05303"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16324"
+    ]
+   ],
+   "sha256": "648b4b78b1f0fb499f9a0589413f0bd1884584f9af7489cd28ed40cba0ff2879"
+  },
+  "dv21f_s027": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5325,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01249"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02063"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00349"
+    ]
+   ],
+   "sha256": "d774033443ad685df6b2b69535779ed17e443080e90dfa0a3c8910f506ac00b8"
+  },
+  "dv21f_c029": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5226,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09278"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_09276"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17854"
+    ]
+   ],
+   "sha256": "7be29c9d9108e00b1aaf9c9b83455ecd50488f57d7f9f1bcb3888a8d9ec2e8b1"
+  },
+  "dv21f_s090": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5147,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10230"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10245"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_10249"
+    ]
+   ],
+   "sha256": "421be214f0587285c6e7401b7933c89901f1878835e14b7ebd44d7dbeba23c2a",
+   "reason": "different capital band, different answer"
+  },
+  "dv21f_s135": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5127,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03103"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q18_03118"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_03082"
+    ]
+   ],
+   "sha256": "ac594887dd8f572be73a45fb1117c9660c510a227b629f74ee9b1e76f9351aa9"
+  },
+  "dv21f_s039": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5104,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00702"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_00324"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_00708"
+    ]
+   ],
+   "sha256": "63efbcd797827458f0a07137e9012f59796f5c24e19414afff78965f8249f854"
+  },
+  "dv21f_p030": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5101,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_07091"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00965"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_07098"
+    ]
+   ],
+   "sha256": "9b456355107d59b1bb87378205f46464968e4b4b4f09a0e3978ed185d6f23c00"
+  },
+  "dv21f_t030": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5101,
+   "shown": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_07091"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00965"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_02609"
+    ]
+   ],
+   "sha256": "108fa6e53720507da97b58b662173c77b80952242234e5a0b96a1f1839acd49a"
+  },
+  "dv21f_p016": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.5096,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01332"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07140"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_07115"
+    ]
+   ],
+   "sha256": "f3526397dc0646458bed43c58b8c64469bb07d3b540bbdeef2b27e491598ae3f"
+  },
+  "dv21f_p013": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4957,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00678"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00618"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01420"
+    ]
+   ],
+   "sha256": "8f9abacb722ecaa077a780c9543c7d15097ef4ffc85578279ad25b2091199a29"
+  },
+  "dv21f_t013": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4957,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00678"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_01685"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00618"
+    ]
+   ],
+   "sha256": "d6fd37569dd6f23e0c6db664ac96768d371cf52731f0f55b74bc2a812d9eb46d"
+  },
+  "dv21f_y029": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4825,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_17420"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17419"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_17421"
+    ]
+   ],
+   "sha256": "6cdfd42a7c352474a944cd179002522265911d5013a8e5cb30cd1e8e5d993273"
+  },
+  "dv21f_m026": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4822,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00427"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00419"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_03188"
+    ]
+   ],
+   "sha256": "5493909ac7b6f048420e83facdb89002edbae5dc9e3efe06d40f79815e671c54"
+  },
+  "dv21f_m025": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4787,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02936"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02915"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01443"
+    ]
+   ],
+   "sha256": "9dc35ebb680e250a0a98cd687a5c676666fff49ea2a37c9c0a733a3e28cb5597"
+  },
+  "dv21f_c026": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4778,
+   "shown": [
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14989"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14992"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14990"
+    ]
+   ],
+   "sha256": "9e8f69108b55aaa08d40395c7672f2b11e4363b47968832f92746f21855b7d1b"
+  },
+  "dv21f_c036": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4745,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01461"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01143"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01517"
+    ]
+   ],
+   "sha256": "9a474e9ceee90c78ffcecd7d399de4ee6cecd2a13ebd4419a01a86e8a4d8b164"
+  },
+  "dv21f_m007": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4715,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02420"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_02418"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_14962"
+    ]
+   ],
+   "sha256": "fe42bb5a7a4ff58cbfc2edfcc8ca414886574c6dd27a4dab8c81f6571e407ed6"
+  },
+  "dv21f_s028": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4689,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_04315"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02101"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_00923"
+    ]
+   ],
+   "sha256": "b18207414a87db6308cbfb34346c5b4f57d660da517769d358ce28f210c1785f"
+  },
+  "dv21f_s074": {
+   "verdict": "INDEPENDENT",
+   "date": "2026-12-29",
+   "score": 0.4576,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06664"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06662"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06668"
+    ]
+   ],
+   "sha256": "47b583a1ae3be2dbc6771a21e26e47f5faa638b95735c6b5c602f3c0189ba98d"
+  },
+  "dv21f_p023": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.2868,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04211"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_16172"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_16175"
+    ]
+   ],
+   "sha256": "a3a2fcb9b1e3f75350417cfe919c61345bb038e7ba423a0d51d9f22bb2e19a95",
+   "reason": "rewritten with dv21f_t023 (same first part)"
+  },
+  "dv21f_p012": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.2797,
+   "shown": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00676"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q19_00688"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00684"
+    ]
+   ],
+   "sha256": "015a38e779a8c52556df9774c69638b548e16e93f18b0ea940dfad307027c90b",
+   "reason": "rewritten with dv21f_t012 (same first part)"
+  },
+  "dv21f_t022": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.1943,
+   "shown": [
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04319"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04336"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_04333"
+    ]
+   ],
+   "sha256": "5710c1866fa68aafcfc1845fae45c995f4c2c3c55b10ce7d58c9beb7b5ac0a88",
+   "reason": "rewritten with dv21f_p022 (same first part)"
+  },
+  "dv21f_t019": {
+   "verdict": "TOO CLOSE",
+   "date": "2026-12-29",
+   "score": 0.273,
+   "shown": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01479"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01158"
+    ]
+   ],
+   "sha256": "a64245f4c372d8d00943fd75bbe8ca319583a50117d1679b63e39e7a2ae12e42",
+   "reason": "rewritten with dv21f_p019 (same first part)"
+  }
+ }
 }

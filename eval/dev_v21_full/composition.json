@@ -362,8 +362,8 @@
  "register": {
   "answer_abstain": {
    "n": 352,
-   "real_user": 175,
-   "share": 0.4972,
+   "real_user": 169,
+   "share": 0.4801,
    "floor": 0.39
   },
   "partial_twin": {
@@ -386,13 +386,13 @@
   }
  },
  "register_by_block": {
-  "single": "58/152",
-  "yes_no": "21/30",
-  "multi_limb": "19/30",
+  "single": "59/152",
+  "yes_no": "20/30",
+  "multi_limb": "13/30",
   "compute": "18/40",
   "ABSTAIN": "59/100",
-  "PARTIAL": "19/41",
-  "TWIN": "21/41",
+  "PARTIAL": "21/41",
+  "TWIN": "19/41",
   "FRAME": "30/70",
   "OOS": "20/30",
   "SMALL": "20/30",
@@ -404,6 +404,7 @@
  "review_items": 171,
  "review_batches": 5,
  "independence_pairs": 30,
- "same_fact_items": 95,
- "same_fact_batches": 3
+ "self_applied": 76,
+ "same_fact_items": 29,
+ "same_fact_batches": 1
 }

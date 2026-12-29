@@ -1,0 +1,1892 @@
+{
+ "decided": "2026-12-29",
+ "by": "the author, applying the founder's rule of 2026-12-29",
+ "band": "same-fact score 0.35 to 0.45 at 9ffc5d2b, plus rewritten items that landed in it",
+ "decisions": [
+  {
+   "item_id": "dv21f_p032",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4486,
+   "question": "Rekodi za dukani natunza miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?",
+   "new_id": "dv21f_p032r1",
+   "shown": [
+    {
+     "score": 0.4486,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01307"
+    },
+    {
+     "score": 0.438,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15735"
+    },
+    {
+     "score": 0.4298,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06289"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t032",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4486,
+   "question": "Rekodi za dukani natunza miaka mingapi, na naruhusiwa kuziweka nje ya nchi kaka?",
+   "new_id": "dv21f_t032r1",
+   "shown": [
+    {
+     "score": 0.4486,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01307"
+    },
+    {
+     "score": 0.438,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15735"
+    },
+    {
+     "score": 0.4298,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06289"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s035",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.448,
+   "question": "Ile fomu ya WCF ya mapato ya wafanyakazi ya mwaka mzima inarudishwa kabla ya tarehe ipi?",
+   "new_id": "dv21f_s035r1",
+   "shown": [
+    {
+     "score": 0.448,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01418"
+    },
+    {
+     "score": 0.2987,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_00672"
+    },
+    {
+     "score": 0.274,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_00682"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p001",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4475,
+   "question": "PAYE ya wafanyakazi inalipwa lini, na ofisi ya TRA ya kulipia hapa Mwanza iko mtaa gani?",
+   "new_id": "dv21f_p001r1",
+   "shown": [
+    {
+     "score": 0.4475,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06060"
+    },
+    {
+     "score": 0.4473,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15412"
+    },
+    {
+     "score": 0.4362,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02898"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s110",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4467,
+   "question": "Laptop na kompyuta za ofisi zinashuka thamani kwa rate gani kwenye hesabu za kodi?",
+   "new_id": "dv21f_s110r1",
+   "shown": [
+    {
+     "score": 0.4467,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02244"
+    },
+    {
+     "score": 0.2844,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02252"
+    },
+    {
+     "score": 0.2668,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q19_02259"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m020",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4465,
+   "question": "Overtime inalipwa kwa kipimo gani na ina kikomo cha masaa mangapi kwa wiki nne?",
+   "new_id": "dv21f_m020r1",
+   "shown": [
+    {
+     "score": 0.4465,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15651"
+    },
+    {
+     "score": 0.4344,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01120"
+    },
+    {
+     "score": 0.4166,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15656"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s128",
+   "decision": "INDEPENDENT",
+   "reason": "another business and another answer: importing cars needs a group A licence, the earlier question is about a shop",
+   "score": 0.4453,
+   "question": "nataka kufanya biashara ya kuingiza magari toka Japan, licence yake naomba halmashauri au BRELA",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4453,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01232"
+    },
+    {
+     "score": 0.1746,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00122"
+    },
+    {
+     "score": 0.092,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01086"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s062",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4449,
+   "question": "Naruhusiwa kutoa risiti za mkono; niandike taarifa zipi ndani yake?",
+   "new_id": "dv21f_s062r1",
+   "shown": [
+    {
+     "score": 0.4449,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01480"
+    },
+    {
+     "score": 0.3799,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00025"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p018",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4375,
+   "question": "Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na mashine yenyewe inauzwa ngapi boss?",
+   "new_id": "dv21f_p018r1",
+   "shown": [
+    {
+     "score": 0.4375,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00398"
+    },
+    {
+     "score": 0.4302,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10368"
+    },
+    {
+     "score": 0.4163,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10381"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t018",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4375,
+   "question": "Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na nikiwa chini ya hapo natoa risiti gani boss?",
+   "new_id": "dv21f_t018r1",
+   "shown": [
+    {
+     "score": 0.4375,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00398"
+    },
+    {
+     "score": 0.4302,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10368"
+    },
+    {
+     "score": 0.4163,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10381"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s022",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4369,
+   "question": "Nina miaka 56 na nimechangia NSSF miaka ishirini. Umri wa chini wa kustaafu mapema ni upi?",
+   "new_id": "dv21f_s022r1",
+   "shown": [
+    {
+     "score": 0.4369,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_14962"
+    },
+    {
+     "score": 0.4342,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_14961"
+    },
+    {
+     "score": 0.4291,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00418"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p027r1",
+   "decision": "INDEPENDENT",
+   "reason": "a situation of its own (the employer has agreed to sit with a mediator); no earlier question has it",
+   "score": 0.4359,
+   "question": "Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na ofisi yao Tabora iko wapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4359,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00212"
+    },
+    {
+     "score": 0.357,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01136"
+    },
+    {
+     "score": 0.3417,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01530"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s082",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4359,
+   "question": "Kesi yangu imefika CMA wiki hii, msuluhishi anatakiwa kuimaliza kwa muda gani?",
+   "new_id": "dv21f_s082r1",
+   "shown": [
+    {
+     "score": 0.4359,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00212"
+    },
+    {
+     "score": 0.3503,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01534"
+    },
+    {
+     "score": 0.3235,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01530"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t027r1",
+   "decision": "INDEPENDENT",
+   "reason": "as p027r1; its second part (agreeing to extend) is another ask",
+   "score": 0.4359,
+   "question": "Mwajiri wangu amekubali tukae na msuluhishi wa CMA; zoezi zima lisizidi siku ngapi, na tukitaka kuliongezea muda tunakubaliana vipi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4359,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00212"
+    },
+    {
+     "score": 0.357,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01136"
+    },
+    {
+     "score": 0.3417,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01530"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s071",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4294,
+   "question": "sekta gani inalipa kima cha chini kikubwa kuliko zote na ni shilingi ngapi boss?",
+   "new_id": "dv21f_s071r1",
+   "shown": [
+    {
+     "score": 0.4294,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_04605"
+    },
+    {
+     "score": 0.2864,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01264"
+    },
+    {
+     "score": 0.2862,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_04601"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m018",
+   "decision": "INDEPENDENT",
+   "reason": "asks the two shilling averages, before and after; the earlier question asks the percentage",
+   "score": 0.4273,
+   "question": "Wastani wa kima cha chini ulikuwa shilingi ngapi na sasa umefika ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4273,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15013"
+    },
+    {
+     "score": 0.4097,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15014"
+    },
+    {
+     "score": 0.3831,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15016"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_y009",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: one employee",
+   "score": 0.4273,
+   "question": "nna msaidizi mmoja tu wa dukani, WCF inanihusu kweli jamani",
+   "new_id": "dv21f_y009r1",
+   "shown": [
+    {
+     "score": 0.4273,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_17410"
+    },
+    {
+     "score": 0.3887,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_17413"
+    },
+    {
+     "score": 0.3728,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_17411"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s068",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4269,
+   "question": "Amri mpya ya mishahara imegawanya ajira katika sekta ngapi?",
+   "new_id": "dv21f_s068r1",
+   "shown": [
+    {
+     "score": 0.4269,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04268"
+    },
+    {
+     "score": 0.3591,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_07825"
+    },
+    {
+     "score": 0.3481,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04265"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c038",
+   "decision": "INDEPENDENT",
+   "reason": "compute over four months; the earlier question asks the monthly rate",
+   "score": 0.4221,
+   "question": "Tawi la kampuni ya nje limechelewa kupeleka ritani miezi minne. Faini yote ni shilingi ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4221,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10279"
+    },
+    {
+     "score": 0.3308,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_07126"
+    },
+    {
+     "score": 0.3147,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10298"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t036",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4217,
+   "question": "Mrabaha wa kitabu unakatwa ngapi, na wa filamu unakatwa ngapi?",
+   "new_id": "dv21f_t036r1",
+   "shown": [
+    {
+     "score": 0.4217,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01159"
+    },
+    {
+     "score": 0.3605,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17710"
+    },
+    {
+     "score": 0.3601,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02744"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m008",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4171,
+   "question": "Kosa la NSSF linaweza kunigharimu faini ya juu ya kiasi gani na jela ya muda gani?",
+   "new_id": "dv21f_m008r1",
+   "shown": [
+    {
+     "score": 0.4171,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00240"
+    },
+    {
+     "score": 0.358,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01211"
+    },
+    {
+     "score": 0.3225,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07677"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m005",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.417,
+   "question": "boss NSSF kwa jumla ni ngapi na upande wangu mimi mwajiri ni ngapi?",
+   "new_id": "dv21f_m005r1",
+   "shown": [
+    {
+     "score": 0.417,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15572"
+    },
+    {
+     "score": 0.3227,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15571"
+    },
+    {
+     "score": 0.309,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_16319"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c040",
+   "decision": "INDEPENDENT",
+   "reason": "compute over three months for an individual; the earlier question asks the monthly amount for a company",
+   "score": 0.4168,
+   "question": "Mimi ni mtu binafsi, sikutunza kumbukumbu za kodi kwa miezi mitatu. Adhabu yangu imefika ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4168,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_00827"
+    },
+    {
+     "score": 0.3352,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q19_00841"
+    },
+    {
+     "score": 0.3265,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00057"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s063",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4157,
+   "question": "Biashara za aina gani TRA imeziweka kwenye orodha ya kutumia EFD hata bila VAT?",
+   "new_id": "dv21f_s063r1",
+   "shown": [
+    {
+     "score": 0.4157,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10429"
+    },
+    {
+     "score": 0.3573,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10441"
+    },
+    {
+     "score": 0.2545,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17438"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m002",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4136,
+   "question": "Cheti cha kodi ya mshahara nampa mfanyakazi lini kama bado yupo, na lini kama ameacha kazi?",
+   "new_id": "dv21f_m002r1",
+   "shown": [
+    {
+     "score": 0.4136,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_03751"
+    },
+    {
+     "score": 0.3954,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00072"
+    },
+    {
+     "score": 0.2632,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_03746"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s048",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: goods on credit, invoice given, not paid",
+   "score": 0.4129,
+   "question": "Nimempa mteja mzigo kwa mkopo na invoice nimeshatoa, hajalipa. VAT yake inakuwa deni tangu lini?",
+   "new_id": "dv21f_s048r1",
+   "shown": [
+    {
+     "score": 0.4129,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_11900"
+    },
+    {
+     "score": 0.3096,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_11363"
+    },
+    {
+     "score": 0.3049,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_06571"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c014",
+   "decision": "INDEPENDENT",
+   "reason": "compute on an amount; the earlier question asks the percentage",
+   "score": 0.4086,
+   "question": "Michango ya 1,200,000 imechelewa miezi miwili kamili, faini ya NSSF imefika ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4086,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05822"
+    },
+    {
+     "score": 0.3337,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15839"
+    },
+    {
+     "score": 0.3255,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_15840"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c039",
+   "decision": "INDEPENDENT",
+   "reason": "compute on an hourly pay; the earlier question asks the multiple",
+   "score": 0.4078,
+   "question": "saa moja ya kawaida nalipwa elfu 4, saa ya overtime inatakiwa iwe ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4078,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00150"
+    },
+    {
+     "score": 0.3398,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15656"
+    },
+    {
+     "score": 0.3383,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15652"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c003",
+   "decision": "INDEPENDENT",
+   "reason": "compute with other figures and another answer (15 cooks at 400,000)",
+   "score": 0.4073,
+   "question": "Nina wapishi 15 kila mmoja analipwa laki nne, nipigie hesabu ya SDL ya mwezi mmoja",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.4073,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10844"
+    },
+    {
+     "score": 0.2761,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_11560"
+    },
+    {
+     "score": 0.2292,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10850"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m021",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4047,
+   "question": "Kesi ya CMA ikisikilizwa bila mimi nina siku ngapi za kuomba irudishwe, na nikitaka tuzo itenguliwe nina muda gani?",
+   "new_id": "dv21f_m021r1",
+   "shown": [
+    {
+     "score": 0.4047,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_01641"
+    },
+    {
+     "score": 0.3165,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01644"
+    },
+    {
+     "score": 0.2523,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01654"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_y017",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4046,
+   "question": "Mimi mteja tu, kuna wajibu wowote wa kudai risiti ya mashine nikinunua?",
+   "new_id": "dv21f_y017r1",
+   "shown": [
+    {
+     "score": 0.4046,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00343"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s095",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.4035,
+   "question": "Pingamizi langu TRA wamelipokea, wao wana muda gani wa kunipa jibu?",
+   "new_id": "dv21f_s095r1",
+   "shown": [
+    {
+     "score": 0.4035,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02880"
+    },
+    {
+     "score": 0.3267,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15024"
+    },
+    {
+     "score": 0.3256,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15021"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_y022",
+   "decision": "INDEPENDENT",
+   "reason": "tests a false date (30 September); the earlier question asks when",
+   "score": 0.3994,
+   "question": "Annual return ya BRELA mwisho wake ni 30 Septemba kwa kampuni zote, nimeelewa sawa?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3994,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02722"
+    },
+    {
+     "score": 0.3794,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_06760"
+    },
+    {
+     "score": 0.3765,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00127"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c028",
+   "decision": "TOO CLOSE",
+   "reason": "a number in the same band, same answer",
+   "score": 0.3984,
+   "question": "Situnzi vitabu vya hesabu na mauzo ya mwaka ni 9,000,000. Kodi ya makadirio ni kiasi gani?",
+   "new_id": "dv21f_c028r1",
+   "shown": [
+    {
+     "score": 0.3984,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17854"
+    },
+    {
+     "score": 0.3703,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17855"
+    },
+    {
+     "score": 0.35,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09285"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s018",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: December pay, paid in January",
+   "score": 0.3982,
+   "question": "Mishahara ya Desemba nimeitoa tarehe 4 Januari. SDL yake naihesabu kwenye mwezi upi?",
+   "new_id": "dv21f_s018r1",
+   "shown": [
+    {
+     "score": 0.3982,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06195"
+    },
+    {
+     "score": 0.2905,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06221"
+    },
+    {
+     "score": 0.269,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00100"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s122",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3981,
+   "question": "Tumechelewa kupeleka zuio na TRA wameweka riba. Riba hiyo inabebwa na nani?",
+   "new_id": "dv21f_s122r1",
+   "shown": [
+    {
+     "score": 0.3981,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01161"
+    },
+    {
+     "score": 0.3331,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01531"
+    },
+    {
+     "score": 0.2842,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01159"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s024",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: a first employee",
+   "score": 0.398,
+   "question": "Nimeajiri mtu wa kwanza wiki iliyopita, usajili wangu kama mwajiri NSSF una muda gani?",
+   "new_id": "dv21f_s024r1",
+   "shown": [
+    {
+     "score": 0.398,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04701"
+    },
+    {
+     "score": 0.3322,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04710"
+    },
+    {
+     "score": 0.3252,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04697"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s132",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3935,
+   "question": "Ile amri ya kuzuia wageni kufanya biashara ndogo ilianza lini kutumika?",
+   "new_id": "dv21f_s132r1",
+   "shown": [
+    {
+     "score": 0.3935,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_03855"
+    },
+    {
+     "score": 0.3857,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_03851"
+    },
+    {
+     "score": 0.3718,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_03848"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s040",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3934,
+   "question": "Nikilipa michango ya WCF nje ya muda, riba yake haizidi kiwango gani?",
+   "new_id": "dv21f_s040r1",
+   "shown": [
+    {
+     "score": 0.3934,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00172"
+    },
+    {
+     "score": 0.3709,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01419"
+    },
+    {
+     "score": 0.366,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01175"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s055",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3924,
+   "question": "Sina VAT, nauza nguo za mitumba. Mauzo yakifika kiasi gani ndio ninunue mashine ya risiti?",
+   "new_id": "dv21f_s055r1",
+   "shown": [
+    {
+     "score": 0.3924,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10371"
+    },
+    {
+     "score": 0.2751,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11712"
+    },
+    {
+     "score": 0.2676,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01476"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s106",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3923,
+   "question": "kampuni yetu ya usafi imepata faida mwaka huu, corporate tax ni percent ngapi",
+   "new_id": "dv21f_s106r1",
+   "shown": [
+    {
+     "score": 0.3923,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_03184"
+    },
+    {
+     "score": 0.3863,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_03180"
+    },
+    {
+     "score": 0.3387,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_18117"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m014",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3912,
+   "question": "Kudai kurejeshewa VAT kuna muda gani, na Kamishna anajibu baada ya siku ngapi?",
+   "new_id": "dv21f_m014r1",
+   "shown": [
+    {
+     "score": 0.3912,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06330"
+    },
+    {
+     "score": 0.3832,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11415"
+    },
+    {
+     "score": 0.3715,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00032"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c031",
+   "decision": "INDEPENDENT",
+   "reason": "compute on an amount; the earlier question asks the percentage",
+   "score": 0.3902,
+   "question": "Pango la ofisi ni 1,200,000 na sisi ni wakala wa kuzuia. Tumkate mwenye nyumba shilingi ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3902,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_04267"
+    },
+    {
+     "score": 0.273,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01529"
+    },
+    {
+     "score": 0.2664,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_14881"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s081",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3901,
+   "question": "Mfanyakazi anaumwa muda mrefu, ndani ya miaka mitatu ana siku ngapi za likizo ya ugonjwa kwa jumla?",
+   "new_id": "dv21f_s081r1",
+   "shown": [
+    {
+     "score": 0.3901,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09905"
+    },
+    {
+     "score": 0.3566,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09899"
+    },
+    {
+     "score": 0.355,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09897"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c037",
+   "decision": "INDEPENDENT",
+   "reason": "compute over seven months; the earlier question asks the monthly amount",
+   "score": 0.3879,
+   "question": "Kampuni imechelewesha annual return miezi saba, penalty ya BRELA jumla ni ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3879,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05332"
+    },
+    {
+     "score": 0.3765,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05350"
+    },
+    {
+     "score": 0.367,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01493"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s126",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: a guest house",
+   "score": 0.3867,
+   "question": "Nina guest house Tanga; mgeni akilipa chumba, halmashauri inachukua ushuru wa kiwango gani?",
+   "new_id": "dv21f_s126r1",
+   "shown": [
+    {
+     "score": 0.3867,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_12400"
+    },
+    {
+     "score": 0.3643,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_10797"
+    },
+    {
+     "score": 0.315,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10779"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s116",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3826,
+   "question": "Nimemkata mshauri kodi ya zuio mwezi huu, TRA naipeleka ndani ya siku ngapi mwezi ukiisha?",
+   "new_id": "dv21f_s116r1",
+   "shown": [
+    {
+     "score": 0.3826,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01160"
+    },
+    {
+     "score": 0.334,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_03212"
+    },
+    {
+     "score": 0.3296,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_14893"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s043",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: goods sold to a government body",
+   "score": 0.3817,
+   "question": "Tumeuza viti kwa taasisi ya serikali, wanasema watazuia sehemu ya VAT. Kwa bidhaa ni ngapi?",
+   "new_id": "dv21f_s043r1",
+   "shown": [
+    {
+     "score": 0.3817,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02486"
+    },
+    {
+     "score": 0.2977,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02490"
+    },
+    {
+     "score": 0.2722,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02500"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s133",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3812,
+   "question": "Mgeni akikamatwa anauza rejareja, faini yake inaanzia ngapi?",
+   "new_id": "dv21f_s133r1",
+   "shown": [
+    {
+     "score": 0.3812,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17753"
+    },
+    {
+     "score": 0.3725,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17750"
+    },
+    {
+     "score": 0.3591,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17751"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s076",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3786,
+   "question": "jamani tunabaki kazini mpaka usiku, overtime inapigwa mara ngapi ya basic?",
+   "new_id": "dv21f_s076r1",
+   "shown": [
+    {
+     "score": 0.3786,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01235"
+    },
+    {
+     "score": 0.3634,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_15161"
+    },
+    {
+     "score": 0.3601,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00150"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s064",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3785,
+   "question": "Viwango vipya vya mishahara ya sekta binafsi vimeanza kufanya kazi tangu tarehe ipi?",
+   "new_id": "dv21f_s064r1",
+   "shown": [
+    {
+     "score": 0.3785,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_05339"
+    },
+    {
+     "score": 0.3432,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_07827"
+    },
+    {
+     "score": 0.262,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_05332"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m009",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3742,
+   "question": "Ajali ikitokea kiwandani, mfanyakazi aniambie ndani ya siku ngapi na mimi niwaambie WCF ndani ya siku ngapi?",
+   "new_id": "dv21f_m009r1",
+   "shown": [
+    {
+     "score": 0.3742,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06397"
+    },
+    {
+     "score": 0.3663,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_17495"
+    },
+    {
+     "score": 0.3658,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_17497"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_c006",
+   "decision": "INDEPENDENT",
+   "reason": "compute on a payroll; the earlier message is about the contribution in general",
+   "score": 0.3739,
+   "question": "Mishahara yote ya mwezi kiwandani ni 4,800,000. Mchango wa WCF ni shilingi ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3739,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04027"
+    },
+    {
+     "score": 0.2964,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04002"
+    },
+    {
+     "score": 0.2437,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04007"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s101",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3735,
+   "question": "TRA wakikuta kampuni haina vitabu vya hesabu, wanaitoza kiasi gani kwa mwezi?",
+   "new_id": "dv21f_s101r1",
+   "shown": [
+    {
+     "score": 0.3735,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_03082"
+    },
+    {
+     "score": 0.1371,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_00827"
+    },
+    {
+     "score": 0.1251,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q19_00837"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t016",
+   "decision": "INDEPENDENT",
+   "reason": "names a trade and a customer, and asks what the seller keeps, which no earlier question asks",
+   "score": 0.3716,
+   "question": "nafanya cleaning kwa wizara, withholding VAT ni ngapi na mimi nabaki na VAT ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3716,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07140"
+    },
+    {
+     "score": 0.3094,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01332"
+    },
+    {
+     "score": 0.2435,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07115"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s125",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: a licence two months late",
+   "score": 0.3698,
+   "question": "Leseni iliisha miezi miwili iliyopita na sijahuisha, nyongeza ya adhabu ni ya kiwango gani?",
+   "new_id": "dv21f_s125r1",
+   "shown": [
+    {
+     "score": 0.3698,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10537"
+    },
+    {
+     "score": 0.3389,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10541"
+    },
+    {
+     "score": 0.2366,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01460"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s044",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.367,
+   "question": "Sisi ni wakala wa kuzuia VAT. Tulichozuia kwa wauzaji tunakipeleka TRA ndani ya muda upi?",
+   "new_id": "dv21f_s044r1",
+   "shown": [
+    {
+     "score": 0.367,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_04352"
+    },
+    {
+     "score": 0.2304,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00573"
+    },
+    {
+     "score": 0.1928,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_04353"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s134",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3669,
+   "question": "Mtanzania akimsaidia mgeni kuendesha saluni kinyume na amri, yeye anapigwa faini gani?",
+   "new_id": "dv21f_s134r1",
+   "shown": [
+    {
+     "score": 0.3669,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15216"
+    },
+    {
+     "score": 0.3649,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02633"
+    },
+    {
+     "score": 0.3585,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02660"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s052",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3666,
+   "question": "ombi la VAT refund lina expire baada ya muda gani jamani?",
+   "new_id": "dv21f_s052r1",
+   "shown": [
+    {
+     "score": 0.3666,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06338"
+    },
+    {
+     "score": 0.3257,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06336"
+    },
+    {
+     "score": 0.2562,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_06328"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p007",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3659,
+   "question": "Nikichelewesha NSSF ninaongezewa ngapi, na nipige simu namba gani kuongea nao?",
+   "new_id": "dv21f_p007r1",
+   "shown": [
+    {
+     "score": 0.3659,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02146"
+    },
+    {
+     "score": 0.3372,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02148"
+    },
+    {
+     "score": 0.3278,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02155"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t007",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3659,
+   "question": "Nikichelewesha NSSF ninaongezewa ngapi, na inahesabiwa kwa mwezi au kwa mwaka?",
+   "new_id": "dv21f_t007r1",
+   "shown": [
+    {
+     "score": 0.3659,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02146"
+    },
+    {
+     "score": 0.3372,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02148"
+    },
+    {
+     "score": 0.3278,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02155"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s009",
+   "decision": "INDEPENDENT",
+   "reason": "asks the conditions for no benefit; the earlier questions ask whether there is tax",
+   "score": 0.3645,
+   "question": "Mwajiri akinikopesha pesa bila riba, ni wakati gani mkopo huo hauhesabiwi kama faida ya kukatwa kodi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3645,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q19_02542"
+    },
+    {
+     "score": 0.2895,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02538"
+    },
+    {
+     "score": 0.2309,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_02530"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s108",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3635,
+   "question": "Ukiuza zaidi ya kiasi gani kwa mwaka ndio unatolewa kwenye kodi ya makadirio?",
+   "new_id": "dv21f_s108r1",
+   "shown": [
+    {
+     "score": 0.3635,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_17850"
+    },
+    {
+     "score": 0.3503,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q17_06690"
+    },
+    {
+     "score": 0.349,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01452"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s105",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3629,
+   "question": "Kodi ya mapato ya makadirio ya mwaka inagawanywa mara ngapi, na miezi gani?",
+   "new_id": "dv21f_s105r1",
+   "shown": [
+    {
+     "score": 0.3629,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00135"
+    },
+    {
+     "score": 0.3614,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01321"
+    },
+    {
+     "score": 0.3422,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_15005"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s148",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: own songs",
+   "score": 0.3625,
+   "question": "Nimetunga nyimbo na nataka kulinda haki yangu, niende taasisi gani?",
+   "new_id": "dv21f_s148r1",
+   "shown": [
+    {
+     "score": 0.3625,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_04868"
+    },
+    {
+     "score": 0.2632,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11771"
+    },
+    {
+     "score": 0.2063,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_04848"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p036",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3605,
+   "question": "Mrabaha wa kitabu unakatwa ngapi, na kusajili kitabu COSOTA ni bei gani?",
+   "new_id": "dv21f_p036r1",
+   "shown": [
+    {
+     "score": 0.3605,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17710"
+    },
+    {
+     "score": 0.3601,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_02744"
+    },
+    {
+     "score": 0.3392,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17711"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_m012",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3594,
+   "question": "Cheti cha VAT iliyozuiwa kinatoka lini, na hela yenyewe inalipwa TRA lini?",
+   "new_id": "dv21f_m012r1",
+   "shown": [
+    {
+     "score": 0.3594,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q18_04520"
+    },
+    {
+     "score": 0.3036,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_16160"
+    },
+    {
+     "score": 0.3008,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_16163"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s094",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3576,
+   "question": "Nafungua kiwanda cha sabuni; uwekezaji ukivuka kiasi gani BRELA inakiita kikubwa?",
+   "new_id": "dv21f_s094r1",
+   "shown": [
+    {
+     "score": 0.3576,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_04785"
+    },
+    {
+     "score": 0.3421,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02802"
+    },
+    {
+     "score": 0.2858,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00162"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_p021",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3569,
+   "question": "House girl anayelala kwangu analipwa si chini ya ngapi, na anafanya kazi masaa mangapi kwa siku?",
+   "new_id": "dv21f_p021r1",
+   "shown": [
+    {
+     "score": 0.3569,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07046"
+    },
+    {
+     "score": 0.3488,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02939"
+    },
+    {
+     "score": 0.3299,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02413"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_t021",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3569,
+   "question": "House girl anayelala kwangu analipwa si chini ya ngapi, na yule wa kwenda na kurudi je?",
+   "new_id": "dv21f_t021r1",
+   "shown": [
+    {
+     "score": 0.3569,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07046"
+    },
+    {
+     "score": 0.3488,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02939"
+    },
+    {
+     "score": 0.3299,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02413"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_y027",
+   "decision": "TOO CLOSE",
+   "reason": "the same situation: a second shop in the next street",
+   "score": 0.3568,
+   "question": "nimefungua duka la pili mtaa wa jirani, linahtaji lesni yake",
+   "new_id": "dv21f_y027r1",
+   "shown": [
+    {
+     "score": 0.3568,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01512"
+    },
+    {
+     "score": 0.1593,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_12373"
+    },
+    {
+     "score": 0.1417,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_10512"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s138",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3564,
+   "question": "Tangazo la 487A limetungwa kwa kutumia sheria mama ipi?",
+   "new_id": "dv21f_s138r1",
+   "shown": [
+    {
+     "score": 0.3564,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07979"
+    },
+    {
+     "score": 0.351,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_08006"
+    },
+    {
+     "score": 0.2404,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_06156"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s011",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3554,
+   "question": "kaka ile hela ya mafunzo ya wafanyakazi inayoitwa SDL ni percent ngapi ya mishahara?",
+   "new_id": "dv21f_s011r1",
+   "shown": [
+    {
+     "score": 0.3554,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01251"
+    },
+    {
+     "score": 0.2328,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_17463"
+    },
+    {
+     "score": 0.2259,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_01523"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s021",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask: the late charge on NSSF, in per cent",
+   "score": 0.3518,
+   "question": "dah nimechelewesha michango ya NSSF ya vijana wangu mwezi mmoja, wananipiga penalty ya asilimia ngapi?",
+   "new_id": "dv21f_s021r1",
+   "shown": [
+    {
+     "score": 0.3518,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q17_02146"
+    },
+    {
+     "score": 0.3276,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02148"
+    },
+    {
+     "score": 0.3151,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_02143"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s049",
+   "decision": "TOO CLOSE",
+   "reason": "the same ask, with the key phrase or word order of the earlier question",
+   "score": 0.3506,
+   "question": "Tunasafirisha korosho kwenda Vietnam, tunaweka VAT ya kiwango gani kwenye mauzo hayo?",
+   "new_id": "dv21f_s049r1",
+   "shown": [
+    {
+     "score": 0.3506,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09468"
+    },
+    {
+     "score": 0.1847,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09463"
+    },
+    {
+     "score": 0.1826,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01352"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_s084r1",
+   "decision": "INDEPENDENT",
+   "reason": "a rewritten item: a bill to approve, with the ask in other words",
+   "score": 0.3626,
+   "question": "Mhasibu wa kampuni yetu ya usafi anasema BRELA wanadai hela ya kulitunza jina letu; asitume zaidi ya shilingi ngapi?",
+   "new_id": null,
+   "shown": [
+    {
+     "score": 0.3626,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05263"
+    },
+    {
+     "score": 0.2919,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_05013"
+    },
+    {
+     "score": 0.2789,
+     "file": "datasets/qwen17/train.jsonl",
+     "row_id": "q17_05004"
+    }
+   ]
+  }
+ ]
+}

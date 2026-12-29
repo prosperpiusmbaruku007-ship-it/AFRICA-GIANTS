@@ -4,7 +4,7 @@
  "review_items": 171,
  "review_batches": 5,
  "independence_pairs": 30,
- "same_fact_items": 95,
- "verdict_fields_empty": 127,
- "draft_sha256": "ba8987f66fd6b921d3f286020bc07bdbba5f68f1208d7d4ddd6020abc5aac264"
+ "same_fact_items": 29,
+ "verdict_fields_empty": 43,
+ "draft_sha256": "7849d2043b011db6b822ac8e941bd15d3c659bbf855fad1b2258e11da3d80cc2"
 }

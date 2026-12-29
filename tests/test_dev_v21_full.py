@@ -208,7 +208,7 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
     w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
-    assert len(rec) == len({r["old_id"] for r in rec}) == 51 and _json("replaced_items.json")["items"] == rec
+    assert len(rec) == len({r["old_id"] for r in rec}) == 184 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
     for r in rec:
         assert r["old_id"] not in w and r["new_id"] in w and '"%s"' % r["old_id"] not in body
@@ -230,11 +230,12 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 171 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 169
-    assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007".split())
-    assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018".split())
+    assert len(v["items"]) == 179 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 177           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056".split())
+    assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030".split())
+    assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner
     new = {r["old_id"] for r in L.replaced()}
-    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD")} <= new
+    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD") + n("same_fact", "TOO CLOSE")} <= new and not {"dv21f_" + k for k in n("same_fact", "INDEPENDENT")} & new
 
 
 def test_a_verdict_holds_only_for_the_content_that_was_read(built):
@@ -260,6 +261,9 @@ def test_containment_fires_on_each_form_and_spares_a_bare_topic_name():
     assert _cls("vipi kaka SDL boss ni ngapi", "SDL ni ngapi kwa mwezi") == []                                             # not a whole earlier question
     assert _cls("SDL kaka ni asilimia ngapi", "SDL ni asilimia ngapi") == ["EQUAL", "QUESTION"]                            # a filler in the middle does not hide it
     assert _cls("Bosi amepandisha kima cha chini hapa, tumsaini mkataba upya lini?", "kima cha chini") == ["TOPIC"] and "TOPIC" not in B.K.BLOCKING
+    assert _cls("Kampuni yetu imehamia Dodoma na tunataka kujua mwisho wa kulipa NSSF ukoje kwa wapya walioajiriwa mwezi huu", "mwisho wa kulipa NSSF") == ["KEYWORDS"]      # a verb: an earlier question however long the DEV message
+    assert [B.K.bare_topic(t) for t in ("kima cha chini", "NSSF jumla", "paternity leave Tanzania", "1 200 000")] == [True] * 4                                # the founder's own examples
+    assert [B.K.bare_topic(t) for t in ("SDL idadi ngapi", "wafanyakazi wangapi", "SDL mwisho wa kulipa", "nimeajiri 15 SDL", "adhabu ya kuchelewa leseni ya duka")] == [False] * 5      # asks, asks, verb, verb, five words
     assert _cls("Kampuni inahitaji wakurugenzi wangapi?", "Ada ya leseni ni ngapi?") == [] and _cls("sawa boss", "asante sana kaka") == []
     assert B.K.strip_fillers("sawa boss") == "sawa boss" and B.K.strip_fillers("Oya Chike, SDL?") == "sdl"
 
@@ -268,8 +272,8 @@ def test_no_dev_item_contains_an_earlier_question_unless_the_founder_ruled_on_th
     v = _json("verdicts.json")["pairs"]
     hits, problems = B.K.containment_report(near["every"], near["rows"], v)
     assert problems == [] and hits == _json("containment_report.json")["hits"]
-    assert {h["item_id"] for h in hits if h["ruled_independent"]} == {"dv21f_v021", "dv21f_v023", "dv21f_v047"}
-    assert len(B.K.containment_report(near["every"], near["rows"], {})[1]) == 3                                             # without the rulings they block
+    assert {h["item_id"] for h in hits if h["ruled_independent"]} == {"dv21f_v021", "dv21f_v047"}
+    assert len(B.K.containment_report(near["every"], near["rows"], {})[1]) == 2                                             # without the rulings they block
     old = [{"item_id": r["old_id"], "question": r["old_question"], "history": []} for r in L.replaced() if r["old_id"][6:] in ("p031", "p011", "s107", "h001", "f017")]
     assert len(old) == 5 and len(B.K.containment_report(old, near["rows"], {})[1]) >= 5                                     # the real wordings that were ruled out are still caught
 
@@ -290,13 +294,46 @@ def test_the_same_fact_section_lists_every_item_from_the_threshold_with_empty_or
     assert rep == _json("same_fact_report.json") and B.K.SAME_FACT_MIN == 0.45
     assert len(scored) == sum(i["label"] in ("ANSWER", "PARTIAL") for i in built["writer"]) and [x for x in scored if (x["score"] or 0) >= 0.45] == listed and listed
     assert not set(rep["sources_without_an_index_key"]) & set(built["chk"].T)
-    sec = io.open(B.REVIEW, encoding="utf-8").read().split("## Same-fact neighbours")[1]
+    sec = io.open(B.REVIEW, encoding="utf-8").read().split("## Same-fact neighbours")[1].split("## Self-applied")[0]
     q = {i["item_id"]: i["question"] for i in built["writer"]}
     blocks = sec.split("\n#### ")[1:]
     assert "not to be read by anyone authoring v21 data" in sec[:600].lower() and len(blocks) == len(listed)
     for b, x in zip(blocks, listed):
         assert b.startswith(x["item_id"] + ":") and q[x["item_id"]] in b and all(n["question"].replace("\n", " ") in b for n in x["neighbours"]) and b.count("**Founder verdict:**") == 1
     assert all(set(n) == {"score", "file", "row_id"} for x in rep["scores"] for n in x["neighbours"])                       # no burned text in the report
+    assert not [n for x in scored for n in x["neighbours"] if B.K.bare_topic(n["question"])]
+
+
+def test_a_same_fact_verdict_falls_when_the_item_or_a_high_neighbour_is_new(built, near):
+    v, w = _json("verdicts.json")["same_fact"], {i["item_id"]: i for i in built["writer"]}
+    x = next(x for x in B.same_fact(built["writer"], built["chk"].T, near["rows"])[1] if x["item_id"] == "dv21f_p037")
+    it, f = w["dv21f_p037"], B.V.same_fact_verdict
+    assert f(v, it, x["neighbours"], 0.45).startswith("INDEPENDENT") and f(v, dict(it, question="x"), x["neighbours"], 0.45) == ""
+    unseen = {"score": 0.5, "file": "f", "row_id": "new"}
+    assert f(v, it, x["neighbours"] + [unseen], 0.45) == "" and f(v, it, x["neighbours"] + [dict(unseen, score=0.44)], 0.45) != ""
+
+
+def test_every_item_from_035_to_045_has_a_decision_and_the_sheet_shows_them_all(built, near):
+    a, v, w = _json("self_applied.json"), _json("verdicts.json"), {i["item_id"]: i for i in built["writer"]}
+    scored = B.same_fact(built["writer"], built["chk"].T, near["rows"])[0]
+    assert B.undecided(scored, built["writer"], a, v) == [] and len(B.undecided(scored, built["writer"], {"decisions": []}, v)) > 10      # clean, and it fires without the record
+    ds = a["decisions"]
+    assert [sum(d["decision"] == k for d in ds) for k in ("TOO CLOSE", "INDEPENDENT")] == [60, 16] and all(d["reason"] for d in ds)
+    old = {r["old_id"]: r for r in L.replaced()}
+    for d in ds:
+        assert (old[d["item_id"]]["new_id"], old[d["item_id"]]["old_question"]) == (d["new_id"], d["question"]) if d["decision"] == "TOO CLOSE" else w[d["item_id"]]["question"] == d["question"]
+    sec = io.open(B.REVIEW, encoding="utf-8").read().split("## Self-applied, 0.35-0.45")[1]
+    assert "not to be read by anyone authoring v21 data" in sec[:400].lower() and [b.split(":")[0] for b in sec.split("\n#### ")[1:]] == [d["item_id"] for d in ds]
+    assert len(re.findall(r"`dv21f_\w+`", sec.split("**A random draw")[1].split("\n")[0])) == 20
+
+
+def test_a_partial_and_its_twin_share_their_first_part_word_for_word_when_rewritten(built):
+    w = {i["item_id"][6:]: i for i in built["writer"]}
+    shared = [k for k in w if k[0] == "p" and k.endswith("r1") and "t" + k[1:] in w]
+    for k in shared:
+        a, b = w[k]["question"], w["t" + k[1:]]["question"]
+        assert a != b and os.path.commonprefix([a, b]).count(" ") >= 8, k
+    assert len(shared) == 24
 
 
 
@@ -385,7 +422,7 @@ def test_the_committed_files_are_the_builders_output_and_use_the_served_prompts(
 
 
 def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs_in_full(built, near):
-    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"))
+    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, near["near"][:B.I_PAIRS], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"), _json("self_applied.json"))
     assert io.open(B.REVIEW, encoding="utf-8").read() == sheet + "\n"
     want = {i["item_id"] for i in built["writer"] if i["label"] in ("ABSTAIN", "PARTIAL")}
     assert want <= set(ids) and len(ids) == len(want) + 30 and nb == len(re.findall(r"^## Batch ", sheet, re.M))
