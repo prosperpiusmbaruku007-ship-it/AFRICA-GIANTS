@@ -1,57 +1,57 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 2772,
+ "rows": 3196,
  "same_topic_abstains_to_read": 237,
  "same_topic_cap": 240,
  "families": {
   "ANSWER_1F": {
-   "new_drafts": 557,
-   "real_user": 367,
+   "new_drafts": 675,
+   "real_user": 449,
    "by_shape": {
-    "1": 557
+    "1": 675
    },
-   "still_to_write": 130,
-   "still_real_user_min": 79
+   "still_to_write": 12,
+   "still_real_user_min": 0
   },
   "ANSWER_2F": {
-   "new_drafts": 633,
-   "real_user": 432,
+   "new_drafts": 787,
+   "real_user": 543,
    "by_shape": {
-    "2": 633
+    "2": 787
    },
-   "still_to_write": 157,
-   "still_real_user_min": 76
+   "still_to_write": 3,
+   "still_real_user_min": 0
   },
   "ANSWER_3F": {
-   "new_drafts": 430,
-   "real_user": 233,
+   "new_drafts": 561,
+   "real_user": 298,
    "by_shape": {
-    "3": 430
+    "3": 561
    },
-   "still_to_write": 134,
-   "still_real_user_min": 52
+   "still_to_write": 3,
+   "still_real_user_min": 0
   },
   "COMPUTE": {
-   "new_drafts": 157,
-   "real_user": 108,
+   "new_drafts": 171,
+   "real_user": 116,
    "by_shape": {
-    "1": 75,
-    "2": 62,
+    "1": 83,
+    "2": 68,
     "3": 20
    },
-   "still_to_write": 543,
-   "still_real_user_min": 165
+   "still_to_write": 529,
+   "still_real_user_min": 157
   },
   "YES_NO": {
-   "new_drafts": 280,
-   "real_user": 158,
+   "new_drafts": 287,
+   "real_user": 163,
    "by_shape": {
-    "1": 162,
+    "1": 169,
     "2": 86,
     "3": 32
    },
-   "still_to_write": 382,
-   "still_real_user_min": 132
+   "still_to_write": 375,
+   "still_real_user_min": 127
   },
   "MULTI_LIMB": {
    "new_drafts": 53,
