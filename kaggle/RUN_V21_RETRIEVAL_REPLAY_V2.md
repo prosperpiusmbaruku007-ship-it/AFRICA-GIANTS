@@ -1,4 +1,6 @@
-# v21 retrieval V2, per-change adoption: NOT RUN (the founder runs it on Kaggle CPU)
+# v21 retrieval V2, per-change adoption: HAS RUN (2026-12-29), do not run it again
+
+Result and freeze: `docs/decisions/2026-12-29_v21_v2_result.md`. The rest of this page is the cell as it was run.
 
 **READY to run: all 38 verdicts are recorded (2026-12-29) and this cell is pinned to a commit that holds them.**
 

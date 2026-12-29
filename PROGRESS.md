@@ -25970,3 +25970,9 @@ Record: `docs/decisions/2026-12-28_v21_g1_verdicts.md`. 10 facts approved as wri
 - **NOT FROZEN: waits for the founder's verdicts on 20 rows**, `docs/review/v21_v2_to_read.md` (assistant's reading: 16 harmless, 3 better, 1 to look at, eval_051).
 - **For T3 and T4: `docs/v21_index_final_changes.json`** (kept texts, rejected changes, rejected new facts). Its `status` says when it is final.
 - **PC8 amended before any v21 run:** the verified result of an earlier equation in the reply may be an operand. T3's 5 refused chains now pass; nothing to rewrite there.
+
+## 2026-12-29 (v21 T1): THE v21 INDEX IS FROZEN
+- Founder with the advisor: AGREE on all 20 rows. **`scripts/v21_index_frozen.json`: 389 rows, text + vectors, pinned** (hashes in `docs/decisions/2026-12-29_v21_v2_result.md`). Read it with `load_frozen()` in `scripts/v21_index_final.py`. `scripts/v21_index_freeze.json` is the older PLAN, kept as the replays' input.
+- The waiting list has ended. **T3 and T4: first apply `docs/v21_index_final_changes.json`** (re-render rows on kept texts, drop rows on the 7 rejected new facts).
+- Two notes for T3's dataset (eval_051, eval_163) are in `docs/v21_training_defects.json`.
+- Nothing deployed; the served index is unchanged.

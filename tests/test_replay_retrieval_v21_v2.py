@@ -245,8 +245,9 @@ def test_importing_it_loads_no_model():
     assert "SentenceTransformer(" not in head and "reconfigure" not in head
 
 NOTE = os.path.join(REPO, "kaggle", "RUN_V21_RETRIEVAL_REPLAY_V2.md")
+# THE CELL HAS RUN (2026-12-29). scripts/v21_v2_texts.py left this list because it now also ends the waiting list; the texts it gave the run are proved by tests/test_v21_index_final.py, which rebuilds the result's index hash for hash.
 PINNED_FILES = ["eval/controls/v21_phase1/replay_retrieval_v21_v2.py", "eval/controls/v21_phase1/replay_retrieval_v21.py", "eval/controls/v21_phase1/replay_inputs_v21.json",
-                "scripts/v21_v2_texts.py", "docs/answer_statements/v21_v2_texts_draft.json", "kaggle/regenerate_rag_e5.py", "scripts/v21_index_freeze.py", "scripts/v21_index_freeze.json", "scripts/v21_index_rows.py", "scripts/v21_index_rows.json",
+                "docs/answer_statements/v21_v2_texts_draft.json", "kaggle/regenerate_rag_e5.py", "scripts/v21_index_freeze.py", "scripts/v21_index_freeze.json", "scripts/v21_index_rows.py", "scripts/v21_index_rows.json",
                 "scripts/v20_retrieval_passages.json", "scripts/precompute_rag_embeddings.py", "docs/answer_statements/v21_g1_facts_draft.json", "chike/core_v2/phrase.py", "chike/served_dedupe.py"]
 
 
@@ -260,6 +261,7 @@ def test_the_cell_pins_one_commit_that_holds_the_current_files_and_the_same_verd
     cell = open(NOTE, encoding="utf-8").read()
     pins = re.findall(r"^PIN = '([0-9a-f]{40})'", cell, re.M)
     assert len(pins) == 1 and "['git', 'checkout', '-q', '--detach', PIN]" in cell and "== PIN" in cell and "replay_retrieval_v21_v2.py" in cell
+    assert pins[0].startswith("fe31e68b"), "the pin is the commit the recorded result came from"
     for f in PINNED_FILES:
         r = _git("show", pins[0] + ":" + f)
         assert r.returncode == 0, (f, r.stderr[-200:])

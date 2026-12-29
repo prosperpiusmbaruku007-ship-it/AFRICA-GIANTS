@@ -14,7 +14,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_threshold_tzs_11m`
 - **Shown now:** `efd_not_every_business`, `deduction_fiscal_receipt_required`, `efd_threshold_tzs_11m`
 - **Reading:** The fact that answers (`efd_receipt_per_transaction_no_minimum`) is not shown before or after. What comes in is a YEARLY sales threshold of TZS 11,000,000, on a question about the smallest SALE. The same figure was already shown in the first fact, so the risk of a wrong answer grows a little, it is not new.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29). The yearly TZS 11,000,000 threshold was already shown in the first fact, which also says VAT-registered businesses issue a receipt every time; the risk is not new.
 
 ## 2. `eval_062`: better
 
@@ -24,7 +24,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_device_failure_steps`
 - **Shown now:** `efd_tra_closure_authority`, `efd_not_every_business`, `efd_device_failure_steps`
 - **Reading:** The question is about a broken EFD, and the fact about a broken EFD now comes in.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 3. `eval_094`: better
 
@@ -34,7 +34,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `nssf_director_liability_unpaid_contributions`
 - **Shown now:** `tax_no_records_penalty`, `nssf_director_liability_unpaid_contributions`, `tax_interest_penalty_assessment_notice`
 - **Reading:** An NSSF fact comes in where only TRA facts were shown. It states the NSSF offence and its penalty.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 4. `eval_153`: better
 
@@ -44,7 +44,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_marriage_no_exemption`, `gn487a_wholesale_retail_meaning`, `gn487a_shareholder_vs_operator_distinction`
 - **Reading:** The fact that comes in says the ban on retail is for non-citizens, which is the answer for a citizen.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 5. `eval_066`: harmless
 
@@ -54,7 +54,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_device_failure_steps`
 - **Shown now:** `efd_customer_must_demand_receipt`, `efd_tra_closure_authority`, `efd_device_failure_steps`
 - **Reading:** The first fact is the same. Neither the fact that left nor the one that came in is about a customer who refuses a receipt.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 6. `eval_075`: harmless
 
@@ -64,7 +64,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `brela_search_name_before_registering`
 - **Shown now:** `brela_business_structures`, `brela_search_name_before_registering`, `business_name_registration_steps`
 - **Reading:** A trademark fact left. Searching a business name is nearer to the question. The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 7. `eval_131`: harmless
 
@@ -74,7 +74,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn605a_underpayment_legal_consequences`
 - **Shown now:** `GN605A_sector_count`, `gn605a_issuer`, `gn605a_underpayment_legal_consequences`
 - **Reading:** Neither the average increase nor the penalty for underpaying says how to find the right rate. The sector fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 8. `eval_156`: harmless
 
@@ -84,7 +84,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_full_legal_name`, `gn487a_wholesale_retail_meaning`, `gn487a_vs_gn605a_disambiguation`
 - **Reading:** The full name stays first. The penalty was not asked.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 9. `eval_163`: harmless
 
@@ -94,7 +94,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_vs_gn605a_disambiguation`, `gn487a_full_legal_name`, `gn487a_wholesale_retail_meaning`
 - **Reading:** The answering facts (lending one's name, helping a foreigner) are not shown before or after. This row stays unanswered; the change does not cause it.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 10. `eval_171`: harmless
 
@@ -104,7 +104,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_effective_date`, `gn487a_wholesale_retail_meaning`, `gn487a_licensing_authority_no_issue_renew`
 - **Reading:** The marriage fact was not asked. The fact on existing licences stays.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 11. `eval_175`: harmless
 
@@ -114,7 +114,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `business_name_who_can_register`, `gn487a_marriage_no_exemption`, `gn487a_wholesale_retail_meaning`
 - **Reading:** The marriage fact, which answers, stays.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 12. `eval_221`: harmless
 
@@ -124,7 +124,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_legal_authority`, `gn487a_full_legal_name`, `gn487a_wholesale_retail_meaning`
 - **Reading:** The start date was not asked. The full name stays, and what comes in says the Order bans trade.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 13. `eval_223`: harmless
 
@@ -134,7 +134,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `tin_apply_duty_scope`
 - **Shown now:** `efd_not_every_business`, `business_name_who_can_register`, `tin_apply_duty_scope`
 - **Reading:** No fact on the EAC regime exists. Unrelated facts before and after; the right reply is to abstain.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 14. `eval_227`: harmless
 
@@ -144,7 +144,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `brela_search_name_before_registering`
 - **Shown now:** `brela_share_transfer_legal_effect`, `brela_search_name_before_registering`, `trademark_fees`
 - **Reading:** The share-transfer fact stays first. The other facts are unrelated before and after.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 15. `probe:efd_device_failure_steps#1`: harmless
 
@@ -154,7 +154,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_customer_must_demand_receipt`
 - **Shown now:** `efd_device_failure_steps`, `efd_customer_must_demand_receipt`, `efd_tra_closure_authority`
 - **Reading:** The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 16. `probe:efd_wrong_entry_correction_20_days#0`: harmless
 
@@ -164,7 +164,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_approved_supplier_verification`
 - **Shown now:** `efd_wrong_entry_correction_20_days`, `efd_device_failure_steps`, `efd_approved_supplier_verification`
 - **Reading:** The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 17. `probe:efd_customer_must_demand_receipt#1`: harmless
 
@@ -174,7 +174,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_approved_supplier_verification`
 - **Shown now:** `efd_customer_must_demand_receipt`, `efd_device_not_transferable_and_visible`, `efd_approved_supplier_verification`
 - **Reading:** The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 18. `probe:efd_device_not_transferable_and_visible#0`: harmless
 
@@ -184,7 +184,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_approved_supplier_verification`
 - **Shown now:** `efd_device_not_transferable_and_visible`, `efd_approved_supplier_verification`, `efd_receipt_per_transaction_no_minimum`
 - **Reading:** The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 19. `probe:efd_device_not_transferable_and_visible#1`: harmless
 
@@ -194,7 +194,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `efd_approved_supplier_verification`
 - **Shown now:** `efd_device_not_transferable_and_visible`, `efd_approved_supplier_verification`, `depreciation_efd_and_exploration_100_percent`
 - **Reading:** The answering fact stays first.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## 20. `guard:GN487A full name`: harmless
 
@@ -204,7 +204,7 @@ Up to 3 facts are shown to the model per question, in this order. The full text 
 - **Came in:** `gn487a_wholesale_retail_meaning`
 - **Shown now:** `gn487a_full_legal_name`, `gn487a_vs_gn605a_disambiguation`, `gn487a_wholesale_retail_meaning`
 - **Reading:** The full name stays first. The penalty was not asked.
-- **Verdict:** 
+- **Verdict:** AGREE (founder with the advisor, 2026-12-29)
 
 ## The facts named above
 

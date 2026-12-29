@@ -91,14 +91,53 @@ def test_the_committed_files_are_current_and_the_sheet_has_a_verdict_field_per_r
         assert s == X.sheet(L)
 
 
-def test_nothing_is_frozen_while_the_verdicts_are_open():
-    from scripts.v21_v2_texts import has_verdicts
-    if not has_verdicts(_r(X.SHEET)):
-        assert json.loads(_r(X.CHANGES))["status"].startswith("NOT FROZEN")
-        assert json.loads(_r(os.path.join(REPO, "scripts", "v21_index_freeze.json")))["vectors_status"].startswith("PLAN")
+def test_the_freeze_is_refused_without_every_verdict_and_when_the_sheet_was_changed(L, monkeypatch, tmp_path):
+    s, p = _r(X.SHEET), tmp_path / "sheet.md"
+    monkeypatch.setattr(X, "SHEET", str(p))
+    p.write_text(s, encoding="utf-8")
+    assert X.open_verdicts(L) == [] and X.frozen(L)["status"] == "FROZEN 2026-12-29", "positive control"
+    for v in ("- **Verdict:** ", "- **Verdict:** NO, this is a loss", "- **Verdict:** AGREE"):
+        p.write_text(re.sub(r"(?m)^- \*\*Verdict:\*\*.*$", v, s, count=1), encoding="utf-8")
+        with pytest.raises(ValueError, match="eval_051"):
+            X.frozen(L)
+    p.write_text(s.replace("harmless", "better", 5), encoding="utf-8")
+    with pytest.raises(ValueError, match="sheet"):
+        X.frozen(L)
+
+
+def test_the_freeze_is_refused_when_a_bar_does_not_hold(L):
+    with pytest.raises(ValueError, match="bar"):
+        X.frozen(dict(L, res=dict(L["res"], freeze_allowed=False)))
+    name = next(t for k, t, _p in L["final"] if k == "gn487a_full_legal_name")
+    dup = [(k, name + " x" if k == "paye_band_2_rate" else t, q) for k, t, q in L["final"]]            # a guard's anchor now names two facts
+    with pytest.raises(ValueError, match="bar"):
+        X.frozen(dict(L, final=dup))
+
+
+def test_the_committed_freeze_is_the_index_and_its_reader_refuses_a_changed_one(L, tmp_path):
+    d = json.loads(_r(X.FROZEN))
+    assert d == X.frozen(L) and d["counts"] == {"rows": 389, "landed_v20_1": 383, "new_v21": 6, "changed_texts": 5, "alias_lines": 5}
+    keys, texts, v = X.load_frozen()
+    assert list(zip(keys, texts)) == [(k, t) for k, t, _p in L["final"]] and v.shape == (389, 768)
+    d["rows"][7]["text"] += " "
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    with pytest.raises(ValueError, match="not the frozen index"):
+        X.load_frozen(str(p))
+
+
+def test_the_waiting_list_has_ended_in_the_form_the_other_sessions_read():
+    w = json.loads(_r(os.path.join(REPO, "docs", "v21_v2_waiting_fact_keys.json")))
+    assert w["status"].startswith("FROZEN") and "v21_index_final_changes.json" in w["status"] and w["count"] == len(w["keys"]) == 54
+    assert json.loads(_r(X.CHANGES))["status"].startswith("FROZEN 2026-12-29")
+
+
+def test_the_two_dataset_notes_are_recorded_and_name_facts_of_the_frozen_index():
+    n = json.loads(_r(os.path.join(REPO, "docs", "v21_training_defects.json")))["notes_from_the_v2_reading"]
+    assert set(n) == {"eval_051", "eval_163"} and {k for x in n.values() for k in x["facts"]} <= set(X.load_frozen()[0])
 
 
 def test_the_decision_record_states_the_numbers():
     doc = _r(os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_v2_result.md"))
-    for x in (X.RESULT_SHA, X.VECTOR_FILE_SHA, "16 of 54", "389 rows", "3 of 14", "NOT frozen"):
+    for x in (X.RESULT_SHA, X.VECTOR_FILE_SHA, "16 of 54", "389 rows", "3 of 14", "FROZEN"):
         assert x in doc
