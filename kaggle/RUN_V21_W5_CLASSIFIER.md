@@ -11,7 +11,7 @@
 **If it says REFUSED**, send me that line. Nothing was trained or uploaded.
 
 ```python
-PIN = "8ea2d489b51406a01e19f26a517241cd87598a9e"
+PIN = "9c984e324991de6887c0a24d1665b7ed00a77c90"
 
 import os
 import subprocess
