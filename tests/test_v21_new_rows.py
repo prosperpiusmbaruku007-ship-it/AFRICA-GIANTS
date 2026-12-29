@@ -88,3 +88,28 @@ def test_one_bad_line_stops_the_build_and_an_unknown_option_is_an_error(tmp_path
         W.build(str(tmp_path))
     with pytest.raises(AssertionError):
         _one(ctx[1], "kitu", colour="red")
+
+
+def _line(tmp_path, name, line):
+    (tmp_path / (name + ".txt")).write_text(line + "\n", encoding="utf-8")
+    return W.read_batches(str(tmp_path))[0]
+
+
+def test_a_conversation_line_takes_production_turns_by_alias_and_sets_the_flags(ctx, tmp_path):
+    J, BD, old = ctx
+    r = W.make(BD, _line(tmp_path, "cv_99", "CV02|sdl|t|bwashee kwetu wamo 14 tu|hc=14;raw=14;fu;h=SDL inanihusu mimi?~@sdl"))
+    fr = json.loads(r["messages"][-1]["content"])
+    assert fr["is_followup"] and fr["slots"]["employee_count"] == 14 and r["category"] == "C04"
+    assert r["history"][1][1] in BD.PROD_ASSIST and W.problems(J, BD, [r], old) == []
+
+
+@pytest.mark.parametrize("name,line,reason", [
+    ("u_99", "RT05|vat|o|bwashee lile suala la VAT kidogo|conf=medium", "another family"),
+    ("u_99", "U03|vat|r|bwashee VAT ya nyanya chungu ikoje|q=vyandarua", "qualifier the user did not type"),
+    ("u_99", "U07|vat|d|bwashee return ile ya VAT ilitakiwa lini|dates=Machi", "date the user did not type"),
+    ("u_99", "U10|vat|d|bwashee VAT nalipa lini na OSHA nasajili wapi|mt=vat,osha;parts=VAT nalipa lini,NSSF wapi", "part the user did not type"),
+])
+def test_a_planted_wrong_frame_is_refused(ctx, tmp_path, name, line, reason):
+    J, BD, old = ctx
+    bad = W.problems(J, BD, [W.make(BD, _line(tmp_path, name, line))], old)
+    assert bad and reason in bad[0][2], bad

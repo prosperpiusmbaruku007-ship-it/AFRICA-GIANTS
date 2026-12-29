@@ -12,7 +12,7 @@ Q = os.path.join(REPO, "scripts", "qwen17")
 sys.path.insert(0, Q)
 import dev_isolation as D  # noqa: E402
 
-BUILDERS = ["v21_reserve_fit.py", "build_v21_reserve.py", "build_v21_renewed.py", "build_v21_dataset.py", "v21_new_rows.py"]
+BUILDERS = ["v21_reserve_fit.py", "build_v21_reserve.py", "build_v21_renewed.py", "build_v21_dataset.py", "v21_new_rows.py", "v21_new_writer.py"]
 
 
 def dev_strings(src):

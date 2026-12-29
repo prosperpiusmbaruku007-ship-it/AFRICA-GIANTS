@@ -77,3 +77,10 @@ def test_only_the_guard_reads_dev_and_no_builder_imports_it():
         if f.endswith(".py") and (f.startswith(("build_v21", "v21_new", "v21_reserve"))):
             with open(os.path.join(Q, f), encoding="utf-8") as s:
                 assert not re.search(r"^\s*(?:import|from)\s+v21_overlap_guard", s.read(), re.M), f
+
+
+def test_the_guard_checks_the_authored_questions_of_both_builders():
+    import v21_new_rows as W
+    import v21_new_writer as WW
+    got = set(O.row_questions())
+    assert {b[7] for b in W.read_batches()} <= got and {b["question"] for b in WW.read_batches()} <= got
