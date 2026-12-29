@@ -14,6 +14,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import v21_g0  # noqa: E402
 RECORD = os.path.join(REPO, "docs", "v21_abstain_reads.json")
 DRAFT = os.path.join(REPO, "datasets", "v21_parts", "drafts", "new_writer.jsonl")
 
@@ -50,6 +52,7 @@ def load():
 
 
 def main(argv):
+    v21_g0.require_g0()
     with io.open(DRAFT, encoding="utf-8") as f:
         rows = [json.loads(ln) for ln in f]
     by, rec = batches(rows), load()

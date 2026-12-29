@@ -12,6 +12,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import v21_g0  # noqa: E402
 LIST = os.path.join(REPO, "docs", "v21_t1_waiting_fact_keys.json")
 PARTS = os.path.join(REPO, "datasets", "v21_parts")
 REPORT = os.path.join(PARTS, "waiting_report.json")
@@ -58,6 +60,7 @@ def report(parts=None, waiting=None):
 
 
 def main(argv):
+    v21_g0.require_g0()
     t = json.dumps(report(), ensure_ascii=False, indent=1) + "\n"
     if "--check" in argv:
         ok = os.path.exists(REPORT) and io.open(REPORT, encoding="utf-8", newline="").read() == t
