@@ -1,17 +1,17 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 509,
+ "rows": 617,
  "same_topic_abstains_to_read": 78,
  "same_topic_cap": 240,
  "families": {
   "ANSWER_1F": {
-   "new_drafts": 48,
-   "real_user": 30,
+   "new_drafts": 156,
+   "real_user": 101,
    "by_shape": {
-    "1": 48
+    "1": 156
    },
-   "still_to_write": 925,
-   "still_real_user_min": 526
+   "still_to_write": 817,
+   "still_real_user_min": 455
   },
   "ANSWER_2F": {
    "new_drafts": 41,

@@ -69,3 +69,11 @@ def test_the_committed_v20_dataset_gets_the_same_verdicts_as_before():
                     n += 1
                     assert not [x for x in refused(r) if x == "A25"], r["id"]
     assert n > 1000
+
+
+def test_a_band_row_quoted_from_the_fact_is_a_range_not_a_subtraction():
+    import equation_rule as EQ
+    fact = "Ngazi: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000."
+    assert EQ.check("PAYE", [fact], fact) == (set(), None)
+    assert EQ.check("PAYE", [fact], "520,000-270,000 = 8% ya kinachozidi 270,000.")[1]                     # not the fact's own text
+    assert EQ.check("PAYE", ["270,001 - 520,000 = 8%"], "270,001 - 520,000 = 8%")[1]                       # a spaced minus is a subtraction even when quoted

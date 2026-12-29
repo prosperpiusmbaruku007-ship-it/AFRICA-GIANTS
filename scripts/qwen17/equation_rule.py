@@ -63,8 +63,13 @@ def question_figures(question):
     return figures(question) | {str(int(x)) for x in CV._ints_in(question or "")} | {str(int(x)) for x in SN.parse_amounts(question or "")}
 
 
+def without_quoted_bands(facts, reply):
+    """a band row quoted word for word from a shown fact ("270,001-520,000 = 8% ya ...") is a range and its rate, not a subtraction: a hyphen with no space around it, in text the fact holds as it stands."""
+    return EQ.sub(lambda m: " " if re.search(r"\d[\-–]\d", m.group(1)) and any(m.group(0) in f for f in facts or []) else m.group(0), reply or "")
+
+
 def check(question, facts, reply):
-    eqs = equations(reply)
+    eqs = equations(without_quoted_bands(facts, reply))
     if not eqs:
         return set(), None
     have, proven = figures(" ".join(facts or [])) | question_figures(question), set()
