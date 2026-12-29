@@ -208,7 +208,7 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
     w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
-    assert len(rec) == len({r["old_id"] for r in rec}) == 189 and _json("replaced_items.json")["items"] == rec
+    assert len(rec) == len({r["old_id"] for r in rec}) == 190 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
     again = {r["old_id"]: r["new_id"] for r in rec}                                       # rewritten twice: x -> xr1 -> xr2
     for r in rec:
@@ -232,12 +232,12 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 210 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 207 and n("items", "CHANGE") == ["p018r1"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert len(v["items"]) == 215 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 211 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
     assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056 h003 v016 v046 o023 p016 v039 a041".split())
     assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030 e011 e012 e023".split())
     assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner
     new = {r["old_id"] for r in L.replaced()}
-    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD") + n("items", "CHANGE") + n("same_fact", "TOO CLOSE")} <= new and not {"dv21f_" + k for k in n("same_fact", "INDEPENDENT")} & new
+    assert {"dv21f_" + k for k in n("pairs", "TOO CLOSE") + n("items", "BAD") + n("items", "CHANGE") + n("items", "REWRITE") + n("same_fact", "TOO CLOSE")} <= new and not {"dv21f_" + k for k in n("same_fact", "INDEPENDENT")} & new
 
 
 def test_a_verdict_holds_only_for_the_content_that_was_read(built):
@@ -460,7 +460,7 @@ def test_every_condition_blocks_the_freeze_on_its_own_and_none_does_when_all_hol
     ok = dict(sheet="**Founder verdict:** OK\n", waiting={"drafted": [], "may_change": {}}, index={"frozen": True, "index_facts_sha256": Z.texts_sha(texts)}, texts=texts, draft={"m": 1}, now={"m": 1}, same_prompts=True)
     assert Z.blockers(**ok) == []
     for change, word in (({"sheet": "**Founder verdict:** OK\n**Founder verdict:** \n"}, "1 empty"), ({"sheet": ""}, "no verdict field"), ({"index": {"frozen": False}}, "not frozen"), ({"texts": {"a": "y"}}, "does not build"),
-                         ({"waiting": {"drafted": ["w"], "may_change": {}}}, "drafted"), ({"waiting": {"drafted": [], "may_change": {"s": ["k"]}}}, "may-change"), ({"same_prompts": False}, "builder"), ({"draft": None}, "--prepare")):
+                         ({"waiting": {"drafted": ["w"], "may_change": {}}}, "drafted"), ({"waiting": {"drafted": [], "may_change": {"s": ["k"]}}}, "may-change"), ({"same_prompts": False}, "builder"), ({"draft": None}, "--prepare"), ({"unread": ["dv21f_e011r2"]}, "e011r2")):
         got = Z.blockers(**dict(ok, **change))
         assert len(got) == 1 and word in got[0], (change, got)
 
@@ -484,3 +484,26 @@ def test_a_frozen_set_is_never_rebuilt(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(B, "load", lambda: pytest.fail("a frozen set was rebuilt"))
     (tmp_path / "FROZEN.json").write_text("{}", encoding="utf-8")
     assert B.main([]) == 1 and "never rebuilt" in capsys.readouterr().out
+
+
+def test_an_item_without_a_sheet_field_still_needs_its_verdict_and_loses_it_when_it_changes(built):
+    v, items = _json("verdicts.json"), built["writer"] + built["frames"]
+    f = B.V.required_without_verdict
+    assert v["required"] == ["dv21f_" + k for k in "p018r2 t018r2 e011r2 e012r1 e023r1".split()] and set(f(v, items)) <= {"dv21f_e011r2"}
+    assert "risiti ya mkono yenye nakala" in next(i for i in items if i["item_id"] == "dv21f_t018r2")["expected_values"]
+    for change in ({"question": "x"}, {"expected_frame": {}}):
+        assert "dv21f_e012r1" in f(v, [dict(i, **change) if i["item_id"] == "dv21f_e012r1" else i for i in items])
+    assert "dv21f_e012r1" in f(v, []) and "dv21f_e012r1" in f(dict(v, items=dict(v["items"], dv21f_e012r1=dict(v["items"]["dv21f_e012r1"], verdict="REWRITE"))), items)      # gone, or read and not approved
+
+
+# ---- key nouns: the same situation in another spelling -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+N = _mod("key_noun_search")
+
+
+def test_the_key_noun_search_finds_the_situation_the_score_missed(near):
+    assert N.found("trketa imepinduka", "trekta") and N.found("mfuta ya taa", "mafuta ya taa") and N.found("NYOKA, amemuuma", "nyoka")
+    assert not N.found("mafuta ya petroli", "mafuta ya taa") and not N.found("mwanangu amezaliwa njiti", "memeza") and not N.found("NSSF inagawanywaje", "mekunywa")
+    hits = N.search(near["rows"])
+    snake = [" ".join(r["messages"]) for r in hits["dv21f_e011r1 (replaced)"]["snake"]]
+    assert "nyoka mkubwa ameuma mfanyakazi shambani, mguu umevimba" in snake and len(snake) >= 15                       # the row the founder found, which the cosine did not rank
+    assert _json("key_noun_report.json") == N.report(hits) and set(N.NOUNS) >= {"dv21f_e011r2", "dv21f_e012r1", "dv21f_e023r1"}

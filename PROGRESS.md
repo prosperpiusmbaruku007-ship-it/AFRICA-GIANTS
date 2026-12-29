@@ -25995,3 +25995,6 @@ The founder's closeness rule is recorded and enforced (`docs/decisions/2026-12-2
 
 ## 2026-12-29 (T4, sixth): third round of DEV verdicts recorded; freeze prepared, NOT done
 Branch `v21-t4`. 5 items rewritten (p018r2 with its twin t018r2, e011r1, e012r1, e023r1). Freeze command and draft hash manifest: `eval/dev_v21_full/freeze_dev_v21_full.py`, `freeze_manifest_draft.json`. Still blocking: 1 empty verdict field (p018r2), T1's index freeze, the 26 WAITING items. T1's "may change" list was not published at `8114ae8e`. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round3.md`.
+
+## 2026-12-29 (T4, seventh): the five rewrites judged; e011 rewritten again; NOT frozen
+Branch `v21-t4`. Four OK, `e011r2` awaits a verdict. New: `eval/dev_v21_full/key_noun_search.py` (a score missed a near-identical snake-bite row) and `verdicts.json` `required`, which the freeze check reads. Still blocking: `e011r2`, T1's index freeze (no arm cleared the replay at `09dab8af`), the 26 WAITING items. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round4.md`.

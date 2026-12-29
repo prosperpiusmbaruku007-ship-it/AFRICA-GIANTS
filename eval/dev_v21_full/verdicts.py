@@ -14,7 +14,7 @@ def sha(obj):
 
 def item_sha(it):
     """what a reviewer judges in a batch item: question, label, expected answer and shown facts. The order of the facts and the `why` note are not judged."""
-    return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expression", "missing_part", "added_keys") if k in it})
+    return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expression", "missing_part", "added_keys", "expected_frame", "history") if k in it})
 
 
 def talk(it):
@@ -35,6 +35,12 @@ def same_fact_verdict(section, it, neighbours, floor):
     if not v or [n for n in neighbours if n["score"] >= floor and [n["file"], n["row_id"]] not in v["shown"]]:
         return ""
     return current(section, it["item_id"], same_fact_sha(it))
+
+
+def required_without_verdict(verdicts, items):
+    """ids in verdicts.json `required` (items the founder reads although the review sheet has no field for them) whose current content has no OK. Nothing else on the sheet shows these, so the freeze check asks here."""
+    by = {i["item_id"]: i for i in items}
+    return [k for k in verdicts["required"] if k not in by or not current(verdicts["items"], k, item_sha(by[k])).startswith("OK")]
 
 
 def load(path=FILE):

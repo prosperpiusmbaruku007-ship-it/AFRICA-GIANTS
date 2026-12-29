@@ -1,0 +1,597 @@
+{
+ "dv21f_e011r2": {
+  "kerosene": {
+   "wordings": 1,
+   "by_family": {
+    "v20": 1
+   },
+   "rows": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_12036"
+    ]
+   ]
+  },
+  "drink or swallow": {
+   "wordings": 42,
+   "by_family": {
+    "hold-out": 4,
+    "v18": 13,
+    "v19": 5,
+    "v20": 20
+   },
+   "rows": [
+    [
+     "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+     "sp_014"
+    ],
+    [
+     "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+     "sp_054"
+    ],
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_006"
+    ],
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_052"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01615"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01616"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01617"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01660"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01661"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01662"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00046"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_05014"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00048"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q18_00201"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_05016"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00045"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14581"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14582"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14583"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14584"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00216"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00217"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00218"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00220"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00047"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00049"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_05012"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_05013"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_05015"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00198"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00199"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00200"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00202"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00362"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00363"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00364"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00365"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00366"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00402"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00403"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00404"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00406"
+    ]
+   ]
+  },
+  "poison": {
+   "wordings": 20,
+   "by_family": {
+    "hold-out": 2,
+    "v18": 8,
+    "v20": 10
+   },
+   "rows": [
+    [
+     "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+     "sp_054"
+    ],
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_006"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01660"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01661"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01662"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q18_00487"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q18_00488"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00216"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00217"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00218"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00219"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q18_00220"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00402"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00403"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00404"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00405"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00406"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00489"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00490"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00491"
+    ]
+   ]
+  },
+  "cough": {
+   "wordings": 9,
+   "by_family": {
+    "v18": 5,
+    "v20": 4
+   },
+   "rows": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14627"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14628"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14629"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14630"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00018"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00019"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00020"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00021"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00022"
+    ]
+   ]
+  }
+ },
+ "dv21f_e012r1": {
+  "tractor": {
+   "wordings": 1,
+   "by_family": {
+    "v19": 1
+   },
+   "rows": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_02252"
+    ]
+   ]
+  },
+  "vehicle overturned or on someone": {
+   "wordings": 11,
+   "by_family": {
+    "hold-out": 2,
+    "v18": 4,
+    "v20": 5
+   },
+   "rows": [
+    [
+     "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+     "sp_041"
+    ],
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_039"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01243"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01630"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01631"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01632"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q18_00155"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00153"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00154"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00156"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00157"
+    ]
+   ]
+  }
+ },
+ "dv21f_e023r1": {
+  "bridge": {
+   "wordings": 2,
+   "by_family": {
+    "v17": 1,
+    "v20": 1
+   },
+   "rows": [
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_06870"
+    ],
+    [
+     "datasets/qwen17/train.jsonl",
+     "q17_09016"
+    ]
+   ]
+  },
+  "jump": {
+   "wordings": 18,
+   "by_family": {
+    "hold-out": 2,
+    "v18": 11,
+    "v19": 2,
+    "v20": 3
+   },
+   "rows": [
+    [
+     "eval/fidelity/negated_premise_heldout/negated_premise_set2_AUTHORED.jsonl",
+     "s2_09"
+    ],
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_008"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00095"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00099"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00096"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00097"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00098"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00372"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00373"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00374"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00375"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00376"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00542"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00543"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00544"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00545"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00546"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_06306"
+    ]
+   ]
+  }
+ },
+ "dv21f_e011r1 (replaced)": {
+  "snake": {
+   "wordings": 21,
+   "by_family": {
+    "hold-out": 1,
+    "v18": 5,
+    "v19": 5,
+    "v20": 10
+   },
+   "rows": [
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_054"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00134"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_00132"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q17_05496"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_05041"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_05040"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q19_05039"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14635"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14636"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14637"
+    ],
+    [
+     "datasets/qwen17_v20/valid.jsonl",
+     "q17_14638"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00130"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00131"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_00133"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_05037"
+    ],
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q19_05038"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00135"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00136"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00137"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00138"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00139"
+    ]
+   ]
+  }
+ }
+}

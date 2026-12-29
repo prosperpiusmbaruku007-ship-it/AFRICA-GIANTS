@@ -4,7 +4,7 @@
 
 > **The last part of this sheet (Independence pairs, Same-fact neighbours, Self-applied) contains training, gate and hold-out text: not to be read by anyone authoring v21 data.**
 
-**Verdicts recorded for 170 of these 171 items; still to read (1):** `dv21f_p018r2`
+**Verdicts recorded for 171 of these 171 items; still to read (0):** none
 
 A verdict is kept only while the item stays exactly as it was read. Old ids and their verdicts are in `eval/dev_v21_full/verdicts.json`; the old and new wording of every rewritten item is in `replaced_items.json`.
 
@@ -2042,7 +2042,7 @@ What to check:
 
 **Shapes:** 1 fact: `efd_threshold_tzs_11m`; 2 facts: `gn487a_vs_gn605a_disambiguation`, `efd_threshold_tzs_11m`; 3 facts: `gn487a_vs_gn605a_disambiguation`, `company_registration_who_needs_what`, `efd_threshold_tzs_11m`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_p019r1 (efd, formal, PARTIAL)
 

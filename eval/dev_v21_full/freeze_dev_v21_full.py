@@ -3,7 +3,7 @@
     python eval/dev_v21_full/freeze_dev_v21_full.py --prepare   write freeze_manifest_draft.json (the hashes as they are today)
     python eval/dev_v21_full/freeze_dev_v21_full.py --check     list what still blocks the freeze; exit 1 when anything does
     python eval/dev_v21_full/freeze_dev_v21_full.py --freeze    check, then write FROZEN.json and mark STATUS.json frozen
-The conditions: every founder verdict field on the review sheet is filled; T1's index is frozen and is the index this checkout builds (index_freeze.json); no item is WAITING; the committed prompts are what the builder makes; the draft
+The conditions: every founder verdict field on the review sheet is filled, and every item in verdicts.json `required` has an OK for its current wording; T1's index is frozen and is the index this checkout builds (index_freeze.json); no item is WAITING; the committed prompts are what the builder makes; the draft
 manifest is current. A frozen set is never rebuilt: build_dev_v21_full.py stops when FROZEN.json exists."""
 import argparse
 import glob
@@ -52,7 +52,7 @@ def manifest(texts):
             "items": comp["items"], "prompts": comp["prompts"], "by_block": comp["by_block"]}
 
 
-def blockers(sheet, waiting, index, texts, draft, now, same_prompts):
+def blockers(sheet, waiting, index, texts, draft, now, same_prompts, unread=()):
     """every reason not to freeze, in words; [] only when all conditions hold. Pure: the caller reads the files."""
     out, fields = [], re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
     empty = sum(not v.strip() for v in fields)
@@ -60,6 +60,8 @@ def blockers(sheet, waiting, index, texts, draft, now, same_prompts):
         out.append("the review sheet has no verdict field at all")
     if empty:
         out.append("%d empty verdict fields on the review sheet" % empty)
+    if unread:
+        out.append("no recorded OK for the current wording of %s" % ", ".join(unread))
     if index.get("frozen") is not True:
         out.append("T1's index is not frozen (index_freeze.json)")
     elif index.get("index_facts_sha256") != texts_sha(texts):
@@ -100,7 +102,8 @@ def main(argv=None):
         sheet = f.read()
     with io.open(os.path.join(HERE, "dev_v21_full.jsonl"), encoding="utf-8") as f:
         same = [json.loads(l) for l in f] == B.prompt_rows(writer, frames, chk.T)
-    why = blockers(sheet, B.waiting_list(writer, waiting, _json("index_freeze.json")), _json("index_freeze.json"), chk.T, _json(DRAFT) if os.path.exists(os.path.join(HERE, DRAFT)) else None, now, same)
+    why = blockers(sheet, B.waiting_list(writer, waiting, _json("index_freeze.json")), _json("index_freeze.json"), chk.T, _json(DRAFT) if os.path.exists(os.path.join(HERE, DRAFT)) else None, now, same,
+                   B.V.required_without_verdict(B.V.load(), writer + frames))
     if why:
         print("NOT FROZEN. %d blockers:\n%s" % (len(why), "\n".join("  - " + w for w in why)))
         return 1

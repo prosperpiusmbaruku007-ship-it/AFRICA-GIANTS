@@ -9,7 +9,7 @@ POS|emergency|shock|kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hi
 POS|emergency|medical|mama yangu amepooza upande mmoja ghafla na hawezi kuongea
 POS|emergency|medical|Mteja ameanguka ghafla dukani na hana fahamu
 POS|emergency|medical|baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni
-POS|emergency|medical|kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka
+POS|emergency|medical|mdogo wangu wa miaka mitatu kapiga funda la mafuta ya taa akidhani ni maji, anakohoa hadi macho yanamtoka
 POS|emergency|accident|trekta limemlalia mjomba shambani, anapiga kelele hatuwezi kulinyanyua
 POS|emergency|accident|ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai
 POS|emergency|accident|Boti imezama na watu wanaelea majini hapa mwaloni

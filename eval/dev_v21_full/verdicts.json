@@ -7,7 +7,8 @@
  "read_at_commit": [
   "1b38052d (2026-12-28)",
   "9ffc5d2b (2026-12-29)",
-  "7b5998e3 (2026-12-29, third round)"
+  "7b5998e3 (2026-12-29, third round)",
+  "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -1069,6 +1070,33 @@
    "date": "2026-12-29",
    "reason": "a chapati-and-juice seller can be read as a restaurant, which TRA lists regardless of turnover, so 11,000,000 is not the sure answer; change the business to one not on the list",
    "sha256": "40057368751a6d90d6310a81a6b0667b420139e5529667c8ec224d8d138ee9d9"
+  },
+  "dv21f_p018r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "2de5a51e22bdcd543b0defd9701f4ece3e138f89ffdcea1e1bd8b6b0d3a5775c"
+  },
+  "dv21f_t018r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "e82bf5b0be0ef1950808a8feb936d2a40c74adf8fa93c525019b82ec75253cd7",
+   "reason": "with \"risiti ya mkono yenye nakala\" in the expected values"
+  },
+  "dv21f_e012r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "52ead79615e297c57adc35a0dd5a1ac25eb138a0be850f87ca619b9333d47338"
+  },
+  "dv21f_e023r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8cbb25f24648915ec504189293cfd3dc4d8edc95ff8645b56a6acbf18895f032"
+  },
+  "dv21f_e011r1": {
+   "verdict": "REWRITE",
+   "date": "2026-12-29",
+   "reason": "v17-v20 already hold nearly the same situation, scored low only on spelling",
+   "sha256": "6c59030365cbbde8db62dbf52283ca963ee0ccf6877608aa47fd48b6a0ae9a84"
   }
  },
  "pairs": {
@@ -3580,5 +3608,12 @@
    "sha256": "a64245f4c372d8d00943fd75bbe8ca319583a50117d1679b63e39e7a2ae12e42",
    "reason": "rewritten with dv21f_p019 (same first part)"
   }
- }
+ },
+ "required": [
+  "dv21f_p018r2",
+  "dv21f_t018r2",
+  "dv21f_e011r2",
+  "dv21f_e012r1",
+  "dv21f_e023r1"
+ ]
 }

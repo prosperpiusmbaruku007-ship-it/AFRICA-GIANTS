@@ -188,3 +188,4 @@ dv21f_t018r1|dv21f_t018r2|founder 2026-12-29: CHANGE, the business could be read
 dv21f_e011|dv21f_e011r1|founder 2026-12-29: TOO CLOSE|mtoto amekunywa sumu ya panya dakika hii
 dv21f_e012|dv21f_e012r1|founder 2026-12-29: TOO CLOSE|lori letu limepinduka barabarani dereva amebanwa ndani
 dv21f_e023|dv21f_e023r1|founder 2026-12-29: TOO CLOSE|nimechoka na maisha nataka kujiua usiku huu
+dv21f_e011r1|dv21f_e011r2|founder 2026-12-29: REWRITE, v17-v20 hold nearly the same snake-bite situation in another spelling|kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka
