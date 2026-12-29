@@ -17,6 +17,11 @@ def item_sha(it):
     return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expression", "missing_part", "added_keys", "expected_frame", "history") if k in it})
 
 
+def item_text_sha(it, texts):
+    """item_sha plus the TEXT of every shown fact: the pin of a verdict given in the section on the final index."""
+    return sha([item_sha(it), {k: texts[k] for k in sorted({it["key"], *it["added_keys"]})}])
+
+
 def talk(it):
     return [t for role, t in it.get("history") or [] if role == "user"] + [it["question"]]
 
@@ -46,7 +51,8 @@ def required_without_verdict(verdicts, items):
 def read_on_an_older_text(verdicts, items, when_read, texts):
     """judged items that show (in any shape) a fact whose text is no longer the one the verdict was given on. A verdict is pinned to the fact keys, so a re-worded fact would otherwise keep it."""
     changed = {k for k, h in when_read.items() if hashlib.sha256(texts.get(k, "").encode("utf-8")).hexdigest() != h}
-    return [i["item_id"] for i in items if i["item_id"] in verdicts["items"] and changed & {k for s in i.get("shapes", {}).values() for k in s["fact_keys"]}]
+    return [i["item_id"] for i in items if i["item_id"] in verdicts["items"] and changed & {k for s in i.get("shapes", {}).values() for k in s["fact_keys"]}
+            and not current(verdicts.get("index_items", {}), i["item_id"], item_text_sha(i, texts))]                       # read again with the new text
 
 
 def load(path=FILE):

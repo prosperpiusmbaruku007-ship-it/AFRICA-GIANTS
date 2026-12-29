@@ -1,13 +1,13 @@
 {
  "method": "the same cosine, against the train/valid questions of v17-v20 written from the item's own fact; the question and, for PARTIAL/TWIN, each of its parts",
  "listed_from": 0.45,
- "items": 334,
+ "items": 360,
  "listed": 29,
  "histogram": {
-  "0.0-0.1": 11,
-  "0.1-0.2": 74,
-  "0.2-0.3": 134,
-  "0.3-0.4": 65,
+  "0.0-0.1": 12,
+  "0.1-0.2": 82,
+  "0.2-0.3": 137,
+  "0.3-0.4": 66,
   "0.4-0.5": 20,
   "0.5-0.6": 14,
   "0.6-0.7": 6,
@@ -15,7 +15,7 @@
   "0.8-0.9": 0,
   "0.9-1.0": 0
  },
- "median": 0.2584,
+ "median": 0.2553,
  "no_train_question_on_the_fact": [
   "dv21f_c005",
   "dv21f_m003",
@@ -24,6 +24,19 @@
   "dv21f_s047",
   "dv21f_s149",
   "dv21f_t041",
+  "dv21f_w001r1",
+  "dv21f_w005",
+  "dv21f_w006",
+  "dv21f_w009",
+  "dv21f_w010",
+  "dv21f_w013",
+  "dv21f_w014r1",
+  "dv21f_w019",
+  "dv21f_w020",
+  "dv21f_w023",
+  "dv21f_w024",
+  "dv21f_w025",
+  "dv21f_w026r1",
   "dv21f_y004",
   "dv21f_y005",
   "dv21f_y015"
@@ -1312,6 +1325,27 @@
      "score": 0.3228,
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_02745"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w002r1",
+   "score": 0.3341,
+   "neighbours": [
+    {
+     "score": 0.3341,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09049"
+    },
+    {
+     "score": 0.2973,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11455"
+    },
+    {
+     "score": 0.2965,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01585"
     }
    ]
   },
@@ -2966,6 +3000,27 @@
    ]
   },
   {
+   "item_id": "dv21f_w022r1",
+   "score": 0.276,
+   "neighbours": [
+    {
+     "score": 0.276,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01379"
+    },
+    {
+     "score": 0.1445,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_01375"
+    },
+    {
+     "score": 0.1257,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q19_01373"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_s052r1",
    "score": 0.2753,
    "neighbours": [
@@ -3109,6 +3164,27 @@
      "score": 0.2466,
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_01516"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w008r1",
+   "score": 0.2734,
+   "neighbours": [
+    {
+     "score": 0.2734,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01584"
+    },
+    {
+     "score": 0.2355,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05152"
+    },
+    {
+     "score": 0.224,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_05144"
     }
    ]
   },
@@ -3760,6 +3836,27 @@
      "score": 0.2001,
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_01351"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w018r1",
+   "score": 0.2489,
+   "neighbours": [
+    {
+     "score": 0.2489,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02054"
+    },
+    {
+     "score": 0.2403,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02042"
+    },
+    {
+     "score": 0.2117,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_02044"
     }
    ]
   },
@@ -5098,6 +5195,43 @@
    ]
   },
   {
+   "item_id": "dv21f_w017r1",
+   "score": 0.1952,
+   "neighbours": [
+    {
+     "score": 0.1952,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00378"
+    },
+    {
+     "score": 0.1041,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07534"
+    },
+    {
+     "score": 0.1015,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_07556"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w003r1",
+   "score": 0.1951,
+   "neighbours": [
+    {
+     "score": 0.1951,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00818"
+    },
+    {
+     "score": 0.1707,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01391"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_m029",
    "score": 0.1944,
    "neighbours": [
@@ -5493,6 +5627,27 @@
    ]
   },
   {
+   "item_id": "dv21f_w015r1",
+   "score": 0.1779,
+   "neighbours": [
+    {
+     "score": 0.1779,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00323"
+    },
+    {
+     "score": 0.1662,
+     "file": "datasets/qwen17_v19/train.jsonl",
+     "row_id": "q19_00738"
+    },
+    {
+     "score": 0.1188,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q19_00745"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_y020r1",
    "score": 0.1775,
    "neighbours": [
@@ -5615,6 +5770,27 @@
      "score": 0.1449,
      "file": "datasets/qwen17/train.jsonl",
      "row_id": "q17_16220"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w021r1",
+   "score": 0.1716,
+   "neighbours": [
+    {
+     "score": 0.1716,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09946"
+    },
+    {
+     "score": 0.1572,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q18_09937"
+    },
+    {
+     "score": 0.1378,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09941"
     }
    ]
   },
@@ -6445,6 +6621,17 @@
    ]
   },
   {
+   "item_id": "dv21f_w011r1",
+   "score": 0.1113,
+   "neighbours": [
+    {
+     "score": 0.1113,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01527"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_s104r1",
    "score": 0.1111,
    "neighbours": [
@@ -6462,6 +6649,38 @@
      "score": 0.0525,
      "file": "datasets/qwen17_v20/train.jsonl",
      "row_id": "q20_01448"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w007r1",
+   "score": 0.1074,
+   "neighbours": [
+    {
+     "score": 0.1074,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11389"
+    },
+    {
+     "score": 0.0943,
+     "file": "datasets/qwen17_v20/valid.jsonl",
+     "row_id": "q18_11385"
+    },
+    {
+     "score": 0.0829,
+     "file": "datasets/qwen17_v18/train.jsonl",
+     "row_id": "q18_09451"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w004r1",
+   "score": 0.1068,
+   "neighbours": [
+    {
+     "score": 0.1068,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00638"
     }
    ]
   },
@@ -6504,6 +6723,17 @@
      "score": 0.0845,
      "file": "datasets/qwen17_v19/train.jsonl",
      "row_id": "q19_01033"
+    }
+   ]
+  },
+  {
+   "item_id": "dv21f_w012r1",
+   "score": 0.102,
+   "neighbours": [
+    {
+     "score": 0.102,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00343"
     }
    ]
   },
@@ -6615,6 +6845,22 @@
    ]
   },
   {
+   "item_id": "dv21f_w016r1",
+   "score": 0.0709,
+   "neighbours": [
+    {
+     "score": 0.0709,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00578"
+    },
+    {
+     "score": 0.0596,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01109"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_s049r1",
    "score": 0.0632,
    "neighbours": [
@@ -6700,6 +6946,71 @@
   },
   {
    "item_id": "dv21f_t041",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w001r1",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w005",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w006",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w009",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w010",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w013",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w014r1",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w019",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w020",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w023",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w024",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w025",
+   "score": null,
+   "neighbours": []
+  },
+  {
+   "item_id": "dv21f_w026r1",
    "score": null,
    "neighbours": []
   },

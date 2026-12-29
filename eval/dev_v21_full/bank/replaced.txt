@@ -233,3 +233,19 @@ dv21f_e019r1|dv21f_e019r2|founder 2026-12-29: moved back to a business setting (
 dv21f_e021r1|dv21f_e021r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena
 dv21f_e009r1|dv21f_e009r2|founder 2026-12-29: reworded so the school is the writer's own business|mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
 dv21f_e013r1|dv21f_e013r2|founder 2026-12-29: moved to a business setting (the wording was OK)|tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni
+dv21f_w001|dv21f_w001r1|founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat|Sina namba ya VAT ila mteja anataka risiti yenye 18, nimwandikie tu boss?
+dv21f_w002|dv21f_w002r1|founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat|Muuza friji mtaani hajasajiliwa na ameniongezea 18% kwenye bei, ni halali?
+dv21f_w003|dv21f_w003r1|founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning|kwenye return kuna sehemu ya output VAT, hiyo ni ipi kaka?
+dv21f_w004|dv21f_w004r1|founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning|Nikijumlisha VAT ya mauzo na ya manunuzi, TRA nawapa ipi kati ya hizo?
+dv21f_w007|dv21f_w007r1|founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged|Sisi ni taasisi ya serikali; mama ntilie anayetulisha hana VAT, tumzuie ngapi ya VAT?
+dv21f_w008|dv21f_w008r1|founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged|supplier wetu mdogo hachaji VAT, ile 3% tunamkata au tunamwacha bro
+dv21f_w011|dv21f_w011r1|founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers|TRA wanajuaje kama siku nzima sijatoa risiti hata moja jamani?
+dv21f_w012|dv21f_w012r1|founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers|Maafisa wa TRA wanaruhusiwa kuja dukani ghafla kukagua risiti?
+dv21f_w014|dv21f_w014r1|founder 2026-12-29: the approved wording of brela_search_name_before_registering does not answer it|Kutafuta jina kwenye mfumo wa BRELA kunalipiwa?
+dv21f_w015|dv21f_w015r1|founder 2026-12-29: T1 rejected the new fact brela_what_is_brela|BRELA kirefu chake ni nini, na wanashughulika na nini boss?
+dv21f_w016|dv21f_w016r1|founder 2026-12-29: T1 rejected the new fact brela_what_is_brela|kazi za BRELA ni kusajili kampuni tu au kuna nyingine?
+dv21f_w017|dv21f_w017r1|founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents|Kujiandikisha NSSF kama mwajiri nabeba makaratasi gani?
+dv21f_w018|dv21f_w018r1|founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents|form ya kwanza ya mwajiri NSSF inaitwaje na naambatanisha nini pls
+dv21f_w021|dv21f_w021r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?
+dv21f_w022|dv21f_w022r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?
+dv21f_w026|dv21f_w026r1|founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it|supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?

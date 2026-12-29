@@ -89,12 +89,13 @@ def parse_writer(bank=BANK):
     return _renamed(out, bank, "astymcp")
 
 
-def parse_waiting(bank=BANK):
+def parse_index_items(bank=BANK):
+    """the single-fact items added at T1's index freeze (they were the drafted WAITING ones)."""
     out = []
-    for i, l in enumerate(read_bank("waiting", bank), 1):
-        t, k, v, q = _cells(l, 4, "waiting")
-        out.append(_item("dv21f_w%03d" % i, "WAITING", t, q, label="ANSWER", key=k, expected_values=v.split(";"), status="WAITING: needs T1's draft fact; not built into prompts until T1's index freeze"))
-    return out
+    for i, l in enumerate(read_bank("answer_index", bank), 1):
+        t, k, v, q = _cells(l, 4, "answer_index")
+        out.append(_item("dv21f_w%03d" % i, "single", t, q, label="ANSWER", key=k, expected_values=v.split(";")))
+    return _renamed(out, bank, "w")
 
 
 # ---- label checks ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -183,10 +184,10 @@ def position_problems(items):
     return ["own fact position, %s with %s facts: %s" % (b, k, c) for (b, k), c in sorted(n.items()) if max(c.values()) - min(c.values()) > MAX_POSITION_GAP]
 
 
-def build_shapes(items, chk, topics):
-    """each item gets its 1, 2 and 3-fact shape; the item's own fact (the answering fact, or the near-miss of an abstain item) sits at a rotated position so no position predicts the label."""
+def build_shapes(items, chk, topics, start=0):
+    """each item gets its 1, 2 and 3-fact shape; the item's own fact (the answering fact, or the near-miss of an abstain item) sits at a rotated position so no position predicts the label. `start`: how many items of the same block came before, so the rotation goes on."""
     seen = {}
-    for n, it in enumerate(items):
+    for n, it in enumerate(items, start):
         j = seen[it["block"]] = seen.get(it["block"], -1) + 1
         extra = added_facts(it, chk)
         if it["label"] == "ANSWER" and it["block"] not in ("TWIN",):
@@ -200,6 +201,12 @@ def build_shapes(items, chk, topics):
             keys = keys[:pos] + [it["key"]] + keys[pos:]
             it["shapes"][str(k)] = {"prompt_id": "%s_k%d" % (it["item_id"], k), "fact_keys": keys, "own_fact_position": pos + 1}
     return items
+
+
+def answer_distractor_problems(items, chk):
+    """an ANSWER item's added facts under the CURRENT texts: none carries an expected value of a one-fact item or answers the question."""
+    return [(it["item_id"], "added fact %s answers it" % k) for it in items if it["label"] == "ANSWER" for k in it["added_keys"]
+            if not chk.fact_ok(it["question"], k, None, it["key"])]
 
 
 def shape_problems(items, chk):

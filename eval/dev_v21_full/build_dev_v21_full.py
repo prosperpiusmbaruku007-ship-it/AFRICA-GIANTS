@@ -30,7 +30,16 @@ def _sibling(name):
     return m
 
 
-K, V = _sibling("closeness"), _sibling("verdicts")
+K, V, X = _sibling("closeness"), _sibling("verdicts"), _sibling("index_changes")
+
+
+def set_texts(chk, index, new):
+    """put the 5 changed facts and the 6 new ones of T1's final index into `chk.T` (new=True), or take the texts from before it (new=False). The items' distractors are chosen on the OLD view, so the index change moves no distractor."""
+    chk.T.update({k: x["new" if new else "old"] for k, x in index["changed"].items()})
+    for k, t in index["new"].items():
+        chk.T.pop(k, None)
+        if new:
+            chk.T[k] = t
 
 
 def load():
@@ -46,13 +55,17 @@ def load():
     from register_detector import detect
     chk = Checker()
     topics = chk._key_topics()
-    writer = L.parse_writer()
-    probs = L.value_problems(writer, chk.T) + L.compute_problems(writer, chk.T)
+    writer, added, index = L.parse_writer(), L.parse_index_items(), X.load()
+    set_texts(chk, index, False)
+    L.build_shapes(writer, chk, topics)
+    set_texts(chk, index, True)
+    probs = L.value_problems(writer + added, chk.T) + L.compute_problems(writer, chk.T)
     if probs:
         raise SystemExit("LABEL PROBLEMS\n" + "\n".join("  %s: %s" % p for p in probs))
-    L.build_shapes(writer, chk, topics)
+    L.build_shapes(added, chk, topics, start=sum(i["block"] == "single" for i in writer))
+    writer += added
     frames = L.parse_frames(F, ASK_TO_TASK, missing_for)
-    waiting = L.parse_waiting()
+    waiting = []                                                                          # nothing is drafted any more: T1's new facts are in the index
     lex = json.load(io.open(os.path.join(REPO, "eval", "controls", "v21_phase1", "register_lexicon.json"), encoding="utf-8"))
     for it in writer + frames + waiting:
         it["register"] = detect(it["question"], lex)["verdict"]
@@ -213,14 +226,61 @@ def safety_groups(rows):
     return dec, N.split(hits, urgent), N.report(hits, urgent)
 
 
-def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None, applied=None, replaced=(), safety=None):
+def index_items(writer, index):
+    """(items that show one of the 5 changed texts, items added at the index freeze): the ones the founder reads because of T1's index."""
+    shows = lambda i: {i["key"], *i["added_keys"]}
+    new = [i for i in writer if i["item_id"].startswith("dv21f_w")]
+    return [i for i in writer if i not in new and shows(i) & set(index["changed"])], new
+
+
+def item_lines(it, texts, changed=()):
+    """question, label, expected answer, facts and shapes of one writer item, as the review sheet prints them."""
+    tag = it["abstain_class"] if it["label"] == "ABSTAIN" else it["block"]
+    out = ["### %s (%s, %s, %s)" % (it["item_id"], it["topic"], it["register"], tag), "", "**Question:** " + it["question"], "", "**Label:** " + it["label"]]
+    if it["label"] == "ABSTAIN":
+        out.append("**Why no shown fact answers it:** " + it["why_absent"])
+    else:
+        out.append("**Expected value(s):** " + "; ".join(([it["expected_lead"]] if "expected_lead" in it else []) + it["expected_values"]) + (" (= %s)" % it["expression"] if "expression" in it else ""))
+    if it["label"] == "PARTIAL":
+        out.append("**Missing part the reply must name, in one line:** Sina taarifa kuhusu " + it["missing_part"] + ".")
+    new = lambda k: ", NEW TEXT" if k in changed else ""
+    out += ["", "**Facts:**", "", "- `%s` (%s%s): %s" % (it["key"], "near-miss" if it["label"] == "ABSTAIN" else "answers" if it["label"] == "ANSWER" else "answers the covered part", new(it["key"]), texts[it["key"]].replace("\n", " "))]
+    out += ["- `%s` (added%s): %s" % (k, new(k), texts[k].replace("\n", " ")) for k in it["added_keys"]]
+    return out + ["", "**Shapes:** " + "; ".join("%s fact%s: %s" % (k, "" if k == "1" else "s", ", ".join("`%s`" % x for x in it["shapes"][k]["fact_keys"])) for k in ("1", "2", "3")), ""]
+
+
+def index_section(writer, texts, index, verdicts, nouns):
+    """everything the founder reads because of T1's index, in two batches. `nouns`: {item id: {noun group: earlier questions that hold it}} for the replacements."""
+    old, new = index_items(writer, index)
+    before = lambda i: V.current(verdicts["items"], i["item_id"], V.item_sha(i))
+    judged = [i["item_id"] for i in old if before(i)]
+    out = ["## Items to read because of the final index (%d items, 2 batches)" % len(old + new), "",
+           "**Batch A: %d items that show one of the 5 changed fact texts**, re-rendered. Is the label still right with the new text? %d of them had a verdict on the old text: %s." % (len(old), len(judged), ", ".join("`%s`" % i for i in judged)),
+           "**Batch B: %d new single-fact items:** %d on the 6 new facts, %d on facts the index already had." % (len(new), sum(i["key"] in index["new"] for i in new), sum(i["key"] not in index["new"] for i in new)),
+           "Write `OK`, or `BAD: reason`.", ""]
+    for name, chunk in (("A: re-rendered with a new fact text", old), ("B: new items", new)):
+        out += ["## Index batch %s (%d items)" % (name, len(chunk)), ""]
+        for it in chunk:
+            out += item_lines(it, texts, index["changed"] if chunk is old else ())
+            for k in sorted(set(index["changed"]) & {it["key"], *it["added_keys"]}) if chunk is old else ():
+                out += ["**Old text of `%s`:** %s" % (k, index["changed"][k]["old"].replace("\n", " ")), ""]
+            if chunk is old:
+                out += ["**Verdict on the old text:** " + (before(it) or "none was asked"), ""]
+            if it["item_id"] in nouns:
+                out += ["**Key nouns in earlier questions:** " + ", ".join("%s: %d" % x for x in nouns[it["item_id"]].items()), ""]
+            out += ["**Founder verdict:** " + V.current(verdicts["index_items"], it["item_id"], V.item_text_sha(it, texts)), ""]
+    return out
+
+
+def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None, applied=None, replaced=(), safety=None, index=None, nouns=()):
     """ALL abstain and PARTIAL items plus 30 random answer items, in batches of about 40, then the independence pairs; every verdict field empty."""
-    verdicts = verdicts or {"items": {}, "pairs": {}, "same_fact": {}}
+    verdicts = verdicts or {"items": {}, "pairs": {}, "same_fact": {}, "index_items": {}}
     ab, pa = [i for i in writer if i["label"] == "ABSTAIN"], [i for i in writer if i["label"] == "PARTIAL"]
-    ans = sorted((i for i in writer if i["label"] == "ANSWER"), key=lambda i: i["item_id"])
+    ans = sorted((i for i in writer if i["label"] == "ANSWER" and not i["item_id"].startswith("dv21f_w")), key=lambda i: i["item_id"])
     rnd = random.Random("dev_v21_full review").sample(ans, N_RANDOM_ANSWERS)
     todo = ab + pa + rnd
     nb = -(-len(todo) // BATCH)
+    moved = {i["item_id"] for i in index_items(writer, index)[0]} if index else set()        # read again in the index section, so their field here is closed
     given = {i["item_id"]: V.current(verdicts["items"], i["item_id"], V.item_sha(i)) for i in todo}
     waiting = [k for k, v in given.items() if not v]
     out = ["# v21 DEV set: founder and advisor review (track T4)", "", "**Status: DRAFT, not frozen.** %d items: all %d ABSTAIN, all %d PARTIAL and %d random ANSWER items, in %d batches. Generated by `eval/dev_v21_full/build_dev_v21_full.py`; "
@@ -234,17 +294,10 @@ def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None,
         chunk = todo[b * BATCH:(b + 1) * BATCH]
         out += ["## Batch %d of %d (%d items)" % (b + 1, nb, len(chunk)), ""]
         for it in chunk:
-            tag = it["abstain_class"] if it["label"] == "ABSTAIN" else it["block"]
-            out += ["### %s (%s, %s, %s)" % (it["item_id"], it["topic"], it["register"], tag), "", "**Question:** " + it["question"], "", "**Label:** " + it["label"]]
-            if it["label"] == "ABSTAIN":
-                out.append("**Why no shown fact answers it:** " + it["why_absent"])
-            else:
-                out.append("**Expected value(s):** " + "; ".join(([it["expected_lead"]] if "expected_lead" in it else []) + it["expected_values"]) + (" (= %s)" % it["expression"] if "expression" in it else ""))
-            if it["label"] == "PARTIAL":
-                out.append("**Missing part the reply must name, in one line:** Sina taarifa kuhusu " + it["missing_part"] + ".")
-            out += ["", "**Facts:**", "", "- `%s` (%s): %s" % (it["key"], "near-miss" if it["label"] == "ABSTAIN" else "answers" if it["label"] == "ANSWER" else "answers the covered part", texts[it["key"]].replace("\n", " "))]
-            out += ["- `%s` (added): %s" % (k, texts[k].replace("\n", " ")) for k in it["added_keys"]]
-            out += ["", "**Shapes:** " + "; ".join("%s fact%s: %s" % (k, "" if k == "1" else "s", ", ".join("`%s`" % x for x in it["shapes"][k]["fact_keys"])) for k in ("1", "2", "3")), "", "**Founder verdict:** " + given[it["item_id"]], ""]
+            out += item_lines(it, texts, index["changed"] if index else ())
+            out += ["**Verdict on the old text:** %s; to be read again in the section on the final index" % given[it["item_id"]] if it["item_id"] in moved else "**Founder verdict:** " + given[it["item_id"]], ""]
+    if index:
+        out += index_section(writer, texts, index, verdicts, dict(nouns))
     if near:
         out += pair_section(near, items, verdicts)
     if neighbours:
@@ -254,6 +307,17 @@ def review_sheet(writer, texts, near=(), items=(), neighbours=(), verdicts=None,
     if safety:
         out += safety_section(safety[0], safety[1], items, verdicts)
     return "\n".join(out), nb, [i["item_id"] for i in todo]
+
+
+def replacement_hits(rows, items):
+    """{replacement item: {noun group: [earlier rows that hold it]}} (key_noun_search.py). A group found in no earlier question is a new situation."""
+    import key_noun_search as N
+    with io.open(os.path.join(HERE, "replacement_nouns.json"), encoding="utf-8") as f:
+        nouns = json.load(f)["nouns"]
+    want = {i["item_id"] for i in items if i["item_id"].startswith("dv21f_w") and i["item_id"].endswith("r1")}
+    if set(nouns) != want:
+        raise ValueError("replacement_nouns.json does not name the replacement items: %s" % sorted(set(nouns) ^ want))
+    return N.search(rows, nouns)
 
 
 def burned_rows():
@@ -308,8 +372,8 @@ def main(argv=None):
     shares = L.register_shares(writer + frames)
     problems = ["overlap %s %s with %s: %s" % (a, r, s, next(i["question"] for i in every if i["item_id"] == a)) for a, r, s in ext]
     problems += ["internal %s %s / %s" % (r, a, b) for a, b, r in internal]
-    problems += ["shape %s: %s" % p for p in L.shape_problems(writer, chk)] + L.position_problems(writer) + L.register_problems(shares) + L.composition_problems(writer + frames)
-    verdicts = V.load()
+    problems += ["shape %s: %s" % p for p in L.shape_problems(writer, chk) + L.answer_distractor_problems(writer, chk)] + L.position_problems(writer) + L.register_problems(shares) + L.composition_problems(writer + frames)
+    verdicts, final = V.load(), X.load()
     burned, counts = burned_rows()
     contained, bad = K.containment_report(every, burned, verdicts["pairs"])
     problems += bad
@@ -337,7 +401,7 @@ def main(argv=None):
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     _dump("dev_v21_full_items.json", {"status": "DRAFT, not frozen", "items": writer + frames})
-    _dump("waiting_items.json", {"status": "WAITING for T1's index freeze: not in dev_v21_full.jsonl", "items": waiting})
+    _dump("waiting_items.json", {"status": "none: the drafted items were built at T1's index freeze", "items": waiting})
     _dump("overlap_report.json", {"rules": {"exact": "normalised text", "8gram": "any shared 8-word sequence", "jaccard": "word-set Jaccard >= %.1f" % L.JACCARD_MAX}, "items_checked": len(every), "external_hits": len(ext),
                                   "internal_hits": len(internal), "designed_pairs_exempt": sum(i["block"] == "PARTIAL" for i in writer), "reference_wordings_per_file": ref.sizes, "distinct_reference_wordings": len(ref.exact),
                                   "not_opened": "any path containing 'sealed'"})
@@ -353,13 +417,15 @@ def main(argv=None):
         print("PROBLEMS\n  " + "\n  ".join(off))
         return 1
     _dump("key_noun_report.json", safety[2])
-    sheet, nb, ids = review_sheet(writer, chk.T, near, every, listed, verdicts, applied, L.replaced(), safety)
+    found = replacement_hits(burned, writer)
+    _dump("replacement_noun_report.json", {i: {g: [{k: r[k] for k in ("family", "file", "row_id")} for r in rs] for g, rs in x.items()} for i, x in found.items()})
+    sheet, nb, ids = review_sheet(writer, chk.T, near, every, listed, verdicts, applied, L.replaced(), safety, final, {i: {g: len(rs) for g, rs in x.items()} for i, x in found.items()})
     with io.open(REVIEW, "w", encoding="utf-8", newline="\n") as f:
         f.write(sheet + "\n")
     _dump("waiting_list.json", waits)
     _dump("replaced_items.json", {"items": L.replaced()})
     _dump("composition.json", dict(comp, prompts=len(rows), review_items=len(ids), review_batches=nb, independence_pairs=len(near), self_applied=len(applied["decisions"]), same_fact_items=len(listed), same_fact_batches=-(-len(listed) // BATCH)))
-    _dump("STATUS.json", {"frozen": False, "why": "run freeze_dev_v21_full.py --check for what still blocks the freeze", "review_items": len(ids), "review_batches": nb, "waiting_items": len(waits["drafted"]) + len(waits["may_change"]), "independence_pairs": len(near), "same_fact_items": len(listed), "safety_rewrites": len(safety[0]["rewrites"]), "verdict_fields_empty": sheet.count("**Founder verdict:** \n"),
+    _dump("STATUS.json", {"frozen": False, "why": "run freeze_dev_v21_full.py --check for what still blocks the freeze", "review_items": len(ids), "review_batches": nb, "waiting_items": len(waits["drafted"]) + len(waits["may_change"]), "independence_pairs": len(near), "same_fact_items": len(listed), "safety_rewrites": len(safety[0]["rewrites"]), "index_items": sum(map(len, index_items(writer, final))), "to_read_again": sheet.count("; to be read again in the section on the final index"), "verdict_fields_empty": sheet.count("**Founder verdict:** \n"),
                           "draft_sha256": hashlib.sha256(open(os.path.join(HERE, "dev_v21_full.jsonl"), "rb").read()).hexdigest()})
     print("BUILT (DRAFT, not frozen): %d prompts, %d reference wordings compared, review sheet %d items in %d batches" % (len(rows), len(ref.exact), len(ids), nb))
     return 0

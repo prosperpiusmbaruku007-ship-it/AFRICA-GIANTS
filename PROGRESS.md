@@ -26013,3 +26013,6 @@ Branch `v21-t4`. Blocking: verdicts on `e009r2` and `e013r2`, T1's index freeze,
 
 ## 2026-12-29 (T4, twelfth): safety positives settled; every verdict given; waiting for T1. NOT frozen
 Branch `v21-t4`. No verdict field is empty. Blocking: T1's index freeze and the 151 WAITING items. **Next step, when `docs/v21_index_final_changes.json` appears on `origin/v21-t1`:** the three-part instruction at the end of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, thirteenth): T1's final index applied to the DEV set; 47 items to read; NOT frozen
+Branch `v21-t4`. T1's index is FROZEN (`bb22d8c5`) and is the one this set is built on. 1,650 prompts, no WAITING item left. Blocking: 47 verdicts in the section "Items to read because of the final index" of `docs/review/v21_dev_full_review.md` (21 re-rendered, 26 new). Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Record: `docs/decisions/2026-12-29_v21_dev_final_index.md`.

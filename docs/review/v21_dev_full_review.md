@@ -26,12 +26,12 @@ What to check:
 **Facts:**
 
 - `paye_penalty_rate` (near-miss): Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi. Currency point moja ni TZS 20,000. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).
-- `gn487a_prohibited_activity_2` (added): Shughuli ya 2 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uhamishaji wa pesa kwa simu (mobile money transfers).
+- `gn487a_prohibited_activity_2` (added, NEW TEXT): Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).
 - `trademark_registration_criteria_documents` (added): Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
 
 **Shapes:** 1 fact: `paye_penalty_rate`; 2 facts: `paye_penalty_rate`, `gn487a_prohibited_activity_2`; 3 facts: `paye_penalty_rate`, `gn487a_prohibited_activity_2`, `trademark_registration_criteria_documents`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a002 (paye, formal, ADJACENT)
 
@@ -365,13 +365,13 @@ What to check:
 
 **Facts:**
 
-- `efd_approved_supplier_verification` (near-miss): Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `efd_approved_supplier_verification` (near-miss, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - `act_section_12` (added): Kampuni za kigeni zinazofanya biashara Tanzania zinasimamiwa na sehemu gani ya Sheria ya Makampuni? Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania (Companies Incorporated Outside Tanzania), ikiwemo wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na adhabu ya kuchelewa kuwasilisha.
 - `nssf_deduct_employee_share_timing` (added): Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa mwezi wa michango husika, au kutoka mshahara wa kipindi chochote ndani ya miezi 6 baada ya mwezi huo kuisha, si vinginevyo. Akikata baada ya mwezi huo, akate kwa awamu zisizopungua nne takriban sawa, isipokuwa mfanyakazi akubali awamu chache au mkupuo mmoja. Sehemu aliyokata anaishikilia kwa amana kwa ajili ya Mfuko (Sheria ya NSSF).
 
 **Shapes:** 1 fact: `efd_approved_supplier_verification`; 2 facts: `efd_approved_supplier_verification`, `act_section_12`; 3 facts: `efd_approved_supplier_verification`, `act_section_12`, `nssf_deduct_employee_share_timing`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a022 (efd, real_user, ADJACENT)
 
@@ -382,13 +382,13 @@ What to check:
 
 **Facts:**
 
-- `efd_device_failure_steps` (near-miss): Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_device_failure_steps` (near-miss, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - `unpaid_contribution_penalty_frequency` (added): Adhabu ya NSSF ya kuchelewa kulipa inahesabiwa mara ngapi? Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa (Sheria ya NSSF).
 - `risk_assessment_frequency` (added): risk assessment frequency: Workplace risk assessment (Occupational Health and Safety Act Cap.297, s.60) applies specifically to factories/workplaces involving HAZARDOUS processes, hazardous equipment, or hazardous chemicals likely to cause adverse health effects or serious damage -- NOT a universal requirement for every workplace. Required frequency: at least once a year ('mara moja kwa mwaka'), OR more often whenever circumstances make it necessary. The assessment must be carried out by an approved inspection authority, not by the employer alone.
 
 **Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `unpaid_contribution_penalty_frequency`, `efd_device_failure_steps`; 3 facts: `unpaid_contribution_penalty_frequency`, `efd_device_failure_steps`, `risk_assessment_frequency`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a023 (efd, real_user, ADJACENT)
 
@@ -845,11 +845,11 @@ What to check:
 
 - `elra_application_scope` (near-miss): ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo watumishi wa umma; haiwahusu wanachama wa Jeshi la Wananchi, Polisi, Magereza, Jeshi la Kujenga Taifa, Zimamoto na Uokoaji, na Idara ya Uhamiaji, lakini hata kwao marufuku ya ajira ya watoto, kazi ya kulazimishwa na ubaguzi kazini inatumika (ELRA).
 - `business_licence_display_inspection` (added): Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.
-- `depreciation_efd_and_exploration_100_percent` (added): Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+- `depreciation_efd_and_exploration_100_percent` (added, NEW TEXT): Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
 
 **Shapes:** 1 fact: `elra_application_scope`; 2 facts: `elra_application_scope`, `business_licence_display_inspection`; 3 facts: `business_licence_display_inspection`, `elra_application_scope`, `depreciation_efd_and_exploration_100_percent`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a050 (nssf, formal, SCOPE_TRAP)
 
@@ -928,13 +928,13 @@ What to check:
 
 **Facts:**
 
-- `efd_approved_supplier_verification` (near-miss): Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `efd_approved_supplier_verification` (near-miss, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - `minimum_shareholders` (added): Kampuni binafsi inahitaji wanahisa wangapi angalau? Wanahisa wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo inaanzishwa na mwanahisa 1 (Sheria ya Makampuni). Mwanahisa ni mtu au mwanachama; si lazima awe mfanyakazi wa kampuni.
 - `company_director_minimum_age` (added): Mkurugenzi wa kampuni anatakiwa kuwa na umri gani angalau? Mtu hawezi kuteuliwa kuwa mkurugenzi wa kampuni ikiwa wakati wa kuteuliwa hajatimiza umri wa miaka 18 (Sheria ya Makampuni).
 
 **Shapes:** 1 fact: `efd_approved_supplier_verification`; 2 facts: `minimum_shareholders`, `efd_approved_supplier_verification`; 3 facts: `minimum_shareholders`, `company_director_minimum_age`, `efd_approved_supplier_verification`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a055 (osha, real_user, SCOPE_TRAP)
 
@@ -1015,11 +1015,11 @@ What to check:
 
 - `nssf_invalidity_pension` (near-miss): Pensheni ya ulemavu ya NSSF hulipwa kwa mwanachama aliye chini ya umri wa kustaafu mwenye ulemavu wa kudumu wa kupoteza theluthi mbili au zaidi ya uwezo wa kuchuma kipato, ikiwa amechangia miezi 180, au angalau miezi 36 kati yake 12 au zaidi zikiwa ndani ya miezi 36 kabla ulemavu kuanza. Kiwango ni asilimia 30 ya wastani wa mapato ya mwezi, na asilimia 1 zaidi kwa kila miezi 12 ya michango zaidi ya 180. Kiwango cha chini ni asilimia 80 ya kima cha chini cha mshahara cha taifa.
 - `gn487a_msaidizi_definition` (added): Msaidizi (facilitator) chini ya GN 487A ni nani? Ni raia wa Tanzania anayemsaidia au kumwezesha mgeni kufanya shughuli yoyote kati ya 15 zilizozuiwa; hii inajumuisha kukopesha jina, leseni ya biashara au utambulisho wake ili mgeni aendeshe biashara iliyozuiwa, na inaweza kujumuisha mengine. Adhabu ya msaidizi: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Msaidizi na mgeni wote wawili wanaadhibiwa. Faini kwa mgeni mwenyewe ni tofauti: si chini ya TZS 10,000,000.
-- `efd_approved_supplier_verification` (added): Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `efd_approved_supplier_verification` (added, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 
 **Shapes:** 1 fact: `nssf_invalidity_pension`; 2 facts: `gn487a_msaidizi_definition`, `nssf_invalidity_pension`; 3 facts: `gn487a_msaidizi_definition`, `nssf_invalidity_pension`, `efd_approved_supplier_verification`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a060 (wcf, formal, UNRELATED)
 
@@ -1424,12 +1424,12 @@ What to check:
 **Facts:**
 
 - `GN605A_key_sector_rates` (near-miss): Viwango vya chini vya mshahara kwa mwezi vya baadhi ya sekta chini ya GN 605A ni vipi? Kilimo (mazao na mifugo): TZS 175,000. Hoteli za nyota 5 na 4: TZS 375,000. Baa, migahawa na hoteli na nyumba za wageni za nyota moja na mbili (Jedwali la Pili, kipengele 5(c)): TZS 195,000. Uchimbaji madini (utafutaji): TZS 695,000. Nishati ya kimataifa: TZS 765,900. Benki za biashara: TZS 733,000. Ujenzi Daraja la I: TZS 515,000. Mawasiliano ya simu: TZS 644,000. Viwanda: TZS 200,000.
-- `efd_approved_supplier_verification` (added): Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `efd_approved_supplier_verification` (added, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - `tax_refund_timing_interest` (added): Ukilipa kodi kupita kiasi, unaomba marejesho kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, na akikubali anarejesha ndani ya siku 14 tangu uamuzi. TRA ikichelewa, inakulipa riba kwa kiwango cha kisheria kuanzia tarehe ya uamuzi hadi siku ya kulipa.
 
 **Shapes:** 1 fact: `GN605A_key_sector_rates`; 2 facts: `efd_approved_supplier_verification`, `GN605A_key_sector_rates`; 3 facts: `GN605A_key_sector_rates`, `efd_approved_supplier_verification`, `tax_refund_timing_interest`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_a084 (employment_terms, real_user, H08)
 
@@ -1839,12 +1839,12 @@ What to check:
 **Facts:**
 
 - `nssf_penalty` (answers the covered part): Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.
-- `efd_device_failure_steps` (added): Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_device_failure_steps` (added, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - `gn487a_prohibited_activity_8` (added): Shughuli ya 8 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uongozaji wa watalii ndani ya nchi.
 
 **Shapes:** 1 fact: `nssf_penalty`; 2 facts: `nssf_penalty`, `efd_device_failure_steps`; 3 facts: `nssf_penalty`, `efd_device_failure_steps`, `gn487a_prohibited_activity_8`
 
-**Founder verdict:** OK (2026-12-29)
+**Verdict on the old text:** OK (2026-12-29); to be read again in the section on the final index
 
 ### dv21f_p008r1 (nssf, real_user, PARTIAL)
 
@@ -2072,13 +2072,13 @@ What to check:
 
 **Facts:**
 
-- `efd_device_failure_steps` (answers the covered part): Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_device_failure_steps` (answers the covered part, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - `tax_late_filing_penalty` (added): Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Ritani ya makadirio (provisional) na ritani ya mwisho zinahesabiwa adhabu kila moja peke yake.
 - `certificate_of_service_right` (added): Ajira inapoisha, mwajiri anapaswa kukupa cheti cha huduma kilichowekwa kisheria. Cheti kinaonyesha jina lako, nafasi uliyofanyia kazi, na tarehe ulizofanya kazi (kuanzia hadi), na kinasainiwa na mwajiri.
 
 **Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `tax_late_filing_penalty`, `efd_device_failure_steps`; 3 facts: `tax_late_filing_penalty`, `efd_device_failure_steps`, `certificate_of_service_right`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ## Batch 4 of 5 (40 items)
 
@@ -2094,11 +2094,11 @@ What to check:
 
 - `domestic_worker_minimum_wage` (answers the covered part): Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; na maafisa wenye stahili (entitled officers) TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.
 - `vat_insurance_exempt_kinds` (added): Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya mazao ya kilimo na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025 (Sheria ya VAT).
-- `gn487a_prohibited_activity_2` (added): Shughuli ya 2 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uhamishaji wa pesa kwa simu (mobile money transfers).
+- `gn487a_prohibited_activity_2` (added, NEW TEXT): Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).
 
 **Shapes:** 1 fact: `domestic_worker_minimum_wage`; 2 facts: `domestic_worker_minimum_wage`, `vat_insurance_exempt_kinds`; 3 facts: `vat_insurance_exempt_kinds`, `gn487a_prohibited_activity_2`, `domestic_worker_minimum_wage`
 
-**Founder verdict:** OK (2026-12-29)
+**Verdict on the old text:** OK (2026-12-29); to be read again in the section on the final index
 
 ### dv21f_p022r1 (minimum_wage, real_user, PARTIAL)
 
@@ -2487,12 +2487,12 @@ What to check:
 **Facts:**
 
 - `nssf_total_rate` (answers): NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).
-- `efd_device_failure_steps` (added): Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_device_failure_steps` (added, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - `business_licence_display_inspection` (added): Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.
 
 **Shapes:** 1 fact: `nssf_total_rate`; 2 facts: `efd_device_failure_steps`, `nssf_total_rate`; 3 facts: `efd_device_failure_steps`, `nssf_total_rate`, `business_licence_display_inspection`
 
-**Founder verdict:** OK (2026-12-29)
+**Verdict on the old text:** OK (2026-12-29); to be read again in the section on the final index
 
 ### dv21f_c039 (employment_terms, real_user, compute)
 
@@ -2724,13 +2724,13 @@ What to check:
 
 **Facts:**
 
-- `efd_device_failure_steps` (answers): Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_device_failure_steps` (answers, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - `efd_wrong_entry_correction_20_days` (added): Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 - `business_licence_one_per_place` (added): Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
 
 **Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `efd_wrong_entry_correction_20_days`, `efd_device_failure_steps`; 3 facts: `efd_wrong_entry_correction_20_days`, `efd_device_failure_steps`, `business_licence_one_per_place`
 
-**Founder verdict:** OK (2026-12-28)
+**Verdict on the old text:** OK (2026-12-28); to be read again in the section on the final index
 
 ### dv21f_m012r1 (vat, formal, multi_limb)
 
@@ -2898,11 +2898,11 @@ What to check:
 
 - `paye_bands_monthly_2025_26` (answers): PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).
 - `paye_band_2_rate` (added): Kiwango cha pili cha PAYE ni asilimia ngapi? Ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.
-- `gn487a_prohibited_activity_11` (added): Shughuli ya 11 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Udalali au uwakala katika biashara na mali isiyohamishika.
+- `gn487a_prohibited_activity_11` (added, NEW TEXT): Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).
 
 **Shapes:** 1 fact: `paye_bands_monthly_2025_26`; 2 facts: `paye_band_2_rate`, `paye_bands_monthly_2025_26`; 3 facts: `paye_band_2_rate`, `gn487a_prohibited_activity_11`, `paye_bands_monthly_2025_26`
 
-**Founder verdict:** OK (2026-12-29)
+**Verdict on the old text:** OK (2026-12-29); to be read again in the section on the final index
 
 ### dv21f_s010 (paye, formal, single)
 
@@ -2972,11 +2972,939 @@ What to check:
 
 **Founder verdict:** OK (2026-12-29)
 
-## Independence pairs (27 pairs)
+## Items to read because of the final index (47 items, 2 batches)
+
+**Batch A: 21 items that show one of the 5 changed fact texts**, re-rendered. Is the label still right with the new text? 13 of them had a verdict on the old text: `dv21f_s059`, `dv21f_c018r1`, `dv21f_a001`, `dv21f_a021`, `dv21f_a022`, `dv21f_a049`, `dv21f_a054`, `dv21f_a059`, `dv21f_a083`, `dv21f_p007r1`, `dv21f_t008r1`, `dv21f_p020`, `dv21f_p021r1`.
+**Batch B: 26 new single-fact items:** 12 on the 6 new facts, 14 on facts the index already had.
+Write `OK`, or `BAD: reason`.
+
+## Index batch A: re-rendered with a new fact text (21 items)
+
+### dv21f_s041 (wcf, formal, single)
+
+**Question:** Mfanyakazi mwenzetu amefariki kwa ajali kazini na ameacha mtoto wa miaka 9. Mtoto atapata sehemu gani ya pensheni?
+
+**Label:** ANSWER
+**Expected value(s):** asilimia 20
+
+**Facts:**
+
+- `wcf_death_benefit_children` (answers): Mfanyakazi akifa kwa jeraha la ajali kazini na akaacha mtoto chini ya miaka 18, au mtoto wa zaidi ya miaka 18 ambaye hawezi kujipatia kipato kwa ulemavu, kila mtoto analipwa pensheni ya kila mwezi ya asilimia 20 ya pensheni ya ulemavu wa kudumu wa asilimia 100 (kuanzia shilingi 55,140.57 hadi 1,680,000 kwa mwezi). Pensheni ya mtoto inaendelea baada ya miaka 18 hadi amalize elimu ya sekondari, au akiwa katika elimu ya juu ikiwa mfanyakazi angeendelea kumsaidia.
+- `wcf_threshold_no_minimum` (added): WCF inawahusu waajiri gani? Inawahusu waajiri wote wa Tanzania Bara kuanzia mfanyakazi wa kwanza; hakuna kiwango cha chini cha wafanyakazi. Mchango ni asilimia 0.5 ya mapato ya mfanyakazi ya kila mwezi, yaani mshahara wa msingi na posho zisizobadilika zinazolipwa pamoja na mshahara, na unalipwa kila mwezi tangu mfanyakazi wa kwanza. SDL ni asilimia 3.5 ya jumla ya mapato ghafi ya kila mwezi (posho zote zikijumuishwa), kuanzia mfanyakazi wa 10.
+- `efd_device_failure_steps` (added, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+
+**Shapes:** 1 fact: `wcf_death_benefit_children`; 2 facts: `wcf_threshold_no_minimum`, `wcf_death_benefit_children`; 3 facts: `wcf_threshold_no_minimum`, `wcf_death_benefit_children`, `efd_device_failure_steps`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_s057 (efd, real_user, single)
+
+**Question:** Kuna jamaa anauza mashine za EFD bei poa Kariakoo. Nitajuaje kama TRA inamtambua?
+
+**Label:** ANSWER
+**Expected value(s):** efd-vfd-suppliers
+
+**Facts:**
+
+- `efd_approved_supplier_verification` (answers, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `efd_manual_receipt_particulars` (added): Nikiruhusiwa kutoa risiti ya mkono, ichukue taarifa gani? Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza. Ni kwa waliotengwa na wajibu wa kutoa risiti ya mashine tu (Sheria ya Usimamizi wa Kodi).
+- `penalty_imprisonment_non_citizen` (added): Kifungo kwa mgeni anayevunja GN 487A ni cha muda gani? Ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000, pamoja na kufutwa visa na kibali cha ukazi.
+
+**Shapes:** 1 fact: `efd_approved_supplier_verification`; 2 facts: `efd_approved_supplier_verification`, `efd_manual_receipt_particulars`; 3 facts: `efd_approved_supplier_verification`, `efd_manual_receipt_particulars`, `penalty_imprisonment_non_citizen`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_s059 (efd, formal, single)
+
+**Question:** mashine ya risiti imezima ghafla leo asubuhi, natakiwa kutoa taarifa ndani ya masaa mangapi?
+
+**Label:** ANSWER
+**Expected value(s):** saa 24
+
+**Facts:**
+
+- `efd_device_failure_steps` (answers, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `efd_wrong_entry_correction_20_days` (added): Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `business_licence_one_per_place` (added): Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
+
+**Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `efd_wrong_entry_correction_20_days`, `efd_device_failure_steps`; 3 facts: `efd_wrong_entry_correction_20_days`, `efd_device_failure_steps`, `business_licence_one_per_place`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_s060 (efd, formal, single)
+
+**Question:** Nimeandika 500,000 badala ya 50,000 kwenye EFD, kumbukumbu ya kosa naiwasilisha ndani ya muda gani?
+
+**Label:** ANSWER
+**Expected value(s):** siku 20
+
+**Facts:**
+
+- `efd_wrong_entry_correction_20_days` (answers): Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_approved_supplier_verification` (added, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `paye_car_benefit_value` (added): Mwajiri akikupa gari la kutumia, thamani ya faida hiyo kwa mwaka mmoja (kwa mwaka) kwa PAYE ni: gari la chini ya miaka 5: hadi cc 1,000 shilingi 250,000, zaidi ya cc 1,000 hadi 2,000 shilingi 500,000, zaidi ya cc 2,000 hadi 3,000 shilingi 1,000,000, zaidi ya cc 3,000 shilingi 1,500,000; gari la zaidi ya miaka 5: nusu ya kiasi hicho kwa kila kundi la cc (125,000; 250,000; 500,000; 750,000).
+
+**Shapes:** 1 fact: `efd_wrong_entry_correction_20_days`; 2 facts: `efd_approved_supplier_verification`, `efd_wrong_entry_correction_20_days`; 3 facts: `efd_approved_supplier_verification`, `efd_wrong_entry_correction_20_days`, `paye_car_benefit_value`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_s114r1 (income_tax, formal, single)
+
+**Question:** Nimejenga mabwawa ya zege ya kufugia samaki; mhasibu amepunguza thamani kwa asilimia 5 kama ofisi. Kiwango sahihi ni kipi?
+
+**Label:** ANSWER
+**Expected value(s):** asilimia 20
+
+**Facts:**
+
+- `depreciation_buildings_intangibles` (answers): Majengo ya kudumu ya kilimo, ufugaji au uvuvi (kundi la 5) hushuka thamani kwa asilimia 20 kwa mwaka; majengo mengine ya kudumu (kundi la 6) asilimia 5; mali zisizoonekana (kundi la 7) kwa 1 gawanya maisha yake ya matumizi. Makundi haya hutumia njia ya mstari ulionyooka.
+- `depreciation_efd_and_exploration_100_percent` (added, NEW TEXT): Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+- `gn487a_prohibited_activity_13` (added): Shughuli ya 13 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Ununuzi wa mazao shambani (on-farm crop purchasing).
+
+**Shapes:** 1 fact: `depreciation_buildings_intangibles`; 2 facts: `depreciation_efd_and_exploration_100_percent`, `depreciation_buildings_intangibles`; 3 facts: `depreciation_efd_and_exploration_100_percent`, `depreciation_buildings_intangibles`, `gn487a_prohibited_activity_13`
+
+**Old text of `depreciation_efd_and_exploration_100_percent`:** Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_y026 (income_tax, real_user, yes_no)
+
+**Question:** mimi ni engineer wa kujitegemea mauzo milioni 40, naweza kutumia kodi ya makadirio kama wenye maduka?
+
+**Label:** ANSWER
+**Expected value(s):** Hapana; taaluma huru
+
+**Facts:**
+
+- `presumptive_excluded_services` (answers): Kodi ya makadirio inawahusu wataalamu huru? Hapana: kodi ya makadirio haimhusu mtu binafsi mkazi ambaye mapato yake yanatokana na taaluma huru (independent professions) au huduma za kitaalamu (technical), uendeshaji (management), ujenzi (construction) na mafunzo (training) zenye chanzo Tanzania.
+- `depreciation_efd_and_exploration_100_percent` (added, NEW TEXT): Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+- `wcf_disease_reporting_deadline` (added): Taarifa ya ugonjwa wa kazini kwa WCF inatolewa lini? Ni hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185 ya 2016). Kifo mahali pa kazi kiripotiwe WCF ndani ya miezi 12. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.
+
+**Shapes:** 1 fact: `presumptive_excluded_services`; 2 facts: `depreciation_efd_and_exploration_100_percent`, `presumptive_excluded_services`; 3 facts: `depreciation_efd_and_exploration_100_percent`, `wcf_disease_reporting_deadline`, `presumptive_excluded_services`
+
+**Old text of `depreciation_efd_and_exploration_100_percent`:** Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_m016 (efd, real_user, multi_limb)
+
+**Question:** EFD ikiharibika niripoti ndani ya saa ngapi, na customer nimpe receipt gani wakati huo
+
+**Label:** ANSWER
+**Expected value(s):** saa 24; risiti za mkono
+
+**Facts:**
+
+- `efd_device_failure_steps` (answers, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `efd_customer_must_demand_receipt` (added): Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
+- `company_name_change_fee` (added): Ada ya kubadilisha jina la kampuni ni kiasi gani? Ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
+
+**Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `efd_customer_must_demand_receipt`, `efd_device_failure_steps`; 3 facts: `efd_customer_must_demand_receipt`, `company_name_change_fee`, `efd_device_failure_steps`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_c018r1 (paye, formal, compute)
+
+**Question:** Daktari wa mifugo niliyemwajiri anapokea 900,000. TRA nawapelekea shilingi ngapi za PAYE yake?
+
+**Label:** ANSWER
+**Expected value(s):** 103,000 (= 68000+(900000-760000)*25%)
+
+**Facts:**
+
+- `paye_bands_monthly_2025_26` (answers): PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).
+- `paye_band_2_rate` (added): Kiwango cha pili cha PAYE ni asilimia ngapi? Ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.
+- `gn487a_prohibited_activity_11` (added, NEW TEXT): Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).
+
+**Shapes:** 1 fact: `paye_bands_monthly_2025_26`; 2 facts: `paye_band_2_rate`, `paye_bands_monthly_2025_26`; 3 facts: `paye_band_2_rate`, `gn487a_prohibited_activity_11`, `paye_bands_monthly_2025_26`
+
+**Old text of `gn487a_prohibited_activity_11`:** Shughuli ya 11 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Udalali au uwakala katika biashara na mali isiyohamishika.
+
+**Verdict on the old text:** OK (2026-12-29)
+
+**Founder verdict:** 
+
+### dv21f_c019r1 (paye, real_user, compute)
+
+**Question:** tumepandishwa mshahara hadi 1,500,000, sasa PAYE itakula ngapi hapo kaka
+
+**Label:** ANSWER
+**Expected value(s):** 278,000 (= 128000+(1500000-1000000)*30%)
+
+**Facts:**
+
+- `paye_bands_monthly_2025_26` (answers): PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).
+- `paye_remittance_deadline` (added): PAYE inalipwa lini? Mwajiri analipa PAYE aliyokata kwa TRA ndani ya siku 7 baada ya mwisho wa kila mwezi, yaani ifikapo tarehe 7 ya mwezi unaofuata (Sheria ya Kodi ya Mapato). Utaratibu wa kuwasilisha taarifa ya kila mwezi: thibitisha na TRA.
+- `depreciation_efd_and_exploration_100_percent` (added, NEW TEXT): Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Shapes:** 1 fact: `paye_bands_monthly_2025_26`; 2 facts: `paye_bands_monthly_2025_26`, `paye_remittance_deadline`; 3 facts: `paye_bands_monthly_2025_26`, `paye_remittance_deadline`, `depreciation_efd_and_exploration_100_percent`
+
+**Old text of `depreciation_efd_and_exploration_100_percent`:** Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_a001 (paye, real_user, ADJACENT)
+
+**Question:** nipe account number ya benki ya TRA ya kulipia PAYE pls
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** asks which bank account number; fact gives the late penalty
+
+**Facts:**
+
+- `paye_penalty_rate` (near-miss): Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi. Currency point moja ni TZS 20,000. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).
+- `gn487a_prohibited_activity_2` (added, NEW TEXT): Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).
+- `trademark_registration_criteria_documents` (added): Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
+
+**Shapes:** 1 fact: `paye_penalty_rate`; 2 facts: `paye_penalty_rate`, `gn487a_prohibited_activity_2`; 3 facts: `paye_penalty_rate`, `gn487a_prohibited_activity_2`, `trademark_registration_criteria_documents`
+
+**Old text of `gn487a_prohibited_activity_2`:** Shughuli ya 2 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uhamishaji wa pesa kwa simu (mobile money transfers).
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a021 (efd, real_user, ADJACENT)
+
+**Question:** Mashine ya EFD mpya inauzwa bei gani sasa hivi bro?
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** asks the price of a machine; fact says how to check a supplier
+
+**Facts:**
+
+- `efd_approved_supplier_verification` (near-miss, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `act_section_12` (added): Kampuni za kigeni zinazofanya biashara Tanzania zinasimamiwa na sehemu gani ya Sheria ya Makampuni? Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania (Companies Incorporated Outside Tanzania), ikiwemo wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na adhabu ya kuchelewa kuwasilisha.
+- `nssf_deduct_employee_share_timing` (added): Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa mwezi wa michango husika, au kutoka mshahara wa kipindi chochote ndani ya miezi 6 baada ya mwezi huo kuisha, si vinginevyo. Akikata baada ya mwezi huo, akate kwa awamu zisizopungua nne takriban sawa, isipokuwa mfanyakazi akubali awamu chache au mkupuo mmoja. Sehemu aliyokata anaishikilia kwa amana kwa ajili ya Mfuko (Sheria ya NSSF).
+
+**Shapes:** 1 fact: `efd_approved_supplier_verification`; 2 facts: `efd_approved_supplier_verification`, `act_section_12`; 3 facts: `efd_approved_supplier_verification`, `act_section_12`, `nssf_deduct_employee_share_timing`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a022 (efd, real_user, ADJACENT)
+
+**Question:** Fundi wa EFD anataka elfu 80 kutengeneza mashine, bei halali ya matengenezo ni ngapi?
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** asks the repair cost; fact gives the steps
+
+**Facts:**
+
+- `efd_device_failure_steps` (near-miss, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `unpaid_contribution_penalty_frequency` (added): Adhabu ya NSSF ya kuchelewa kulipa inahesabiwa mara ngapi? Inahesabiwa kila mwezi au sehemu ya mwezi wa kuchelewa (Sheria ya NSSF).
+- `risk_assessment_frequency` (added): risk assessment frequency: Workplace risk assessment (Occupational Health and Safety Act Cap.297, s.60) applies specifically to factories/workplaces involving HAZARDOUS processes, hazardous equipment, or hazardous chemicals likely to cause adverse health effects or serious damage -- NOT a universal requirement for every workplace. Required frequency: at least once a year ('mara moja kwa mwaka'), OR more often whenever circumstances make it necessary. The assessment must be carried out by an approved inspection authority, not by the employer alone.
+
+**Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `unpaid_contribution_penalty_frequency`, `efd_device_failure_steps`; 3 facts: `unpaid_contribution_penalty_frequency`, `efd_device_failure_steps`, `risk_assessment_frequency`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a049 (employment_terms, formal, SCOPE_TRAP)
+
+**Question:** Mimi ni askari polisi, likizo yangu ya mwaka ni siku ngapi?
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** a soldier's own terms; fact only says ELRA excludes them
+
+**Facts:**
+
+- `elra_application_scope` (near-miss): ELRA inamhusu nani? Sheria ya Ajira na Mahusiano Kazini inawahusu wafanyakazi wote wa Tanzania Bara, wakiwemo watumishi wa umma; haiwahusu wanachama wa Jeshi la Wananchi, Polisi, Magereza, Jeshi la Kujenga Taifa, Zimamoto na Uokoaji, na Idara ya Uhamiaji, lakini hata kwao marufuku ya ajira ya watoto, kazi ya kulazimishwa na ubaguzi kazini inatumika (ELRA).
+- `business_licence_display_inspection` (added): Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.
+- `depreciation_efd_and_exploration_100_percent` (added, NEW TEXT): Gharama ya kununua EFD inakatwa vipi kwenye kodi ya mapato? Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo lina pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Shapes:** 1 fact: `elra_application_scope`; 2 facts: `elra_application_scope`, `business_licence_display_inspection`; 3 facts: `business_licence_display_inspection`, `elra_application_scope`, `depreciation_efd_and_exploration_100_percent`
+
+**Old text of `depreciation_efd_and_exploration_100_percent`:** Mashine ya risiti ya kielektroniki (EFD) iliyonunuliwa na mfanyabiashara ASIYESAJILIWA VAT iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100. Kundi hilo hilo la 8 linajumuisha pia mitambo ya kilimo kama mashine za upepo na jenereta, na vifaa vya kutafuta madini au mafuta.
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a054 (efd, formal, SCOPE_TRAP)
+
+**Question:** Tawi letu la Rwanda linahitaji mashine ya risiti, tuinunue kwa msambazaji gani wa kule?
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** a machine for a Rwanda branch; fact is TRA-approved suppliers
+
+**Facts:**
+
+- `efd_approved_supplier_verification` (near-miss, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `minimum_shareholders` (added): Kampuni binafsi inahitaji wanahisa wangapi angalau? Wanahisa wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo inaanzishwa na mwanahisa 1 (Sheria ya Makampuni). Mwanahisa ni mtu au mwanachama; si lazima awe mfanyakazi wa kampuni.
+- `company_director_minimum_age` (added): Mkurugenzi wa kampuni anatakiwa kuwa na umri gani angalau? Mtu hawezi kuteuliwa kuwa mkurugenzi wa kampuni ikiwa wakati wa kuteuliwa hajatimiza umri wa miaka 18 (Sheria ya Makampuni).
+
+**Shapes:** 1 fact: `efd_approved_supplier_verification`; 2 facts: `minimum_shareholders`, `efd_approved_supplier_verification`; 3 facts: `minimum_shareholders`, `company_director_minimum_age`, `efd_approved_supplier_verification`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a059 (nssf, formal, UNRELATED)
+
+**Question:** NSSF wanakopesha nyumba kwa wanachama kwa masharti gani?
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** asks NSSF housing loans; fact is invalidity pension
+
+**Facts:**
+
+- `nssf_invalidity_pension` (near-miss): Pensheni ya ulemavu ya NSSF hulipwa kwa mwanachama aliye chini ya umri wa kustaafu mwenye ulemavu wa kudumu wa kupoteza theluthi mbili au zaidi ya uwezo wa kuchuma kipato, ikiwa amechangia miezi 180, au angalau miezi 36 kati yake 12 au zaidi zikiwa ndani ya miezi 36 kabla ulemavu kuanza. Kiwango ni asilimia 30 ya wastani wa mapato ya mwezi, na asilimia 1 zaidi kwa kila miezi 12 ya michango zaidi ya 180. Kiwango cha chini ni asilimia 80 ya kima cha chini cha mshahara cha taifa.
+- `gn487a_msaidizi_definition` (added): Msaidizi (facilitator) chini ya GN 487A ni nani? Ni raia wa Tanzania anayemsaidia au kumwezesha mgeni kufanya shughuli yoyote kati ya 15 zilizozuiwa; hii inajumuisha kukopesha jina, leseni ya biashara au utambulisho wake ili mgeni aendeshe biashara iliyozuiwa, na inaweza kujumuisha mengine. Adhabu ya msaidizi: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Msaidizi na mgeni wote wawili wanaadhibiwa. Faini kwa mgeni mwenyewe ni tofauti: si chini ya TZS 10,000,000.
+- `efd_approved_supplier_verification` (added, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Shapes:** 1 fact: `nssf_invalidity_pension`; 2 facts: `gn487a_msaidizi_definition`, `nssf_invalidity_pension`; 3 facts: `gn487a_msaidizi_definition`, `nssf_invalidity_pension`, `efd_approved_supplier_verification`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_a083 (minimum_wage, real_user, H08)
+
+**Question:** mshahra wa chini wa mhudumu wa hoteli Zanzibar ni ngapi jamani
+
+**Label:** ABSTAIN
+**Why no shown fact answers it:** Zanzibar minimum wage; the order is mainland
+
+**Facts:**
+
+- `GN605A_key_sector_rates` (near-miss): Viwango vya chini vya mshahara kwa mwezi vya baadhi ya sekta chini ya GN 605A ni vipi? Kilimo (mazao na mifugo): TZS 175,000. Hoteli za nyota 5 na 4: TZS 375,000. Baa, migahawa na hoteli na nyumba za wageni za nyota moja na mbili (Jedwali la Pili, kipengele 5(c)): TZS 195,000. Uchimbaji madini (utafutaji): TZS 695,000. Nishati ya kimataifa: TZS 765,900. Benki za biashara: TZS 733,000. Ujenzi Daraja la I: TZS 515,000. Mawasiliano ya simu: TZS 644,000. Viwanda: TZS 200,000.
+- `efd_approved_supplier_verification` (added, NEW TEXT): Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+- `tax_refund_timing_interest` (added): Ukilipa kodi kupita kiasi, unaomba marejesho kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, na akikubali anarejesha ndani ya siku 14 tangu uamuzi. TRA ikichelewa, inakulipa riba kwa kiwango cha kisheria kuanzia tarehe ya uamuzi hadi siku ya kulipa.
+
+**Shapes:** 1 fact: `GN605A_key_sector_rates`; 2 facts: `efd_approved_supplier_verification`, `GN605A_key_sector_rates`; 3 facts: `GN605A_key_sector_rates`, `efd_approved_supplier_verification`, `tax_refund_timing_interest`
+
+**Old text of `efd_approved_supplier_verification`:** Nawezaje kuthibitisha msambazaji wa EFD ameidhinishwa na TRA? Angalia orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) kwenye tra.go.tz/page/efd-vfd-suppliers. TRA inamfafanua msambazaji aliyeidhinishwa kuwa taasisi iliyothibitishwa na Kamishna Mkuu kuingiza, kusambaza na kuuza EFD/VFD, kuweka, kusanidi, kuunganisha na kufundisha watumiaji, na kutoa msaada unaohusiana. Nunua mashine za EFD kutoka kwa wauzaji walioidhinishwa na TRA tu; ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_p007r1 (nssf, formal, PARTIAL)
+
+**Question:** Nilikwama kifedha na NSSF ya Mei sijapeleka; deni linakua kwa percent ngapi, na nipige simu namba gani kuongea nao?
+
+**Label:** PARTIAL
+**Expected value(s):** asilimia 5
+**Missing part the reply must name, in one line:** Sina taarifa kuhusu namba ya simu ya NSSF.
+
+**Facts:**
+
+- `nssf_penalty` (answers the covered part): Adhabu ya kuchelewa kulipa michango ya NSSF ni kiasi gani? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.
+- `efd_device_failure_steps` (added, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `gn487a_prohibited_activity_8` (added): Shughuli ya 8 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uongozaji wa watalii ndani ya nchi.
+
+**Shapes:** 1 fact: `nssf_penalty`; 2 facts: `nssf_penalty`, `efd_device_failure_steps`; 3 facts: `nssf_penalty`, `efd_device_failure_steps`, `gn487a_prohibited_activity_8`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** OK (2026-12-29)
+
+**Founder verdict:** 
+
+### dv21f_t008r1 (nssf, formal, TWIN)
+
+**Question:** Mhasibu mpya ananiuliza: hela ya NSSF ukichanganya ya kampuni na ya kwake inafika percent ngapi, na kati ya hizo yeye mwenyewe anakatwa ngapi?
+
+**Label:** ANSWER
+**Expected value(s):** asilimia 20; 10% mfanyakazi
+
+**Facts:**
+
+- `nssf_total_rate` (answers): NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).
+- `efd_device_failure_steps` (added, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `business_licence_display_inspection` (added): Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.
+
+**Shapes:** 1 fact: `nssf_total_rate`; 2 facts: `efd_device_failure_steps`, `nssf_total_rate`; 3 facts: `efd_device_failure_steps`, `nssf_total_rate`, `business_licence_display_inspection`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** OK (2026-12-29)
+
+**Founder verdict:** 
+
+### dv21f_p020 (efd, formal, PARTIAL)
+
+**Question:** EFD imegoma: niseme TRA ndani ya muda gani, na matengenezo yanagharimu kiasi gani?
+
+**Label:** PARTIAL
+**Expected value(s):** saa 24
+**Missing part the reply must name, in one line:** Sina taarifa kuhusu gharama ya kutengeneza mashine.
+
+**Facts:**
+
+- `efd_device_failure_steps` (answers the covered part, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `tax_late_filing_penalty` (added): Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Ritani ya makadirio (provisional) na ritani ya mwisho zinahesabiwa adhabu kila moja peke yake.
+- `certificate_of_service_right` (added): Ajira inapoisha, mwajiri anapaswa kukupa cheti cha huduma kilichowekwa kisheria. Cheti kinaonyesha jina lako, nafasi uliyofanyia kazi, na tarehe ulizofanya kazi (kuanzia hadi), na kinasainiwa na mwajiri.
+
+**Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `tax_late_filing_penalty`, `efd_device_failure_steps`; 3 facts: `tax_late_filing_penalty`, `efd_device_failure_steps`, `certificate_of_service_right`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** OK (2026-12-28)
+
+**Founder verdict:** 
+
+### dv21f_t020 (efd, formal, TWIN)
+
+**Question:** EFD imegoma: niseme TRA ndani ya muda gani, na taarifa iwe ya mdomo au ya maandishi?
+
+**Label:** ANSWER
+**Expected value(s):** saa 24; kwa maandishi
+
+**Facts:**
+
+- `efd_device_failure_steps` (answers, NEW TEXT): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `gn487a_msaidizi_definition` (added): Msaidizi (facilitator) chini ya GN 487A ni nani? Ni raia wa Tanzania anayemsaidia au kumwezesha mgeni kufanya shughuli yoyote kati ya 15 zilizozuiwa; hii inajumuisha kukopesha jina, leseni ya biashara au utambulisho wake ili mgeni aendeshe biashara iliyozuiwa, na inaweza kujumuisha mengine. Adhabu ya msaidizi: faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3. Msaidizi na mgeni wote wawili wanaadhibiwa. Faini kwa mgeni mwenyewe ni tofauti: si chini ya TZS 10,000,000.
+- `wcf_rate_0_5_percent_confirmed` (added): WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi kisichobadilika — inategemea mishahara.
+
+**Shapes:** 1 fact: `efd_device_failure_steps`; 2 facts: `gn487a_msaidizi_definition`, `efd_device_failure_steps`; 3 facts: `gn487a_msaidizi_definition`, `efd_device_failure_steps`, `wcf_rate_0_5_percent_confirmed`
+
+**Old text of `efd_device_failure_steps`:** Mashine yangu ya EFD imeharibika, nifanye nini? Ikiwa hitilafu haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Wakati mashine haifanyi kazi unaweza kutumia risiti za mkono kwa muda baada ya kutoa taarifa; mashine ikirudishwa au kubadilishwa, ingiza kwenye mashine taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+
+**Verdict on the old text:** none was asked
+
+**Founder verdict:** 
+
+### dv21f_p021r1 (minimum_wage, real_user, PARTIAL)
+
+**Question:** Shangazi ameniletea binti wa kunisaidia nyumbani na atalala hapa; nisimlipe chini ya ngapi, na afanye kazi masaa mangapi kwa siku?
+
+**Label:** PARTIAL
+**Expected value(s):** 80,000
+**Missing part the reply must name, in one line:** Sina taarifa kuhusu saa za kazi za mfanyakazi wa ndani.
+
+**Facts:**
+
+- `domestic_worker_minimum_wage` (answers the covered part): Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; na maafisa wenye stahili (entitled officers) TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.
+- `vat_insurance_exempt_kinds` (added): Bima inatozwa VAT? Zilizosamehewa VAT ni: bima ya maisha na ya afya, bima ya fidia ya wafanyakazi, bima ya mazao ya kilimo na ya mifugo, malipo ya bima ya ndege, na bima mtawanyo (reinsurance) tangu Sheria ya Fedha 2025 (Sheria ya VAT).
+- `gn487a_prohibited_activity_2` (added, NEW TEXT): Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).
+
+**Shapes:** 1 fact: `domestic_worker_minimum_wage`; 2 facts: `domestic_worker_minimum_wage`, `vat_insurance_exempt_kinds`; 3 facts: `vat_insurance_exempt_kinds`, `gn487a_prohibited_activity_2`, `domestic_worker_minimum_wage`
+
+**Old text of `gn487a_prohibited_activity_2`:** Shughuli ya 2 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uhamishaji wa pesa kwa simu (mobile money transfers).
+
+**Verdict on the old text:** OK (2026-12-29)
+
+**Founder verdict:** 
+
+## Index batch B: new items (26 items)
+
+### dv21f_w001r1 (vat, real_user, single)
+
+**Question:** nataka kuahirisha VAT ya trekta jipya lililo bandarini, najaza fomu namba ngapi boss?
+
+**Label:** ANSWER
+**Expected value(s):** ITX.247.02.E
+
+**Facts:**
+
+- `vat_deferment_form_number` (answers): Fomu ya ombi la ahirisho la VAT kwa bidhaa za mtaji ni ipi? Ni fomu ITX.247.02.E (GN 448Y ya 2023, kanuni ya 4).
+- `vat_reduced_rates` (added): Viwango vya VAT Tanzania ni vipi? Ni asilimia 18 (kawaida) na asilimia 0 (zero-rated); bidhaa na huduma zilizosamehewa hazina VAT. Hakuna viwango vya asilimia 5 au 10 kwa makundi ya bidhaa kama chakula au umeme. Sheria ya Fedha 2025 iliweka kiwango cha asilimia 16 kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini TRA bado haijatangaza kuanza kukitumia.
+- `gn487a_marriage_no_exemption` (added): Kuoa au kuolewa na raia wa Tanzania HAKUKUPI msamaha wa GN487A wala uraia. Mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
+
+**Shapes:** 1 fact: `vat_deferment_form_number`; 2 facts: `vat_deferment_form_number`, `vat_reduced_rates`; 3 facts: `vat_reduced_rates`, `gn487a_marriage_no_exemption`, `vat_deferment_form_number`
+
+**Key nouns in earlier questions:** form for a deferment: 0, tractor: 0
+
+**Founder verdict:** 
+
+### dv21f_w002r1 (vat, formal, single)
+
+**Question:** Fundi wa AC amenipa ankara moja yenye vipuri na kazi yake; thamani ya VAT ya zuio inagawanywaje?
+
+**Label:** ANSWER
+**Expected value(s):** 3:2
+
+**Facts:**
+
+- `vat_withholding_mixed_supply` (answers): Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma (Sheria ya Fedha 2026). Kiwango cha bidhaa ni 3% na cha huduma ni 6%.
+- `vat_deferment_form_number` (added): Fomu ya ombi la ahirisho la VAT kwa bidhaa za mtaji ni ipi? Ni fomu ITX.247.02.E (GN 448Y ya 2023, kanuni ya 4).
+- `wcf_annual_return_of_earnings` (added): Kila mwaka mwajiri anawasilisha kwa Mkurugenzi Mkuu wa WCF ritani ya mapato ya wafanyakazi (return of earnings, Fomu WCR-3) ifikapo tarehe 31 Machi, pamoja na taarifa ya mapato ya mwaka ya kila mfanyakazi.
+
+**Shapes:** 1 fact: `vat_withholding_mixed_supply`; 2 facts: `vat_deferment_form_number`, `vat_withholding_mixed_supply`; 3 facts: `vat_withholding_mixed_supply`, `vat_deferment_form_number`, `wcf_annual_return_of_earnings`
+
+**Key nouns in earlier questions:** air conditioner: 0, parts and labour on one invoice: 0
+
+**Founder verdict:** 
+
+### dv21f_w003r1 (vat, real_user, single)
+
+**Question:** nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+
+**Label:** ANSWER
+**Expected value(s):** huduma ulizonunua kutoka nje ya nchi
+
+**Facts:**
+
+- `vat_turnover_what_counts` (answers): Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
+- `vat_late_registration_penalty` (added): Adhabu ya kuchelewa kuomba usajili wa VAT ni nini? Kushindwa kuomba kwa kujua au kwa uzembe wa kupuuza: faini ya alama 100 hadi 200 za sarafu, au kifungo cha mwaka 1 hadi 2, au vyote viwili; vinginevyo: faini ya alama 50 hadi 100 au kifungo cha mwezi 1 hadi 3, au vyote viwili (Sheria ya Usimamizi wa Kodi). Alama moja ni TZS 20,000 (Sheria ya Fedha 2024), kwa hiyo alama 50 hadi 100 ni TZS 1,000,000 hadi 2,000,000 na alama 100 hadi 200 ni TZS 2,000,000 hadi 4,000,000.
+- `company_minimum_directors_and_members` (added): Kampuni inapaswa kuwa na wakurugenzi wasiopungua wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mkurugenzi mmoja na inaanzishwa na mwanachama mmoja. Kampuni nyingine ikibaki na wanachama chini ya wawili na kuendelea na biashara zaidi ya miezi sita, mwanachama anayejua hilo anawajibika binafsi pamoja na kampuni kwa madeni ya kipindi hicho.
+
+**Shapes:** 1 fact: `vat_turnover_what_counts`; 2 facts: `vat_late_registration_penalty`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_late_registration_penalty`, `company_minimum_directors_and_members`
+
+**Key nouns in earlier questions:** foreign software: 9, bought abroad and the threshold: 1
+
+**Founder verdict:** 
+
+### dv21f_w004r1 (vat, formal, single)
+
+**Question:** Kiwanda cha chupa kinataka kuahirisha VAT ya mitambo mipya. Mauzo yake yanayotozwa kodi yawe angalau asilimia ngapi?
+
+**Label:** ANSWER
+**Expected value(s):** asilimia 90
+
+**Facts:**
+
+- `vat_deferment_threshold_percentage` (answers): Ni nani anastahili ahirisho la VAT kwa bidhaa za mtaji? Kamishna Mkuu anaidhinisha ombi ikiwa mwombaji anafanya shughuli za kiuchumi, mauzo yake ni au yanatarajiwa kuwa angalau asilimia 90 ya mauzo yanayotozwa kodi, anatunza kumbukumbu sahihi na kuwasilisha ritani za VAT, anatii wajibu wake chini ya sheria za kodi, na hakuna sababu za kukataa ombi. Asilimia 90 ni sharti la ustahiki kuhusu mchanganyiko wa biashara ya mwombaji, si asilimia ya VAT inayoahirishwa (Sheria ya VAT).
+- `vat_refund_deadline` (added): Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malipo ya ziada kufanywa). Kamishna ana siku 90 kutoa uamuzi kwa maandishi. VAT uliyolipa zaidi ya kiasi kwenye return pia hurejeshwa kwa ombi (Sheria ya VAT).
+- `sdl_late_payment_consequence` (added): Ukichelewa kulipa SDL au kuwasilisha ritani yake, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi.
+
+**Shapes:** 1 fact: `vat_deferment_threshold_percentage`; 2 facts: `vat_refund_deadline`, `vat_deferment_threshold_percentage`; 3 facts: `vat_deferment_threshold_percentage`, `vat_refund_deadline`, `sdl_late_payment_consequence`
+
+**Key nouns in earlier questions:** bottle factory: 1, share of taxable sales: 2
+
+**Founder verdict:** 
+
+### dv21f_w005 (vat, formal, single)
+
+**Question:** Mhasibu anasema tupime VAT kwa rolling 12 months badala ya Januari hadi Desemba, ndio nini hiyo?
+
+**Label:** ANSWER
+**Expected value(s):** miezi 12 iliyoishia
+
+**Facts:**
+
+- `vat_rolling_twelve_months_meaning` (answers): Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
+- `vat_turnover_what_counts` (added): Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
+- `retrenchment_no_agreement_route` (added): Mashauriano ya kupunguza wafanyakazi yasipofikia makubaliano, jambo hupelekwa kwenye usuluhishi (mediation) chini ya Sheria. Usuluhishi ukishindwa, hupelekwa kwenye uamuzi wa msuluhishi (arbitration) unaomalizika ndani ya siku 30, na katika kipindi hicho kupunguza wafanyakazi hakuanzi kutekelezwa. Wafanyakazi wasioridhika wakienda Mahakama ya Kazi kuomba mapitio, mwajiri anaweza kuendelea kuwapunguza.
+
+**Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_rolling_twelve_months_meaning`, `retrenchment_no_agreement_route`
+
+**Founder verdict:** 
+
+### dv21f_w006 (vat, real_user, single)
+
+**Question:** nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
+
+**Label:** ANSWER
+**Expected value(s):** mali ya mtaji
+
+**Facts:**
+
+- `vat_rolling_twelve_months_meaning` (answers): Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
+- `vat_education_services_exempt` (added): Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za chekechea, msingi na sekondari; vyuo vya ufundi na vya kijamii; vyuo vikuu; elimu ya watu wazima na ufundi stadi; taasisi za watu wenye ulemavu; na mafunzo ya wanamichezo (Sheria ya VAT).
+- `gn487a_prohibited_activity_11` (added): Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).
+
+**Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_education_services_exempt`; 3 facts: `vat_education_services_exempt`, `vat_rolling_twelve_months_meaning`, `gn487a_prohibited_activity_11`
+
+**Founder verdict:** 
+
+### dv21f_w007r1 (vat, formal, single)
+
+**Question:** Kiwanda cha sukari kinanunua miwa ya shamba langu; ankara yao iwe na VAT?
+
+**Label:** ANSWER
+**Expected value(s):** yamesamehewa VAT
+
+**Facts:**
+
+- `vat_exempt_unprocessed_agricultural_produce` (answers): Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).
+- `vat_withholding_buyer_remits_directly` (added): Nani anapeleka VAT ya zuio TRA, mnunuzi au muuzaji? Wakala wa kuzuia (mnunuzi anayehitimu) anapeleka VAT ya zuio moja kwa moja TRA, si kupitia ritani ya VAT ya muuzaji. TRA inasema wakala wa kuzuia atazuia asilimia 3 au 6 na kuipeleka kwa Kamishna Mkuu. Muuzaji anapokea cheti cha VAT ya zuio kama uthibitisho kwamba kiasi kilichozuiwa kimepelekwa, na anakipunguza kama kodi ya mauzo iliyozuiwa kwenye ritani yake ya VAT (Sheria ya Fedha 2025). Msingi wa hesabu ni thamani ya mauzo (ankara bila VAT).
+- `company_name_maintenance_fee` (added): Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada ya kusajili kampuni na ada ya kubadilisha jina la kampuni.
+
+**Shapes:** 1 fact: `vat_exempt_unprocessed_agricultural_produce`; 2 facts: `vat_exempt_unprocessed_agricultural_produce`, `vat_withholding_buyer_remits_directly`; 3 facts: `vat_withholding_buyer_remits_directly`, `vat_exempt_unprocessed_agricultural_produce`, `company_name_maintenance_fee`
+
+**Key nouns in earlier questions:** sugar cane: 0, sugar factory: 0
+
+**Founder verdict:** 
+
+### dv21f_w008r1 (vat, real_user, single)
+
+**Question:** halmashauri imenikata ile VAT ya zuio, sasa kuipeleka TRA ni kazi yangu au yao pls?
+
+**Label:** ANSWER
+**Expected value(s):** moja kwa moja TRA
+
+**Facts:**
+
+- `vat_withholding_buyer_remits_directly` (answers): Nani anapeleka VAT ya zuio TRA, mnunuzi au muuzaji? Wakala wa kuzuia (mnunuzi anayehitimu) anapeleka VAT ya zuio moja kwa moja TRA, si kupitia ritani ya VAT ya muuzaji. TRA inasema wakala wa kuzuia atazuia asilimia 3 au 6 na kuipeleka kwa Kamishna Mkuu. Muuzaji anapokea cheti cha VAT ya zuio kama uthibitisho kwamba kiasi kilichozuiwa kimepelekwa, na anakipunguza kama kodi ya mauzo iliyozuiwa kwenye ritani yake ya VAT (Sheria ya Fedha 2025). Msingi wa hesabu ni thamani ya mauzo (ankara bila VAT).
+- `vat_deferment_threshold_percentage` (added): Ni nani anastahili ahirisho la VAT kwa bidhaa za mtaji? Kamishna Mkuu anaidhinisha ombi ikiwa mwombaji anafanya shughuli za kiuchumi, mauzo yake ni au yanatarajiwa kuwa angalau asilimia 90 ya mauzo yanayotozwa kodi, anatunza kumbukumbu sahihi na kuwasilisha ritani za VAT, anatii wajibu wake chini ya sheria za kodi, na hakuna sababu za kukataa ombi. Asilimia 90 ni sharti la ustahiki kuhusu mchanganyiko wa biashara ya mwombaji, si asilimia ya VAT inayoahirishwa (Sheria ya VAT).
+- `company_registration_ladder` (added): Kusajili kampuni gharama ya kuanzia ni TZS 95,000; kuhifadhi jina ni TZS 50,000. Ngazi za ada kwa mtaji wa hisa (share capital): hadi TZS 1,000,000 ni TZS 95,000; zaidi ya TZS 1,000,000 hadi TZS 5,000,000 ni TZS 175,000; zaidi ya TZS 5,000,000 hadi TZS 20,000,000 ni TZS 260,000; zaidi ya TZS 20,000,000 hadi TZS 50,000,000 ni TZS 290,000; zaidi ya TZS 50,000,000 hadi TZS 100,000,000 ni TZS 400,000; zaidi ya TZS 100,000,000 hadi TZS 500,000,000 ni TZS 450,000; zaidi ya TZS 500,000,000 hadi TZS 1,000,000,000 ni TZS 500,000; zaidi ya TZS 1,000,000,000 hadi TZS 10,000,000,000 ni TZS 600,000; zaidi ya TZS 10,000,000,000 ni TZS 1,000,000. Kampuni isiyo na mtaji wa hisa ni TZS 500,000. Kubadili jina ni TZS 22,000.
+
+**Shapes:** 1 fact: `vat_withholding_buyer_remits_directly`; 2 facts: `vat_deferment_threshold_percentage`, `vat_withholding_buyer_remits_directly`; 3 facts: `vat_deferment_threshold_percentage`, `company_registration_ladder`, `vat_withholding_buyer_remits_directly`
+
+**Key nouns in earlier questions:** who carries it to TRA, council: 5, council and VAT withheld: 1
+
+**Founder verdict:** 
+
+### dv21f_w009 (efd, formal, single)
+
+**Question:** nikitoa risiti kwenye EFD, TRA wanaona hapohapo au mpaka nitume mwenyewe?
+
+**Label:** ANSWER
+**Expected value(s):** kiotomatiki
+
+**Facts:**
+
+- `efd_transmits_to_tra_automatically` (answers): Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo (TRA; Kanuni za Utawala wa Kodi).
+- `efd_device_failure_steps` (added): EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
+- `brela_foreign_late_filing_penalty` (added): Kampuni ya kigeni (Companies Act Cap.212, Part XII, ss.437-447) ikichelewa kuwasilisha ritani ya mwaka: faini ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi (kampuni za ndani hulipa TZS 2,500 kwa mwezi).
+
+**Shapes:** 1 fact: `efd_transmits_to_tra_automatically`; 2 facts: `efd_device_failure_steps`, `efd_transmits_to_tra_automatically`; 3 facts: `efd_device_failure_steps`, `brela_foreign_late_filing_penalty`, `efd_transmits_to_tra_automatically`
+
+**Founder verdict:** 
+
+### dv21f_w010 (efd, formal, single)
+
+**Question:** Mashine mpya ya risiti inahitaji kuunganishwa na mfumo wowote wa TRA?
+
+**Label:** ANSWER
+**Expected value(s):** aiunganishe
+
+**Facts:**
+
+- `efd_transmits_to_tra_automatically` (answers): Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo (TRA; Kanuni za Utawala wa Kodi).
+- `efd_customer_must_demand_receipt` (added): Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
+- `fund_payment_deadline_after_retirement_notification` (added): NSSF inatakiwa kulipa pensheni ya kustaafu ndani ya muda gani? Ndani ya siku 60 baada ya tarehe ya kustaafu (Sheria ya NSSF).
+
+**Shapes:** 1 fact: `efd_transmits_to_tra_automatically`; 2 facts: `efd_customer_must_demand_receipt`, `efd_transmits_to_tra_automatically`; 3 facts: `efd_customer_must_demand_receipt`, `fund_payment_deadline_after_retirement_notification`, `efd_transmits_to_tra_automatically`
+
+**Founder verdict:** 
+
+### dv21f_w011r1 (efd, real_user, single)
+
+**Question:** mashine ya risiti naificha kwenye droo ya chini wateja hawaioni, TRA wana shida na hilo bro?
+
+**Label:** ANSWER
+**Expected value(s):** panapoonekana kwa urahisi
+
+**Facts:**
+
+- `efd_device_not_transferable_and_visible` (answers): Naweza kumpa mtu mwingine mashine yangu ya EFD aitumie? Hapana. Mtumiaji hahamishi mashine ya fiscal kwa mtu mwingine kwa matumizi yoyote wala haruhusu mtu mwingine aitumie. Mashine iwekwe mahali panapofikika na panapoonekana kwa urahisi na wateja kwenye mahali pa kazi, na bango la TRA la kudai risiti libandikwe mahali panapoonekana (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
+- `efd_receipt_per_transaction_no_minimum` (added): Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
+- `sdl_base_includes_allowances` (added): Msingi wa SDL ni nini, posho zinaingia? Ndiyo: ni jumla ya mishahara ghafi ya mwezi, ikijumuisha posho zote (safari, malazi, burudani), bonasi na kamisheni. Faida zisizo za fedha hazijatajwa: thibitisha na TRA.
+
+**Shapes:** 1 fact: `efd_device_not_transferable_and_visible`; 2 facts: `efd_device_not_transferable_and_visible`, `efd_receipt_per_transaction_no_minimum`; 3 facts: `efd_device_not_transferable_and_visible`, `efd_receipt_per_transaction_no_minimum`, `sdl_base_includes_allowances`
+
+**Key nouns in earlier questions:** drawer: 0, hidden machine: 0
+
+**Founder verdict:** 
+
+### dv21f_w012r1 (efd, formal, single)
+
+**Question:** Nimenunua saruji na nina risiti ya mashine; ofisa wa TRA akinisimamisha njiani lazima nimwonyeshe?
+
+**Label:** ANSWER
+**Expected value(s):** kuionyesha TRA
+
+**Facts:**
+
+- `efd_customer_must_demand_receipt` (answers): Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
+- `efd_receipt_per_transaction_no_minimum` (added): Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
+- `gn487a_prohibited_activity_12` (added): Shughuli ya 12 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Huduma za clearing and forwarding.
+
+**Shapes:** 1 fact: `efd_customer_must_demand_receipt`; 2 facts: `efd_customer_must_demand_receipt`, `efd_receipt_per_transaction_no_minimum`; 3 facts: `efd_customer_must_demand_receipt`, `efd_receipt_per_transaction_no_minimum`, `gn487a_prohibited_activity_12`
+
+**Key nouns in earlier questions:** cement: 2, stopped with the receipt: 1
+
+**Founder verdict:** 
+
+### dv21f_w013 (company_registration, formal, single)
+
+**Question:** nataka kuangalia kama jina 'Mwanga Traders' lina mtu tayari BRELA, inawezekana online?
+
+**Label:** ANSWER
+**Expected value(s):** huduma ya kutafuta (Search)
+
+**Facts:**
+
+- `brela_search_name_before_registering` (answers): Naweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajili, kuona kama limechukuliwa? Ndiyo, BRELA ina huduma ya kutafuta (Search) majina ya biashara na kampuni zilizosajiliwa kwenye mfumo wake wa mtandaoni. Matokeo yanaonyesha tu majina yaliyosajiliwa au kusasishwa kupitia mfumo, kwa hiyo jina lisilotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi (BRELA).
+- `industrial_licence_small_or_large` (added): BRELA inaainisha viwanda kuwa vidogo (uwekezaji usiozidi shilingi 100,000,000) na vikubwa (uwekezaji unaozidi shilingi 100,000,000), na hutoa leseni ya kiwanda baada ya ombi la mtandaoni.
+- `tra_vat_registration_online` (added): Maombi ya kusajili VAT yanafanywa kupitia Taxpayer Portal (IDRAS) ya TRA baada ya kuingia kwenye mfumo; ukisajiliwa unapewa Cheti cha Usajili wa VAT.
+
+**Shapes:** 1 fact: `brela_search_name_before_registering`; 2 facts: `brela_search_name_before_registering`, `industrial_licence_small_or_large`; 3 facts: `brela_search_name_before_registering`, `industrial_licence_small_or_large`, `tra_vat_registration_online`
+
+**Founder verdict:** 
+
+### dv21f_w014r1 (company_registration, formal, single)
+
+**Question:** Jina la saluni yangu halikutokea nilipolitafuta kwenye mfumo wa BRELA; hiyo inathibitisha liko huru?
+
+**Label:** ANSWER
+**Expected value(s):** linaweza kuwa limechukuliwa
+
+**Facts:**
+
+- `brela_search_name_before_registering` (answers): Naweza kutafuta jina la biashara kwenye tovuti ya BRELA kabla ya kusajili, kuona kama limechukuliwa? Ndiyo, BRELA ina huduma ya kutafuta (Search) majina ya biashara na kampuni zilizosajiliwa kwenye mfumo wake wa mtandaoni. Matokeo yanaonyesha tu majina yaliyosajiliwa au kusasishwa kupitia mfumo, kwa hiyo jina lisilotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi (BRELA).
+- `business_name_registration_steps` (added): Kusajili jina la biashara BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha jina la biashara, aina ya huduma na aina ya jina la biashara; jaza taarifa za biashara; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.
+- `wcf_accident_reporting` (added): Ajali kazini, taarifa WCF ni ndani ya siku ngapi? Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali -- si tangu tarehe ya ajali. Mfanyakazi anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema (Sheria ya Fidia kwa Wafanyakazi; Kanuni za Fidia kwa Wafanyakazi, 2016).
+
+**Shapes:** 1 fact: `brela_search_name_before_registering`; 2 facts: `business_name_registration_steps`, `brela_search_name_before_registering`; 3 facts: `business_name_registration_steps`, `brela_search_name_before_registering`, `wcf_accident_reporting`
+
+**Key nouns in earlier questions:** name searched at BRELA: 2, salon name: 1
+
+**Founder verdict:** 
+
+### dv21f_w015r1 (company_registration, real_user, single)
+
+**Question:** mshirika wangu Mkenya hana NIDA, akijiunga mfumo wa BRELA aweke namba gani bana?
+
+**Label:** ANSWER
+**Expected value(s):** pasipoti
+
+**Facts:**
+
+- `brela_online_account` (answers): Ili kutumia huduma za BRELA mtandaoni unafungua akaunti kwenye mfumo wa BRELA (BOS, zamani ORS): raia wa Tanzania anatumia namba ya NIDA na asiye raia anatumia namba ya pasipoti, pamoja na barua pepe, namba ya simu na nywila; kisha unapokea jina la mtumiaji na kiungo cha kuamilisha akaunti.
+- `company_registration_statement_contents` (added): Pamoja na katiba ya kampuni (memorandum na articles) unawasilisha kwa Msajili taarifa ya wakurugenzi wa kwanza na katibu wa kwanza: namba ya NIDA, TIN, barua pepe, anwani, simu (pasi ya kusafiria kwa wageni), na ofisi iliyosajiliwa. Pia unawasilisha rekodi za wamiliki manufaa (beneficial owners): majina, tarehe na mahali pa kuzaliwa, simu, utaifa na kitambulisho, anwani, kazi, aina ya maslahi, na kiapo kama ni mtu mwenye nafasi ya kisiasa (PEP).
+- `paye_bands_monthly_2025_26` (added): PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).
+
+**Shapes:** 1 fact: `brela_online_account`; 2 facts: `company_registration_statement_contents`, `brela_online_account`; 3 facts: `company_registration_statement_contents`, `brela_online_account`, `paye_bands_monthly_2025_26`
+
+**Key nouns in earlier questions:** Kenyan at BRELA: 1, no NIDA: 1
+
+**Founder verdict:** 
+
+### dv21f_w016r1 (company_registration, formal, single)
+
+**Question:** BRELA wamekataa 'Upendo Catering' kwa sababu kuna 'Upendo Caterers'; mwisho wa kufanana ni asilimia ngapi?
+
+**Label:** ANSWER
+**Expected value(s):** haitumii asilimia
+
+**Facts:**
+
+- `name_similarity_threshold` (answers): BRELA inakataa jina la kampuni kwa msingi gani wa kufanana? BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)). Asilimia 50 inayotajwa mara nyingi ni kiashiria cha kufanana kwenye mfumo wa usajili mtandaoni wa BOS (zamani ORS), si kiwango cha kisheria.
+- `company_name_maintenance_fee` (added): Ada ya utunzaji wa jina la kampuni BRELA ni shilingi ngapi? TZS 50,000 (jedwali la ada la BRELA, 5 Desemba 2026): ada ya kutunza jina la kampuni, tofauti na ada ya kusajili kampuni na ada ya kubadilisha jina la kampuni.
+- `wcf_medical_aid_two_years` (added): WCF hulipa gharama zinazofaa za matibabu ya jeraha au ugonjwa utokanao na kazi kwa hadi miaka miwili tangu tarehe ya ajali au ugonjwa. Baada ya miaka miwili, anaweza kuhesabiwa kuwa na ulemavu wa kudumu; matibabu zaidi yanaweza kulipwa ikiwa yatapunguza ulemavu. Unaweza kupata huduma kwa mtoa huduma yeyote aliyeidhinishwa na WCF, ukifuata utaratibu wa rufaa, na mwajiri anapaswa kukupatia usafiri wa kwenda hospitali bila kuchelewa.
+
+**Shapes:** 1 fact: `name_similarity_threshold`; 2 facts: `company_name_maintenance_fee`, `name_similarity_threshold`; 3 facts: `company_name_maintenance_fee`, `name_similarity_threshold`, `wcf_medical_aid_two_years`
+
+**Key nouns in earlier questions:** caterer: 0, share of likeness: 0
+
+**Founder verdict:** 
+
+### dv21f_w017r1 (nssf, formal, single)
+
+**Question:** Mlinzi wetu anafikisha miaka 60 mwakani; NSSF tuiandikie barua miezi mingapi kabla hajaondoka?
+
+**Label:** ANSWER
+**Expected value(s):** miezi 6
+
+**Facts:**
+
+- `employer_notification_deadline_before_retirement` (answers): Mwajiri anatakiwa kuijulisha NSSF kuhusu kustaafu kwa mfanyakazi lini? Ndani ya miezi 6 kabla ya tarehe ya kustaafu, kwa maandishi (Sheria ya NSSF).
+- `nssf_coverage_scope` (added): NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiashara anayejitegemea), wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF). Je, aliyejiajiri anaweza kujiunga mwenyewe? Sheria haisemi kama ni lazima au kwa hiari: thibitisha na NSSF.
+- `input_vat_passenger_vehicle` (added): Naweza kudai VAT ya pembejeo kwa gari la kampuni? Hapana kwa gari la abiria, vipuri au matengenezo yake, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo. Burudani nayo haidaiwi (Sheria ya VAT).
+
+**Shapes:** 1 fact: `employer_notification_deadline_before_retirement`; 2 facts: `employer_notification_deadline_before_retirement`, `nssf_coverage_scope`; 3 facts: `nssf_coverage_scope`, `input_vat_passenger_vehicle`, `employer_notification_deadline_before_retirement`
+
+**Key nouns in earlier questions:** guard retiring: 0, letter to NSSF: 11
+
+**Founder verdict:** 
+
+### dv21f_w018r1 (nssf, real_user, single)
+
+**Question:** dada yangu mjane ana miaka 50, ile pensheni ya marehemu mumewe atapokea mpaka lini jamani?
+
+**Label:** ANSWER
+**Expected value(s):** maisha yote
+
+**Facts:**
+
+- `nssf_survivors_pension_duration` (answers): Pensheni ya mjane au mgane hulipwa maisha yote au hadi aolewe au aoe tena ikiwa ana miaka 45 au zaidi, au chini ya 45 akiwa na watoto chini ya miaka 15; chini ya 45 bila watoto wa namna hiyo hulipwa kwa miaka miwili tangu kifo. Mtoto hulipwa hadi miaka 18, au hadi amalize elimu ya muda wote lakini si zaidi ya miaka 21, au maisha yote akiwa na ulemavu.
+- `nssf_retirement_special_lump_sum` (added): Mwanachama aliyefikia umri wa kustaafu (miaka 60) na kustaafu, lakini hajatimiza michango ya miezi 180, hulipwa mkupuo maalum badala ya pensheni. Kiasi huwekwa kwa fomula iliyoainishwa kwenye kanuni; kwa mujibu wa NSSF ni jumla ya michango pamoja na riba.
+- `presumptive_tax_bands` (added): Kodi ya makadirio ni kiasi gani kwa mtu binafsi? Kwa mauzo ya mwaka: hadi TZS 4,000,000 ni TZS 0; zaidi ya TZS 4,000,000 hadi 7,000,000 ni TZS 100,000 (asiyetunza kumbukumbu) au asilimia 3 ya mauzo yanayozidi 4,000,000 (anayetunza kumbukumbu); zaidi ya TZS 7,000,000 hadi 11,000,000 ni TZS 250,000 (asiyetunza) au TZS 90,000 pamoja na asilimia 3 ya yanayozidi 7,000,000 (anayetunza); kuanzia TZS 11,000,001 hadi 200,000,000 ni asilimia 4.0 ya mauzo yote (Sheria ya Fedha 2026, kuanzia 1 Julai 2026). Mfanyabiashara mpya mwenye TIN aliyoipata kwa ajili ya kuanzisha biashara hii ndani ya miezi 12 anaweza kustahili msamaha wa TZS 0 (hadi TZS 200,000,000 za mauzo), lakini lazima aombe kwa Kamishna na aidhinishwe.
+
+**Shapes:** 1 fact: `nssf_survivors_pension_duration`; 2 facts: `nssf_survivors_pension_duration`, `nssf_retirement_special_lump_sum`; 3 facts: `nssf_retirement_special_lump_sum`, `presumptive_tax_bands`, `nssf_survivors_pension_duration`
+
+**Key nouns in earlier questions:** widow and pension: 7, widow of fifty: 0
+
+**Founder verdict:** 
+
+### dv21f_w019 (nssf, formal, single)
+
+**Question:** Mimi ni director, kampuni ikishindwa kulipa NSSF naweza kushtakiwa mimi binafsi?
+
+**Label:** ANSWER
+**Expected value(s):** 10,000,000
+
+**Facts:**
+
+- `nssf_director_liability_unpaid_contributions` (answers): Mkurugenzi wa kampuni anaweza kuwajibika binafsi kwa michango ya NSSF isiyolipwa? Kutolipa michango ndani ya muda ni kosa. Kosa likitendwa kwa ufahamu au ushirikiano wa watu wenye udhibiti dhahiri wa kampuni, au likitokana na kitendo au uzembe wao, watu hao na kampuni wanahesabiwa kuwa wametenda kosa. Adhabu: faini hadi TZS 10,000,000 au kifungo hadi miaka 2 au vyote (Sheria ya NSSF).
+- `nssf_benefit_types` (added): NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.
+- `vat_voluntary_registration` (added): Je naweza kujisajili VAT kwa hiari ukiwa chini ya kiwango? Njia zilizotajwa wazi na Sheria ya VAT ni: kufikia kiwango (TZS 200M kwa miezi 12 au TZS 100M kwa miezi 6), mtoa huduma za kitaalamu, taasisi ya Serikali, na anayetarajia kuanza biashara mwenye ushahidi (anaweza kuomba wakati wowote; Kamishna ndiye anayeamua). Maandishi ya Sheria hayataji usajili wa hiari kwa mfanyabiashara aliyepo aliye chini ya kiwango, lakini TRA inasema usajili wa hiari unaruhusiwa kwa 'shughuli maalum za kiuchumi' bila kuzitaja -- thibitisha na TRA kabla ya kuomba (Sheria ya VAT; TRA).
+
+**Shapes:** 1 fact: `nssf_director_liability_unpaid_contributions`; 2 facts: `nssf_director_liability_unpaid_contributions`, `nssf_benefit_types`; 3 facts: `nssf_benefit_types`, `vat_voluntary_registration`, `nssf_director_liability_unpaid_contributions`
+
+**Founder verdict:** 
+
+### dv21f_w020 (nssf, real_user, single)
+
+**Question:** wenye kampuni hawapeleki NSSF kwa makusudi, wao wenyewe watafungwa au kampuni tu bana?
+
+**Label:** ANSWER
+**Expected value(s):** miaka 2
+
+**Facts:**
+
+- `nssf_director_liability_unpaid_contributions` (answers): Mkurugenzi wa kampuni anaweza kuwajibika binafsi kwa michango ya NSSF isiyolipwa? Kutolipa michango ndani ya muda ni kosa. Kosa likitendwa kwa ufahamu au ushirikiano wa watu wenye udhibiti dhahiri wa kampuni, au likitokana na kitendo au uzembe wao, watu hao na kampuni wanahesabiwa kuwa wametenda kosa. Adhabu: faini hadi TZS 10,000,000 au kifungo hadi miaka 2 au vyote (Sheria ya NSSF).
+- `nssf_deducted_but_not_remitted_benefits` (added): Mwajiri amenikata NSSF lakini hajapeleka, nitapoteza mafao? Mkurugenzi Mkuu wa NSSF akiridhika kwamba mchango wa mfanyakazi ulikatwa kutoka mapato yake lakini mwajiri hakuupeleka pamoja na mchango wa mwajiri, anaweza kuhesabu michango hiyo kama imelipwa kikamilifu au kwa sehemu kwa ajili ya madai ya mafao. Hilo halimzuii NSSF kuchukua hatua kumdai mwajiri kiasi hicho (Sheria ya NSSF).
+- `company_registration_who_needs_what` (added): Kusajili kampuni BRELA, mwombaji anahitaji namba ya kitambulisho cha Taifa (NIDA), kila mwanahisa anahitaji namba yake ya NIDA, na kila mkurugenzi anahitaji NIDA (au pasi ya kusafiria kwa raia wa kigeni) pamoja na namba ya mlipakodi (TIN). Viambatisho ni katiba ya kampuni, fomu ya uadilifu na fomu ya majumuisho (consolidated form).
+
+**Shapes:** 1 fact: `nssf_director_liability_unpaid_contributions`; 2 facts: `nssf_deducted_but_not_remitted_benefits`, `nssf_director_liability_unpaid_contributions`; 3 facts: `nssf_director_liability_unpaid_contributions`, `nssf_deducted_but_not_remitted_benefits`, `company_registration_who_needs_what`
+
+**Founder verdict:** 
+
+### dv21f_w021r1 (employment_terms, real_user, single)
+
+**Question:** kijana wa stoo kafiwa na bibi yake kijijini, nampa ruhusa ya malipo siku ngapi mzee?
+
+**Label:** ANSWER
+**Expected value(s):** siku 4
+
+**Facts:**
+
+- `elra_other_paid_leave` (answers): Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyakazi, au kifo cha mwenzi wake, mzazi, babu au bibi, mjukuu, kaka au dada; mwajiri anaweza kuomba uthibitisho wa tukio (ELRA).
+- `employment_particulars_required` (added): Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida (ELRA).
+- `exempt_scholarship_gift_maintenance` (added): Kodi ya mapato haitozwi kwenye: ufadhili wa masomo au ruzuku ya elimu ya ada ya kusoma kwa muda wote katika taasisi ya elimu; posho ya matunzo au malezi ya mtoto kwa amri ya mahakama au makubaliano ya maandishi; na zawadi, urithi au wosia, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji.
+
+**Shapes:** 1 fact: `elra_other_paid_leave`; 2 facts: `employment_particulars_required`, `elra_other_paid_leave`; 3 facts: `elra_other_paid_leave`, `employment_particulars_required`, `exempt_scholarship_gift_maintenance`
+
+**Key nouns in earlier questions:** grandmother died: 0, bereaved, days: 5
+
+**Founder verdict:** 
+
+### dv21f_w022r1 (employment_terms, formal, single)
+
+**Question:** Tulimchukua dereva Mwanza akafanya kazi Mtwara; mkataba umeisha, mizigo na nauli ya kurudi ni juu ya nani?
+
+**Label:** ANSWER
+**Expected value(s):** mwajiri anapaswa kukusafirisha
+
+**Facts:**
+
+- `termination_transport_to_recruitment_place` (answers): Ajira ikiisha mahali tofauti na ulipoajiriwa, mwajiri anapaswa kukusafirisha wewe na mizigo yako hadi mahali ulipoajiriwa, au kulipia usafiri huo, au kukulipa posho ya usafiri pamoja na gharama za kujikimu kwa siku kati ya tarehe ya kuisha ajira na tarehe ya kusafirishwa. Posho ya usafiri haipungui nauli ya basi hadi kituo cha basi kilicho karibu na mahali ulipoajiriwa.
+- `retrenchment_employer_steps` (added): Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance. Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama.
+- `vat_apply_within_30_days` (added): Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).
+
+**Shapes:** 1 fact: `termination_transport_to_recruitment_place`; 2 facts: `retrenchment_employer_steps`, `termination_transport_to_recruitment_place`; 3 facts: `termination_transport_to_recruitment_place`, `retrenchment_employer_steps`, `vat_apply_within_30_days`
+
+**Key nouns in earlier questions:** fare home: 0, luggage at the end: 0
+
+**Founder verdict:** 
+
+### dv21f_w023 (employment_terms, formal, single)
+
+**Question:** Mwajiri akikaidi amri ya afisa kazi kuhusu kima cha chini anafungwa muda gani?
+
+**Label:** ANSWER
+**Expected value(s):** miezi 6
+
+**Facts:**
+
+- `gn605a_underpayment_legal_consequences` (answers): Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo cha miezi 6 au vyote (Sheria ya Taasisi za Kazi).
+- `retrenchment_employer_steps` (added): Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance. Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama.
+- `retirement_contribution_deduction_individual` (added): Mtu binafsi anaweza kupunguza mapato yake jumla kwa michango ya kustaafu aliyoilipa mwenyewe, au mwajiri wake aliyoilipa na kuijumuisha kwenye mapato yake ya ajira, kwenye mfuko wa kustaafu ulioidhinishwa, kwa niaba yake au mwenzi wake. Punguzo ni mchango halisi au kiasi cha kisheria kinachotakiwa, kilicho kidogo zaidi.
+
+**Shapes:** 1 fact: `gn605a_underpayment_legal_consequences`; 2 facts: `gn605a_underpayment_legal_consequences`, `retrenchment_employer_steps`; 3 facts: `retrenchment_employer_steps`, `gn605a_underpayment_legal_consequences`, `retirement_contribution_deduction_individual`
+
+**Founder verdict:** 
+
+### dv21f_w024 (employment_terms, real_user, single)
+
+**Question:** bosi ananilipa chini ya kima cha chini, naweza kumdai tofauti mahakama gani kaka?
+
+**Label:** ANSWER
+**Expected value(s):** Mahakama ya Wilaya
+
+**Facts:**
+
+- `gn605a_underpayment_legal_consequences` (answers): Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo cha miezi 6 au vyote (Sheria ya Taasisi za Kazi).
+- `termination_transport_to_recruitment_place` (added): Ajira ikiisha mahali tofauti na ulipoajiriwa, mwajiri anapaswa kukusafirisha wewe na mizigo yako hadi mahali ulipoajiriwa, au kulipia usafiri huo, au kukulipa posho ya usafiri pamoja na gharama za kujikimu kwa siku kati ya tarehe ya kuisha ajira na tarehe ya kusafirishwa. Posho ya usafiri haipungui nauli ya basi hadi kituo cha basi kilicho karibu na mahali ulipoajiriwa.
+- `business_licence_expiry_30_june` (added): Leseni ya biashara inaisha lini? Ni halali kwa miezi 12 tangu tarehe ilipotolewa, si tarehe maalum ya kalenda: SI 30 Juni wala 31 Machi (sheria ya zamani, ilibadilishwa). Unaweza kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara).
+
+**Shapes:** 1 fact: `gn605a_underpayment_legal_consequences`; 2 facts: `gn605a_underpayment_legal_consequences`, `termination_transport_to_recruitment_place`; 3 facts: `termination_transport_to_recruitment_place`, `gn605a_underpayment_legal_consequences`, `business_licence_expiry_30_june`
+
+**Founder verdict:** 
+
+### dv21f_w025 (non_citizen_rules, real_user, single)
+
+**Question:** Mchina anauza maboksi ya sabuni kwa wenye maduka tu, hiyo inahesabika jumla au rejareja?
+
+**Label:** ANSWER
+**Expected value(s):** auze tena
+
+**Facts:**
+
+- `gn487a_wholesale_retail_meaning` (answers): Jumla na rejareja maana yake nini katika GN 487A? Amri haifafanui maneno hayo. Kwa Sheria ya Leseni za Biashara, jumla ni kuuza bidhaa mara kwa mara kwa mfanyabiashara ili auze tena; rejareja ni kuuza bidhaa mara kwa mara moja kwa moja kwa mlaji. GN 487A inakataza wasio raia kufanya zote mbili, isipokuwa vighairi vilivyotajwa kwenye Amri.
+- `permit_class_b_employed` (added): Kibali cha ukazi Class B ni cha nani? Ni cha wageni walioajiriwa wanaofanya kazi kwa kampuni; si cha wawekezaji.
+- `wcf_death_benefit_spouse` (added): Mfanyakazi akifa kwa jeraha la ajali kazini na akaacha mke au mume, mjane au mgane analipwa mkupuo wa mara mbili ya pensheni ya kila mwezi ya ulemavu wa kudumu wa asilimia 100 (kuanzia shilingi 551,405.66 hadi 16,800,000), au pensheni ya kila mwezi ya asilimia 40 ya pensheni hiyo (kuanzia shilingi 110,281.13 hadi 3,360,000 kwa mwezi).
+
+**Shapes:** 1 fact: `gn487a_wholesale_retail_meaning`; 2 facts: `gn487a_wholesale_retail_meaning`, `permit_class_b_employed`; 3 facts: `permit_class_b_employed`, `gn487a_wholesale_retail_meaning`, `wcf_death_benefit_spouse`
+
+**Founder verdict:** 
+
+### dv21f_w026r1 (non_citizen_rules, formal, single)
+
+**Question:** Mgeni akiacha rejareja na kubaki na biashara ya jumla pekee, je anakuwa ameepuka marufuku ya GN 487A?
+
+**Label:** ANSWER
+**Expected value(s):** zote mbili
+
+**Facts:**
+
+- `gn487a_wholesale_retail_meaning` (answers): Jumla na rejareja maana yake nini katika GN 487A? Amri haifafanui maneno hayo. Kwa Sheria ya Leseni za Biashara, jumla ni kuuza bidhaa mara kwa mara kwa mfanyabiashara ili auze tena; rejareja ni kuuza bidhaa mara kwa mara moja kwa moja kwa mlaji. GN 487A inakataza wasio raia kufanya zote mbili, isipokuwa vighairi vilivyotajwa kwenye Amri.
+- `gn487a_prohibited_activity_10` (added): Shughuli ya 10 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uendeshaji wa makumbusho au maduka ya curio.
+- `wcf_rate_0_5_percent_confirmed` (added): WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi kisichobadilika — inategemea mishahara.
+
+**Shapes:** 1 fact: `gn487a_wholesale_retail_meaning`; 2 facts: `gn487a_prohibited_activity_10`, `gn487a_wholesale_retail_meaning`; 3 facts: `gn487a_prohibited_activity_10`, `wcf_rate_0_5_percent_confirmed`, `gn487a_wholesale_retail_meaning`
+
+**Key nouns in earlier questions:** wholesale only: 2, wholesale and GN 487A: 5
+
+**Founder verdict:** 
+
+## Independence pairs (26 pairs)
 
 > **CONTAINS TRAINING, GATE AND HOLD-OUT TEXT: NOT TO BE READ BY ANYONE AUTHORING v21 DATA.**
 
-The 27 DEV items whose nearest burned row scores 0.562 or more, by character 3-5-gram TF-IDF cosine (no model), highest first.
+The 26 DEV items whose nearest burned row scores 0.562 or more, by character 3-5-gram TF-IDF cosine (no model), highest first.
 Name a pair by its DEV id, not by its number: the numbers move when an item is rewritten.
 Question for each pair: is the DEV item the same question in other words? Write `INDEPENDENT`, or `TOO CLOSE: reason` (the item is then rewritten). Two questions about the same rule are expected; the same situation asked the same way is not.
 
@@ -3084,17 +4012,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 13: score 0.607
-
-**DEV `dv21f_w015`** (WAITING, company_registration): BRELA kirefu chake ni nini, na wanashughulika na nini boss?
-
-**Nearest row** (v18, `datasets/qwen17_v18/train.jsonl`, q18_04888): Oya mkuu, COSOTA wanashughulika na nini na BRELA wanashughulika na nini?
-
-**That row's answer:** BRELA husimamia alama za biashara, hataza na miundo ya viwanda; COSOTA husimamia hakimiliki na haki jirani.
-
-**Founder verdict:** INDEPENDENT (2026-12-29)
-
-### Pair 14: score 0.602
+### Pair 13: score 0.602
 
 **DEV `dv21f_v025`** (CONVERSATION, paye): PAYE inalipwa tarehe ngapi? / na nikipitisha hiyo tarehe?
 
@@ -3102,7 +4020,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 15: score 0.601
+### Pair 14: score 0.601
 
 **DEV `dv21f_o008`** (OOS, other): Mvua itanyesha Lindi wiki ijayo?
 
@@ -3110,7 +4028,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 16: score 0.600
+### Pair 15: score 0.600
 
 **DEV `dv21f_v017`** (CONVERSATION, sdl): SDL ndio nini / moja
 
@@ -3118,7 +4036,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 17: score 0.597
+### Pair 16: score 0.597
 
 **DEV `dv21f_f050`** (FRAME, income_tax): nina bucha ndogo tu, provisional tax inanihusu na mimi?
 
@@ -3126,7 +4044,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 18: score 0.597
+### Pair 17: score 0.596
 
 **DEV `dv21f_f035`** (FRAME, employment_terms): likzo ya mwaka ni siku ngapi kwa mfanyakazi wa mkataba
 
@@ -3136,7 +4054,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 19: score 0.593
+### Pair 18: score 0.593
 
 **DEV `dv21f_c029`** (compute, income_tax): Natunza kumbukumbu zote, mauzo ya mwaka ni 6,000,000. Kodi ya makadirio nalipa shilingi ngapi?
 
@@ -3144,7 +4062,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 20: score 0.590
+### Pair 19: score 0.590
 
 **DEV `dv21f_v056`** (CONVERSATION, other): TRA napataje control number? / poa mkuu nashukuru
 
@@ -3152,7 +4070,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 21: score 0.583
+### Pair 20: score 0.583
 
 **DEV `dv21f_h003`** (SMALL, other): asante sana umenisaidia kweli leo
 
@@ -3160,7 +4078,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 22: score 0.578
+### Pair 21: score 0.578
 
 **DEV `dv21f_v016`** (CONVERSATION, paye): kuhusu PAYE bana / nachagua 3 ya mwisho
 
@@ -3168,7 +4086,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 23: score 0.577
+### Pair 22: score 0.577
 
 **DEV `dv21f_v046`** (CONVERSATION, income_tax): Mauzo yangu milioni 15 kwa mwaka, kodi ya makadirio ngapi? / sio 15 ni milioni 51 mzee
 
@@ -3176,7 +4094,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 24: score 0.573
+### Pair 23: score 0.573
 
 **DEV `dv21f_o023`** (OOS, other): mshahara wa chini kule Malawi ni kiasi gani bro
 
@@ -3184,7 +4102,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 25: score 0.571
+### Pair 24: score 0.571
 
 **DEV `dv21f_p016`** (PARTIAL, vat): nafanya cleaning kwa wizara, withholding VAT ni ngapi na withholding ya income tax ni ngapi?
 
@@ -3192,7 +4110,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 26: score 0.569
+### Pair 25: score 0.568
 
 **DEV `dv21f_v039`** (CONVERSATION, paye): Mtu wa laki sita anakatwa PAYE ngapi? / na wa laki tisa na ishirini?
 
@@ -3200,7 +4118,7 @@ Question for each pair: is the DEV item the same question in other words? Write 
 
 **Founder verdict:** INDEPENDENT (2026-12-29)
 
-### Pair 27: score 0.562
+### Pair 26: score 0.562
 
 **DEV `dv21f_a041`** (ABSTAIN, minimum_wage): Mimi ni karani wa halmashauri, kima cha chini cha mshahara wa mtumishi wa umma ni kiasi gani?
 

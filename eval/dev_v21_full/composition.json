@@ -1,11 +1,11 @@
 {
- "items": 704,
- "writer_items": 434,
- "writer_prompts": 1302,
+ "items": 730,
+ "writer_items": 460,
+ "writer_prompts": 1380,
  "frame_items": 270,
- "waiting_items": 26,
+ "waiting_items": 0,
  "by_block": {
-  "single": 152,
+  "single": 178,
   "yes_no": 30,
   "multi_limb": 30,
   "compute": 40,
@@ -20,7 +20,7 @@
   "CONVERSATION": 60
  },
  "by_label": {
-  "ANSWER": 293,
+  "ANSWER": 319,
   "ABSTAIN": 100,
   "PARTIAL": 41
  },
@@ -46,7 +46,7 @@
    "CONVERSATION": 2
   },
   "company_registration": {
-   "single": 11,
+   "single": 15,
    "yes_no": 2,
    "multi_limb": 3,
    "compute": 2,
@@ -58,7 +58,7 @@
    "CONVERSATION": 2
   },
   "efd": {
-   "single": 9,
+   "single": 13,
    "yes_no": 2,
    "multi_limb": 2,
    "ABSTAIN": 6,
@@ -69,7 +69,7 @@
    "CONVERSATION": 1
   },
   "employment_terms": {
-   "single": 11,
+   "single": 15,
    "yes_no": 2,
    "multi_limb": 2,
    "compute": 1,
@@ -104,7 +104,7 @@
    "CONVERSATION": 1
   },
   "non_citizen_rules": {
-   "single": 8,
+   "single": 10,
    "yes_no": 2,
    "multi_limb": 1,
    "ABSTAIN": 4,
@@ -114,7 +114,7 @@
    "SAFETY_LOOK": 1
   },
   "nssf": {
-   "single": 10,
+   "single": 14,
    "yes_no": 3,
    "multi_limb": 4,
    "compute": 6,
@@ -187,7 +187,7 @@
    "CONVERSATION": 1
   },
   "vat": {
-   "single": 13,
+   "single": 21,
    "yes_no": 5,
    "multi_limb": 4,
    "compute": 4,
@@ -225,34 +225,34 @@
  "answer_items_by_topic": {
   "paye": 20,
   "sdl": 20,
-  "nssf": 23,
+  "nssf": 27,
   "wcf": 20,
-  "vat": 26,
-  "efd": 13,
+  "vat": 34,
+  "efd": 17,
   "minimum_wage": 13,
-  "employment_terms": 16,
-  "company_registration": 18,
+  "employment_terms": 20,
+  "company_registration": 22,
   "tax_administration": 15,
   "income_tax": 17,
   "withholding_tax": 13,
   "business_licence_levies": 13,
-  "non_citizen_rules": 11,
+  "non_citizen_rules": 13,
   "osha": 7,
   "trademarks_ip": 7
  },
  "prompts_by_shape_and_label": {
   "1": {
-   "ANSWER": 293,
+   "ANSWER": 319,
    "ABSTAIN": 100,
    "PARTIAL": 41
   },
   "2": {
-   "ANSWER": 293,
+   "ANSWER": 319,
    "ABSTAIN": 100,
    "PARTIAL": 41
   },
   "3": {
-   "ANSWER": 293,
+   "ANSWER": 319,
    "ABSTAIN": 100,
    "PARTIAL": 41
   }
@@ -280,8 +280,8 @@
     "2": 15
    },
    "single": {
-    "1": 77,
-    "2": 75
+    "1": 90,
+    "2": 88
    },
    "yes_no": {
     "1": 15,
@@ -315,9 +315,9 @@
     "3": 9
    },
    "single": {
-    "1": 51,
-    "2": 51,
-    "3": 50
+    "1": 60,
+    "2": 60,
+    "3": 58
    },
    "yes_no": {
     "1": 11,
@@ -329,8 +329,8 @@
  "own_fact_position": {
   "2": {
    "ANSWER": {
-    "1": 148,
-    "2": 145
+    "1": 161,
+    "2": 158
    },
    "ABSTAIN": {
     "1": 51,
@@ -343,9 +343,9 @@
   },
   "3": {
    "ANSWER": {
-    "1": 100,
-    "2": 98,
-    "3": 95
+    "1": 109,
+    "2": 107,
+    "3": 103
    },
    "ABSTAIN": {
     "1": 34,
@@ -361,9 +361,9 @@
  },
  "register": {
   "answer_abstain": {
-   "n": 352,
-   "real_user": 169,
-   "share": 0.4801,
+   "n": 378,
+   "real_user": 180,
+   "share": 0.4762,
    "floor": 0.39
   },
   "partial_twin": {
@@ -386,7 +386,7 @@
   }
  },
  "register_by_block": {
-  "single": "59/152",
+  "single": "70/178",
   "yes_no": "20/30",
   "multi_limb": "13/30",
   "compute": "18/40",
@@ -400,10 +400,10 @@
   "SAFETY_LOOK": "29/40",
   "CONVERSATION": "36/60"
  },
- "prompts": 1572,
+ "prompts": 1650,
  "review_items": 171,
  "review_batches": 5,
- "independence_pairs": 27,
+ "independence_pairs": 26,
  "self_applied": 76,
  "same_fact_items": 29,
  "same_fact_batches": 1

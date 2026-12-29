@@ -1403,6 +1403,102 @@
    "new_id": "dv21f_e013r2",
    "why": "founder 2026-12-29: moved to a business setting (the wording was OK)",
    "old_question": "tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni"
+  },
+  {
+   "old_id": "dv21f_w001",
+   "new_id": "dv21f_w001r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat",
+   "old_question": "Sina namba ya VAT ila mteja anataka risiti yenye 18, nimwandikie tu boss?"
+  },
+  {
+   "old_id": "dv21f_w002",
+   "new_id": "dv21f_w002r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat",
+   "old_question": "Muuza friji mtaani hajasajiliwa na ameniongezea 18% kwenye bei, ni halali?"
+  },
+  {
+   "old_id": "dv21f_w003",
+   "new_id": "dv21f_w003r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning",
+   "old_question": "kwenye return kuna sehemu ya output VAT, hiyo ni ipi kaka?"
+  },
+  {
+   "old_id": "dv21f_w004",
+   "new_id": "dv21f_w004r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning",
+   "old_question": "Nikijumlisha VAT ya mauzo na ya manunuzi, TRA nawapa ipi kati ya hizo?"
+  },
+  {
+   "old_id": "dv21f_w007",
+   "new_id": "dv21f_w007r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged",
+   "old_question": "Sisi ni taasisi ya serikali; mama ntilie anayetulisha hana VAT, tumzuie ngapi ya VAT?"
+  },
+  {
+   "old_id": "dv21f_w008",
+   "new_id": "dv21f_w008r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged",
+   "old_question": "supplier wetu mdogo hachaji VAT, ile 3% tunamkata au tunamwacha bro"
+  },
+  {
+   "old_id": "dv21f_w011",
+   "new_id": "dv21f_w011r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers",
+   "old_question": "TRA wanajuaje kama siku nzima sijatoa risiti hata moja jamani?"
+  },
+  {
+   "old_id": "dv21f_w012",
+   "new_id": "dv21f_w012r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers",
+   "old_question": "Maafisa wa TRA wanaruhusiwa kuja dukani ghafla kukagua risiti?"
+  },
+  {
+   "old_id": "dv21f_w014",
+   "new_id": "dv21f_w014r1",
+   "why": "founder 2026-12-29: the approved wording of brela_search_name_before_registering does not answer it",
+   "old_question": "Kutafuta jina kwenye mfumo wa BRELA kunalipiwa?"
+  },
+  {
+   "old_id": "dv21f_w015",
+   "new_id": "dv21f_w015r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact brela_what_is_brela",
+   "old_question": "BRELA kirefu chake ni nini, na wanashughulika na nini boss?"
+  },
+  {
+   "old_id": "dv21f_w016",
+   "new_id": "dv21f_w016r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact brela_what_is_brela",
+   "old_question": "kazi za BRELA ni kusajili kampuni tu au kuna nyingine?"
+  },
+  {
+   "old_id": "dv21f_w017",
+   "new_id": "dv21f_w017r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents",
+   "old_question": "Kujiandikisha NSSF kama mwajiri nabeba makaratasi gani?"
+  },
+  {
+   "old_id": "dv21f_w018",
+   "new_id": "dv21f_w018r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents",
+   "old_question": "form ya kwanza ya mwajiri NSSF inaitwaje na naambatanisha nini pls"
+  },
+  {
+   "old_id": "dv21f_w021",
+   "new_id": "dv21f_w021r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do",
+   "old_question": "dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?"
+  },
+  {
+   "old_id": "dv21f_w022",
+   "new_id": "dv21f_w022r1",
+   "why": "founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do",
+   "old_question": "Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?"
+  },
+  {
+   "old_id": "dv21f_w026",
+   "new_id": "dv21f_w026r1",
+   "why": "founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it",
+   "old_question": "supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?"
   }
  ]
 }

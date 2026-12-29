@@ -1,0 +1,368 @@
+{
+ "dv21f_w001r1": {
+  "form for a deferment": [],
+  "tractor": []
+ },
+ "dv21f_w002r1": {
+  "air conditioner": [],
+  "parts and labour on one invoice": []
+ },
+ "dv21f_w003r1": {
+  "foreign software": [
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/eval_questions_003.jsonl",
+    "row_id": "eval_271"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q17_12685"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q17_12687"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_12173"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_12182"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_12684"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_13781"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_13782"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_13783"
+   }
+  ],
+  "bought abroad and the threshold": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q20_00818"
+   }
+  ]
+ },
+ "dv21f_w004r1": {
+  "bottle factory": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_11784"
+   }
+  ],
+  "share of taxable sales": [
+   {
+    "family": "gate",
+    "file": "eval/refusal_gate/preliminary/gate2_prelim_2026_11_22.jsonl",
+    "row_id": "gp_18"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_12159"
+   }
+  ]
+ },
+ "dv21f_w007r1": {
+  "sugar cane": [],
+  "sugar factory": []
+ },
+ "dv21f_w008r1": {
+  "who carries it to TRA, council": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_10642"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q19_00265"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q19_00266"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q19_00267"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q19_00268"
+   }
+  ],
+  "council and VAT withheld": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q20_01510"
+   }
+  ]
+ },
+ "dv21f_w011r1": {
+  "drawer": [],
+  "hidden machine": []
+ },
+ "dv21f_w012r1": {
+  "cement": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q17_06567"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_03940"
+   }
+  ],
+  "stopped with the receipt": [
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_05206"
+   }
+  ]
+ },
+ "dv21f_w014r1": {
+  "name searched at BRELA": [
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+    "row_id": "eval_077"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q17_00928"
+   }
+  ],
+  "salon name": [
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_07170"
+   }
+  ]
+ },
+ "dv21f_w015r1": {
+  "Kenyan at BRELA": [
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_05435"
+   }
+  ],
+  "no NIDA": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q17_06571"
+   }
+  ]
+ },
+ "dv21f_w016r1": {
+  "caterer": [],
+  "share of likeness": []
+ },
+ "dv21f_w017r1": {
+  "guard retiring": [],
+  "letter to NSSF": [
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/eval_questions_003.jsonl",
+    "row_id": "eval_292"
+   },
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/headcount_extraction_probes_012.jsonl",
+    "row_id": "hc_05"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q17_13408"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q17_09209"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_04468"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_04724"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_07558"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_07231"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_09197"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_13406"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_13407"
+   }
+  ]
+ },
+ "dv21f_w018r1": {
+  "widow and pension": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q20_01372"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q19_02050"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q19_02057"
+   },
+   {
+    "family": "v19",
+    "file": "datasets/qwen17_v19/train.jsonl",
+    "row_id": "q19_02042"
+   },
+   {
+    "family": "v19",
+    "file": "datasets/qwen17_v19/train.jsonl",
+    "row_id": "q19_02044"
+   },
+   {
+    "family": "v19",
+    "file": "datasets/qwen17_v19/train.jsonl",
+    "row_id": "q19_02052"
+   },
+   {
+    "family": "v19",
+    "file": "datasets/qwen17_v19/train.jsonl",
+    "row_id": "q19_02054"
+   }
+  ],
+  "widow of fifty": []
+ },
+ "dv21f_w021r1": {
+  "grandmother died": [],
+  "bereaved, days": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q20_01588"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q18_09937"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_01792"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_01798"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_09941"
+   }
+  ]
+ },
+ "dv21f_w022r1": {
+  "fare home": [],
+  "luggage at the end": []
+ },
+ "dv21f_w026r1": {
+  "wholesale only": [
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+    "row_id": "eval_090"
+   },
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/extraction_adversarial_in_scope_016.jsonl",
+    "row_id": "ex_01"
+   }
+  ],
+  "wholesale and GN 487A": [
+   {
+    "family": "gate",
+    "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+    "row_id": "eval_161"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_07994"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_08073"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_09102"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_09112"
+   }
+  ]
+ }
+}
