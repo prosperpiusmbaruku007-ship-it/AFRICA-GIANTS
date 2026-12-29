@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The v21 DEV set (track T4). Every guard is PLANTED (it fires on the defect it exists for) and shown clean; the committed files are the builder's own output; the set is a DRAFT, not frozen."""
+"""The v21 DEV set (track T4). Every guard is PLANTED (it fires on the defect it exists for) and shown clean; the committed files are the builder's own output, and after the freeze they are the frozen ones."""
 import copy
 import importlib.util
 import io
@@ -64,7 +64,7 @@ def test_main_calls_require_g0_first(monkeypatch):
         B.main(["--report"])
 
 
-def test_the_set_is_a_draft_and_never_marked_frozen_without_verdicts():
+def test_the_set_is_never_marked_frozen_without_verdicts():
     s = _json("STATUS.json")
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     verdicts = re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
@@ -233,7 +233,7 @@ def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tm
 def test_every_verdict_the_founder_gave_is_recorded_by_id():
     v = _json("verdicts.json")
     n = lambda sec, word: sorted(k[6:] for k, x in v[sec].items() if x["verdict"] == word)
-    assert len(v["items"]) == 260 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 254 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1", "e022r1", "e039r2"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
+    assert len(v["items"]) == 261 and n("items", "BAD") == ["a015", "s053"] and len(n("items", "OK")) == 255 and n("items", "CHANGE") == ["p018r1"] and n("items", "REWRITE") == ["e011r1", "e022r1", "e039r2"]           # 171 on 2026-12-28; nine on 2026-12-29, one of them (s037) read twice
     assert n("pairs", "INDEPENDENT") == sorted("v047 v023 h025 v050 v055 m026 v021 h007 v055r1 h023 c033 a019 c035 w015 v025 v017 o008 f035 f050 c029 v056 h003 v016 v046 o023 p016 v039 a041".split())
     assert n("pairs", "TOO CLOSE") == sorted("h011 v031 f065 h013 v035 h012 v002 h001 e039 t031 p031 v006 p027 t027 e008 f017 f053 s124 t035 p035 s100 h021 e016 v018 s131 s084 f007 f046 s114 s145 e032 h008 t029 p029 m030 e011 e012 e023".split())
     assert len(n("same_fact", "TOO CLOSE")) == 63 + 4 and len(n("same_fact", "INDEPENDENT")) == 32                              # 4 more share the first part of a rewritten partner
@@ -472,8 +472,9 @@ def test_the_texts_are_the_frozen_index_and_nothing_else(built):
 
 def test_a_figure_a_correct_reply_may_leave_out_is_never_required(built):
     req, by, T = B.required(), {i["item_id"]: i for i in built["writer"]}, built["chk"].T
-    assert len(req["items"]) == 16 and len(B.to_read(req)) == 13 and L.figure_scan_problems(built["writer"], req["kept"]) == []
+    assert len(req["items"]) == 16 and len(B.to_read(req)) == 12 and L.figure_scan_problems(built["writer"], req["kept"]) == []
     assert by["dv21f_w018r1"]["expected_answer"] == "maisha yote; hadi aolewe tena" and by["dv21f_w019"]["expected_lead"] == "Ndiyo" and by["dv21f_w019"]["optional_values"] == ["10,000,000"]
+    assert (by["dv21f_s132r1"]["expected_lead"], by["dv21f_s132r1"]["expected_values"], by["dv21f_s132r1"]["optional_values"]) == ("Ndiyo", ["28 Julai 2025"], [])      # the question also asks for the day
     assert by["dv21f_w020"]["expected_answer"] == "wao pia (wenye udhibiti) pamoja na kampuni" and by["dv21f_w020"]["optional_values"] == ["miaka 2"]
     assert all(i.get("expected_lead") or i.get("expected_answer") or i["expected_values"] for i in built["writer"] if i["label"] == "ANSWER")
     y = by["dv21f_y003"]
@@ -491,8 +492,8 @@ def test_a_figure_a_correct_reply_may_leave_out_is_never_required(built):
 
 def test_only_the_rewrites_and_the_changed_answers_are_left_to_read(built):
     sheet, ids, v = io.open(B.REVIEW, encoding="utf-8").read(), B.to_read(B.required()), _json("verdicts.json")
-    part = sheet[sheet.index("## Items to read now"):sheet.index("## Items to read because of the final index")]
-    assert part.count("**Founder verdict:**") == part.count("\n### ") == 13 and all("### %s (" % i in part for i in ids) and part.count("**Old question:**") == 2
+    part = sheet[sheet.index("## The last items read"):sheet.index("## Items to read because of the final index")]
+    assert part.count("**Founder verdict:**") == part.count("\n### ") == 12 and all("### %s (" % i in part for i in ids) and part.count("**Old question:**") == 2
     empty = [l for l in sheet.split("\n") if l.strip() == "**Founder verdict:**"]
     assert len(empty) == _json("STATUS.json")["verdict_fields_empty"] == sum(l.strip() == "**Founder verdict:**" for l in part.split("\n")) == sum(not B.V.current(v["index_items"], i["item_id"], B.V.item_text_sha(i, built["chk"].T)) for i in built["writer"] if i["item_id"] in ids)
 
@@ -565,13 +566,25 @@ def test_every_condition_blocks_the_freeze_on_its_own_and_none_does_when_all_hol
         assert len(got) == 1 and word in got[0], (change, got)
 
 
-def test_the_freeze_command_refuses_today_and_writes_nothing(monkeypatch, capsys):
+def test_the_set_is_frozen_and_every_frozen_file_is_unchanged(monkeypatch, capsys):
     monkeypatch.setattr(sys, "path", list(sys.path))
+    assert os.path.exists(os.path.join(D, "FROZEN.json"))                                 # first: without it, the --freeze below would freeze the set from a test (it did once, 2026-12-29)
+    monkeypatch.setattr(Z, "_write", lambda *x, **k: pytest.fail("a test wrote to the DEV set"))
     before = {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")}
-    assert Z.main(["--freeze"]) == 1
+    assert [Z.main([x]) for x in ("--verify", "--freeze", "--prepare")] == [0, 1, 1]                                      # unchanged; and never frozen or prepared a second time
     out = capsys.readouterr().out
-    assert "NOT FROZEN" in out and "empty verdict fields" in out and "older fact text" not in out and "T1's index" not in out and "does not build" not in out and "WAITING" not in out and "--prepare" not in out and "builder makes" not in out      # the draft manifest is current
-    assert before == {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")} and not os.path.exists(os.path.join(D, "FROZEN.json"))
+    assert "every frozen file is unchanged" in out and out.count("already frozen") == 2 and before == {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")}
+    rec, st = _json("FROZEN.json"), _json("STATUS.json")
+    assert st["frozen"] is True and st["verdict_fields_empty"] == 0 and (rec["items"], rec["prompts"]) == (730, 1650) and st["draft_sha256"]
+    assert rec["index"]["sha256"] == Z.file_sha(os.path.join(REPO, "scripts", "v21_index_frozen.json"))
+    assert {"dv21f_w008r1", "dv21f_c005", "dv21f_c020"} <= set(re.findall(r"dv21f_\w+", rec["scoring"]["by_meaning"])) and "expected_answer" in rec["scoring"]["for_the_scorer"] and "never an error" in rec["scoring"]["optional"]
+
+
+def test_a_changed_missing_or_added_file_is_not_the_frozen_set():
+    rec = {"files": {"a": "1", "b": "2"}, "facts": 1, "index_facts_sha256": "x", "items": 1, "prompts": 3, "by_block": {}}
+    assert Z.frozen_problems(rec, copy.deepcopy(rec)) == []
+    for change, word in (({"files": {"a": "9", "b": "2"}}, "changed since the freeze: a"), ({"files": {"a": "1"}}, "frozen and gone: b"), ({"files": {"a": "1", "b": "2", "c": "3"}}, "not in the freeze: c"), ({"prompts": 4}, "prompts differs"), ({"index_facts_sha256": "y"}, "index_facts_sha256 differs")):
+        assert Z.frozen_problems(rec, dict(rec, **change)) == [word]
 
 
 def test_a_frozen_set_is_never_rebuilt(monkeypatch, tmp_path, capsys):
@@ -589,7 +602,7 @@ def test_a_frozen_set_is_never_rebuilt(monkeypatch, tmp_path, capsys):
 def test_an_item_without_a_sheet_field_still_needs_its_verdict_and_loses_it_when_it_changes(built):
     v, items = _json("verdicts.json"), built["writer"] + built["frames"]
     f = B.V.required_without_verdict
-    assert v["required"][:5] == ["dv21f_" + k for k in "p018r2 t018r2 e011r2 e012r1 e023r1".split()] and v["required"][5:] == [x["item_id"] for x in _json("safety_decisions.json")["rewrites"]] and set(f(v, items)) <= set(v["required"][5:])
+    assert v["required"][:5] == ["dv21f_" + k for k in "p018r2 t018r2 e011r2 e012r1 e023r1".split()] and v["required"][5:-1] == [x["item_id"] for x in _json("safety_decisions.json")["rewrites"]] and v["required"][-1] == "dv21f_s132r1" and set(f(v, items)) <= set(v["required"][5:])
     assert "risiti ya mkono yenye nakala" in next(i for i in items if i["item_id"] == "dv21f_t018r2")["expected_values"]
     for change in ({"question": "x"}, {"expected_frame": {}}):
         assert "dv21f_e012r1" in f(v, [dict(i, **change) if i["item_id"] == "dv21f_e012r1" else i for i in items])

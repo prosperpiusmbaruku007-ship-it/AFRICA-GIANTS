@@ -26019,3 +26019,6 @@ Branch `v21-t4`. T1's index is FROZEN (`bb22d8c5`) and is the one this set is bu
 
 ## 2026-12-29 (T4, fourteenth): 45 of 47 verdicts recorded; 2 rewrites; 11 expected answers changed; NOT frozen
 Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/v21_index_frozen.json` via `load_frozen()`. Only blocker: 13 verdicts in "Items to read now" of `docs/review/v21_dev_full_review.md`. Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Any scorer of this set must read `expected_required.json` semantics (required vs optional). Record: `docs/decisions/2026-12-29_v21_dev_required_answers.md`.
+
+## 2026-12-29 (T4, fifteenth): THE v21 DEV SET IS FROZEN
+`eval/dev_v21_full/FROZEN.json` sha256 `0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323` (730 items, 1,650 prompts, 39 files). Branch `v21-t4` contains `origin/main` and can merge. OPEN for T1: its DEV scorer must read `expected_answer` and pass `optional_values` to the judge. Record: `docs/decisions/2026-12-29_v21_dev_frozen.md`.

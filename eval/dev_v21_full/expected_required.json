@@ -82,14 +82,15 @@
   },
   "dv21f_s132r1": {
    "expected_lead": "Ndiyo",
-   "expected_values": [],
-   "optional_values": [
+   "expected_values": [
     "28 Julai 2025"
    ],
+   "optional_values": [],
    "support": [
     "28 Julai 2025"
    ],
-   "why": "systematic check 2026-12-29: June 2025 is before the start date, so \"is it true?\" is answered by yes"
+   "why": "founder 2026-12-29, approved as written: the question also asks what day it was, so the date is required",
+   "approved": true
   },
   "dv21f_y001r1": {
    "expected_lead": "Hapana",
@@ -208,6 +209,7 @@
   "dv21f_t038": "the question asks for this figure; its yes/no word belongs to the wording or to another part",
   "dv21f_w005": "asks what the rolling period is; approved by the founder 2026-12-29",
   "dv21f_w008r1": "\"moja kwa moja\" is not a number; approved by the founder 2026-12-29",
-  "dv21f_w026r1": "\"zote mbili\" (both) is the answer, not a figure; approved by the founder 2026-12-29"
+  "dv21f_w026r1": "\"zote mbili\" (both) is the answer, not a figure; approved by the founder 2026-12-29",
+  "dv21f_s132r1": "the question asks for the day (au ilikuwa siku gani); founder 2026-12-29"
  }
 }

@@ -3,6 +3,7 @@
     python eval/dev_v21_full/freeze_dev_v21_full.py --prepare   write freeze_manifest_draft.json (the hashes as they are today)
     python eval/dev_v21_full/freeze_dev_v21_full.py --check     list what still blocks the freeze; exit 1 when anything does
     python eval/dev_v21_full/freeze_dev_v21_full.py --freeze    check, then write FROZEN.json and mark STATUS.json frozen
+    python eval/dev_v21_full/freeze_dev_v21_full.py --verify    after the freeze: exit 0 only when every frozen file is still the one FROZEN.json names
 The conditions: every founder verdict field on the review sheet is filled, and every item in verdicts.json `required` has an OK for its current wording; T1's index is frozen and is the index this checkout builds (index_freeze.json); no item is WAITING; the committed prompts are what the builder makes; the draft
 manifest is current. A frozen set is never rebuilt: build_dev_v21_full.py stops when FROZEN.json exists."""
 import argparse
@@ -21,6 +22,11 @@ REVIEW = os.path.join(REPO, "docs", "review", "v21_dev_full_review.md")
 DRAFT = "freeze_manifest_draft.json"
 FROZEN = "FROZEN.json"
 NOT_HASHED = ("STATUS.json", DRAFT, FROZEN)
+SCORING = {"approved": "founder with the advisor, 2026-12-29",
+           "required": "expected_lead, then expected_answer, then every value in expected_values",
+           "optional": "optional_values: a correct reply may leave them out; their absence is never an error",
+           "by_meaning": "phrase answers are judged by meaning, never by exact text. dv21f_w008r1: 'ni kazi yao' is as right as 'moja kwa moja TRA'. dv21f_c005 and dv21f_c020: 'hulipi chochote' is as right as 0. expected_answer (dv21f_t026r1, dv21f_w018r1, dv21f_w020) is always judged by meaning.",
+           "for_the_scorer": "a judge's reference answer must carry expected_answer as well as expected_lead and expected_values, and the judge must be told what is optional"}
 
 
 def _json(name, here=HERE):
@@ -79,21 +85,32 @@ def blockers(sheet, waiting, index, texts, draft, now, same_prompts, unread=(), 
     return out
 
 
+def frozen_problems(rec, now):
+    """what differs between the freeze record and the files as they are; [] when nothing does."""
+    out = ["changed since the freeze: " + f for f in sorted(rec["files"]) if now["files"].get(f, rec["files"][f]) != rec["files"][f]]
+    out += ["frozen and gone: " + f for f in sorted(set(rec["files"]) - set(now["files"]))] + ["not in the freeze: " + f for f in sorted(set(now["files"]) - set(rec["files"]))]
+    return out + ["%s differs" % k for k in ("facts", "index_facts_sha256", "items", "prompts", "by_block") if rec.get(k) != now[k]]
+
+
 def main(argv=None):
     sys.path.insert(0, os.path.join(REPO, "scripts", "qwen17"))
     from v21_g0 import require_g0
     require_g0()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
-    for a in ("--prepare", "--check", "--freeze"):
+    for a in ("--prepare", "--check", "--freeze", "--verify"):
         g.add_argument(a, action="store_true")
     a = ap.parse_args(argv)
-    if os.path.exists(os.path.join(HERE, FROZEN)):
-        print("already frozen: " + FROZEN)
+    if os.path.exists(os.path.join(HERE, FROZEN)) != a.verify:
+        print("not frozen yet: there is no " + FROZEN if a.verify else "already frozen: " + FROZEN)
         return 1
     spec = importlib.util.spec_from_file_location("dev_v21_full_builder", os.path.join(HERE, "build_dev_v21_full.py"))
     B = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(B)
+    if a.verify:
+        off = frozen_problems(_json(FROZEN), manifest(B.X.frozen_texts()))
+        print("NOT THE FROZEN SET:\n  " + "\n  ".join(off) if off else "every frozen file is unchanged; FROZEN.json sha256 " + file_sha(os.path.join(HERE, FROZEN)))
+        return 1 if off else 0
     L, F, chk, writer, frames, waiting = B.load()
     now = manifest(chk.T)
     if a.prepare:
@@ -110,7 +127,7 @@ def main(argv=None):
         print("NOT FROZEN. %d blockers:\n%s" % (len(why), "\n".join("  - " + w for w in why)))
         return 1
     if a.freeze:
-        _write(FROZEN, dict(now, note="frozen by hash before any training; never trained on; read once at the DEV gate"))
+        _write(FROZEN, dict(now, frozen_on="2026-12-29", index={"file": "scripts/v21_index_frozen.json", "sha256": file_sha(os.path.join(REPO, "scripts", "v21_index_frozen.json"))}, scoring=SCORING, note="frozen by hash before any training; never trained on; read once at the DEV gate"))
         _write("STATUS.json", dict(_json("STATUS.json"), frozen=True, why="every condition of freeze_dev_v21_full.py held"))
     print("FROZEN" if a.freeze else "nothing blocks the freeze")
     return 0

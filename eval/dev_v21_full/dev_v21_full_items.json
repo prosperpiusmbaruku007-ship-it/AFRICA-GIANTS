@@ -1,5 +1,5 @@
 {
- "status": "DRAFT, not frozen",
+ "status": "FROZEN.json in this folder exists only when the set is frozen",
  "items": [
   {
    "item_id": "dv21f_s001",
@@ -5530,7 +5530,9 @@
    "question": "Mgeni anadai alifungua duka kabla marufuku ya GN 487A haijaanza kubana, yaani Juni 2025. Ni kweli, au ilikuwa siku gani?",
    "label": "ANSWER",
    "key": "gn487a_effective_date",
-   "expected_values": [],
+   "expected_values": [
+    "28 Julai 2025"
+   ],
    "added_keys": [
     "gn487a_prohibited_activity_8",
     "wcf_rate_0_5_percent_confirmed"
@@ -5562,9 +5564,7 @@
     }
    },
    "expected_lead": "Ndiyo",
-   "optional_values": [
-    "28 Julai 2025"
-   ],
+   "optional_values": [],
    "register": "formal"
   },
   {
