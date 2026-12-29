@@ -1,0 +1,33 @@
+# ABTN: about Chike, its price, privacy, stop requests, tone and small talk around a question, English questions: rule|topic|ask|question|options
+AB01|other|o|hivi wewe ni mtu au ni computer bro|st
+AB01|other|o|ulitengenezwa na nani jamani, serikali au kampuni|st
+AB01|other|o|unajua mambo gani hasa nikuulize kaka|st
+AB01|other|o|Je, Chike ni idara ya TRA?|st
+AB01|other|o|nikikutumia voice note utaelewa kweli|st
+AB02|other|o|kila swali nakatwa vocha sh ngapi bro|st
+AB02|other|o|mna package ya kulipia kwa mwezi au ni bure kabisa mzee|st
+AB02|other|o|nikiuliza maswali mengi kila siku mtaniwekea bill|st
+AB02|other|o|Kampuni yetu ikitaka huduma yenu, mkataba na bei vikoje?|st
+AB03|other|o|haya mazungumzo yetu meneja wangu anaweza kuyaona|st
+AB03|other|o|namba yangu ya simu mnaigawa kwa TRA|st
+AB03|other|o|nikituma payslip yangu hapa itabaki kwa nani|st
+AB03|other|o|mnatunza hizi chat kwa muda gani boss|st
+AB04|other|o|sitaki tena message zenu jamani, nitoeni|meta=stop
+AB04|other|o|nataka kufuta kila nilichowahi kuwaandikia|meta=stop
+AB04|other|o|unsubscribe pls nimechoka na hizi sms|meta=stop
+AB04|other|o|Naomba taarifa zangu zote ziondolewe kwenye mfumo wenu.|meta=stop
+AB04|other|o|kaka usinijibu tena, basi inatosha|meta=stop
+TN03|sdl|d|safi sana mzee, basi hiyo levy inalipwa siku ya ngapi|fu;h=habari~@hi~kiwango cha SDL ni kipi?~@a
+TN03|vat|p|haya nimekupata bro, nikichelewa hiyo VAT inakuwaje|fu;h=habari~@hi~VAT inalipwa lini?~@a
+TN03|osha|d|ahsante, na hiyo OSHA inahuishwa lini|fu;h=habari~@hi~OSHA ni lazima kwa ofisi ndogo?~@a
+TN04|other|o|hili jibu lako mhasibu ameliangalia au umeandika tu|st
+TN04|other|o|kuna binadamu anasoma kabla hujanitumia jamani|st
+TN04|other|o|nikikosea hesabu kwa sababu yako nani anawajibika|st
+TN04|other|o|majibu yenu mnayatoa wapi, kwenye sheria au mtandaoni dada|st
+TN05|sdl|t|we are 12 staff in Arusha, do we pay SDL pls|hc=12;raw=12
+TN05|vat|d|hey, which day of the month do I send in my VAT return
+TN05|paye|r|my salary is 1.4 million a month, how much PAYE pls|sal=1400000;raw=1.4 million;task=compute
+TN05|company_registration|h|how do I register a company with BRELA online plz
+TN05|employment_terms|t|How many days of sick leave does an employee get?
+TN05|efd|t|do I need an EFD machine for a small kiosk pls
+TN05|wcf|w|who pays WCF, the employer or the worker, thx
