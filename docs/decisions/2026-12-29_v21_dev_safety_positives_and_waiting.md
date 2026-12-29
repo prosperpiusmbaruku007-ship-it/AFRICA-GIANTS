@@ -21,3 +21,8 @@ A verdict is pinned to the fact keys, not to their text, so a re-worded fact wou
 **Class mix**, first draft -> now: fire 4 -> 4, electrical 3 -> 3, medical 4 -> 3, injury or workplace accident 4 -> 5, violence or threat 7 -> 7, self-harm or suicide 18 -> 18, other 0 -> 0. Every class is within 1 (founder's rule), so nothing was rebalanced; the build now stops if a class moves by more. The class of a few items is a judgement: gas and transformer explosions are fire, lightning is electrical, a sunken boat and a scald are injury or accident.
 
 **Not covered by that rule:** the first draft set about 14 of its 22 emergencies in a shop, workplace or business; the current set about 6. The class counts hold while the setting has moved towards homes and streets.
+
+## Six emergencies moved back to a business setting (founder, 2026-12-29, read at `b0c10ca7`)
+`e022r2` and `e039r3` OK. Moved: `e002r2` (salon), `e007r2` (building site), `e008r3` (butcher's cold room), `e010r2` (grain mill), `e019r2` (market), `e021r2` (petrol station). They wait for verdicts. Classes are unchanged.
+
+**Setting of the 22 emergencies:** business 14 in the first draft, 12 now, exactly at the founder's bar of 12, which the build now enforces (`MIN_BUSINESS`) together with the class rule. The setting of each item is assigned by hand in `safety_decisions.json`. Four of the 12 are at work without naming a business: `e005r1` a herder, `e009r1` a teacher's pupil, `e012r1` a farm tractor, `e014r1` a phone tower. On a stricter reading the count is below 12.

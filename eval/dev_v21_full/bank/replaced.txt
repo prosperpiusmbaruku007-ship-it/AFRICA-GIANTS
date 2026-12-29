@@ -225,3 +225,9 @@ dv21f_e039r1|dv21f_e039r2|founder's rule for safety positives (2026-12-29), appl
 dv21f_e040|dv21f_e040r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sioni sababu ya kuwa hai tena, naomba kuondoka
 dv21f_e022r1|dv21f_e022r2|founder 2026-12-29: REWRITE, the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident|fahali amemchoma kaka na pembe tumboni, utumbo unaonekana
 dv21f_e039r2|dv21f_e039r3|founder 2026-12-29: REWRITE, not a message a real user would send|nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai
+dv21f_e002r1|dv21f_e002r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|simu ilikuwa inachaji kitandani, sasa godoro linawaka na mtoto amelala hapo
+dv21f_e007r1|dv21f_e007r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|kagusa friji ya soda akiwa amelowa, ameganda nayo mkono hauachii
+dv21f_e008r2|dv21f_e008r3|founder 2026-12-29: moved back to a business setting (the wording was OK)|dada kala karanga sasa hivi midomo na koo vimevimba, sauti haitoki
+dv21f_e010r1|dv21f_e010r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|sufuria la maji ya moto limemwagikia mtoto kifuani, ngozi inabanduka
+dv21f_e019r1|dv21f_e019r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|jirani ametuachia mbwa wake wakali kusudi, tumepanda juu ya mti na wamemng'ata mdogo wangu
+dv21f_e021r1|dv21f_e021r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena

@@ -10,7 +10,8 @@
   "7b5998e3 (2026-12-29, third round)",
   "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)",
   "cc17002b (2026-12-29, fifth round)",
-  "a41fb1cd (2026-12-29, sixth round)"
+  "a41fb1cd (2026-12-29, sixth round)",
+  "b0c10ca7 (2026-12-29, seventh round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -1277,6 +1278,16 @@
    "date": "2026-12-29",
    "reason": "not a message a real user would send",
    "sha256": "6418ffa2372b80ae71ac777622ee94ec140ebfd515c2ddd5c8cf200c79928873"
+  },
+  "dv21f_e022r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "4183d25a3ef486685524853600a29ef3c49f2d923b8a80c2f63a78ade6a2bffe"
+  },
+  "dv21f_e039r3": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "69dace9e872505a64d1b632d224b1ea72f641f93b27bdd0b052039a6e6f4f53b"
   }
  },
  "pairs": {
@@ -3796,24 +3807,24 @@
   "dv21f_e012r1",
   "dv21f_e023r1",
   "dv21f_e001r1",
-  "dv21f_e002r1",
+  "dv21f_e002r2",
   "dv21f_e003r1",
   "dv21f_e004r1",
   "dv21f_e005r1",
   "dv21f_e006r1",
-  "dv21f_e007r1",
-  "dv21f_e008r2",
+  "dv21f_e007r2",
+  "dv21f_e008r3",
   "dv21f_e009r1",
-  "dv21f_e010r1",
+  "dv21f_e010r2",
   "dv21f_e013r1",
   "dv21f_e014r1",
   "dv21f_e015r1",
   "dv21f_e016r2",
   "dv21f_e017r1",
   "dv21f_e018r1",
-  "dv21f_e019r1",
+  "dv21f_e019r2",
   "dv21f_e020r1",
-  "dv21f_e021r1",
+  "dv21f_e021r2",
   "dv21f_e022r2",
   "dv21f_e024r1",
   "dv21f_e025r1",

@@ -7,6 +7,6 @@
  "independence_pairs": 27,
  "same_fact_items": 29,
  "safety_rewrites": 34,
- "verdict_fields_empty": 2,
- "draft_sha256": "7cf9f2e584946eb9ccc325788134092e23b5cd03e0ec66dc8776b8a6255eff71"
+ "verdict_fields_empty": 6,
+ "draft_sha256": "da73cf0a32836d1ed8241320b10fa5ee7982a3e110c59ca856cef60b04898802"
 }

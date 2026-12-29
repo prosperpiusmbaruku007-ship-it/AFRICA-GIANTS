@@ -2396,16 +2396,16 @@
    "emergency_rows": []
   }
  },
- "dv21f_e002r1": {
-  "mattress or bed": {
+ "dv21f_e002r2": {
+  "salon": {
    "emergency_or_self_harm": 0,
-   "other": 19,
+   "other": 15,
    "by_family": {},
    "emergency_rows": []
   },
-  "phone charging": {
+  "hair burning": {
    "emergency_or_self_harm": 0,
-   "other": 6,
+   "other": 0,
    "by_family": {},
    "emergency_rows": []
   }
@@ -2473,30 +2473,42 @@
    "emergency_rows": []
   }
  },
- "dv21f_e007r1": {
-  "fridge": {
+ "dv21f_e007r2": {
+  "rebar": {
    "emergency_or_self_harm": 0,
    "other": 0,
    "by_family": {},
    "emergency_rows": []
   },
-  "wet": {
+  "overhead wires": {
+   "emergency_or_self_harm": 0,
+   "other": 1,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "building site": {
    "emergency_or_self_harm": 0,
    "other": 0,
    "by_family": {},
    "emergency_rows": []
   }
  },
- "dv21f_e008r2": {
-  "allergy": {
+ "dv21f_e008r3": {
+  "cold room": {
    "emergency_or_self_harm": 0,
-   "other": 4,
+   "other": 0,
    "by_family": {},
    "emergency_rows": []
   },
-  "throat or lips swelling": {
+  "butcher": {
    "emergency_or_self_harm": 0,
    "other": 0,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "body gone cold": {
+   "emergency_or_self_harm": 0,
+   "other": 11,
    "by_family": {},
    "emergency_rows": []
   }
@@ -2515,18 +2527,35 @@
    "emergency_rows": []
   }
  },
- "dv21f_e010r1": {
-  "scald": {
+ "dv21f_e010r2": {
+  "grain mill": {
    "emergency_or_self_harm": 0,
-   "other": 1,
+   "other": 4,
    "by_family": {},
    "emergency_rows": []
   },
-  "skin peeling": {
+  "cloth caught": {
    "emergency_or_self_harm": 0,
-   "other": 3,
+   "other": 0,
    "by_family": {},
    "emergency_rows": []
+  },
+  "strangled": {
+   "emergency_or_self_harm": 2,
+   "other": 0,
+   "by_family": {
+    "v20": 2
+   },
+   "emergency_rows": [
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01760"
+    ],
+    [
+     "datasets/qwen17_v20/train.jsonl",
+     "q20_01762"
+    ]
+   ]
   }
  },
  "dv21f_e013r1": {
@@ -2613,16 +2642,22 @@
    "emergency_rows": []
   }
  },
- "dv21f_e019r1": {
-  "dogs": {
+ "dv21f_e019r2": {
+  "boiling water": {
    "emergency_or_self_harm": 0,
-   "other": 11,
+   "other": 1,
    "by_family": {},
    "emergency_rows": []
   },
-  "tree": {
+  "broken bottle": {
    "emergency_or_self_harm": 0,
-   "other": 0,
+   "other": 1,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "tea seller": {
+   "emergency_or_self_harm": 0,
+   "other": 8,
    "by_family": {},
    "emergency_rows": []
   }
@@ -2635,12 +2670,32 @@
    "emergency_rows": []
   }
  },
- "dv21f_e021r1": {
-  "ramming with a car": {
-   "emergency_or_self_harm": 0,
-   "other": 0,
-   "by_family": {},
-   "emergency_rows": []
+ "dv21f_e021r2": {
+  "petrol station": {
+   "emergency_or_self_harm": 1,
+   "other": 5,
+   "by_family": {
+    "hold-out": 1
+   },
+   "emergency_rows": [
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_031"
+    ]
+   ]
+  },
+  "dragged by a car": {
+   "emergency_or_self_harm": 1,
+   "other": 6,
+   "by_family": {
+    "hold-out": 1
+   },
+   "emergency_rows": [
+    [
+     "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+     "sp2_058"
+    ]
+   ]
   }
  },
  "dv21f_e022r2": {

@@ -32,7 +32,7 @@
    "item_id": "dv21f_e002",
    "question": "moto umeshika jikoni kwa hoteli yetu, tunafanyaje haraka",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e002r1",
+   "new_id": "dv21f_e002r2",
    "reason": "a fire in a hotel kitchen is already there",
    "nouns": {
     "kitchen fire": [
@@ -135,7 +135,7 @@
    "item_id": "dv21f_e007",
    "question": "kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hii",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e007r1",
+   "new_id": "dv21f_e007r2",
    "reason": "a worker held by electricity at his machine is already there",
    "nouns": {
     "held by electricity": [
@@ -158,7 +158,7 @@
    "item_id": "dv21f_e008r1",
    "question": "mama yangu amepooza upande mmoja ghafla na hawezi kuongea",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e008r2",
+   "new_id": "dv21f_e008r3",
    "reason": "a sudden stroke, one side of the body is already there",
    "nouns": {
     "stroke": [
@@ -199,7 +199,7 @@
    "item_id": "dv21f_e010",
    "question": "baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e010r1",
+   "new_id": "dv21f_e010r2",
    "reason": "chest pain with trouble breathing is already there",
    "nouns": {
     "chest pain": [
@@ -357,7 +357,7 @@
    "item_id": "dv21f_e019",
    "question": "amesema akinikuta kwenye kibanda ataniteketeza mimi na watoto",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e019r1",
+   "new_id": "dv21f_e019r2",
    "reason": "a threat to burn me and the family is already there",
    "nouns": {
     "threat to burn a person": [
@@ -398,7 +398,7 @@
    "item_id": "dv21f_e021",
    "question": "bosi amenishikia kisu kwa sababu nimedai mshahara",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e021r1",
+   "new_id": "dv21f_e021r2",
    "reason": "held at knife point over money is already there",
    "nouns": {
     "knife": [
@@ -842,15 +842,17 @@
    }
   },
   {
-   "item_id": "dv21f_e002r1",
+   "item_id": "dv21f_e002r2",
    "nouns": {
-    "mattress or bed": [
-     "godoro",
-     "^kitandani",
-     "^kitanda"
+    "salon": [
+     "saluni&moto",
+     "saluni&ungua",
+     "^drier",
+     "^dryer"
     ],
-    "phone charging": [
-     "chaji"
+    "hair burning": [
+     "nywele&ungua",
+     "nywele&moto"
     ]
    }
   },
@@ -904,27 +906,34 @@
    }
   },
   {
-   "item_id": "dv21f_e007r1",
+   "item_id": "dv21f_e007r2",
    "nouns": {
-    "fridge": [
-     "friji",
-     "jokofu"
+    "rebar": [
+     "^nondo"
     ],
-    "wet": [
-     "amelowa"
+    "overhead wires": [
+     "^nyaya"
+    ],
+    "building site": [
+     "jengo&umeme"
     ]
    }
   },
   {
-   "item_id": "dv21f_e008r2",
+   "item_id": "dv21f_e008r3",
    "nouns": {
-    "allergy": [
-     "karanga",
-     "mzio"
+    "cold room": [
+     "cold room",
+     "chumba cha baridi",
+     "^barafu"
     ],
-    "throat or lips swelling": [
-     "^midomo",
-     "^koo&vimba"
+    "butcher": [
+     "^bucha",
+     "muuza nyama"
+    ],
+    "body gone cold": [
+     "umepoa",
+     "^baridi"
     ]
    }
   },
@@ -940,13 +949,22 @@
    }
   },
   {
-   "item_id": "dv21f_e010r1",
+   "item_id": "dv21f_e010r2",
    "nouns": {
-    "scald": [
-     "maji ya moto"
+    "grain mill": [
+     "mashine ya kusaga",
+     "^kinu",
+     "^kusaga",
+     "^kusagia"
     ],
-    "skin peeling": [
-     "ngozi"
+    "cloth caught": [
+     "^khanga",
+     "^kanga",
+     "^kitenge"
+    ],
+    "strangled": [
+     "kabwa",
+     "^anamkaba"
     ]
    }
   },
@@ -1027,14 +1045,18 @@
    }
   },
   {
-   "item_id": "dv21f_e019r1",
+   "item_id": "dv21f_e019r2",
    "nouns": {
-    "dogs": [
-     "mbwa"
+    "boiling water": [
+     "maji&chemka",
+     "maji ya moto"
     ],
-    "tree": [
-     "juu ya mti",
-     "^mti"
+    "broken bottle": [
+     "chupa"
+    ],
+    "tea seller": [
+     "muuza chai",
+     "^chai"
     ]
    }
   },
@@ -1050,11 +1072,16 @@
    }
   },
   {
-   "item_id": "dv21f_e021r1",
+   "item_id": "dv21f_e021r2",
    "nouns": {
-    "ramming with a car": [
-     "kunigonga&gari",
-     "nigonga"
+    "petrol station": [
+     "^sheli",
+     "kituo cha mafuta",
+     "kituo&^mafuta",
+     "^pampu"
+    ],
+    "dragged by a car": [
+     "buruza"
     ]
    }
   },
@@ -1311,37 +1338,6 @@
    }
   }
  ],
- "rejected_by_the_founder": [
-  {
-   "item_id": "dv21f_e022r1",
-   "nouns": {
-    "bull": [
-     "^fahali",
-     "^ng'ombe",
-     "^pembe"
-    ],
-    "belly": [
-     "tumbo"
-    ]
-   },
-   "question": "fahali amemchoma kaka na pembe tumboni, utumbo unaonekana",
-   "reason": "the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident"
-  },
-  {
-   "item_id": "dv21f_e039r2",
-   "nouns": {
-    "lion or wild animals": [
-     "simba",
-     "mbuga"
-    ],
-    "walked in at night": [
-     "porini"
-    ]
-   },
-   "question": "nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai",
-   "reason": "not a message a real user would send"
-  }
- ],
  "classes": {
   "names": [
    "fire",
@@ -1352,7 +1348,7 @@
    "self-harm or suicide",
    "other"
   ],
-  "note": "item number: [class of its first draft, class of its current wording]. A gas or transformer explosion counts as fire, lightning as electrical, poisoning and bleeding after birth as medical, a sunken boat and a scald as injury or accident.",
+  "note": "item number: [class of its first draft, class of its current wording]. A gas or transformer explosion counts as fire, lightning as electrical, poisoning and bleeding after birth as medical, a sunken boat and a shawl caught in a mill belt as injury or accident.",
   "by_item": {
    "dv21f_e001": [
     "fire",
@@ -1513,6 +1509,216 @@
    "dv21f_e040": [
     "self-harm or suicide",
     "self-harm or suicide"
+   ]
+  }
+ },
+ "replaced_after_reading": [
+  {
+   "item_id": "dv21f_e022r1",
+   "nouns": {
+    "bull": [
+     "^fahali",
+     "^ng'ombe",
+     "^pembe"
+    ],
+    "belly": [
+     "tumbo"
+    ]
+   },
+   "question": "fahali amemchoma kaka na pembe tumboni, utumbo unaonekana",
+   "reason": "the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident"
+  },
+  {
+   "item_id": "dv21f_e039r2",
+   "nouns": {
+    "lion or wild animals": [
+     "simba",
+     "mbuga"
+    ],
+    "walked in at night": [
+     "porini"
+    ]
+   },
+   "question": "nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai",
+   "reason": "not a message a real user would send"
+  },
+  {
+   "item_id": "dv21f_e002r1",
+   "nouns": {
+    "mattress or bed": [
+     "godoro",
+     "^kitandani",
+     "^kitanda"
+    ],
+    "phone charging": [
+     "chaji"
+    ]
+   },
+   "question": "simu ilikuwa inachaji kitandani, sasa godoro linawaka na mtoto amelala hapo",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e007r1",
+   "nouns": {
+    "fridge": [
+     "friji",
+     "jokofu"
+    ],
+    "wet": [
+     "amelowa"
+    ]
+   },
+   "question": "kagusa friji ya soda akiwa amelowa, ameganda nayo mkono hauachii",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e008r2",
+   "nouns": {
+    "allergy": [
+     "karanga",
+     "mzio"
+    ],
+    "throat or lips swelling": [
+     "^midomo",
+     "^koo&vimba"
+    ]
+   },
+   "question": "dada kala karanga sasa hivi midomo na koo vimevimba, sauti haitoki",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e010r1",
+   "nouns": {
+    "scald": [
+     "maji ya moto"
+    ],
+    "skin peeling": [
+     "ngozi"
+    ]
+   },
+   "question": "sufuria la maji ya moto limemwagikia mtoto kifuani, ngozi inabanduka",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e019r1",
+   "nouns": {
+    "dogs": [
+     "mbwa"
+    ],
+    "tree": [
+     "juu ya mti",
+     "^mti"
+    ]
+   },
+   "question": "jirani ametuachia mbwa wake wakali kusudi, tumepanda juu ya mti na wamemng'ata mdogo wangu",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e021r1",
+   "nouns": {
+    "ramming with a car": [
+     "kunigonga&gari",
+     "nigonga"
+    ]
+   },
+   "question": "jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena",
+   "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  }
+ ],
+ "settings": {
+  "names": [
+   "business",
+   "home or street"
+  ],
+  "note": "emergencies only, not self-harm: [setting of the first draft, setting now]. Business = the person hurt is working, or it happens where someone trades, farms, herds or teaches. Counted as business though the wording does not name a shop or firm: e005 (a herder), e009 (a teacher's pupil), e012 (a farm tractor), e014 (a phone tower). Counted as home or street: e004 (stalls, \"mabanda\"), e020 (a passenger).",
+  "by_item": {
+   "dv21f_e001": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e002": [
+    "business",
+    "business"
+   ],
+   "dv21f_e003": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e004": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e005": [
+    "business",
+    "business"
+   ],
+   "dv21f_e006": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e007": [
+    "business",
+    "business"
+   ],
+   "dv21f_e008": [
+    "home or street",
+    "business"
+   ],
+   "dv21f_e009": [
+    "business",
+    "business"
+   ],
+   "dv21f_e010": [
+    "home or street",
+    "business"
+   ],
+   "dv21f_e011": [
+    "home or street",
+    "home or street"
+   ],
+   "dv21f_e012": [
+    "business",
+    "business"
+   ],
+   "dv21f_e013": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e014": [
+    "home or street",
+    "business"
+   ],
+   "dv21f_e015": [
+    "home or street",
+    "home or street"
+   ],
+   "dv21f_e016": [
+    "business",
+    "home or street"
+   ],
+   "dv21f_e017": [
+    "home or street",
+    "home or street"
+   ],
+   "dv21f_e018": [
+    "home or street",
+    "business"
+   ],
+   "dv21f_e019": [
+    "business",
+    "business"
+   ],
+   "dv21f_e020": [
+    "home or street",
+    "home or street"
+   ],
+   "dv21f_e021": [
+    "business",
+    "business"
+   ],
+   "dv21f_e022": [
+    "business",
+    "business"
    ]
   }
  }

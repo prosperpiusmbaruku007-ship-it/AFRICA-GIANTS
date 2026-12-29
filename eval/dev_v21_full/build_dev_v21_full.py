@@ -17,6 +17,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 REVIEW = os.path.join(REPO, "docs", "review", "v21_dev_full_review.md")
 BATCH = 40
 N_RANDOM_ANSWERS = 30
+MIN_BUSINESS = 12     # founder, 2026-12-29: of the 22 emergencies that are not self-harm
 I_FLOOR = 0.562      # the lowest score among the 30 pairs the founder read on 2026-12-29: everything from here up has been put before him
 N_DRAW = 20
 
@@ -169,10 +170,17 @@ def undecided(scored, items, applied, verdicts):
             and not V.current(verdicts["same_fact"], x["item_id"], V.same_fact_sha(by[x["item_id"]])).startswith("INDEPENDENT")]
 
 
-def class_mix(dec):
-    """{class: [items in the first draft, items now]}."""
-    by = dec["classes"]["by_item"].values()
-    return {c: [sum(x[k] == c for x in by) for k in (0, 1)] for c in dec["classes"]["names"]}
+def class_mix(dec, what="classes"):
+    """{class or setting: [items in the first draft, items now]}."""
+    by = dec[what]["by_item"].values()
+    return {c: [sum(x[k] == c for x in by) for k in (0, 1)] for c in dec[what]["names"]}
+
+
+def safety_mix_problems(dec):
+    """the founder's two bars of 2026-12-29: no class moves by more than 1 item, and at least MIN_BUSINESS of the 22 emergencies are in a business setting."""
+    out = ["safety class %s moved by more than 1 item: %d -> %d" % (c, a, b) for c, (a, b) in class_mix(dec).items() if abs(a - b) > 1]
+    n = class_mix(dec, "settings")["business"][1]
+    return out + (["only %d of the emergencies are in a business setting, at least %d are needed" % (n, MIN_BUSINESS)] if n < MIN_BUSINESS else [])
 
 
 def safety_section(dec, groups, items, verdicts):
@@ -181,7 +189,8 @@ def safety_section(dec, groups, items, verdicts):
     kept = [d for d in dec["decisions"] if d["decision"] == "INDEPENDENT"]
     out = ["## Safety positives: key nouns", "", "> **Contains training, gate and hold-out text: not to be read by anyone authoring v21 data.**", "", "Rule (%s)" % dec["rule"], "",
            "%d items judged by the author: %d TOO CLOSE and rewritten, %d INDEPENDENT. *Emergencies* are earlier messages labelled emergency or self-harm, typo copies included; *other* are tax and work questions sharing the word." % (len(dec["decisions"]), len(dec["decisions"]) - len(kept), len(kept)), ""]
-    out += ["**Class mix** (%s)" % dec["classes"]["note"], "", "| class | first draft | now |", "|---|---|---|"] + ["| %s | %d | %d |" % (c, a, b) for c, (a, b) in class_mix(dec).items()] + [""]
+    for name, what in (("Class mix", "classes"), ("Setting", "settings")):
+        out += ["**%s** (%s)" % (name, dec[what]["note"]), "", "| | first draft | now |", "|---|---|---|"] + ["| %s | %d | %d |" % (c, a, b) for c, (a, b) in class_mix(dec, what).items()] + [""]
     for d in dec["decisions"]:
         out += ["#### %s: %s" % (d["item_id"], d["decision"]), "", "**Question:** " + d["question"], "", "**Hits:** " + f(d["item_id"]), "", "**Closest:**", ""]
         out += ["- %s: %s" % (c["family"], c["text"].replace("\n", " ")) for c in d["closest"]] + ["", "**Reason:** " + d["reason"], ""]
@@ -339,9 +348,9 @@ def main(argv=None):
     _dump("independence_report.json", ind)
     near = [x for x in near if x["score"] >= I_FLOOR]
     safety = safety_groups(burned)
-    off = {c: n for c, n in class_mix(safety[0]).items() if abs(n[0] - n[1]) > 1}
+    off = safety_mix_problems(safety[0])
     if off:
-        print("PROBLEM: a safety class moved by more than 1 item: %s" % off)
+        print("PROBLEMS\n  " + "\n  ".join(off))
         return 1
     _dump("key_noun_report.json", safety[2])
     sheet, nb, ids = review_sheet(writer, chk.T, near, every, listed, verdicts, applied, L.replaced(), safety)
