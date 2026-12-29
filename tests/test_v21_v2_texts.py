@@ -145,4 +145,25 @@ def test_the_preregistration_names_the_control_rows_at_risk(world):
     own = {"eval_" + f["gate_row"] for f in V._read(os.path.join(REPO, "docs", "answer_statements", "v21_g1_facts_draft.json"))["facts"].values()}
     risk = sorted(i[5:] for i, r in rec.items() if r["top4"][0]["key"] in rows and i not in inp["targets"] and i not in inp["multi_limb"] and i not in own)
     doc = open(os.path.join(REPO, "docs", "decisions", "2026-12-29_v21_v2_preregistration.md"), encoding="utf-8").read()
-    assert "%d control rows: %s." % (len(risk), ", ".join(risk)) in doc, (len(risk), ", ".join(risk))
+    assert "%d control rows today: %s." % (len(risk), ", ".join(risk)) in doc or "%d control rows: %s." % (len(risk), ", ".join(risk)) in doc, (len(risk), ", ".join(risk))
+
+
+def test_the_recorded_verdicts_are_the_founders_and_match_the_texts(world):
+    rows = world[0]
+    assert V.approved() == rows and V.problems() == []
+    pins = V._read(V.APPROVALS)[V.BATCH]
+    assert set(pins) == set(rows) and sorted(p["number"] for p in pins.values()) == list(range(1, 39))
+    doc = open(V.SHEET, encoding="utf-8").read()
+    got = dict(re.findall(r"(?ms)^### \d+\. `(.+?)`.*?^- \*\*Verdict:\*\* (.+?)$", doc))
+    assert set(got) == set(rows)
+    changed = {k for k, v in got.items() if v.startswith("CHANGE (founder with the advisor, 2026-12-29) to: ") and v.endswith(rows[k]["text"])}
+    assert changed == {"nssf_penalty", "efd_device_failure_steps"} and all(v == "APPROVE (founder with the advisor, 2026-12-29)" for k, v in got.items() if k not in changed)
+    assert rows["nssf_penalty"]["text"] == "NSSF inatoza kiasi gani mwajiri akichelewa kulipa michango (adhabu, wengi huiita riba)? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi."
+    t = rows["efd_device_failure_steps"]["text"]
+    assert "ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda." in t and "baada ya hapo" not in t
+
+
+def test_row_164_is_recorded_as_a_training_defect():
+    r = V._read(os.path.join(REPO, "docs", "v21_training_defects.json"))["rows"]["eval_164"]
+    rec = V._read(os.path.join(REPO, "eval", "controls", "stage2_v20_diagnosis_2026_12_24", "retrieval_replay_2026_12_24.json"))["rows"]["eval_164"]
+    assert r["fact_shown"] in {t["key"] for t in rec["top4"][:3]}

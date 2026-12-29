@@ -1,0 +1,13 @@
+{
+ "_what": "Gate rows whose defect is the writer, not retrieval, for the v21 dataset (session T3). The ids name eval rows: the question itself must never become a training row; write new wordings of the same kind.",
+ "rows": {
+  "eval_164": {
+   "recorded_by": "founder with the advisor, 2026-12-29",
+   "defect": "the writer abstained although a shown fact held the whole answer",
+   "fact_shown": "penalty_imprisonment_non_citizen",
+   "what_it_states": "the foreigner's whole GN 487A penalty: prison, fine, and loss of visa and permit",
+   "seen_in": "the recorded v20 run (gate400_vllm_awq.json); eval/controls/stage2_v20_diagnosis_2026_12_24/retrieval_replay_2026_12_24.json",
+   "needed": "answered rows where one of three shown facts holds the full penalty and the question asks for 'adhabu kamili' in other words; not a retrieval change"
+  }
+ }
+}

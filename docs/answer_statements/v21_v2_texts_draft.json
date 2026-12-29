@@ -1,5 +1,5 @@
 {
- "_what": "DRAFT served texts for replay arm V2 (founder's instruction 2026-12-29). NOT approved, NOT served, in no index and no dataset. Review sheet: docs/review/v21_v2_texts.md. Verdicts are recorded in approvals.json batch 26, pinned by sha256; the V2 replay refuses to run before that.",
+ "_what": "V2 texts of the v21 retrieval replay. VERDICTS RECORDED (founder with the advisor, 2026-12-29): 36 approved as written, 2 changed (nssf_penalty, efd_device_failure_steps). Pinned in approvals.json batch 26. A candidate here is NOT served and NOT in the index: the per-change adoption run decides which ones enter it (docs/decisions/2026-12-29_v21_v2_preregistration.md). Verdict record: docs/decisions/2026-12-29_v21_v2_verdicts.md.",
  "left_unchanged": {
   "vat_registration_threshold_annual": "132 characters, already opens with its own question, and rank 1 on 15 control rows.",
   "vat_apply_within_30_days": "Opens with its own question; it answers 224 too.",
@@ -57,9 +57,10 @@
     1
    ],
    "old_text_sha256": "9733cc30cb9b637211990f0b7d4ee62676204d4a8766116adb6f5a5aab07f3bd",
-   "text": "NSSF inatoza riba au adhabu kiasi gani mwajiri akichelewa kulipa michango? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.",
+   "text": "NSSF inatoza kiasi gani mwajiri akichelewa kulipa michango (adhabu, wengi huiita riba)? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi.",
    "why": "The asker says riba and mwajiri. The rate is unchanged. The embedded passage of this row was still English; it becomes this text plus the existing wordings.",
-   "removed": ""
+   "removed": "",
+   "founder_edit": "the law calls it a penalty; the asker's word (riba) stays in the question, not as the answer's name"
   },
   "gn487a_visa_revocation": {
    "role": "target 154, 166",
@@ -120,9 +121,10 @@
     3
    ],
    "old_text_sha256": "b04356bac630ecac1fca9f81a844d58255979a4077b4db8a19f6d7d9b22d6827",
-   "text": "EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na Kamishna Mkuu ndani ya saa 24; baada ya hapo unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).",
+   "text": "EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).",
    "why": "Adds the question of continuing to sell. The order of the duties is unchanged. 512 characters before.",
-   "removed": ""
+   "removed": "",
+   "founder_edit": "the right to use manual receipts starts once the report is made, not after 24 hours"
   },
   "gn487a_prohibited_activity_1": {
    "role": "sibling (GN 487A list)",

@@ -3459,5 +3459,273 @@
    "aliases_sha256": "ecf568ab227d852cd132292669285ade305d91eaa59e25620c1c93a1f1f5f373",
    "source": "v21 G1 verdict (APPROVE), founder with the advisor 2026-12-28; text and asking wordings in docs/answer_statements/v21_g1_facts_draft.json; record in docs/decisions/2026-12-28_v21_g1_verdicts.md"
   }
+ },
+ "26": {
+  "nssf_penalty": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 1,
+   "text_sha256": "c525f7a120bbd7190bb9a440e3cae9a18853cd15f05f2f47096d907c240e860c",
+   "source": "v21 V2 text verdict (CHANGE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_penalty_noncitizen": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 2,
+   "text_sha256": "4cca5bb10d97e872a6f5e3320b71e4fdc8c686f2597fd73dacd4630bb02c5345",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_visa_revocation": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 3,
+   "text_sha256": "cdb0ccd19fb2e176b5ecd87babc6f67d233d8b0702138f369230c96dd24d376d",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_approved_supplier_verification": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 4,
+   "text_sha256": "f7868acc1e3f5dff1e65799e55a1f722a8068b7f155069a0ad312b62f0ff331f",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_msaidizi_definition": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 5,
+   "text_sha256": "b5121f4253c1e535fa70e9918593646164598b3024175824e358cd729e767c80",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_registration_threshold_six_months": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 6,
+   "text_sha256": "3032df52bdd756249cbf53bfdabafe22e27b7c872d4c4cb149b2261cf89c31d6",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_2": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 7,
+   "text_sha256": "b9a4e47ed13a35130f866fdf13e744a3df06d1183570856cfbbfb2991d93fdf8",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_refund_when": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 8,
+   "text_sha256": "8951ed84d1ee33139d7addf7e982e4cb6d52e8465faf4faaef7dd1dc34e86a05",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "tin_apply_duty_scope": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 9,
+   "text_sha256": "f0f0453d61c8aabc3af1453051188be9c7deb850014506ab1740197cf826d609",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "tra_vat_registration_online": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 10,
+   "text_sha256": "672a29c69f4bcaad4ba554ff8dddd56abaaf88911a0421174e9861a26fe717b5",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_device_failure_steps": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 11,
+   "text_sha256": "25f27382198a181b224a29a59deea0d11cf7f45a2bc3a54c985933c24899b339",
+   "source": "v21 V2 text verdict (CHANGE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_customer_must_demand_receipt": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 12,
+   "text_sha256": "219be80aab4c2a7b902ee6b728803a4381c9d1e7d12a3d73c06eccc4b0895a21",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_unregistered_cannot_charge_vat": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 13,
+   "text_sha256": "47cd8ba33c380d3c95104ac0c812f138f2d4aa83b597686ee26d11faa40ba67e",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_output_tax_meaning": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 14,
+   "text_sha256": "7951125d956b7c87acdb8d09b12949143f4198b8569bb8ddd4f8e49f60c2d0c7",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_withholding_none_when_no_vat_charged": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 15,
+   "text_sha256": "7f9eb874a3fe12289deb57684c38f4d8a3f718dab64845872235207d829c7693",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_transmits_to_tra_automatically": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 16,
+   "text_sha256": "49c387523713a3ffb30a2d824756f742f7a6258ff224461e6cb2b83a93ec8f61",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_how_tra_finds_non_issuers": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 17,
+   "text_sha256": "3a0416dff3936699fc3b0ddbbd18b1646eabebd8b577f51167cb660ce39daeb9",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "brela_what_is_brela": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 18,
+   "text_sha256": "eb4f8e7c4a4a691796334c65c2267588f04892c2beb0131694a6fdcd2e9c4bed",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "nssf_employer_registration_documents": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 19,
+   "text_sha256": "542e3e7fd364b67a8248e3d355f63f57900374ae893459fa183a2579d099ab49",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn605a_underpayment_what_to_do": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 20,
+   "text_sha256": "97ddf13cdf8d7241a3ed69882020df1346ae0ecd1f2ed82a7337ea96fc0777ca",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_wholesale_retail_meaning": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 21,
+   "text_sha256": "7a14cd5095a05e4d2b772bf3e49739559bd8d5cdc411309a538961fec08ffe1e",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_threshold_tzs_11m": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 22,
+   "text_sha256": "99893c2ded66f413680765feb818da720e030c899463ef606909b090aae0e193",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "efd_not_every_business": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 23,
+   "text_sha256": "e18600c18a2a59446ed5420324e701b734052ade925daa2455e5385ba0d46cba",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "depreciation_efd_and_exploration_100_percent": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 24,
+   "text_sha256": "a6c5993332d23f4bbd174272341ca53eddb56286a6df1ce19575cee50202a81f",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "vat_required_from_first_day_of_month": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 25,
+   "text_sha256": "ac9419500f115eb1227e4c7bdbd429beac3e71c07ae194657694be68b15f0e63",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_1": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 26,
+   "text_sha256": "092a1bd1b4e678e917545102b6a7165253a76358e890552baf0029f4a85e526f",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_4": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 27,
+   "text_sha256": "e0bb743a1aea1113089930ad24c69c5d1a0c6cd751d751685f48ce1041259e31",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_5": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 28,
+   "text_sha256": "219ef0cc99494c5096c29dc91c6a2db25c93e5f8aed0e52cc444187c21039cb6",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_6": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 29,
+   "text_sha256": "55a1970be21f49b02ec2b81307f339111af994e49d80a0eeac0db89de16f5f64",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_7": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 30,
+   "text_sha256": "8c2fe9e680489a0e2a2347279a2772c45d0bb954d3b62516fc8ac6fc9c97f83c",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_8": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 31,
+   "text_sha256": "735e076b7ca0a0a5a68e40f79a7c03e17f1aa52d225dd360772b291a57383270",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_9": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 32,
+   "text_sha256": "db582083c21c6ca8feed7a93631cdfe64a25790903037eeeaa266c5e1ef3c3e9",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_10": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 33,
+   "text_sha256": "9cedc620fe722b6936d426f838c1a9d363dd85bd21de1b7f84008c53b5fdbde6",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_11": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 34,
+   "text_sha256": "63d1088bde2d4c8a489a4e95b3620dacd8e57641c1cfb5397f417b0add2fc166",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_12": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 35,
+   "text_sha256": "38183e616be90b0e501ec4067dda4a0aae997b1e9ca49ee2a7147cd8765342e2",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_13": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 36,
+   "text_sha256": "3e5cd983b5a87a40c722e537876d5bb12b25669840deb02e866673526217e53d",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_14": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 37,
+   "text_sha256": "3fb2e8cdd2b352a6123785e3ecd6a88e922581d6de6c8c429a4ee82a5dc5f6e7",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  },
+  "gn487a_prohibited_activity_15": {
+   "by": "founder",
+   "date": "2026-12-29",
+   "number": 38,
+   "text_sha256": "3d7389983468c0f466dd375e0b04c874b75ffcfde6d38ac3bee1886173568a89",
+   "source": "v21 V2 text verdict (APPROVE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+  }
  }
 }
