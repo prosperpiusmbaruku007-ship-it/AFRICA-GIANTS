@@ -4,6 +4,8 @@ Record: `docs/decisions/2026-12-29_v21_t3_family_split.md` (the founder's decisi
 
 **Batch 03 (same day):** 714 new answer rows (one-fact 231, two-fact 218, three-fact 132, yes/no 117, compute 16) for EFD, OSHA, trademarks and patents, company, licence, minimum wage and GN 487A. It covers the training defects (GN 487A penalty shown and answered, no per-sale EFD minimum, lending a name). One wrong topic label in the old rows (`tax_late_filing_penalty`) is corrected for new rows only.
 
+**Batch 04 (same day):** 577 new answer rows for NSSF, WCF, VAT and withholding tax (one-fact 171, two-fact 212, three-fact 119, yes/no 74, compute 1).
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm. **Reading of V for verdicts:** `docs/review/v21_replay_v_reading.md` (18 rank-1 changes: the new fact answers in 3, partly in 2, not in 13; 52 rows to read: 43 harmless, 7 better, 2 real losses; the correct fact lost in VA is eval_170's).

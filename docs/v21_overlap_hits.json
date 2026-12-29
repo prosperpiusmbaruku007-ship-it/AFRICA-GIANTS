@@ -46,16 +46,20 @@
   "docs/v21_new_rows/answer_1f_01.txt": "04a24477924679643087a383f5426db79aa3f30df49a457c539b55149a567089",
   "docs/v21_new_rows/answer_1f_02.txt": "cf822d2b90b47cdd43a432ee6269debc3fbf8fc7e4c2c0e89868909aeb64cd40",
   "docs/v21_new_rows/answer_1f_03.txt": "e1d231003ff9ebc671807c584dee7c8c7b8e9c0fb3a2dbebfbc1dab019c03ab3",
+  "docs/v21_new_rows/answer_1f_04.txt": "b188a47b95a880681c9a508380fbb65b94e1be00dbf663f32f82b2937e6259de",
   "docs/v21_new_rows/answer_2f_01.txt": "ed9692cf619c5446d38c8409d00c36ed26bcd855f051f595ccbb88b063d49e2a",
   "docs/v21_new_rows/answer_2f_02.txt": "e825f7b3519361cb53c6149bb53292674985050444c80bf56e92e64d779752f0",
   "docs/v21_new_rows/answer_2f_03.txt": "97b028af0a2edcbaf801f86ef0ada667fa862d548a673cc81e38c966b2ae79e9",
+  "docs/v21_new_rows/answer_2f_04.txt": "4e1bcc7f7cbd547cdc7bca73734dfb109094de3292580c858541d580b247c4ad",
   "docs/v21_new_rows/answer_3f_01.txt": "53a7fc32a7efed72b97bb9c98cb1a5e54af291f52ab0bdf7dd368cd2eee40eff",
   "docs/v21_new_rows/answer_3f_02.txt": "d8f7d8b23b4fd7450c29aea85813839c744a548829f5159dc5573bed5b6cce81",
   "docs/v21_new_rows/answer_3f_03.txt": "e62964df5b8280c75095435237975b8fea549fe6873f6cf09894f763563f8d2c",
+  "docs/v21_new_rows/answer_3f_04.txt": "fdcc9f1f467884a643a2664c756a3a371d4ef816fdf4fa30fb9d875b663427eb",
   "docs/v21_new_rows/compute_01.txt": "3f491c8d56ed5538cfc4b77555da11f7426d87fb46371cde3855c43d43a7f0cc",
   "docs/v21_new_rows/compute_02.txt": "b349f4e507d7377d445f100263f2619275dea1a9733967bef7eccfbaa6b32ff0",
   "docs/v21_new_rows/compute_03.txt": "17b6eb1a1ee3759166f0f18efd9372fdbe690e5ae0b5404d01faac278449748a",
   "docs/v21_new_rows/compute_04.txt": "1810da60c864306a7295a32db46daa9cd5a6004502bded41ca6b6782f0cd58e1",
+  "docs/v21_new_rows/compute_05.txt": "3e68fb785ffdf4a2a58d5fc22ccfe43a5ca3c61b3131c29d1f25975f2314d6d7",
   "docs/v21_new_rows/cv_01.txt": "eb0ed6bb84178294bc5cd5a85c35cb1a42af1bdb85d3cff08ab9fd3a998e5980",
   "docs/v21_new_rows/cv_02.txt": "e4665bb12b5e838cd8e3d394314c35cf5401c895236f24cbcef9ad4d63c4adfb",
   "docs/v21_new_rows/multi_limb_01.txt": "966014b4589053cb6e5a34d73f5508460a91e5732bf8478881b3bf1cd57afe32",
@@ -77,9 +81,10 @@
   "docs/v21_new_rows/u_04.txt": "5240aa16c42b92854ba77a76f41ae9cce31962eb933f5e95ffca8848f1ebc87e",
   "docs/v21_new_rows/yes_no_01.txt": "140110f15f0e6ccbe8b69cb1eed6cebfa98e6d7aa169510f5c75c7a863af0f1b",
   "docs/v21_new_rows/yes_no_02.txt": "ed255fb1f65bb5671da340fb1c324c904f0b631f4ee689fe1a0354918309e711",
-  "docs/v21_new_rows/yes_no_03.txt": "d05ac7855b6a2cdcb0a6a805caaae4c1692d3f5364488a63977ba15a359e17ff"
+  "docs/v21_new_rows/yes_no_03.txt": "d05ac7855b6a2cdcb0a6a805caaae4c1692d3f5364488a63977ba15a359e17ff",
+  "docs/v21_new_rows/yes_no_04.txt": "1e6c8b017fdd98021e75b8402d4d03375f6cfeaca83bc8e7a0a5126ecb83b901"
  },
- "questions_checked": 17475,
+ "questions_checked": 18052,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",
