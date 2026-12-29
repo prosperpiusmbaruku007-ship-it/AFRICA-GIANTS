@@ -1,3 +1,12 @@
+## 2026-12-29 (v21 T1, branch v21-t1) -- LIVE RE-JUDGE RAN: judge400 BAR 0.8378. TRAINING AND DEV-CHECK SMOKES PASS. NOTHING DEPLOYED.
+
+**Bar (founder with the advisor, 2026-12-29):** 315/376 = 0.8378, allowance 0.0, replacing 0.8189: `docs/decisions/2026-12-29_v21_judge400_bar.md`. **OPEN: the RESULT line was not in the relayed message, so `eval/results/live_rejudge_v21.json` does not exist yet and the real stage 2 refuses.**
+**Smokes (relayed by the founder with the advisor, 2026-12-29), at pin 9c984e32:**
+- **TRAINING SMOKE PASS**, 15 min: resume at step 5 with the optimizer ok, epoch-1 copy ok, final adapter ok, manifest ok, no stop marker; peak memory 11.47 GB; 38.6 s a step; smoke adapter revision 8b9c7152.
+- **DEV-CHECK SMOKE PASS:** 12 prompts in 4 min on both GPUs, every reply JSON; judge 6/6 planted.
+- **Stage-2 smoke: pending.**
+- The smoke adapter repo: the training code creates it private and stops unless Hugging Face reports it private, so a passing smoke shows it was private then. Not looked up again since.
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- ALL 41 GATE KEYS SETTLED ON QUOTED SOURCE LINES. NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_gate_keys_settled.md`. The OHS Act (TanzLII, 31 Dec 2023) settled the seven OSHA rows; the founder settled the two EFD rows.
