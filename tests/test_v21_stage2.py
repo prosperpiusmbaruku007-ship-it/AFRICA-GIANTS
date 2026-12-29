@@ -248,6 +248,20 @@ def test_the_overlay_moves_exactly_the_three_signed_rows_and_refuses_another_fil
     _refused(WK.overlay, rows, REPO, str(other))
 
 
+def test_the_conversation_line_says_328_and_the_bar_stays_299():
+    """the live 302 was measured on 327 (live2_06 came a day later); v20 and v21 are counted over 328."""
+    old = json.load(io.open(os.path.join(REPO, "eval", "results", "live_baseline_2026_12_09.json"), encoding="utf-8"))["conversation_v2"]
+    live = {r["id"] for r in json.load(io.open(os.path.join(REPO, "eval", "results", old["artifacts"][0]), encoding="utf-8"))["v2_results"]}
+    suite = {json.loads(l)["id"] for l in io.open(os.path.join(REPO, "eval", "conversation", "suite_2026_12_04.jsonl"), encoding="utf-8")}
+    assert old["n"] == len(live) == 327 and suite - live - set(R.ADDED_CONVERSATIONS) == {"live2_06"} and len(suite - set(R.ADDED_CONVERSATIONS)) == R.CONVERSATIONS_V2 == 328
+    base = R.baseline(REPO)
+    line = lambda n, b=base: next(r for r in R.evaluate({"conversation_v2": n}, b)["rules"] if r["id"] == "Q:conversation_v2")      # noqa: E731
+    assert line(299)["ok"] and not line(298)["ok"] and line(299)["bar"].startswith(">= 299 ")
+    assert "original 328; live measured on 327" in line(299)["desc"][:80]                                  # the printed table cuts at 80
+    before = dict(base, conversation_v2=old)
+    assert [line(n, before)["ok"] for n in (298, 299)] == [False, True] and line(299, before)["bar"] == line(299)["bar"]      # only the words changed
+
+
 def test_the_conversation_bar_counts_the_original_328_and_reports_the_five_apart():
     res = {"v2_results": [{"id": "core_%03d" % i, "pass": i % 2 == 0} for i in range(10)] + [{"id": "live2_07", "pass": True}, {"id": "live2_11", "pass": False}]}
     assert R.conversations_of_328(res) == (5, {"live2_07": True, "live2_11": False})
@@ -438,8 +452,11 @@ def _work(tmp_path, monkeypatch):
     return ns, w, repo
 
 
-def test_the_decision_cell_runs_end_to_end_on_synthetic_outputs(tmp_path, monkeypatch, settled, capsys):
+def _decision_cell(tmp_path, monkeypatch, sealed_judge=None):
+    """cell 6 on those outputs. (names, work folder, clone)"""
     ns, w, repo = _work(tmp_path, monkeypatch)
+    if sealed_judge is not None:
+        monkeypatch.setattr(SV, "run_judge", sealed_judge)
     os.unlink(os.path.join(repo, "eval"))                                                                   # the clone's eval folder, with a stored live re-judge beside the real files
     os.makedirs(os.path.join(repo, "eval"))
     for n in os.listdir(os.path.join(REPO, "eval")):
@@ -456,6 +473,11 @@ def test_the_decision_cell_runs_end_to_end_on_synthetic_outputs(tmp_path, monkey
         exec(compile(NB.cells("c" * 40, True, _filled())[5], "cell 6", "exec"), ns)
     finally:
         sys.path[:] = path
+    return ns, w, repo
+
+
+def test_the_decision_cell_runs_end_to_end_on_synthetic_outputs(tmp_path, monkeypatch, settled, capsys):
+    ns, w, repo = _decision_cell(tmp_path, monkeypatch)
     out = capsys.readouterr().out
     d = json.load(open(str(w / "stage2_v21_decision_vllm_awq.json")))
     s = d["inputs"]["sealed"]
@@ -472,10 +494,10 @@ def test_the_committed_notebooks_and_pages_are_what_the_generators_write():
     if os.path.exists(CE.PINS):
         assert CE.main(["--check"]) == 0 and NB.main(["--check"]) == 0
     else:
-        pytest.fail("make_v21_stage2_cells.py --pin both COMMIT has not been run")
+        pytest.fail("make_v21_stage2_cells.py --pin KIND COMMIT has not been run")
 
 
-@pytest.mark.parametrize("kind", ["rejudge", "w5"])
+@pytest.mark.parametrize("kind", ["rejudge", "w5", "sealed"])
 def test_each_cell_is_plain_python_that_checks_out_its_pin(kind):
     s = CE.cell(kind, "c" * 40)
     ast.parse(s)

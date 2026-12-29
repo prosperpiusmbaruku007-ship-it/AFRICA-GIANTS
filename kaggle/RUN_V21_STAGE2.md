@@ -1,8 +1,8 @@
-# STAGE 2 FOR v21: NOT RUN
+# STAGE 2 FOR v21: smoke PASSED, real run NOT RUN
 
-Two notebooks. The SMOKE can run now. **The real one does not exist yet: the generator refuses to write it until every input below is there.**
+Two notebooks. The SMOKE passed on 2026-12-30; it does not need to run again. **The real one does not exist yet: the generator refuses to write it until every input below is there.**
 
-## A. SMOKE, any time
+## A. SMOKE: PASSED (commit `9c984e32`)
 | | |
 |---|---|
 | Notebook | import `qwen17_kaggle/eval_vllm_awq_v21_SMOKE_qwen17.ipynb` |
@@ -20,7 +20,7 @@ It uses the v20 adapter, open practice rows and the v20 classifier. It reads not
 
 ## B. The real run, ONCE
 **Waits for, in this order:**
-1. Your answers to the 41 gate keys, then the live re-judge (`kaggle/RUN_V21_LIVE_REJUDGE.md`).
+1. ~~The 41 gate keys and the live re-judge~~ DONE: the judge400 bar is 0.8378.
 2. The frozen v21 dataset, then the classifier (`kaggle/RUN_V21_W5_CLASSIFIER.md`).
 3. Training finished (`kaggle/RUN_V21_TRAIN.md`), then the DEV check with PASS (`kaggle/RUN_V21_DEV_CHECK.md`).
 4. The two sealed files frozen (`docs/sealed_v21_schema.md`).
@@ -30,5 +30,18 @@ I put each value into `scripts/qwen17/v21_stage2_pin.json`, push, and write the 
 **Cost (R46).** About 7.5 GPU hours on Kaggle's free quota: an estimate, from v19's 6.46 h plus 130 more sealed questions and 40 more safety messages. The notebook stops itself at 10.5 h and keeps what it has. Judge: about $0.31. No Modal cost.
 
 **Send me** the same lines as for the smoke, plus the `SEALED v21` block. Counts and ids only. Never paste a sealed question or reply.
+
+**If `J:sealed` is not ok: send me the line. Do not run stage 2 again.** The replies are already stored, so nothing needs the GPU. If the judge API failed, I send you `kaggle/RUN_V21_SEALED_REJUDGE.md` to run: one CPU cell that grades the stored replies again. It refuses if the sealed judge had answered. A failed gate judge (`Q:judge400`) is repaired the same way from the stored replies; I do that part.
+
+### If the upload scan says files were withheld
+A withheld file holds words that also stand in a sealed answer. This can be a coincidence. The scan is kept as strict as it is (your decision, 2026-12-30), so expect it on some files.
+
+1. **Send me** the lines from `upload scan:` to the end of the list. They give file names and counts, no text.
+2. **Look at the next line** to see where the files are:
+   - `withheld files -> ...` means they are in the private repo `prospAprospA007/africa-giants-sealed-v21`, folder `results/qwen17_v21_vllm_awq/withheld/`. You have nothing to do.
+   - `UPLOAD FAILED (private withheld files)` means they are only in this notebook's Output, folder `WITHHELD_PRIVATE/`. Open the notebook version, then Output, and download that folder to your PC. Then, on huggingface.co, open the private repo above and upload the files into `results/qwen17_v21_vllm_awq/withheld/`. Tell me when it is done.
+3. **Keep them private.** Keep the Kaggle notebook private too. Never commit these files, never put them in the `-smoke` repo or in `chike-sources`, and never paste their text to me or in a chat.
+
+A withheld file changes no score. The decision was made before the scan.
 
 **After it.** The decision can read PROVISIONAL. Then two things need a person: the N1 queue, and any PARTIAL reply the code could not settle. The decision is then computed again from the stored numbers, with no new run. If it crashes, there is no automatic rerun.

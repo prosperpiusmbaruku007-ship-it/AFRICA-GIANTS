@@ -125,14 +125,14 @@ def _failed_run(sealed_status):
 
 
 def test_the_rerun_covers_the_gate_judge_and_only_that(monkeypatch):
-    """The sealed judge is a second use of the same API. The rerun does not touch it, so a failed sealed judge keeps its rule failed: never a GO, and never silently passed."""
+    """The sealed judge is a second use of the same API. This rerun does not touch it (v21_sealed_rejudge.py does), so a failed sealed judge keeps its rule failed: never a GO, and never silently passed."""
     monkeypatch.setattr(R.DR, "stage2_decision", lambda new, base: {"rules": [], "decision": "GO", "failed": [], "seen": new["judge"]["status"]})
     rows = dict(_json(SHARD_A)["rows"], **_json(SHARD_B)["rows"])
     jr, res = J.rerun(rows, _failed_run("api_errors"), "k", judge=FakeJudge(lambda q: "correct"))
     assert jr["status"] == "ok"
-    rule = {r["id"]: r for r in res["rules"]}["J:sealed"]
-    assert rule["ok"] is False and rule["blocking"] and res["decision"] != "GO"
-    ok = {r["id"]: r for r in J.rerun(rows, _failed_run("ok"), "k", judge=FakeJudge(lambda q: "correct"))[1]["rules"]}["J:sealed"]
+    rule = {r["id"]: r for r in res["result"]["rules"]}["J:sealed"]
+    assert rule["ok"] is False and rule["blocking"] and res["result"]["decision"] != "GO"
+    ok = {r["id"]: r for r in J.rerun(rows, _failed_run("ok"), "k", judge=FakeJudge(lambda q: "correct"))[1]["result"]["rules"]}["J:sealed"]
     assert ok["ok"] is True                                                                            # POSITIVE CONTROL
 
 

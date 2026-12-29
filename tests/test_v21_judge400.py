@@ -93,7 +93,7 @@ def test_a_judge_failure_is_judged_again_the_same_way(letters, monkeypatch):
     dec = {"inputs": {"new": {"judge": {"status": "JUDGE_FAILED"}}, "base": {}, "sealed": None, "limbs": None, "tier2": False, "coverage": None}}
     ans = LR.live_answers(REPO)
     jr, res = J.rerun(ans, dec, "k", judge=FakeJudge(letters))
-    assert res == {"decision": "X"} and seen["base"]["judge400"]["baseline"] == 0.8378
+    assert res["result"] == {"decision": "X"} and res["inputs"]["new"]["judge"]["status"] == "ok" and seen["base"]["judge400"]["baseline"] == 0.8378
     assert seen["new"]["judge"]["bracket"]["upper"]["pass"] == 315 and seen["new"]["judge"]["bracket"]["lower"]["pass"] == 290
     with pytest.raises(SystemExit):
         J.rerun(ans, {"inputs": dict(dec["inputs"], new={"judge": {"status": "ok"}})}, "k", judge=FakeJudge(letters))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Writes the two CPU cells that come before the v21 stage 2, each into its run page: the live re-judge (API, about $0.21) and the classifier retrain (founder, 2026-12-29, item 3). Written and pinned, NOT RUN.
-    python scripts/qwen17/make_v21_stage2_cells.py --pin rejudge|w5|both COMMIT     # COMMIT is pushed and holds everything the cell needs
+"""Writes the CPU cells around the v21 stage 2, each into its run page: the live re-judge (API, about $0.21), the classifier retrain (founder, 2026-12-29, item 3), and the sealed judge again after an API failure (founder, 2026-12-30).
+    python scripts/qwen17/make_v21_stage2_cells.py --pin rejudge|w5|sealed COMMIT     # COMMIT is pushed and holds everything the cell needs
     python scripts/qwen17/make_v21_stage2_cells.py                                  # rewrite the pages from the committed pins
     python scripts/qwen17/make_v21_stage2_cells.py --check"""
 import io
@@ -16,10 +16,13 @@ sys.path.insert(0, HERE)
 import make_v21_train_cell as TC  # noqa: E402
 
 PINS = os.path.join(HERE, "v21_stage2_cells_pin.json")
-PAGES = {"rejudge": "kaggle/RUN_V21_LIVE_REJUDGE.md", "w5": "kaggle/RUN_V21_W5_CLASSIFIER.md"}
+PAGES = {"rejudge": "kaggle/RUN_V21_LIVE_REJUDGE.md", "w5": "kaggle/RUN_V21_W5_CLASSIFIER.md", "sealed": "kaggle/RUN_V21_SEALED_REJUDGE.md"}
 TAIL = {"rejudge": '''import live_rejudge_v21
 
 live_rejudge_v21.main(CLONE)
+''', "sealed": '''import v21_sealed_rejudge
+
+v21_sealed_rejudge.main(CLONE)
 ''', "w5": '''subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub", "scikit-learn", "joblib"], check=True)
 from kaggle_secrets import UserSecretsClient
 
@@ -53,6 +56,18 @@ HEAD = {"rejudge": '''# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. %(s
 
 **If it says REFUSED**, send me that line. Nothing was trained or uploaded.
 
+''', "sealed": '''# GRADE THE SEALED REPLIES AGAIN, ONLY IF THE JUDGE API FAILED: NOT RUN. %(state)s
+
+**Accelerator: None. Internet: On. Secrets: `AFRICA_GIANTS` and `OPENROUTER_API_KEY`. Dataset: none. Cost: under $0.10 of judge calls (an estimate), about 10 minutes, no GPU.** One cell, no edits.
+
+**When.** Only when I tell you to: after the real stage 2, if its `J:sealed` line is not ok because the judge API failed. If the sealed judge answered, it refuses.
+
+**What it does.** It takes the replies stage 2 already stored in the private sealed repo and grades them again: the same judge, majority of five, the same frozen sealed keys. No model of ours runs. Only N1 and `J:sealed` can change. The same decision rules then read the result.
+
+**Send me** the lines that start with `RELAY |`. They hold ids, one letter each and counts, never a sealed question or reply. A copy goes to the private sealed repo.
+
+**If it says REFUSED**, send me that line. If the API failed again, nothing was stored and you may run the same cell later.
+
 '''}
 
 
@@ -72,13 +87,15 @@ def cell(kind, pin):
 def ready(kind, pin):
     """does the pinned commit hold what the cell needs?"""
     show = lambda f: json.loads(subprocess.run(["git", "show", "%s:%s" % (pin, f)], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8"))      # noqa: E731
+    if kind == "sealed":
+        return len(show("scripts/qwen17/v21_stage2_pin.json")["sealed_answers_sha256"]) == 64
     if kind == "w5":
         return bool(show("scripts/qwen17/v21_stage2_pin.json")["train_jsonl_sha256"])
     return all(v["founder"] in ("fix", "keep") for v in show("eval/controls/v21_gate_keys/verdicts.json")["conflicts"].values())
 
 
 def page(kind, pin):
-    wait = {"rejudge": "NOT READY, it refuses: the answer keys are not settled in the pinned commit.", "w5": "NOT READY, it refuses: the v21 dataset is not frozen in the pinned commit."}
+    wait = {"rejudge": "NOT READY, it refuses: the answer keys are not settled in the pinned commit.", "w5": "NOT READY, it refuses: the v21 dataset is not frozen in the pinned commit.", "sealed": "NOT READY, it refuses: the sealed v21 set is not frozen in the pinned commit, so no stage 2 has run."}
     return HEAD[kind] % {"state": "READY." if ready(kind, pin) else wait[kind]} + "```python\n" + cell(kind, pin) + "```\n"
 
 
@@ -88,7 +105,7 @@ def main(argv):
     if argv[:1] == ["--pin"]:
         full = subprocess.run(["git", "rev-parse", "--verify", argv[2] + "^{commit}"], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
         p = pins() if os.path.exists(PINS) else {}
-        p.update({k: full for k in PAGES if argv[1] in (k, "both")})
+        p.update({k: full for k in PAGES if argv[1] == k})
         with io.open(PINS, "w", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(p, indent=1, sort_keys=True) + "\n")
     bad = 0

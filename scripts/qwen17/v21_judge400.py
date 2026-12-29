@@ -65,7 +65,7 @@ def live_queue(repo=REPO):
 
 
 def rerun(answers, decision_file, key, repo=REPO, judge=None):
-    """(judge result, new decision) after a judge API failure. `answers`: the stored gate400 rows {id: {"reply", "action"}}. Same keys, scorer, sentence and stored bar as the run itself; refuses when the judge had already answered."""
+    """(judge result, new decision file) after a judge API failure. `answers`: the stored gate400 rows {id: {"reply", "action"}}. Same keys, scorer, sentence and stored bar as the run itself; refuses when the judge had already answered."""
     _paths(repo)
     import eval_judge as EJ
     import gate_keys_v21 as GK
@@ -78,7 +78,8 @@ def rerun(answers, decision_file, key, repo=REPO, judge=None):
     if jr["status"] != "ok":
         raise SystemExit("REFUSED: the judge API failed again (%d errors). Nothing was decided." % jr["api_errors"])
     new = dict(x["new"], judge={"status": jr["status"], "upper": jr["report"]["judge_augmented"]["acc"], "graded": jr["graded"], "api_errors": jr["api_errors"], "usd": jr["usd"], "bracket": jr["report"]["bar_a_headline_bracket"]})
-    return jr, R.evaluate(new, R.baseline(repo), sealed_v21=x["sealed"], limbs=x["limbs"], tier2_in_measured_system=x["tier2"], coverage=x["coverage"])
+    x = dict(x, new=new, base=R.baseline(repo))
+    return jr, dict(decision_file, inputs=x, result=R.evaluate(new, x["base"], sealed_v21=x["sealed"], limbs=x["limbs"], tier2_in_measured_system=x["tier2"], coverage=x["coverage"]))      # still a decision file: `settle` and the sealed rerun accept it
 
 
 def main(argv):
@@ -91,8 +92,8 @@ def main(argv):
         ans, dec = (json.load(io.open(p, encoding="utf-8")) for p in argv[1:3])
         jr, res = rerun(ans["rows"], dec, judge_key())
         with io.open(argv[3], "w", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps({"judge": jr, "result": res}, ensure_ascii=False, indent=1) + "\n")
-        print(R.format_decision(res))
+            f.write(json.dumps(dict(res, judge=jr), ensure_ascii=False, indent=1) + "\n")
+        print(R.format_decision(res["result"]))
         return 0
     if argv[:1] != ["live"]:
         print(__doc__)

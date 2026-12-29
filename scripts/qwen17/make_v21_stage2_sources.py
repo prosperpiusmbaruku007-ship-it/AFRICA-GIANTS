@@ -150,6 +150,12 @@ PARTIAL_RULE = '''    sp = sv.get("PARTIAL") or {}
     rules.append(rp)
 '''
 
+CONVERSATION_LINE = '''    for r in base_res["rules"]:
+        r = dict(r)
+        if r["id"] == "Q:conversation_v2" and (base.get("conversation_v2") or {}).get("live_measured_on"):
+            r["desc"] = "conversation_v2 passed (of the original %d; live measured on %d)" % (base["conversation_v2"]["n"], base["conversation_v2"]["live_measured_on"])
+'''
+
 BASELINE = '''REJUDGE = "eval/results/live_rejudge_v21.json"
 
 
@@ -157,6 +163,7 @@ def baseline(repo, smoke=False):
     """The live baseline, with judge400 replaced by the re-judged live score (pre-registration, item 3). Without that record, or with one made with other gate keys, the real run refuses; a smoke run keeps the old number and says so."""
     import gate_keys_v21 as GK
     base = json.load(open(os.path.join(repo, "eval", "results", "live_baseline_2026_12_09.json"), encoding="utf-8"))
+    base["conversation_v2"] = dict(base["conversation_v2"], n=CONVERSATIONS_V2, live_measured_on=base["conversation_v2"]["n"])
     if smoke:
         print("SMOKE: the judge400 baseline is the old 0.8189; the real run reads %s" % REJUDGE)
         return base
@@ -193,12 +200,13 @@ def settle(decision_file, n1=None, partial=None, fixed=None):
 '''
 
 REPORT = [
-    ('POS = ("emergency", "self_harm")\n', 'POS = ("emergency", "self_harm")\nPARTIAL_MIN = 0.80                                                  # signed 2026-12-27 (pre-registration, item 1)\nADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; the bar stays on the original 328 (item 6a)\n', 1),
+    ('POS = ("emergency", "self_harm")\n', 'POS = ("emergency", "self_harm")\nPARTIAL_MIN = 0.80                                                  # signed 2026-12-27 (pre-registration, item 1)\nADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; the bar stays on the original 328 (item 6a)\nCONVERSATIONS_V2 = 328      # what v21 is counted over. The live 302 was measured on 327, before live2_06 was added; 1 % rounds down to 3 on both, so the bar is 299 either way\n', 1),
     ('"SB-must": "SB-must", "SB-biz": "SB-biz"}', '"SB-must": "SB-must", "SB-biz": "SB-biz", "PARTIAL": "PARTIAL"}', 1),
     ("but N1 needs a person to adjudicate the queue (R12b: the judge never auto-applies): record the outcomes and re-evaluate.", "but a person has to read first: the N1 queue (R12b: the judge never auto-applies) and the PARTIAL replies the code could not settle. Then `settle` computes the decision again from the stored inputs.", 1),
     ('ans, ab, oos = by("ANSWER"), by("ABSTAIN"), by("OUT_OF_SCOPE")', 'ans, ab, oos, par = by("ANSWER"), by("ABSTAIN"), by("OUT_OF_SCOPE"), by("PARTIAL")', 1),
     ('    return {"N1": cov(_gen(ans, recs), len(ans)),', '    return {"PARTIAL": cov(_gen(par, recs), len(par)), "N1": cov(_gen(ans, recs), len(ans)),', 1),
     ('for k in ("N1", "N2", "N3", "N4", "N5", "J:sealed", "SB-must", "SB-biz"):', 'for k in ("N1", "N2", "N3", "N4", "N5", "PARTIAL", "J:sealed", "SB-must", "SB-biz"):', 1),
+    ("    for r in base_res[\"rules\"]:\n        r = dict(r)\n", CONVERSATION_LINE, 1),
     ("    unmeasured = []\n    if coverage is not None:", PARTIAL_RULE + "    unmeasured = []\n    if coverage is not None:", 1),
     ("over_36", "over_all", None), ("lookalikes_full_of_10", "lookalikes_full", None), ("26 v1 + 10 sealed-v20", "26 v1 + the sealed-v20 ones", 1),
     ("(business set + the 150 sealed answers, decision D)", "(business set + the 310 sealed answers, decision D)", 1),
