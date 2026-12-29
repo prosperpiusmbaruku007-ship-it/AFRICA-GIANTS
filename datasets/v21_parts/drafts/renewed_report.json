@@ -1,25 +1,24 @@
 {
  "what": "v21 reply-renewed DRAFTS (scripts/qwen17/build_v21_renewed.py): old question, new reply from the current fact; counts as NEW; not in any dataset until its gate read",
- "rows": 372,
- "real_user": 57,
+ "rows": 379,
+ "real_user": 54,
  "replies_written": 679,
  "not_used": {
-  "no_free_cell:fact_cell_full": 1,
-  "no_free_cell:fact_cell_full+same_reply_same_facts": 34,
-  "question_already_in_the_reserve": 272
+  "no_free_cell:fact_cell_full": 20,
+  "question_already_in_the_reserve": 280
  },
  "families": {
   "ANSWER_1F": {
-   "reply_renewed": 96,
-   "real_user": 36
+   "reply_renewed": 232,
+   "real_user": 45
   },
   "ANSWER_2F": {
-   "reply_renewed": 159,
-   "real_user": 14
+   "reply_renewed": 49,
+   "real_user": 0
   },
   "ANSWER_3F": {
-   "reply_renewed": 30,
-   "real_user": 0
+   "reply_renewed": 11,
+   "real_user": 2
   },
   "YES_NO": {
    "reply_renewed": 87,

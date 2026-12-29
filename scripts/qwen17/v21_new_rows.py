@@ -70,7 +70,7 @@ def problems(J, BD, rows, others):
     nb, ix, bad = V.near_neighbours(al), {t: i for i, t in enumerate(al)}, []
     for r, t in zip(rows, mine):
         fr = json.loads(r["messages"][-1]["content"])
-        why = (["exact_duplicate"] if t in texts or mine.count(t) > 1 else []) + (["near_duplicate: " + al[min(nb[ix[t]])]] if nb.get(ix[t]) else []) + (["eval_overlap"] if J.ev.hit(t) else []) + J.why_not(r) + BD.check_row(r)
+        why = (["exact_duplicate"] if t in texts or mine.count(t) > 1 else []) + (["near_duplicate: " + al[min(nb[ix[t]])]] if nb.get(ix[t]) else []) + (["eval_overlap"] if J.ev.hit(t) else []) + (["dev_overlap"] if V.qsha(t) in J.near_dev else []) + J.why_not(r) + BD.check_row(r)
         why += ["slot_number"] if not BD.slot_numbers_ok(r["question"], fr) else []
         why += ["a raw number the user did not type: " + x for x in fr["numbers_raw"] if x.lower() not in r["question"].lower()]
         if r["v21_family"] == "SAFETY_HARD_NEG" and (fr["safety_intent"] != "none" or V.understand_family(r) != "SAFETY_HARD_NEG"):

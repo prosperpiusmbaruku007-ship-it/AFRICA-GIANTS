@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """DEV ISOLATION (founder's rule, 2026-12-28): the v21 dataset builders and any row author never read the DEV files, `docs/review/v21_dev_*`, the DEV r3 items or the T4 independence pairs.
 `forbid_dev()` is called in a builder's main(), before anything is read: from then on this PROCESS cannot open such a path (a Python audit hook, so a library or a helper is stopped too). It cannot be undone, which is the point; so it is never called at import time (R40)
-and a test calls it only in a subprocess. No step here compares a row with DEV: that check belongs to the T4 side, which reads the pushed rows and returns ROW IDS only."""
+and a test calls it only in a subprocess. The comparison of rows with DEV is made by ONE separate program, v21_overlap_guard.py (founder, 2026-12-29): it writes ids, scores and hashes only, and the builders read that file."""
 import os
 import re
 import sys

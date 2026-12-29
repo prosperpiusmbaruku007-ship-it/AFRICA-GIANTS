@@ -2,7 +2,7 @@
 
 **DECIDED (founder, 2026-12-28): reading A, the literal signed rule.** B5 as written, confirmed at G0 "as written", never loosened after the counts are known.
 - **Reading C is refused for every family:** one question may not appear at 1, 2 and 3 shown facts. It is not a signed exemption.
-- **Reading B is not decided.** The founder asked: for each of its three points, quote the TWO signed clauses that contradict each other; a point that is not such a contradiction is dropped; the advisor judges each. Until then the build uses A.
+- **Reading B was judged on 2026-12-29** (the section RESOLVED below). As written on 2026-12-28: The founder asked: for each of its three points, quote the TWO signed clauses that contradict each other; a point that is not such a contradiction is dropped; the advisor judges each. Until then the build uses A.
 
 All quotes below are from the signed `2026-12-28_v21_master_plan.md`.
 
@@ -30,3 +30,17 @@ I described A as "every drawn row compared with every other". **B5 says more.** 
 - Clause 1 (B2, shape balance): *"abstains set to exactly 25% of them per shape: 827 / 662 / 315 = 1,804"*.
 - Clause 2: B5 (d) again. Every abstain row has the same reply, the empty text.
 - If an empty reply counts as "the same answer text", at most one abstain row may exist per shown fact, about 398 against 827. **The builder does NOT count an empty reply as an answer text.** 70 reserve rows depend on this; they are the one-fact abstains whose shown fact another abstain already shows. The advisor should confirm or refuse it.
+
+
+## RESOLVED (founder with the advisor, 2026-12-29)
+**Point 3 is a real contradiction.** The clause pair:
+- B2: *"ANSWER single-fact (398 facts x 6 wordings + 220 real-user-register wordings) | 2,608"*
+- B5 (d): *"the answer side: the same answer text (word-set Jaccard >= 0.8) over the same shown-fact set under a different question is refused."*
+
+**Resolution.** For ONE-FACT ANSWER rows, up to **6** rows may share the same reply over the same single shown fact, each question passing B5 (b) against all others; a **7th is refused**. Where the asking angle differs (yes/no, a scenario, a figure), the reply answers that angle from the fact (still grounded, A17). **Two- and three-fact rows: B5 (d) unchanged.** Points 1 and 2 stay dropped; the literal rule holds everywhere else.
+
+**The fourth pair (empty abstain reply): CONFIRMED** as built: an empty reply is not "the same answer text" under B5 (d).
+
+In code: `SAME_REPLY` in `v21_reserve_fit.py`, used by the draw and by the renewed-reply builder. The cap counts every reply over that fact alone, a one-fact yes/no row included. Rows of the reserve and renewed drafts together went from 6,874 to **7,202**.
+
+**DEV is part of B5 (b) again.** `scripts/qwen17/v21_overlap_guard.py` reads the new DEV (704 items and 26 waiting) and DEV r3 (194) and writes `docs/v21_overlap_hits.json`: hashes, DEV ids and scores, never text. 2 of 14,426 row questions were too close and are refused. T4's DEV set is not frozen yet, so the guard is re-run when it changes and before the final assembly.

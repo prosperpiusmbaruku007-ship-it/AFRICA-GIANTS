@@ -1,27 +1,27 @@
 {
  "what": "v21 reserve rows per family (scripts/qwen17/build_v21_reserve.py); near-duplicate reading A",
- "rows": 6502,
+ "rows": 6823,
  "families": {
   "ANSWER_1F": {
    "target": 2608,
-   "carried": 300,
-   "re_rendered": 103,
-   "real_user": 209,
-   "still_to_write": 2205
+   "carried": 967,
+   "re_rendered": 436,
+   "real_user": 417,
+   "still_to_write": 1205
   },
   "ANSWER_2F": {
    "target": 1674,
-   "carried": 791,
-   "re_rendered": 264,
-   "real_user": 238,
-   "still_to_write": 619
+   "carried": 504,
+   "re_rendered": 214,
+   "real_user": 98,
+   "still_to_write": 956
   },
   "ANSWER_3F": {
    "target": 838,
-   "carried": 126,
-   "re_rendered": 276,
-   "real_user": 50,
-   "still_to_write": 436
+   "carried": 80,
+   "re_rendered": 121,
+   "real_user": 16,
+   "still_to_write": 637
   },
   "COMPUTE": {
    "target": 700,
@@ -32,10 +32,10 @@
   },
   "YES_NO": {
    "target": 400,
-   "carried": 15,
-   "re_rendered": 48,
+   "carried": 11,
+   "re_rendered": 17,
    "real_user": 7,
-   "still_to_write": 337
+   "still_to_write": 372
   },
   "MULTI_LIMB": {
    "target": 300,
@@ -68,16 +68,16 @@
   "ABSTAIN_H08": {
    "target": 350,
    "carried": 0,
-   "re_rendered": 272,
-   "real_user": 59,
-   "still_to_write": 78
+   "re_rendered": 268,
+   "real_user": 55,
+   "still_to_write": 82
   },
   "ABSTAIN_ADJACENT": {
    "target": 609,
    "carried": 0,
-   "re_rendered": 224,
+   "re_rendered": 184,
    "real_user": 34,
-   "still_to_write": 385
+   "still_to_write": 425
   },
   "ABSTAIN_SCOPE_TRAP": {
    "target": 330,
@@ -88,10 +88,10 @@
   },
   "ABSTAIN_UNRELATED": {
    "target": 295,
-   "carried": 27,
-   "re_rendered": 160,
-   "real_user": 8,
-   "still_to_write": 108
+   "carried": 25,
+   "re_rendered": 105,
+   "real_user": 7,
+   "still_to_write": 165
   },
   "ABSTAIN_GROUP": {
    "target": 120,
@@ -109,17 +109,17 @@
   },
   "U": {
    "target": 1230,
-   "carried": 950,
+   "carried": 946,
    "re_rendered": 0,
-   "real_user": 385,
-   "still_to_write": 280
+   "real_user": 381,
+   "still_to_write": 284
   },
   "RT": {
    "target": 800,
-   "carried": 327,
+   "carried": 326,
    "re_rendered": 0,
    "real_user": 196,
-   "still_to_write": 473
+   "still_to_write": 474
   },
   "CV": {
    "target": 1260,
@@ -160,7 +160,7 @@
  "gates_first_refusal": {
   "answer": {
    "rows": 15467,
-   "eligible_rows": 9303,
+   "eligible_rows": 9301,
    "audit": 3316,
    "multi_part": 373,
    "unsupported": 421,
@@ -168,8 +168,9 @@
    "part_missing": 459,
    "topic_vs_reply": 30,
    "two_facts": 361,
+   "dev_overlap": 2,
    "stale_key": 916,
-   "distinct_questions": 3427,
+   "distinct_questions": 3425,
    "distinct_real_user": 816,
    "questions_lost_only_by_their_old_reply": 1476,
    "of_them_real_user": 409,

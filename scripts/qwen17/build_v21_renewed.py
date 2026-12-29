@@ -3,7 +3,7 @@
     python scripts/qwen17/build_v21_renewed.py            # writes datasets/v21_parts/drafts/renewed_writer.jsonl + renewed_report.json
     python scripts/qwen17/build_v21_renewed.py --check
 The replies are docs/v21_renewed_replies.json (author: the T3 session; each pins the sha256 of the fact it was written from, so a changed fact refuses its reply instead of serving it). A renewed row counts as NEW, never as carried, and meets every check of a new row:
-its question has no near-duplicate among all v17-v20 questions except itself, the evaluation questions, the reserve rows and the other renewed rows; its reply passes every W6 audit; the same reply is never shown twice over the same fact set.
+its question has no near-duplicate among all v17-v20 questions except itself, the evaluation questions, the reserve rows and the other renewed rows; its reply passes every W6 audit; the same reply is shown at most 6 times over one fact alone and once over the same 2 or 3 facts (B5(d) as resolved 2026-12-29).
 The output sits in drafts/ with `v21_gate_read: false`: it is not part of any dataset until its gate read."""
 import collections
 import io
@@ -44,6 +44,8 @@ def gate(J, x, key, reply):
     """why this reply may not be used, or None (the checks that do not depend on the other rows)."""
     if J.ev.hit(V.norm(x["question"])):
         return "eval_overlap"
+    if V.qsha(x["question"]) in J.near_dev:
+        return "dev_overlap"
     if V.multi_part(x["question"], [J.T[key]], reply):
         return "multi_part"
     if not V.answer_supported(reply, J.T[key]):
@@ -105,7 +107,7 @@ def build():
                 blocked.add("fact_cell_full")
             elif n not in sets:
                 blocked.add("no_distractor")
-            elif any(V.jaccard(w, a) >= 0.8 for a in answers[frozenset(sets[n])]):
+            elif sum(V.jaccard(w, a) >= 0.8 for a in answers[frozenset(sets[n])]) >= V.SAME_REPLY.get(n, 1):
                 blocked.add("same_reply_same_facts")
             else:
                 y = J.render(x, sets[n])

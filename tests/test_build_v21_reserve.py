@@ -59,12 +59,14 @@ def test_a_re_rendered_row_has_no_near_copy_among_all_old_questions(rows, pool):
     assert len(x) > 500 and not [r["id"] for r in x if nb.get(ix[V.norm(r["question"])])]
 
 
-def test_the_same_reply_never_repeats_over_the_same_shown_facts(rows):
+def test_a_reply_repeats_only_over_one_fact_and_at_most_six_times(rows):
     by = collections.defaultdict(list)
     for r in rows:
         if r["v21_family"] in DS.FAMILIES and r["kind"] == "answer" and r["covers"]:
             by[frozenset(r["facts"])].append(set(V.norm(r["answer"]).split()))
-    assert not [k for k, v in by.items() if any(V.jaccard(a, b) >= 0.8 for i, a in enumerate(v) for b in v[:i])]
+    assert not [k for k, v in by.items() if len(k) > 1 and any(V.jaccard(a, b) >= 0.8 for i, a in enumerate(v) for b in v[:i])]
+    one = [max(collections.Counter(map(frozenset, v)).values()) for k, v in by.items() if len(k) == 1]
+    assert 1 < max(one) <= 6                                                                                # B5(d) as resolved 2026-12-29
 
 
 def test_a_carried_row_is_byte_for_byte_and_a_re_render_changes_only_the_facts(rows, pool):

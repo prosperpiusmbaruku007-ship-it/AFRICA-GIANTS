@@ -1,0 +1,47 @@
+{
+ "what": "v21 rows too close to a DEV item: ids, scores and hashes only (scripts/qwen17/v21_overlap_guard.py)",
+ "rule": "word-set Jaccard >= 0.7 or a shared run of 8 words",
+ "dev": {
+  "new_dev": {
+   "path": "eval/dev_v21_full/dev_v21_full_items.json",
+   "items": 704,
+   "sha256": "a5290bd58139b85ddcd8f8b10809b1990112932f54b441928ad83c9c704c9f4b",
+   "from": "origin/v21-t4@9ffc5d2b1ba6"
+  },
+  "new_dev_waiting": {
+   "path": "eval/dev_v21_full/waiting_items.json",
+   "items": 26,
+   "sha256": "7a39735590921a971487f7a1d064e3f90ac9636fdef0658d4fc63a1617b3bfa6",
+   "from": "origin/v21-t4@f6e2aedd4c9b"
+  },
+  "dev_r3": {
+   "path": "eval/dev_v21/dev_v21_items.json",
+   "items": 194,
+   "sha256": "36831dbae72bb89564b2c9b198e6696dc27fb33924526a08a291540b2a73a190",
+   "from": "checkout"
+  }
+ },
+ "sources": {
+  "datasets/qwen17_v20/train.jsonl": "a75af8289e904cf958a3e1e261c23d4f760e5b161508848d2176512a7d8ec93f",
+  "datasets/qwen17_v19/train.jsonl": "5b768fbe4b84a412d3a29057c33171cfe7647c61d41a65c83707925ab4cac971",
+  "datasets/qwen17_v18/train.jsonl": "1f48c4a6143743760c6761648e78180e68927fde58a6d67d3844013fc982e6ed",
+  "datasets/qwen17/train.jsonl": "d18153d45c11adae6d5a9f7a0300e49154acdc38ff6b983b308472ddd5d19267",
+  "docs/v21_renewed_replies.json": "191eca338729d04fef872c0552742c8ebf5fe7db3c3cefb2d28a3a7810e18ce5",
+  "docs/v21_new_rows/safety_hard_neg_01.txt": "8701cf3a3da8089b9106280df910ebef1e7f7aab4eda3c2df6471a0b4b1ea022"
+ },
+ "questions_checked": 14426,
+ "hits": [
+  {
+   "question_sha": "aec59fb6f84d2fac",
+   "dev_id": "dev21_063",
+   "jaccard": 0.64,
+   "run8": true
+  },
+  {
+   "question_sha": "c69af30bbf050073",
+   "dev_id": "dev21_185",
+   "jaccard": 0.44,
+   "run8": true
+  }
+ ]
+}

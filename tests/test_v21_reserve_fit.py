@@ -111,11 +111,34 @@ def test_a_near_duplicate_is_drawn_once_and_the_lineage_option_allows_one_questi
     assert len({u.id for u, _ in got}) == 1 and sorted(n for _, n in got) == [1, 2, 3]                           # the SAME question at three shapes; its reworded copy is still refused
 
 
+def test_six_rows_may_share_a_reply_over_one_fact_and_a_seventh_is_refused_two_facts_stay_at_one():
+    """B5(d) as resolved by the founder with the advisor, 2026-12-29."""
+    a = [_u(i, True) for i in range(9)]
+    for u in a:
+        u.answer = "SDL ni asilimia 3.5 ya mishahara ghafi ya mwezi"
+        u.key = "k"
+    d = V.Draw(a, V.STRICT)
+    took = 0
+    for u in a:
+        if d.free(u, 1):
+            d.take(u, 1)
+            took += 1
+    assert took == 6 and not d.free(a[8], 1)
+    a[8].answer = "Ndiyo, kampuni yenye wafanyakazi kumi inalipa SDL kwa kiwango hicho"               # another asking angle is another reply
+    assert d.free(a[8], 1)
+    d2, same = V.Draw(a, V.STRICT), frozenset({"f1", "f2"})
+    for u in a[:2]:
+        u.made = {2: {"facts": list(same)}}
+    assert d2.free(a[0], 2)
+    d2.take(a[0], 2)
+    assert not d2.free(a[1], 2)
+
+
 def test_the_answer_side_rule_binds_only_on_the_same_shown_fact():
     a = [_u(i, True) for i in range(3)]
     for u in a:
         u.answer = "SDL ni asilimia 3.5 ya mishahara ghafi ya mwezi"
-    assert _n(V.draw_answers(a, V.STRICT | {"lineage"}, {1: 7, 2: 5, 3: 3}))[1] == 1                    # one fact shown alone = the same shown set: (d) allows one wording
+    assert _n(V.draw_answers(a, V.STRICT | {"lineage"}, {1: 7, 2: 5, 3: 3}))[1] == 3                    # one fact shown alone: up to six wordings may share its reply
     assert _n(V.draw_answers(a, V.STRICT | {"lineage", "d"}, {1: 7, 2: 5, 3: 3}))[1] == 3
 
 

@@ -16,7 +16,8 @@ GATES, in this order, each counted by the first one that refuses a row:
   group          0g: an ABSTAIN question that names a group (tourism, private school, ...) and is not one of the 7 rows a person read and approved
   no_distractor  0f: no different-topic-family fact passes the non-answering rule, at any shape
   audit          audit_dataset.W6_CHECKS on the row AS RENDERED, at every shape
-  eval_overlap   B5 (a)-(c) against every evaluation question in the repo (gate, suites, hold-outs, probes; never DEV, see dev_isolation.py) and every v17-v20 valid / withheld question
+  dev_overlap    B5 (b)-(c) against the new DEV and DEV r3, read by v21_overlap_guard.py alone, which hands over hashes only
+  eval_overlap   B5 (a)-(c) against every evaluation question in the repo (gate, suites, hold-outs, probes) and every v17-v20 valid / withheld question
 THE DRAW. Real-user rows first; formal rows only up to 100% minus the measured floor of the family and of the topic, so NEW is never smaller than the real-user rows still owed. A fact takes at most 6 / 4 / 2 wordings at 1 / 2 / 3 shown facts, plus one real-user extra per shape
 (the design's 220 / 82 / 42 extras), and at most 4 formal one-fact wordings. Order inside a cell: fewest near-duplicates first, then a fixed hash. The draw is greedy, so a count can be a little below the best possible one.
 NEAR-DUPLICATES INSIDE THE BUILD (B5 b-d). B5 is written for NEW and RE-RENDERED rows; for existing rows its scope has more than one reading, so the fit is measured under each. STRICT compares every drawn row with every other. Each option relaxes one point:
@@ -50,6 +51,7 @@ RELAXED = frozenset({"kinds", "lineage", "history", "d", "drawn_only"})
 PLANNED_FACTS = 398                                                     # 381 served + the 17 facts of plan section C (13 approved so far); no existing row shows a new fact
 NEW_ONLY = {"ANSWER_1F": 17 * 6, "ANSWER_2F": 17 * 4 + 60, "ANSWER_3F": 17 * 2}        # the new facts, and the 60 H06 conflict rows
 PER_FACT = {1: 6, 2: 4, 3: 2}
+SAME_REPLY = {1: 6}                                                     # B5(d) as resolved 2026-12-29: up to 6 rows share a reply over ONE shown fact, a 7th is refused; 2 and 3 facts: one row (B5(d) unchanged)
 FORMAL_PER_FACT = {1: 4, 2: 4, 3: 2}                                    # at least 2 of a fact's one-fact wordings are real-user (plan B2)
 HARD_NEG_CARRY = 150                                                    # the other 780 are written NEW by rule
 SHAPE_ORDER = (1, 2, 1, 3, 1, 2, 1, 2, 1, 3, 1, 2)
@@ -193,6 +195,40 @@ class EvalIndex:
         order = {w: self.order.get(w, 0) for w in s}
         return any(jaccard(s, self.ws[j]) >= NEAR for w in _prefix(s, order) for j in self.inv.get(w, ())) or bool(grams(q) & self.g)
 
+    def best(self, q):
+        """(the closest text, its Jaccard, whether an 8-word run is shared) when `hit(q)`, else None."""
+        if not self.hit(q):
+            return None
+        s, g = frozenset(q.split()), grams(q)
+        return max(((t, jaccard(s, self.ws[i]), bool(g and g & grams(t))) for i, t in enumerate(self.t) if s & self.ws[i]), key=lambda x: (x[1] >= NEAR or x[2], x[1], x[0]))
+
+
+# ---- the DEV guard's result (v21_overlap_guard.py runs apart and is the only reader of DEV; here only its hashes are read) -------------------------------------------------------------------------
+HITS = os.path.join(REPO, "docs", "v21_overlap_hits.json")
+
+
+def qsha(q):
+    return hashlib.sha256(norm(q).encode("utf-8")).hexdigest()[:16]
+
+
+def source_pins():
+    """sha256 (LF line ends) of every file a v21 row question can come from."""
+    names = ["datasets/%s/train.jsonl" % v for v in ROUNDS] + ["docs/v21_renewed_replies.json"] + sorted("docs/v21_new_rows/" + n for n in os.listdir(os.path.join(REPO, "docs", "v21_new_rows")) if n.endswith(".txt"))
+    out = {}
+    for n in names:
+        with open(os.path.join(REPO, *n.split("/")), "rb") as f:
+            out[n] = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+    return out
+
+
+def load_hits(path=None, pins=None):
+    """the hashes of the questions too close to a DEV item. REFUSES when there is no hits file or a row source changed since it was written: an unchecked question is never built."""
+    with io.open(path or HITS, encoding="utf-8") as f:
+        rep = json.load(f)
+    if rep["sources"] != (pins or source_pins()):
+        raise SystemExit("STALE overlap hits: a row source changed since the DEV guard ran; run scripts/qwen17/v21_overlap_guard.py")
+    return frozenset(h["question_sha"] for h in rep["hits"])
+
 
 # ---- units and the draw ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 @dataclass
@@ -255,7 +291,7 @@ class Draw:
                 return False
         if u.kind == "answer" and "d" not in self.opts:                                  # an abstain row has no reply text (its answer is ""), so (d) has nothing to compare there
             w = frozenset(norm(u.answer).split())
-            if any(jaccard(w, x) >= 0.8 for x in self.answers[self.shown(u, n)]):
+            if sum(jaccard(w, x) >= 0.8 for x in self.answers[self.shown(u, n)]) >= SAME_REPLY.get(n, 1):
                 return False
         return True
 
@@ -366,7 +402,7 @@ def load_rows():
 
 
 def eval_texts(B):
-    out = set(B.sealed_questions())                                                       # its name is historic: the evaluation questions COMMITTED IN THIS REPO (gate, suites, hold-outs, probes), not the sealed sets. DEV is NOT here (founder, 2026-12-28): the T4 side makes that comparison on the pushed rows
+    out = set(B.sealed_questions())                                                       # its name is historic: the evaluation questions COMMITTED IN THIS REPO (gate, suites, hold-outs, probes), not the sealed sets. DEV is NOT here: v21_overlap_guard.py reads it apart
     for v in ROUNDS:
         for n in ("valid.jsonl", "withheld_h13.jsonl"):
             p = os.path.join(REPO, "datasets", v, n)
@@ -410,7 +446,7 @@ class Judge:
             dnc = json.load(f)
         self.dnc, self.read_ok = set(dnc["do_not_carry_all_ids"]), set(dnc["an11_review_2026_12_27"]["carry_ok_abstain"])
         self.ev, self.lex = EvalIndex(eval_texts(self.B)), F.load_lexicon()
-        self.distractors = {}
+        self.distractors, self.near_dev = {}, load_hits()
 
     def render(self, r, facts):
         body = "\n".join("%d. %s" % (i + 1, f) for i, f in enumerate(facts))
@@ -484,6 +520,8 @@ class Judge:
                 return "audit", None, key
         if self.ev.hit(norm(q)):
             return "eval_overlap", None, key
+        if qsha(q) in self.near_dev:
+            return "dev_overlap", None, key
         return None, Unit(id=r["id"], kind=kind, family=fam, key=key, topic=topic, qnorm=norm(q), ctx=ctx, real=self.F.is_real_user(q, self.lex), shapes=shapes, answer=r.get("answer") or "", rule=r["rule_id"],
                           made={n: made[n] for n in shapes}, yes_no=kind == "answer" and bool(re.match(r"(?:Ndiyo|Hapana)\b", r["answer"] or ""))), key
 
@@ -540,7 +578,7 @@ def build_units(log=lambda *_: None, jobs=None):
         gates[kind]["distinct_questions"] = sum(u.kind == kind for u in units.values())
         gates[kind]["distinct_real_user"] = sum(u.kind == kind and u.real for u in units.values())
     have = {u.qnorm for u in units.values() if u.kind == "answer"}
-    renew = {x: (r, k, J.F.is_real_user(r["question"], J.lex)) for x, (r, k) in reply_only.items() if x not in have and not J.ev.hit(x)}
+    renew = {x: (r, k, J.F.is_real_user(r["question"], J.lex)) for x, (r, k) in reply_only.items() if x not in have and not J.ev.hit(x) and qsha(x) not in J.near_dev}
     gates["answer"]["questions_lost_only_by_their_old_reply"], gates["answer"]["of_them_real_user"] = len(renew), sum(v[2] for v in renew.values())
     gates["answer"]["of_them_with_no_near_copy_in_v17_v20"] = sum(not nb.get(ix[x]) for x in renew)
     gates["answer"]["facts_with_an_eligible_row"] = len({u.key for u in units.values() if u.kind == "answer"})

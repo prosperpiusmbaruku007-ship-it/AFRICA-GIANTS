@@ -78,11 +78,12 @@ def test_no_near_duplicate_of_any_old_question_reserve_row_eval_question_or_othe
     assert len({r["id"] for r in rows + reserve}) == len(rows) + len(reserve) and len({V.norm(r["question"]) for r in rows}) == len(rows)
 
 
-def test_the_same_reply_never_repeats_over_the_same_facts_reserve_included(rows, reserve):
+def test_a_reply_repeats_only_over_one_fact_and_at_most_six_times_reserve_included(rows, reserve):
     by = collections.defaultdict(list)
     for r in rows + [x for x in reserve if x["kind"] == "answer" and x["covers"]]:
         by[frozenset(r["facts"])].append(N.words(r["answer"]))
-    assert not [k for k, v in by.items() if any(V.jaccard(a, b) >= 0.8 for i, a in enumerate(v) for b in v[:i])]
+    assert not [k for k, v in by.items() if len(k) > 1 and any(V.jaccard(a, b) >= 0.8 for i, a in enumerate(v) for b in v[:i])]
+    assert max(max(collections.Counter(v).values()) for k, v in by.items() if len(k) == 1) <= 6
 
 
 def test_no_family_or_fact_cell_is_overfilled(rows, reserve):

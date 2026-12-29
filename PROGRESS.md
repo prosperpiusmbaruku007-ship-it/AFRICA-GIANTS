@@ -26022,3 +26022,6 @@ Founder / advisor verdicts on the 40-row sheet recorded in the sheet and in `doc
 
 ## 2026-12-29 (T3): founder's verdicts recorded; detector fixed from the second read
 Verdicts: `docs/decisions/2026-12-29_v21_t3_verdicts.md`. Second read: precision 19/20. Address words `mkuu` / `bosi` added, `code_mix` needs both languages, `adabu` and `inakua` off the known-word list. **New shares: answer 27.7%, understand 47.8%** (these replace 26.8% / 47.3%). Reserve, renewed and new parts rebuilt with it.
+
+**Same day, the two rules:** B5(d) as resolved (up to 6 one-fact rows share a reply, a 7th refused) and the DEV overlap guard (`v21_overlap_guard.py`, own process, ids/scores/hashes only; 2 of 14,426 questions refused; builders refuse a source the guard has not seen). Position: 5,473 carried, 1,350 re-rendered, 379 reply-renewed, 187 new = **7,389 of 15,200**; 7,811 to write, at least 3,999 real-user. `f73cc761` is recorded as within the corrected rule.
+- After adding or editing a batch in `docs/v21_new_rows/`: run `v21_overlap_guard.py`, then `v21_new_rows.py`.
