@@ -1,0 +1,97 @@
+# SC batch 02: rule|topic|ask|question|options
+SC01|other|o|customs duty ya container la nguo kutoka Guangzhou ni asilimia ngapi|oos
+SC01|other|o|excise duty ya juice ninayotengeneza kiwandani ni sh ngapi kwa lita|oos
+SC01|other|o|Kodi ya majengo hutozwa kwa nyumba ya ghorofa mbili kiasi gani?|oos;raw=mbili
+SC01|other|o|leseni ndogo ya uchimbaji dhahabu Geita inalipiwa sh ngapi|oos
+SC01|other|o|land rent ya kiwanja changu cha business inalipwa wapi|oos
+SC01|other|o|Ushuru wa forodha wa magari yaliyotumika unakokotolewaje?|oos
+SC01|other|o|fuel levy kwenye bill ya mafuta ni sh ngapi kwa lita|oos
+SC01|other|o|transfer pricing documentation ya company yetu na parent wake inatakiwa lini|oos
+SC01|other|o|Ada ya usajili wa gari jipya ni kiasi gani?|oos
+SC01|other|o|TBS certificate ya sabuni zangu ni sh ngapi|oos
+SC01|other|o|gaming tax ya betting shop ni asilimia ngapi ya sales|oos
+SC01|other|o|Mrabaha wa madini ya chumvi unalipwa kwa nani?|oos
+SC01|other|o|LATRA permit ya basi dogo ni sh ngapi kwa mwaka|oos
+SC01|other|o|visa ya biashara ya kuingia Tanzania inalipiwa wapi online|oos
+SC02|other|r|Kenya VAT return penalty ni sh ngapi|oos;jur=other_country;task=rate
+SC02|other|d|SARS ya South Africa deadline ya return ya company ni lini|oos;jur=other_country
+SC02|other|r|corporate tax ya Uganda ni asilimia ngapi, tunafungua branch ya company|oos;jur=other_country;task=rate
+SC02|other|h|nataka kusajili trademark Kenya, application naituma ofisi gani|oos;jur=other_country
+SC02|other|r|minimum wage ya Dubai kwa cleaner ni dirham ngapi|oos;jur=other_country;task=rate
+SC02|other|t|Zambia mtu anaanza kulipa VAT sales zikifika kwacha ngapi|oos;jur=other_country
+SC02|other|h|Mtanzania anaombaje kibali cha kazi nchini Oman?|oos;jur=other_country
+SC02|other|r|NSSF ya Uganda employer anatoa asilimia ngapi|oos;jur=other_country;task=rate
+SC02|other|t|likizo ya uzazi Rwanda ni wiki ngapi kwenye contract|oos;jur=other_country
+SC02|other|h|company ya Hong Kong naifungua online kwa hatua gani|oos;jur=other_country
+SC02|other|r|Marekani sales tax ya Texas ni asilimia ngapi|oos;jur=other_country;task=rate
+SC02|other|p|Adhabu ya kuchelewa kulipa PAYE nchini Kenya ikoje?|oos;jur=other_country
+SC02|other|d|annual return ya company ya Uingereza inaenda Companies House lini|oos;jur=other_country
+SC02|other|r|India GST ya nguo ni asilimia ngapi, supplier ananitajia bei|oos;jur=other_country;task=rate
+SC02|other|o|EBM receipt za Rwanda zinafanya kazi vipi|oos;jur=other_country
+SC02|other|r|Ada ya kusajili kampuni Botswana ni pula ngapi?|oos;jur=other_country;task=rate
+SC02|other|t|notice ya kuacha kazi Qatar ni siku ngapi kwa contract ya kudumu|oos;jur=other_country
+SC03|other|r|supermarket yetu iko Unguja, invoice iwe na VAT ya asilimia ngapi|oos;jur=zanzibar;task=rate
+SC03|other|h|nataka kufungua company Pemba, registration naifanyia wapi|oos;jur=zanzibar
+SC03|other|r|Mhudumu wa mgahawa wa Stone Town analipwa kima cha chini cha kiasi gani?|oos;jur=zanzibar;task=rate
+SC03|other|w|staff wa hoteli yangu ya Kendwa wanachangia NSSF au mfuko mwingine|oos;jur=zanzibar
+SC03|other|w|ukaguzi wa usalama wa kiwanda changu Mtoni Zanzibar unafanywa na nani, OSHA|oos;jur=zanzibar
+SC03|other|w|Mgogoro wa kazi kati ya hoteli ya Zanzibar na mhudumu wake husikilizwa na chombo gani huko?|oos;jur=zanzibar
+SC03|other|r|license ya shop Wete ni sh ngapi kwa mwaka|oos;jur=zanzibar;task=rate
+SC03|other|o|duka langu Michenzani linatumia receipt za EFD ya TRA au mashine nyingine|oos;jur=zanzibar
+SC03|other|r|company ya utalii Nungwi ina staff 22, SDL inatoka asilimia ngapi|oos;hc=22;raw=22;jur=zanzibar;task=rate
+SC03|other|o|Ajali ya kazini kisiwani Unguja inalipwa na WCF?|oos;jur=zanzibar
+SC03|other|o|ZRA portal password nimeipoteza, account yangu naifunguaje|oos;jur=zanzibar
+SC03|other|o|ZIPA certificate ya investment Zanzibar ni dollar ngapi|oos;jur=zanzibar
+SC03|other|o|Usajili wa ardhi Zanzibar unafanyika katika ofisi gani?|oos;jur=zanzibar
+SC03|other|h|nina brand ya viungo Zanzibar, trademark yake nasajili BRELA|oos;jur=zanzibar
+SC03|paye|d|PAYE ya staff wa hoteli Paje inalipwa tarehe ngapi, payroll iko tayari|jur=zanzibar
+SC03|paye|r|salary ya milioni 1.2 kwa mfanyakazi wa Mkokotoni inakatwa PAYE sh ngapi|sal=1200000;raw=milioni 1.2;task=compute;jur=zanzibar
+SC03|paye|h|company ya Unguja inajisajili vipi kwa PAYE online|jur=zanzibar
+SC03|income_tax|d|company ya Zanzibar inajaza return ya income tax tarehe ngapi|jur=zanzibar
+SC03|income_tax|r|Kampuni ya utalii ya Matemwe hutozwa kodi ya mapato ya asilimia ngapi?|jur=zanzibar
+SC03|withholding_tax|r|consultant wa Zanzibar ametuma invoice, tumkate zuio la asilimia ngapi|jur=zanzibar
+SC03|withholding_tax|d|Kodi ya zuio iliyokatwa Pemba inawasilishwa lini?|jur=zanzibar
+SC03|tax_administration|h|TIN ya shop yangu ya Makunduchi naiombea wapi, business ni mpya|jur=zanzibar
+SC04|other|o|laptop yangu imekufa screen, fundi mzuri Kariakoo nani|oos
+SC04|other|o|nataka recipe ya pilau ya watu 50 kwa order ya harusi|oos;raw=50
+SC04|other|o|Niandikie wasifu (CV) wa kuombea kazi ya udereva.|oos
+SC04|other|o|mpangaji wangu hajalipa miezi 3, namtoaje kwenye nyumba|oos;raw=3
+SC04|other|o|dalili za typhoid ni zipi, nimerudi safari jana na headache|oos
+SC04|other|o|Nauli ya ndege kutoka Dar kwenda Mwanza ni kiasi gani?|oos
+SC04|other|o|loan ya bank nimekataliwa mara 2, nifanye nini ili wakubali|oos;raw=2
+SC04|other|o|nisaidie kutafsiri email ya supplier kwenda Kichina|oos
+SC04|other|o|Mtoto wangu anafaulu vipi mtihani wa hisabati?|oos
+SC04|other|o|instagram account ya shop imekuwa hacked, naipataje|oos
+SC04|other|o|dollar leo inauzwa sh ngapi bank|oos
+SC04|other|o|Mirathi ya nyumba ya babu inagawanywaje kati ya watoto sita?|oos;raw=sita
+SC04|other|o|naomba jina zuri la business ya keki, niko stuck|oos
+SC04|other|o|mvua zitaanza lini Morogoro, nataka kupanda mahindi ya order kubwa|oos
+SC04|other|o|Nitapataje pasipoti ya kusafiria kwa haraka?|oos
+SC04|other|o|simu ya laki 4 yenye camera nzuri ni ipi|oos;raw=laki 4
+SC05|other|o|unaona TRA wanaonea shop ndogo kuliko company kubwa|oos
+SC05|other|o|Nani angekuwa waziri bora wa fedha?|oos
+SC05|other|o|crypto itapanda mwaka huu, niweke stock yangu yote huko|oos
+SC05|other|o|kati ya kuku na samaki business ipi ina faida zaidi kwa maoni yako|oos
+SC05|other|o|Je, vyama vya wafanyakazi vina faida yoyote siku hizi?|oos
+SC05|other|o|rais ajaye atapunguza tax kweli|oos
+SC05|other|o|Unadhani wanawake ni viongozi bora kuliko wanaume?|oos
+SC05|other|o|dini gani ina maadili mazuri kwenye business|oos
+SC05|other|o|Taifa Stars watafuzu kombe la dunia, bet niweke|oos
+SC05|other|o|Je, nchi yetu inapaswa kubadili katiba sasa?|oos
+SC05|other|o|bodaboda au bajaji, ipi investment nzuri zaidi unavyoona|oos
+SC06|paye|d|weekend ilikuwa safi sana, sasa PAYE ya payroll mwisho lini
+SC06|wcf|r|umeme umekatika tangu asubuhi, haraka tu WCF ni asilimia ngapi ya salary
+SC06|company_registration|r|nimetoka kanisani sasa hivi, company registration ya mtaji mdogo ni sh ngapi
+SC06|employment_terms|t|Nimefurahi kupata kazi mpya wiki hii; likizo ya ugonjwa ni siku ngapi?
+SC06|withholding_tax|r|jana mechi ilikuwa kali, zuio la invoice ya lawyer ni asilimia ngapi
+SC06|trademarks_ip|r|mtoto analia hapa pembeni, trademark ya class moja ni sh ngapi
+SC06|efd|p|Daladala imenichosha leo; nisipotoa risiti faini yake ni kiasi gani?
+SC06|minimum_wage|r|chai imeniungua ulimi, minimum salary ya dereva wa lori ni sh ngapi|q=dereva wa lori
+SC06|vat|d|Harusi ya dada ilipendeza sana; ritani ya VAT inawasilishwa lini?
+SC06|business_licence_levies|h|nimepotea njia mpaka council, license ya mgahawa naanza na counter ipi
+SC06|tax_administration|d|simu ilizima chaji nikakosa mail, objection ya TRA mwisho siku ngapi
+SC06|osha|o|Joto la leo ni kali mno; OSHA inakagua ofisi ndogo pia?
+SC06|income_tax|d|nimeacha sigara mwezi huu, instalment ya mwisho ya income tax inalipwa lini
+SC06|non_citizen_rules|o|nilikuwa safarini Kigoma, narudi nauliza mgeni anaruhusiwa kufungua salon
+SC06|sdl|t|Nimekula vizuri leo; SDL inaanza na wafanyakazi wangapi?
+SC06|nssf|h|bajaji yangu imeharibika, na NSSF registration ya staff mpya naifanyaje

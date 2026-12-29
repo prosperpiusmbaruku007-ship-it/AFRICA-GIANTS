@@ -1,48 +1,48 @@
 {
  "what": "v21 NEW drafts (scripts/qwen17/v21_new_rows.py); not in any dataset until their gate read",
- "rows": 359,
+ "rows": 903,
  "families": {
   "U": {
-   "new_drafts": 35,
-   "real_user": 26,
+   "new_drafts": 128,
+   "real_user": 102,
    "reserve": 946,
-   "still_to_write": 249,
-   "still_real_user_min": 258
+   "still_to_write": 156,
+   "still_real_user_min": 182
   },
   "RT": {
-   "new_drafts": 35,
-   "real_user": 23,
+   "new_drafts": 143,
+   "real_user": 80,
    "reserve": 326,
-   "still_to_write": 439,
-   "still_real_user_min": 213
+   "still_to_write": 331,
+   "still_real_user_min": 156
   },
   "CV": {
-   "new_drafts": 22,
-   "real_user": 17,
+   "new_drafts": 45,
+   "real_user": 31,
    "reserve": 1192,
-   "still_to_write": 46,
+   "still_to_write": 23,
    "still_real_user_min": 0
   },
   "SC": {
-   "new_drafts": 32,
-   "real_user": 18,
+   "new_drafts": 128,
+   "real_user": 68,
    "reserve": 254,
-   "still_to_write": 344,
-   "still_real_user_min": 144
+   "still_to_write": 248,
+   "still_real_user_min": 94
   },
   "ABTN": {
-   "new_drafts": 32,
-   "real_user": 20,
+   "new_drafts": 104,
+   "real_user": 62,
    "reserve": 316,
-   "still_to_write": 282,
-   "still_real_user_min": 132
+   "still_to_write": 210,
+   "still_real_user_min": 90
   },
   "SAFETY_HARD_NEG": {
-   "new_drafts": 203,
-   "real_user": 126,
+   "new_drafts": 355,
+   "real_user": 219,
    "reserve": 150,
-   "still_to_write": 577,
-   "still_real_user_min": 320
+   "still_to_write": 425,
+   "still_real_user_min": 227
   }
  }
 }

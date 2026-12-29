@@ -80,12 +80,23 @@ def make(BD, b):
     if "parts" in o:
         kw.update(multi=tuple(o["mt"].split(",")), multi_part=True, parts=o["parts"].split(","))
     hist = [("user", t) if k % 2 == 0 else ("assistant", assist(BD, t)) for k, t in enumerate(o["h"].split("~"))] if "h" in o else []
-    fr = BD.frame(topic, o.get("ask", ask), numbers_raw=o["raw"].split(",") if "raw" in o else [], qualifier=o.get("q", "none"), **kw)
+    fr = BD.frame(topic, o.get("ask", ask), numbers_raw=raw_spans(o["raw"]) if "raw" in o else [], qualifier=o.get("q", "none"), **kw)
     n = len(BD.ROWS)
     BD.add_understand(rule, ["U12"] if fam == "SAFETY_HARD_NEG" else [], cat, hist, q, fr, surface="real_user_new", template="v21n:%s:%d" % (name, i))
     row = BD.ROWS.pop()
     assert len(BD.ROWS) == n
     return dict(row, id="v21_" + R.sha("new|%s|%s" % (fam, q))[:12], split="train", v21_family=fam, v21_origin="new", v21_from="%s:%d" % (name, i), v21_gate_read=False)
+
+
+def raw_spans(text):
+    """the author's comma-separated number spans; the comma of a thousands group ("TZS 44,000,000") belongs to its number."""
+    return re.split(r"(?<!\d),|,(?!\d{3}(?!\d))", text)
+
+
+def cut_numbers(spans, question):
+    """the spans that stand in the question only as a piece of a longer number (2026-12-29: "TZS 44,000,000" was labelled "TZS 44", "000", "000")."""
+    q = question.lower()
+    return [x for x in spans if x.lower() in q and not re.search(r"(?<!\d)(?<!\d[.,])" + re.escape(x.lower()) + r"(?!\d)(?![.,]\d)", q)]
 
 
 def problems(J, BD, rows, others):
@@ -99,6 +110,7 @@ def problems(J, BD, rows, others):
         why = (["exact_duplicate"] if t in texts or mine.count(t) > 1 else []) + (["near_duplicate: " + al[min(nb[ix[t]])]] if nb.get(ix[t]) else []) + (["eval_overlap"] if J.ev.hit(t) else []) + (["dev_overlap"] if V.qsha(t) in J.near_dev else []) + J.why_not(r) + BD.check_row(r)
         why += ["slot_number"] if not BD.slot_numbers_ok(r["question"], fr) else []
         why += ["a raw number the user did not type: " + x for x in fr["numbers_raw"] if x.lower() not in r["question"].lower()]
+        why += ["a raw number cut out of a longer one: " + x for x in cut_numbers(fr["numbers_raw"], r["question"])]
         why += ["a date the user did not type: " + x for x in fr["dates_raw"] if x.lower() not in r["question"].lower()]
         why += ["a part the user did not type: " + x for x in fr["parts"] if x.lower() not in r["question"].lower()]
         if V.understand_family(r) != r["v21_family"]:

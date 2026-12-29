@@ -113,3 +113,24 @@ def test_a_planted_wrong_frame_is_refused(ctx, tmp_path, name, line, reason):
     J, BD, old = ctx
     bad = W.problems(J, BD, [W.make(BD, _line(tmp_path, name, line))], old)
     assert bad and reason in bad[0][2], bad
+
+
+def test_a_thousands_comma_does_not_split_a_raw_number():
+    assert W.raw_spans("TZS 44,000,000") == ["TZS 44,000,000"]
+    assert W.raw_spans("34,TZS 26,000,000") == ["34", "TZS 26,000,000"]
+    assert W.raw_spans("7,17") == ["7", "17"]
+    assert W.raw_spans("laki 8,laki 5") == ["laki 8", "laki 5"]
+
+
+def test_a_raw_span_is_the_whole_number_the_user_typed():
+    assert W.cut_numbers(["TZS 44", "000"], "mishahara ya TZS 44,000,000 kwa mwezi") == ["TZS 44", "000"]
+    assert W.cut_numbers(["1"], "milioni 1.4") == ["1"]
+    assert W.cut_numbers(["TZS 44,000,000", "34"], "watu 34, mishahara ya TZS 44,000,000.") == []
+
+
+def test_no_built_draft_row_carries_a_cut_number():
+    with open(os.path.join(REPO, "datasets", "v21_parts", "drafts", "new_understand.jsonl"), encoding="utf-8") as f:
+        rows = [json.loads(ln) for ln in f]
+    assert rows
+    bad = [r["v21_from"] for r in rows if W.cut_numbers(json.loads(r["messages"][-1]["content"])["numbers_raw"], r["question"])]
+    assert bad == []
