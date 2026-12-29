@@ -1,0 +1,211 @@
+# ABTN batch 03: rule|topic|ask|question|options
+AB01|other|o|kwa nini mlimpa jina Chike, business hii ni ya nani|st
+AB01|other|o|Chike ni bidhaa ya nchi gani?|st
+AB01|other|o|umeanza kazi lini na customer wako ni akina nani|st
+AB01|other|o|Je, wewe ni mwanasheria aliyesajiliwa?|st
+AB01|other|o|unaweza kuongea lugha za kikabila, employer wangu ni Msukuma|st
+AB01|other|o|Unaweza kunipigia simu tuongee?|st
+AB01|other|o|naweza kukuweka kwenye group la staff wangu|st
+AB01|other|o|Nyinyi ni ofisi ya serikali au binafsi?|st
+AB01|other|o|una app au ni whatsapp tu, online sioni|st
+AB01|other|o|Ofisi zenu ziko mtaa gani?|st
+AB01|other|o|unajua kusoma pdf ya contract nikikutumia|st
+AB01|other|o|Je, unajifunza kutokana na maswali yetu?|st
+AB01|other|o|unafanya kazi na accountant wa kweli nyuma yako|st
+AB01|other|o|Unajibu maswali ya aina gani tu?|st
+AB01|other|o|wewe si yule bot wa bank kweli, account yangu haina shida|st
+AB01|other|o|Mtengenezaji wako anaitwa nani?|st
+AB02|other|o|nikituma swali usiku bill yake inaongezeka|st
+AB02|other|o|Huduma hii ni bure mpaka lini?|st
+AB02|other|o|naweza kulipia kwa mpesa nipate priority, payment iko tayari|st
+AB02|other|o|Je, kuna kifurushi cha mwezi kwa kampuni?|st
+AB02|other|o|accountant wangu analipwa laki mbili, nyinyi mnataka ngapi|raw=mbili;st
+AB02|other|o|Majibu yanagharimu shilingi ngapi kila moja?|st;raw=moja
+AB02|other|o|isije kesho nikapata invoice yenu ya kushtukiza|st
+AB02|other|o|Mnatoza kwa idadi ya maneno?|st
+AB02|other|o|discount ipo kwa business ndogo kama yangu|st
+AB02|other|o|Nani anafadhili huduma hii?|st
+AB02|other|o|kwa nini ni free, mnauza stock gani nyuma ya pazia|st
+AB02|other|o|Je, wafanyakazi wangu wakitumia nitalipia wote?|st
+AB02|other|o|salio la simu linakatwa nikichat na wewe, cash yangu ni ndogo|st
+AB02|other|o|Kutakuwa na ada baada ya majaribio?|st
+AB02|other|o|nawezaje kuwalipa kama asante, account yenu ni ipi|st
+AB02|other|o|Je, mnalipwa na TRA kwa kazi hii?|st
+AB03|other|o|nikitaja jina la supplier hapa mtamtafuta|st
+AB03|other|o|Ujumbe wangu unakaa kwenye mfumo kwa muda gani?|st
+AB03|other|o|contract za staff nilizowatumia zinasomwa na binadamu|st
+AB03|other|o|Je, taarifa zangu zinatoka nje ya Tanzania?|st
+AB03|other|o|sales zangu zikivuja nitamshtaki nani, manager wenu ni nani|st
+AB03|other|o|Namba yangu ya simu inaonekana kwa wengine?|st
+AB03|other|o|TRA wana access ya chat hizi, tax yangu haijakaa vizuri|st
+AB03|other|o|Je, ni salama kuandika TIN yangu hapa?|st
+AB03|other|o|mnarekodi voice note zangu, customer alikuwa anaongea pembeni|st
+AB03|other|o|Mtu wa ofisini kwenu anaweza kusoma mazungumzo haya?|st
+AB03|other|o|nimetuma payslip ya mtu bila ruhusa, employer akijua itakuwaje|st
+AB03|other|o|Je, mnahifadhi picha ninazotuma?|st
+AB03|other|o|jina la company yangu msilitaje kwa mtu mwingine|st
+AB03|other|o|Taarifa zangu zinalindwaje dhidi ya wadukuzi?|st
+AB03|other|o|chat hii ikitumika kufundisha AI jina langu litaonekana, business ni ya siri|st
+AB03|other|o|Ninaweza kuuliza bila kutaja jina langu?|st
+AB04|other|o|nimebadilisha number, ya zamani ifuteni kabisa|meta=stop
+AB04|other|o|Tafadhali msinitumie ujumbe wowote tena.|meta=stop
+AB04|other|o|sitaki tena hii service, manager wangu amekataza|meta=stop
+AB04|other|o|Futeni kila kitu nilichowahi kuwaandikia.|meta=stop
+AB04|other|o|shop nimeuza, msinitafute tena|meta=stop
+AB04|other|o|Naomba kujiondoa kwenye huduma hii kuanzia leo.|meta=stop
+AB04|other|o|acha kabisa kunitext, order yangu si kwenu|meta=stop
+AB04|other|o|Ondoeni taarifa za kampuni yangu kwenye kumbukumbu zenu.|meta=stop
+AB04|other|o|naifunga hii chat, delete account|meta=stop
+AB04|other|o|Sitaki tena kupokea majibu kutoka kwenu.|meta=stop
+AB04|other|o|message za usiku zinanisumbua, stop zote, employer analalamika|meta=stop
+AB04|other|o|Nafuta ruhusa niliyowapa ya kutumia ujumbe wangu.|meta=stop
+AB04|other|o|toeni payroll niliyotuma, sitaki ibaki kwenu|meta=stop
+AB04|other|o|Msiendelee kuniandikia, nimeshapata msaada.|meta=stop
+AB04|other|o|unsubscribe|meta=stop
+AB04|other|o|cancel registration yangu kwenye huduma yenu|meta=stop
+TN03|sdl|d|sawa sawa, na payment ya hiyo inaenda tarehe ngapi|fu;h=habari~@hi~SDL ni asilimia ngapi?~@a
+TN03|vat|p|Nashukuru; na nikichelewa kulipa inakuwaje?|fu;h=habari~@hi~Ritani ya VAT inawasilishwa lini?~@a
+TN03|nssf|d|poa sana, sasa employer anapeleka lini hizo contribution|fu;h=habari~@hi~NSSF jumla ni asilimia ngapi?~@a
+TN03|tax_administration|p|Asante sana; na nisipotunza kabisa adhabu ni ipi?|fu;h=habari~@hi~Kumbukumbu za kodi nitunze miaka mingapi?~@a
+TN03|employment_terms|r|ubarikiwe, na overtime je inalipwa mara ngapi ya salary|fu;h=habari~@hi~Saa za kazi za kawaida ni ngapi?~@a
+TN03|income_tax|r|Vizuri sana; na kiwango chake ni asilimia ngapi?|fu;h=habari~@hi~Kampuni inalipa kodi ya mapato lini?~@a
+TN03|business_licence_levies|t|nimekuelewa, na license yenyewe inakaa miezi mingapi|fu;h=habari~@hi~Leseni ya duka inatolewa na nani?~@a
+TN03|efd|p|Sawa, nashukuru; na nisipotoa risiti nitatozwa nini?|fu;h=habari~@hi~Risiti ya EFD ni lazima kwa kila mauzo?~@a
+TN03|osha|d|ok safi, na hiyo registration naifanya lini, shop inafunguliwa ijumaa|fu;h=habari~@hi~OSHA inahusu ofisi ndogo?~@a
+TN03|minimum_wage|r|Shukrani; na anayeishi kwa mwajiri analipwa kiasi gani?|q=anayeishi kwa mwajiri;fu;h=habari~@hi~Kima cha chini cha mfanyakazi wa ndani ni kipi?~@a
+TN03|withholding_tax|w|nimeipata, sasa nani anapeleka hiyo tax TRA, mimi au landlord|fu;h=habari~@hi~Pango la ofisi linakatwa zuio?~@a
+TN03|non_citizen_rules|p|Asante; na akikaidi anaadhibiwaje?|fu;h=habari~@hi~Mgeni anaruhusiwa kuuza rejareja?~@a
+TN03|company_registration|d|thanks, na annual return ya hiyo company inaenda lini|fu;h=habari~@hi~Kampuni inahitaji wakurugenzi wangapi?~@a
+TN03|wcf|d|Ahsante kwa jibu; na usajili wenyewe ni ndani ya siku ngapi?|fu;h=habari~@hi~WCF ni asilimia ngapi?~@a
+TN03|trademarks_ip|r|poa mkuu, na ada yake online ni sh ngapi|fu;h=habari~@hi~Alama ya biashara inasajiliwa na nani?~@a
+TN03|paye|p|Nimeridhika; na adhabu ya kuchelewa ni kiasi gani?|fu;h=habari~@hi~PAYE inalipwa lini?~@a
+TN04|other|o|umeniambia tofauti na accountant wangu, nani yuko sahihi|st
+TN04|other|o|Je, jibu hili limehakikiwa na mtu?|st
+TN04|other|o|uko serious kweli au unabahatisha, business yangu iko hatarini|st
+TN04|other|o|Una uhakika gani na majibu yako?|st
+TN04|other|o|jibu lako limenigharimu fine, nani analipa|st
+TN04|other|o|Naweza kulitumia jibu hili kama ushahidi kwa mkaguzi?|st
+TN04|other|o|mbona unajibu kwa ufupi, customer wangu anataka maelezo marefu|st
+TN04|other|o|Kwa nini unachukua muda mrefu kujibu?|st
+TN04|other|o|hii info ni ya mwaka gani, tax zinabadilika kila siku|st
+TN04|other|o|Je, unaweza kukosea?|st
+TN04|other|o|jana umesema hujui, leo unajua, umesoma online usiku|st
+TN04|other|o|Chanzo cha majibu yako ni nini?|st
+TN04|other|o|manager wangu haamini AI, nimshawishije kuhusu wewe|st
+TN04|other|o|Nikipata jibu lisilo sahihi nimwambie nani?|st
+TN04|other|o|umenijibu vizuri kuliko staff wa ofisi ya kodi|st
+TN04|other|o|Kwa nini hukujibu swali langu la mwanzo?|st
+TN04|other|o|hayo majibu ni copy paste au, employer anacheka|st
+TN04|other|o|Je, wataalamu wenu wana leseni ya ukaguzi?|st
+TN04|other|o|kama hujui sema tu, usinipoteze na payroll yangu|st
+TN04|other|o|Majibu yako yana bima?|st
+TN05|paye|r|how much PAYE is deducted from a salary of 900,000 a month pls|sal=900000;raw=900,000;task=compute
+TN05|vat|r|What is the VAT rate on a restaurant bill?
+TN05|nssf|p|what happens if my employer pays NSSF two months late pls|raw=two
+TN05|sdl|t|How many employees must a company have before SDL applies?
+TN05|wcf|d|my worker was hurt today, when do I report it to WCF pls
+TN05|osha|p|What is the fine for operating a factory without OSHA registration?
+TN05|efd|o|do I need an EFD receipt for a sale of 500 shillings pls|raw=500 shillings
+TN05|income_tax|r|What is the corporate income tax rate in Tanzania?
+TN05|tax_administration|d|new shop opened monday, how fast must I get a TIN pls
+TN05|business_licence_levies|t|How long is a business licence valid?
+TN05|company_registration|r|cost of registering a small company at BRELA pls
+TN05|non_citizen_rules|p|what is the penalty if a foreigner runs a retail shop pls
+TN05|withholding_tax|r|What rate do I withhold on professional fees paid to a resident?
+TN05|minimum_wage|d|when did the new minimum wage order start pls
+TN05|trademarks_ip|t|For how many years is a patent protected?
+TN05|vat|d|vat return due date for my business pls
+TN05|paye|r|What are the monthly PAYE bands for residents?
+TN05|nssf|r|does the employer pay half of the NSSF contribution pls|raw=half
+TN05|employment_terms|p|What compensation is due for unfair termination?
+TN05|efd|d|my efd machine broke last night, how many hours to report it pls
+TN05|sdl|w|is SDL taken from the staff salary or paid by the employer pls
+TN05|wcf|r|What percentage of payroll goes to WCF?
+TN05|vat|o|is house rent for a family subject to VAT pls
+TN05|tax_administration|p|What is the penalty for keeping no tax records?
+AB01|other|o|mko na office Mbeya au ni online tu|st
+AB01|other|o|Chike ni mwanamke au mwanaume?|st
+AB01|other|o|naomba kuongea na mtu halisi, manager wenu yupo|st
+AB01|other|o|Mna namba nyingine ya mawasiliano?|st
+AB01|other|o|nani mmiliki wa company ya Africa Giants|st
+AB02|other|o|nikishare link na rafiki napata bonus, sales zangu ni chache|st
+AB02|other|o|Je, kuna toleo la kulipia lenye majibu bora?|st
+AB02|other|o|mkianza kutoza mtanitumia invoice mapema|st
+AB02|other|o|Gharama ya kujiunga ni kiasi gani?|st
+AB03|other|o|nikifuta chat kwenye simu yangu nyinyi bado mnayo, account ni yangu|st
+AB03|other|o|Nani anaruhusiwa kuona maswali yangu?|st
+AB03|other|o|payroll niliyotuma ina majina ya staff, ni kosa|st
+AB03|other|o|Mnatumia taarifa zangu kwa matangazo?|st
+AB04|other|o|number hii si ya business tena, acheni kuandika|meta=stop
+AB04|other|o|Nahitaji taarifa zangu zote zifutwe leo.|meta=stop
+AB04|other|o|imetosha, sihitaji update za tax tena|meta=stop
+AB04|other|o|Nitoeni kwenye orodha ya watumiaji.|meta=stop
+AB04|other|o|loan nimepata, service yenu siitaki tena, futeni|meta=stop
+TN04|other|o|hii ni sheria au maoni yako, contract naisaini kesho|st
+TN04|other|o|Mbona majibu yanafanana kila mara?|st
+TN04|other|o|umesahau nilichokuambia juzi kuhusu shop yangu|st
+TN04|other|o|Je, unapokea marekebisho nikigundua kosa?|st
+TN04|other|o|lawyer wangu anataka jina la aliyeandika jibu|st
+TN04|other|o|Kwa nini unanielekeza TRA badala ya kunijibu?|st
+TN05|company_registration|t|minimum directors for a private company pls
+TN05|non_citizen_rules|o|Is a foreigner allowed to do mobile money business?
+TN05|withholding_tax|d|rent withholding tax, which day do I pay it pls
+TN05|osha|t|Does a two-person salon need OSHA registration?
+TN05|business_licence_levies|p|late renewal of business licence, how much extra pls
+TN05|employment_terms|r|How is overtime calculated for a monthly worker?
+TN05|minimum_wage|r|least salary for a live out house maid pls
+TN05|nssf|t|At what age can a member claim the NSSF old age pension?
+TN03|income_tax|d|safi kabisa, na return yake mwisho lini kwa company yangu|fu;h=habari~@hi~Kampuni inatozwa kodi ngapi?~@a
+TN03|nssf|h|Asante; na malipo yanafanyika kupitia mfumo gani?|fu;h=habari~@hi~NSSF inalipwa lini?~@a
+TN03|vat|t|nice one, na kujisajili kunaanza na sales ngapi|fu;h=habari~@hi~VAT ni asilimia ngapi?~@a
+TN03|employment_terms|o|Nimekushukuru; na hiyo likizo inalipiwa?|fu;h=habari~@hi~Likizo ya uzazi ni siku ngapi?~@a
+TN03|efd|h|good, na nikitaka kubadilisha details kwenye machine naanzia wapi|fu;h=habari~@hi~Mashine ya EFD inauzwa na nani?~@a
+AB01|other|o|Je, unaweza kuja ofisini kwetu kutufundisha?|st
+AB01|other|o|wewe na mhasibu wa company nani anajua zaidi|st
+AB02|other|o|Je, mnahitaji kadi ya benki ili nitumie huduma?|st
+AB02|other|o|swali la kumi leo, bado ni free au bill inakuja|raw=kumi;st
+AB03|other|o|Je, polisi wanaweza kupata mazungumzo yangu?|st
+AB03|other|o|receipt niliyopiga picha ina jina la customer, mtaifuta|st
+AB04|other|o|sioni faida kwa business yangu, niondoeni|meta=stop
+AB04|other|o|Naomba uthibitisho kwamba mmefuta taarifa zangu.|meta=stop
+TN04|other|o|jibu ni refu mno, fupisha ili nimsomee employer|st
+TN04|other|o|Je, ninaweza kumtumia mhasibu wangu jibu hili?|st
+TN05|tax_administration|o|can I pay my tax debt in instalments pls
+TN05|trademarks_ip|w|Which office protects copyright for songs?
+AB01|other|o|chike unafanya kazi hata sikukuu, shop yangu haifungwi|st
+AB01|other|o|Je, wewe ni toleo jipya la programu fulani?|st
+AB01|other|o|nikikuuliza kwa sheng utanielewa, staff wangu ni vijana|st
+AB01|other|o|Chike ana umri gani?|st
+AB01|other|o|naweza kuja kufanya kazi kwenye company yenu|st
+AB02|other|o|nikituma maswali mengi mtaniblock au kunipa bill|st
+AB02|other|o|Kwa nini hamtozi chochote?|st
+AB02|other|o|ikifika mia ya maswali nitalipia, account yangu haina kitu|raw=mia;st
+AB02|other|o|Je, wahasibu hupata punguzo kwenu?|st
+AB03|other|o|naogopa kutaja salary yangu, kuna mtu ataipeleka kwa employer|st
+AB03|other|o|Je, mazungumzo haya ni ya siri?|st
+AB03|other|o|nikibadilisha simu chat itapotea, online mna backup|st
+AB03|other|o|Mnashirikisha taarifa zetu na nani?|st
+AB04|other|o|boss kasema tusitumie hii tena, ifuteni payroll yetu|meta=stop
+AB04|other|o|Sitaki maswali yangu yatumike kufundisha mashine; yafuteni.|meta=stop
+AB04|other|o|block number yangu, nimefunga shop|meta=stop
+AB04|other|o|Mnaweza kuacha kunikumbusha kila siku?|meta=stop
+AB04|other|o|ondoa jina la company yangu kwenye system yenu|meta=stop
+TN03|sdl|t|asante, na inaanza na staff wangapi hiyo|fu;h=habari~@hi~SDL inalipwa lini?~@a
+TN03|paye|d|Nimefurahi; na inapelekwa TRA kabla ya siku gani?|fu;h=habari~@hi~PAYE ya mkazi inahesabiwaje?~@a
+TN03|withholding_tax|r|okay thanks, na kama ni auditor inakatwa ngapi kwenye invoice|q=auditor;fu;h=habari~@hi~zuio la pango la ofisi ni ngapi?~@a
+TN03|tax_administration|t|Nashukuru kwa msaada; na rufaa yake inakatwa ndani ya siku ngapi?|fu;h=habari~@hi~Pingamizi la kodi linajibiwa lini?~@a
+TN04|other|o|niamini vipi kwamba hii si scam, company yenu siijui|st
+TN04|other|o|Kwa nini jibu halina kifungu cha sheria?|st
+TN04|other|o|ukinidanganya nitakushtaki, business yangu ni ya watu wengi|st
+TN04|other|o|Je, majibu yako yanasasishwa lini?|st
+TN04|other|o|nimeuliza mara tatu payroll yangu, unajibu kitu kingine|st;raw=tatu
+TN04|other|o|Nani aliidhinisha jibu hili?|st
+TN05|wcf|t|is a shop with one employee covered by WCF pls|hc=1;raw=one
+TN05|sdl|p|What happens when SDL is paid late?
+TN05|efd|w|where do I buy an approved EFD machine pls
+TN05|tax_administration|t|How many days do I have to appeal to the tax board?
+TN05|vat|o|Are fresh vegetables exempt from VAT?
+TN05|company_registration|d|company annual return at BRELA, when is it due pls
+TN05|income_tax|o|Can I deduct school fees for my children as a business cost?
+TN05|nssf|h|how do I register a new worker with NSSF pls
+TN05|employment_terms|r|What extra percentage is paid for night work?
