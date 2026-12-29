@@ -1,17 +1,17 @@
-# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. NOT READY, it refuses: the answer keys are not settled in the pinned commit.
+# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. READY.
 
 **Accelerator: None. Internet: On. Secret: `OPENROUTER_API_KEY`. Dataset: none. Cost: about $0.21 of judge calls, 10 to 20 minutes, no GPU.** One cell, no edits.
 
 **What it does.** It grades the live system's stored replies to the 400 gate questions again, with the signed judge sentence and your settled answer keys. That number replaces 0.8189 as the judge400 bar for v21. No model of ours runs and nothing is uploaded.
 
-**When.** After you have answered `docs/review/v21_gate_key_conflicts.md` (I record the answers and pin this cell again), and **before stage 2**. It may be run again only if the judge API failed.
+**When.** Now: all 41 answer keys are settled (`docs/review/v21_gate_key_conflicts.md`). It must run **before stage 2**. It may be run again only if the judge API failed.
 
 **Send me** the lines that start with `RELAY |`. The long `RELAY | RESULT {...}` line is the record: ids and one letter each, no text.
 
 **If it says REFUSED**, send me that line. Nothing was spent.
 
 ```python
-PIN = "9c984e324991de6887c0a24d1665b7ed00a77c90"
+PIN = "7fcf4b4d70094386e9e4b14b14a769c4af739dad"
 
 import os
 import subprocess
