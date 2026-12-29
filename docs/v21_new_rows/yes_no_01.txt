@@ -1,0 +1,33 @@
+# YES_NO: a premise to confirm or deny, its mirror, a negated premise: rule|key|ask|question|reply
+AN08|sdl_payer|w|SDL naweza kuikata kwenye mishahara ya staff wangu|Hapana. SDL inalipwa na mwajiri peke yake.
+AN08|sdl_base_includes_allowances|o|bonus ya sikukuu niliyowapa staff inaingia kwenye SDL na yenyewe|Ndiyo. Msingi wa SDL ni jumla ya mishahara ghafi ya mwezi, ikijumuisha posho zote, bonasi na kamisheni.
+AN08|nssf_employer_rate|w|ile asilimia 10 ya mwajiri NSSF bosi anaruhusiwa kuitoa kwenye mshahara wangu|Hapana. Mwajiri hulipa kutoka pesa zake mwenyewe.
+AN08|nssf_payment_deadline|d|NSSF ya mwezi huu deadline yake ni tarehe 7 mwezi ujao kama PAYE|Hapana. NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara.
+AN08|wcf_contribution_base|w|naweza kumkata mfanyakazi wangu WCF elfu 5 kwa mwezi?|Hapana. Mwajiri haruhusiwi kumkata mfanyakazi.
+AN08|osha_registration_threshold_b004|t|ofisi yangu ina watu wawili tu, OSHA registration bado ni lazima|Ndiyo. Kila mwajiri lazima asajili mahali pa kazi na OSHA, bila kikomo cha idadi ya wafanyakazi.
+AN08|osha_vs_wcf_roles|w|nikiumia kiwandani OSHA ndio watanilipa fidia boss?|Hapana. OSHA hailipi fidia ya ajali; fidia ya ajali na magonjwa ya kazini hulipwa na WCF.
+AN08|osha_licence_renewal_frequency|d|license ya OSHA nikishakata mara moja inatosha maisha yote|Hapana. Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka.
+AN08|paye_base_employment_income|o|posho ya safari ninayolipwa kila mwezi nayo inakatwa PAYE jamani?|Ndiyo. PAYE inakatwa kwenye mapato ya ajira yote: mshahara, bonasi, kamisheni na posho za safari.
+AN08|paye_government_employee_allowances|o|mimi ni mtumishi wa serikali, posho yangu ya nyumba ya laki 2 inaingia kwenye PAYE?|Hapana. Posho ya nyumba inayolipwa kwa mfanyakazi wa Serikali haihesabiwi kwenye mapato ya ajira yanayotozwa PAYE.
+AN08|vat_registration_threshold_annual|t|nasikia mstari wa VAT kwa mwaka sasa ni milioni 200, kweli?|Ndiyo. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.
+AN08|VAT_zero_rated_vs_exempt_input_VAT|o|nauza vitu vyenye msamaha wa VAT, input VAT ya stock yangu ninaidai na mimi|Hapana. Anayeuza bidhaa za msamaha hawezi kudai input VAT.
+AN08|vat_return_due_and_payment|o|mwezi mzima sijauza kitu, return ya VAT bado natakiwa nipeleke|Ndiyo. Mtu aliyesajiliwa VAT anawasilisha ritani ya VAT kila mwezi, hata kama hana VAT ya kulipa kwa kipindi hicho.
+AN08|vat_credit_sale_timing|o|customer hajalipa bado ila invoice nilishampa, naweza kungoja alipe ndo nipeleke VAT|Hapana. Ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.
+AN08|input_vat_passenger_vehicle|o|company imenunua Vanguard ya kutembelea, VAT yake tunaidai TRA|Hapana. VAT ya pembejeo haidaiwi kwa gari la abiria, vipuri au matengenezo yake.
+AN08|efd_receipt_per_transaction_no_minimum|t|soda moja ya buku nayo nitoe risiti ya EFD kweli?|Ndiyo. Anayetakiwa kutumia EFD anatoa risiti ya mashine kwa kila muamala, bila kujali kiasi kidogo kiasi gani.
+AN08|efd_customer_must_demand_receipt|w|mimi customer nina wajibu wowote wa kudai receipt dukani|Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka.
+AN08|gn487a_marriage_no_exemption|o|shemeji yangu Mrundi kaoa Mtanzania, sasa anaweza kufungua shop ya rejareja|Hapana. Mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.
+AN08|gn487a_license_lending_is_facilitation|p|nimkodishie mgeni leseni yangu ya duka kwa laki 3 kwa mwezi, si inaruhusiwa?|Hapana. Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN487A.
+AN08|gn487a_prohibited_activity_8|o|Raia wa Ufaransa anaweza kufanya kazi ya kuongoza watalii ndani ya nchi?|Hapana. Uongozaji wa watalii ndani ya nchi ni shughuli iliyozuiwa kwa wasio raia chini ya GN 487A.
+AN08|permit_class_b_employed|o|mwekezaji wetu wa nje tumwombee Class B, ndio yake eeh|Hapana. Kibali cha ukazi Class B ni cha wageni walioajiriwa wanaofanya kazi kwa kampuni; si cha wawekezaji.
+AN08|business_licence_one_per_place|t|license ya duka la Morogoro inatosha kwa branch ya Dodoma pia|Hapana. Kila mahali pa biashara panahitaji leseni yake.
+AN08|business_licence_renewal_tax_clearance|h|kuhuisha leseni ya biashara lazima niwe na tax clearance kwani dada|Ndiyo. Unapohuisha leseni ya biashara, unaambatanisha cheti cha tax clearance kutoka TRA.
+AN08|company_minimum_directors_and_members|t|company yetu ya wanahisa wanne, director mmoja anatosha|Hapana. Kampuni inapaswa kuwa na wakurugenzi wasiopungua wawili.
+AN08|company_director_minimum_age|t|mwanangu ana miaka 17, namuweka kama director kwenye company yangu inakubalika|Hapana. Mtu hawezi kuteuliwa kuwa mkurugenzi wa kampuni wakati hajatimiza umri wa miaka 18.
+AN08|annual_leave_days|t|sikukuu zikiangukia katikati ya likizo yangu ya mwaka, zinahesabiwa ndani ya zile siku 28?|Ndiyo. Likizo ya mwaka ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo, na sikukuu zilizo ndani zinahesabiwa.
+AN08|working_hours_limits|t|mwajiri ananilazimisha masaa 14 kwa siku, hiyo haijakatazwa kwani?|Ndiyo, imekatazwa. Mwajiri hawezi kumlazimisha au kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote.
+AN08|overtime_pay_rate|o|mkataba hausemi lolote kuhusu overtime, manager anaweza kunilazimisha tu bila makubaliano|Hapana. Overtime ni kwa makubaliano tu.
+AN08|unfair_termination_employer_must_prove|w|kwenye kesi ya kufukuzwa kazi, mimi employee ndo nathibitisha kwamba nimeonewa|Hapana. Mwajiri ndiye anayepaswa kuthibitisha kwamba kuachishwa kulikuwa halali: sababu ni ya kweli na ya haki, na utaratibu wa haki ulifuatwa.
+AN08|tax_late_payment_interest|o|kuna kesi mahakamani kuhusu deni la tax, riba itasimama kwa muda huo|Hapana. Riba haisimami kwa sababu ya kesi mahakamani au mchakato wa kutatua mgogoro wa kodi.
+AN08|presumptive_excluded_services|t|mimi ni mshauri wa kitaalamu mwenye mapato ya mil 20, naweza kulipa makadirio kama mwenye duka?|Hapana. Kodi ya makadirio haimhusu mtu binafsi mkazi ambaye mapato yake yanatokana na taaluma huru au huduma za kitaalamu.
+AN08|trademark_foreigners_and_companies|h|Mfanyabiashara wa kigeni anaweza kutuma mwenyewe maombi ya alama ya biashara BRELA?|Hapana. Mgeni anapitia wakala wa alama za biashara na huduma aliyepo nchini.
