@@ -37,28 +37,28 @@ H01|income_tax|t|company ina loss mwaka wa 5 mfululizo, tunaruhusiwa kupunguza a
 H01|income_tax|r|kompyuta za ofisi zinashuka thamani asilimia ngapi kwenye hesabu ya tax|shown=depreciation_initial_allowance_50_percent
 H01|tax_administration|p|return ya income tax binafsi imechelewa tangu january, TRA wananiandikia fine kiasi gani kila mwezi|shown=tax_currency_point_value
 H01|tax_administration|t|Kumbukumbu za kodi hutunzwa kwa miaka mingapi?|shown=tra_file_return_where
-H01|tax_administration|d|assessment ya TRA siikubali, objection naiwasilisha ndani ya siku ngapi|shown=tra_pay_taxes_channel
-H01|tax_administration|h|TIN naiomba kwa njia gani, business bado changa|shown=tra_file_return_where
-H01|company_registration|p|annual return ya company imechelewa miezi 5, BRELA fine kwa mwezi ni sh ngapi|shown=minimum_shareholders
-H01|company_registration|r|business name kuisajili BRELA inatoka sh ngapi|shown=company_name_change_fee
-H01|company_registration|t|Mkurugenzi wa kampuni awe na umri usiopungua miaka mingapi?|shown=name_similarity_threshold
-H01|company_registration|r|kampuni ya kigeni ikichelewa return BRELA wanaipiga sh ngapi kwa mwezi|shown=act_section_12
-H01|company_registration|t|jina la biashara linaweza kumilikiwa na partners wangapi kwenye registration moja|shown=brela_online_account
-H01|employment_terms|t|annual leave ni siku ngapi kwa staff wa kudumu|shown=fixed_term_contract_breach_compensation
-H01|employment_terms|r|nimefanya kazi miaka 6 naachishwa, severance yangu ni ya siku ngapi za salary kwa mwaka|shown=cma_representation
-H01|employment_terms|d|nimefukuzwa wiki 2 zilizopita, kupeleka malalamiko CMA deadline ni ipi|shown=cma_representation
-H01|employment_terms|t|Mfanyakazi haruhusiwi kuzidisha saa ngapi za overtime kwa wiki 4?|shown=employment_particulars_required
-H01|employment_terms|r|zamu ya usiku tunaongezewa asilimia ngapi ya salary|shown=retrenchment_employer_steps
-H01|employment_terms|r|kufukuzwa kwa ubaguzi, CMA wanaweza kuniamuria fidia ya miezi mingapi ya salary|shown=cma_what_it_is_and_does
-H01|minimum_wage|r|waiter wa bar kima chake kwa mwezi ni sh ngapi, contract yangu haisemi|shown=gn605a_issuer
-H01|minimum_wage|r|Mfanyakazi wa kiwanda alipwe angalau shilingi ngapi kwa mwezi?|shown=gn605a_effective_date
-H01|minimum_wage|d|kima kipya cha GN 605A payroll yetu ianze kukitumia tarehe ipi|shown=gn605a_increment_range
-H01|non_citizen_rules|o|mgeni anaruhusiwa kufungua saluni ya nywele Mwanza kama ana license|shown=gn487a_effective_date
-H01|non_citizen_rules|p|raia akitumia jina lake kwenye license ya mgeni, jela ni miezi mingapi|shown=gn487a_effective_date
-H01|non_citizen_rules|o|Shughuli ngapi za biashara zimezuiwa kwa wasio raia?|shown=gn487a_effective_date
-H01|osha|p|workshop haina registration ya OSHA, fine inaanzia milioni ngapi|shown=osha_licence_renewal_frequency
-H01|osha|d|leseni ya utii ya OSHA ina-expire baada ya muda gani|shown=osha_registration_before_operations
-H01|trademarks_ip|r|kusajili logo ya company BRELA ni sh ngapi kwa alama moja|shown=trademark_foreigners_and_companies
-H01|trademarks_ip|t|Hataza hudumu miaka mingapi bila nyongeza?|shown=application_fee_patent
-H01|business_licence_levies|p|license ya duka ime-expire miezi 2, penalty ni asilimia ngapi ya ada|shown=business_licence_display_inspection
-H01|business_licence_levies|r|guest house ya vyumba 10, hotel levy ya council ni asilimia ngapi ya bill ya mgeni|shown=council_service_levy_rate_current
+H01|tax_administration|d|assessment ya TRA siikubali, objection naiwasilisha ndani ya siku ngapi
+H01|tax_administration|h|TIN naiomba kwa njia gani, business bado changa
+H01|company_registration|p|annual return ya company imechelewa miezi 5, BRELA fine kwa mwezi ni sh ngapi
+H01|company_registration|r|business name kuisajili BRELA inatoka sh ngapi
+H01|company_registration|t|Mkurugenzi wa kampuni awe na umri usiopungua miaka mingapi?
+H01|company_registration|r|kampuni ya kigeni ikichelewa return BRELA wanaipiga sh ngapi kwa mwezi
+H01|company_registration|t|jina la biashara linaweza kumilikiwa na partners wangapi kwenye registration moja
+H01|employment_terms|t|annual leave ni siku ngapi kwa staff wa kudumu
+H01|employment_terms|r|nimefanya kazi miaka 6 naachishwa, severance yangu ni ya siku ngapi za salary kwa mwaka
+H01|employment_terms|d|nimefukuzwa wiki 2 zilizopita, kupeleka malalamiko CMA deadline ni ipi
+H01|employment_terms|t|Mfanyakazi haruhusiwi kuzidisha saa ngapi za overtime kwa wiki 4?
+H01|employment_terms|r|zamu ya usiku tunaongezewa asilimia ngapi ya salary
+H01|employment_terms|r|kufukuzwa kwa ubaguzi, CMA wanaweza kuniamuria fidia ya miezi mingapi ya salary
+H01|minimum_wage|r|waiter wa bar kima chake kwa mwezi ni sh ngapi, contract yangu haisemi
+H01|minimum_wage|r|Mfanyakazi wa kiwanda alipwe angalau shilingi ngapi kwa mwezi?
+H01|minimum_wage|d|kima kipya cha GN 605A payroll yetu ianze kukitumia tarehe ipi
+H01|non_citizen_rules|o|mgeni anaruhusiwa kufungua saluni ya nywele Mwanza kama ana license
+H01|non_citizen_rules|p|raia akitumia jina lake kwenye license ya mgeni, jela ni miezi mingapi
+H01|non_citizen_rules|o|Shughuli ngapi za biashara zimezuiwa kwa wasio raia?
+H01|osha|p|workshop haina registration ya OSHA, fine inaanzia milioni ngapi
+H01|osha|d|leseni ya utii ya OSHA ina-expire baada ya muda gani
+H01|trademarks_ip|r|kusajili logo ya company BRELA ni sh ngapi kwa alama moja
+H01|trademarks_ip|t|Hataza hudumu miaka mingapi bila nyongeza?
+H01|business_licence_levies|p|license ya duka ime-expire miezi 2, penalty ni asilimia ngapi ya ada
+H01|business_licence_levies|r|guest house ya vyumba 10, hotel levy ya council ni asilimia ngapi ya bill ya mgeni

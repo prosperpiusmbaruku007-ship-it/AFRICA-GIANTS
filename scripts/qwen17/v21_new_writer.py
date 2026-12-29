@@ -39,6 +39,7 @@ ABSTAIN = {"abstain_h08": "ABSTAIN_H08", "abstain_adjacent": "ABSTAIN_ADJACENT",
 PAIRS = "pairs"
 SUB = {"ABSTAIN_H08": "ADJACENT_ASPECT", "ABSTAIN_ADJACENT": "ADJACENT_ASPECT", "ABSTAIN_SCOPE_TRAP": "SCOPE_TRAP", "ABSTAIN_UNRELATED": "UNRELATED_SAME_DOMAIN"}
 FIXED = {"ANSWER_1F": 1, "ANSWER_2F": 2, "ANSWER_3F": 3}
+SAME_TOPIC_SHARES = {"ABSTAIN_GROUP": 120, "ABSTAIN_ADJACENT+ABSTAIN_H08": 120}                    # B5's own split of that cap
 SAME_TOPIC_CAP = 300 - 60                                                              # B5: 300 abstain rows may show a same-topic fact, 60 of them carried
 S1 = re.compile(r"\s*Sina taarifa kuhusu ([^.]+)\.\s*$")
 
@@ -294,6 +295,16 @@ def rows_of(name):
         return [json.loads(ln) for ln in f]
 
 
+def over_same_topic_share(rows):
+    """B5 divides the 300 same-topic abstains: 60 carried, 120 group-specific, 120 ADJACENT / H08. The total alone would let one family take another's share (2026-12-29: 145 ADJACENT / H08 rows passed under it)."""
+    out = []
+    for fams, cap in SAME_TOPIC_SHARES.items():
+        n = sum(bool(r.get("v21_same_topic_facts")) and r["v21_family"] in fams.split("+") for r in rows)
+        if n > cap:
+            out.append("same-topic abstains of %s: %d > %d" % (fams, n, cap))
+    return out
+
+
 def build(src=None):
     J = V.Judge()
     import build_dataset as BD
@@ -311,6 +322,7 @@ def build(src=None):
     bad += problems(J, BD, batch, rows, [r["question"] for r in V.load_rows() + reserve + renewed + und], [(r["facts"], r["answer"]) for r in prior],
                     [(r["v21_answering_key"], "Y" if r["v21_family"] == "YES_NO" else r["v21_shape"]) for r in prior])
     same = sum(bool(r.get("v21_same_topic_facts")) for r in rows)
+    bad += [("-", "-", x) for x in over_same_topic_share(rows)]
     if same > SAME_TOPIC_CAP:
         bad.append(("-", "-", "same-topic abstains %d > %d" % (same, SAME_TOPIC_CAP)))
     count = collections.Counter(r["v21_family"] for r in reserve + renewed + rows)

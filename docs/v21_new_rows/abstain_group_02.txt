@@ -1,0 +1,56 @@
+# ABSTAIN_GROUP (0g) batch 02: the question names a group with ITS OWN rule, which the shown fact does not give; why = that rule: rule|topic|ask|question|options
+AN11|sdl|t|msikiti wetu una staff 14 wa kudumu, SDL ipo kwenye payroll yao|shown=sdl_threshold;why=sdl_exemption_categories (religious institutions)
+AN11|sdl|t|shamba la chai lina vibarua 90, SDL inatuhusu kwenye payroll|shown=sdl_threshold;why=sdl_exemption_categories (farm workers)
+AN11|sdl|r|Halmashauri ya wilaya yenye watumishi 200 inalipa SDL kwa kiwango gani?|shown=sdl_rate;why=sdl_exemption_categories (local government authorities)
+AN11|sdl|r|ofisi ya shirika la UN Dar ina staff 45, SDL ni asilimia ngapi ya salary|shown=sdl_rate;why=sdl_exemption_categories (UN bodies)
+AN11|sdl|d|chuo binafsi kilichosajiliwa kina lecturers 60, SDL tunalipa kabla ya tarehe ngapi|shown=sdl_payment_deadline;why=sdl_exemption_categories (registered education institutions)
+AN11|sdl|t|Mradi unaofadhiliwa na msaada wa kimataifa una wafanyakazi 25; je, unalipa SDL?|shown=sdl_threshold;why=sdl_exemption_categories (international aid)
+AN11|sdl|r|interns wa TaESA 12 wako ofisini kwetu, SDL yao kwenye payroll ni asilimia ngapi|shown=sdl_rate;why=sdl_exemption_categories (TaESA students)
+AN11|sdl|w|Mamlaka ya maji ina vibarua 40 wa mradi; nani hulipa SDL yao?|shown=sdl_payer;why=sdl_exemption_categories (project labourers of water authorities)
+AN11|vat|r|clinic yangu ya meno, invoice ya mgonjwa naweka VAT ya asilimia ngapi|shown=vat_standard_rate;why=medical_services_vat_exempt (approved institution and registered professional)
+AN11|vat|r|Hospitali ya mifugo inayouza chanjo inatoza VAT ya kiwango gani?|shown=vat_standard_rate;why=medicines_vat_exempt (approved veterinary medicines are exempt)
+AN11|vat|r|nauza mahindi na maharage gunia zima sokoni, VAT kwenye receipt ni ngapi|shown=vat_standard_rate;why=vat_exempt_unprocessed_agricultural_produce
+AN11|vat|r|mfugaji anauza maziwa ya ng'ombe kwa hoteli, invoice iwe na VAT ngapi|shown=vat_standard_rate;why=vat_exempt_unprocessed_agricultural_produce (milk)
+AN11|vat|r|Mwenye nyumba za kupangisha familia atoze VAT ya asilimia ngapi kwenye kodi ya nyumba?|shown=vat_standard_rate;why=vat_residential_property_exempt (letting of a dwelling)
+AN11|vat|r|insurance ya afya tunayouza kwa company, VAT yake ni asilimia ngapi|shown=vat_standard_rate;why=vat_insurance_exempt_kinds (health insurance)
+AN11|vat|r|chekechea yangu inatoza ada ya laki 3, VAT ni kiasi gani kwenye invoice|shown=vat_standard_rate;why=vat_education_services_exempt (nursery schools)
+AN11|vat|r|exporter wa kahawa kwenda Ujerumani aandike VAT ngapi kwenye invoice|shown=vat_standard_rate;why=vat_exports_zero_rated
+AN11|vat|r|Chuo cha ufundi stadi kinachotoza ada kiongeze VAT ya asilimia ngapi?|shown=vat_standard_rate;why=vat_education_services_exempt (vocational training)
+AN11|vat|r|duty free shop ya airport, VAT ya watalii ni asilimia ngapi kwa kila order|shown=vat_standard_rate;why=vat_exports_zero_rated (licensed duty-free sales to tourists)
+AN11|paye|r|mzungu asiye mkazi amefanya kazi kwetu miezi 2, salary yake ikatwe PAYE ngapi|shown=paye_bands_monthly_2025_26;why=paye_nonresident_flat_rate
+AN11|paye|o|Mwalimu wa shule ya serikali analipwa posho ya mazingira magumu; inakatwa PAYE?|shown=paye_base_employment_income;why=paye_government_employee_allowances
+AN11|paye|o|niko wizarani, housing allowance ya laki 4 inakatwa PAYE kwenye payslip|shown=paye_base_employment_income;why=paye_government_employee_allowances (housing allowance)
+AN11|paye|o|daktari wa hospitali ya mkoa analipwa honoraria ya laki 5, PAYE ipo kwenye payment hiyo|shown=paye_base_employment_income;why=paye_government_employee_allowances (honoraria)
+AN11|income_tax|p|company yetu ya kilimo cha parachichi ina loss miaka 3, tunalipa tax ipi ya chini|shown=corporate_tax_rate;why=minimum_turnover_tax (agriculture companies are outside the AMT)
+AN11|income_tax|o|Kiwanda cha kusindika chai chenye hasara miaka mitatu kinalipa kodi gani ya chini?|shown=corporate_tax_rate;why=minimum_turnover_tax (tea processing is outside the AMT until June 2027)
+AN11|income_tax|o|hospitali binafsi ni company yenye loss tangu 2023, tax ya mauzo inatugusa|shown=corporate_tax_rate;why=minimum_turnover_tax (health companies are outside the AMT)
+AN11|income_tax|r|SACCOS yetu ya wakulima wa kahawa inalipa income tax ya asilimia ngapi, sales ni milioni 70|shown=corporate_tax_rate;why=exempt_primary_cooperative
+AN11|income_tax|r|Chama cha msingi cha ushirika wa korosho kinatozwa kodi ya mapato ya kiwango gani?|shown=corporate_tax_rate;why=exempt_primary_cooperative
+AN11|income_tax|o|mimi ni consultant wa IT peke yangu, sales milioni 40, presumptive tax inanihusu|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (technical services and professions)
+AN11|income_tax|o|Wakili anayejitegemea mwenye mapato ya milioni 60 anaweza kutumia kodi ya makadirio?|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (independent professions)
+AN11|income_tax|o|fundi ujenzi anayechukua contract za nyumba, mapato milioni 50, anaingia presumptive tax|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (construction)
+AN11|income_tax|r|kampuni ya shule yetu imepata loss tena, huu ni mwaka wa sita, tax inahesabu loss hiyo hadi asilimia ngapi|shown=loss_carryforward_finance_act_2024;why=loss_relief_floor_exceptions (education)
+AN11|income_tax|r|Kampuni ya kilimo yenye hasara miaka mitano inaruhusiwa kupunguza mapato kwa asilimia ngapi?|shown=loss_carryforward_finance_act_2024;why=loss_relief_floor_exceptions (agriculture)
+AN11|income_tax|r|banda la kuku la kudumu la company linashuka thamani asilimia ngapi kwa mwaka|shown=depreciation_classes_rates;why=depreciation_buildings_intangibles (class 5: livestock buildings)
+AN11|income_tax|r|Jengo la ghala la shamba la mifugo hushuka thamani kwa asilimia ngapi?|shown=depreciation_classes_rates;why=depreciation_buildings_intangibles (class 5)
+AN11|minimum_wage|r|house girl wa balozi analipwa salary ya chini ya sh ngapi|shown=gn605a_effective_date;why=domestic_worker_minimum_wage (employed by a diplomat)
+AN11|minimum_wage|r|mfanyakazi wa nyumbani asiyelala kwangu alipwe kuanzia sh ngapi kwa mwezi|shown=gn605a_increment_range;why=domestic_worker_minimum_wage (not living in)
+AN11|minimum_wage|r|Mfanyakazi wa hoteli ya nyota tano analipwa kima cha chini cha kiasi gani?|shown=gn605a_effective_date;why=GN605A_key_sector_rates (4 and 5 star hotels)
+AN11|minimum_wage|r|receptionist wa guest house ya nyota moja minimum salary yake ni sh ngapi|shown=gn605a_increment_range;why=GN605A_key_sector_rates (one and two star hotels and guest houses)
+AN11|minimum_wage|r|geologist msaidizi kwenye utafutaji madini analipwa minimum wage ya sh ngapi|shown=gn605a_effective_date;why=GN605A_key_sector_rates (mining and prospecting)
+AN11|minimum_wage|r|Kampuni ya umeme ya kimataifa inapaswa kulipa kima gani cha chini?|shown=gn605a_average_increase;why=GN605A_key_sector_rates (international energy companies)
+AN11|minimum_wage|r|contractor wa daraja la kwanza amlipe kibarua wa kudumu salary ya chini sh ngapi|shown=gn605a_effective_date;why=GN605A_key_sector_rates (class I construction)
+AN11|employment_terms|t|nina miezi 4 tu kazini, annual leave yangu ni siku ngapi kwenye contract|shown=annual_leave_days;why=elra_paid_leave_six_months (under 6 months of service)
+AN11|employment_terms|t|staff wa msimu wa korosho anapewa annual leave ya siku ngapi, contract ni ya miezi 5|shown=annual_leave_days;why=elra_paid_leave_six_months (seasonal workers)
+AN11|employment_terms|t|Askari polisi anastahili likizo ya mwaka ya siku ngapi chini ya sheria ya kazi?|shown=annual_leave_days;why=elra_application_scope (the police are outside ELRA)
+AN11|employment_terms|o|nimefukuzwa bila sababu baada ya miezi 5 kazini, employer anilipe miezi mingapi|shown=unfair_termination_remedies_compensation;why=unfair_termination_six_month_rule (under 6 months)
+AN11|employment_terms|o|Mwanajeshi aliyeachishwa kazi isivyo haki analipwa fidia ya miezi mingapi?|shown=unfair_termination_remedies_compensation;why=elra_application_scope (the defence forces are outside ELRA)
+AN11|company_registration|p|branch ya kampuni ya Kenya hapa Dar imechelewa annual return, penalty ya mwezi ni sh ngapi|shown=late_filing_penalty_monthly_fee;why=brela_foreign_late_filing_penalty (foreign companies)
+AN11|company_registration|r|Kampuni ya kigeni inalipa ada gani kuwasilisha nyaraka zake BRELA?|shown=annual_return_filing_fee;why=brela_filing_fees (Part XII companies)
+AN11|trademarks_ip|h|supplier wa China anataka kusajili logo yake BRELA, afungue account mwenyewe online|shown=trademark_registration_steps;why=trademark_foreigners_and_companies (a foreigner goes through an agent)
+AN11|business_licence_levies|o|nafuga kuku na kuuza mayai yangu mwenyewe, business license ya council ni lazima|shown=business_licence_renewal_tax_clearance;why=business_licence_who_needs (own produce)
+AN11|business_licence_levies|r|license ya biashara ya bar yenye kibali cha pombe ni sh ngapi council|shown=business_licence_display_inspection;why=business_licence_who_needs (alcohol trade with a liquor licence)
+AN11|business_licence_levies|o|Mama anayeuza maandazi sokoni adaiwe ushuru wa soko?|shown=market_dues_no_national_amount;why=market_dues_exemptions (small sellers of cooked food)
+AN11|non_citizen_rules|o|mume wangu ni Mturuki tumeoana Mwanza, naye aendeshe shop yetu ya rejareja|shown=gn487a_effective_date;why=gn487a_marriage_no_exemption
+AN11|non_citizen_rules|o|Mgeni aliyeoa Mtanzania anaruhusiwa kufungua duka la rejareja?|shown=gn487a_legal_authority;why=gn487a_marriage_no_exemption
+AN11|non_citizen_rules|o|investor wa India ana shares tu kwenye company ya wabongo, order inamhusu|shown=gn487a_effective_date;why=gn487a_shareholder_vs_operator_distinction

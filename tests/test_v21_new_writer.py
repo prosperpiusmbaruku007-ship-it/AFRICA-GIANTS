@@ -167,3 +167,18 @@ def test_an_engine_question_is_refused_as_a_compute_row(ctx, tmp_path):
 def test_a_figure_date_or_name_from_nowhere_is_named(reply, bad):
     got = WW.from_nowhere("nalipa lini", ["SDL ni asilimia 3.5, ifikapo tarehe 7 Machi."], reply)
     assert (got == []) if bad is None else (bad in got), got
+
+
+def test_no_family_takes_another_familys_share_of_the_same_topic_cap():
+    def rows(fam, n, same=("k",)):
+        return [{"v21_family": fam, "v21_same_topic_facts": list(same)}] * n
+    assert WW.over_same_topic_share(rows("ABSTAIN_ADJACENT", 70) + rows("ABSTAIN_H08", 50) + rows("ABSTAIN_GROUP", 120)) == []
+    assert "121 > 120" in WW.over_same_topic_share(rows("ABSTAIN_ADJACENT", 71) + rows("ABSTAIN_H08", 50))[0]
+    assert "ABSTAIN_GROUP: 121 > 120" in WW.over_same_topic_share(rows("ABSTAIN_GROUP", 121))[0]
+    assert WW.over_same_topic_share(rows("ABSTAIN_ADJACENT", 500, same=())) == []
+
+
+def test_the_committed_drafts_keep_the_same_topic_shares():
+    with open(os.path.join(RN.DRAFTS, "new_writer.jsonl"), encoding="utf-8") as f:
+        rows = [json.loads(ln) for ln in f]
+    assert rows and WW.over_same_topic_share(rows) == []

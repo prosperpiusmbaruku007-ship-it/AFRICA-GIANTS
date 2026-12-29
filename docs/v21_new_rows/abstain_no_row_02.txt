@@ -36,7 +36,7 @@ H04|employment_terms|o|Mwajiri anaweza kufuatilia simu ya mfanyakazi bila ruhusa
 H04|employment_terms|o|employer anakataa kunipa payslip, sheria inamlazimisha
 H04|employment_terms|o|tumeajiriwa shift ya sikukuu ya Idd, tunalipwa salary mara mbili ya siku ya kawaida
 H04|minimum_wage|o|staff analipwa kwa kipande (piece rate) kiwandani, minimum wage inahesabiwaje kwake
-H04|minimum_wage|p|Mwajiri anayelipa chini ya kima cha chini anatozwa faini ya kiasi gani?
+H04|minimum_wage|o|Mwajiri anaweza kuhesabu chakula anachompa mfanyakazi kuwa sehemu ya kima cha chini cha mshahara?
 H04|non_citizen_rules|h|mke wa mfanyakazi mgeni anataka kufanya kazi, kibali chake anaombea ofisi gani na form ipi
 H04|non_citizen_rules|r|Ada ya kibali cha kazi cha daraja la pili kwa mhandisi wa kigeni ni dola ngapi?
 H04|trademarks_ip|h|trademark yangu nataka kuihamisha kwa mwanangu kama zawadi, contract ya aina gani inatakiwa
