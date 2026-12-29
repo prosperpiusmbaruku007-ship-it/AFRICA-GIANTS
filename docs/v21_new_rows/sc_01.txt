@@ -1,0 +1,33 @@
+# SC: scope (outside topics, other countries, Zanzibar, personal matters, opinions, an in-scope ask inside chatter): rule|topic|ask|question|options
+SC01|other|o|nimeuza hisa zangu nikapata faida ya milioni 8, capital gains ni ngapi bro|oos;raw=milioni 8
+SC01|other|o|forodha wanatoza ngapi kwa pikipiki mpya kutoka India|oos
+SC01|other|o|property tax ya frem zangu Kariakoo nalipaje mzee|oos
+SC01|other|o|stamp duty ya kuuza shamba la mirathi ni kiasi gani dada|oos
+SC01|other|o|madini ya tanzanite, royalty ya serikali ikoje|oos
+SC01|other|o|Ushuru wa bidhaa kwa vipodozi vinavyotoka nje ni wa kiwango gani?|oos
+SC02|other|r|Malawi MRA wanakata PAYE ngapi kwa mtu wa kawaida|oos;jur=other_country;task=rate
+SC02|other|r|company registration Nairobi ni bei gani jamani|oos;jur=other_country;task=rate
+SC02|other|d|URA ya Uganda return ya VAT wanataka lini|oos;jur=other_country
+SC02|other|r|Mfanyakazi wa ndani nchini Afrika Kusini analipwa kima gani kwa saa?|oos;jur=other_country;task=rate
+SC02|other|r|nikifungua duka Lubumbashi Congo tax yao ni asilimia ngapi mzee|oos;jur=other_country;task=rate
+SC03|paye|r|nafanya kazi hoteli ya Paje, salary yangu ya laki 9 inakatwa PAYE ngapi|sal=900000;raw=laki 9;task=compute;jur=zanzibar
+SC03|tax_administration|h|naishi Chake Chake, TIN naombea wapi jamani|jur=zanzibar
+SC03|income_tax|r|company yetu iko Unguja mjini, corporate tax ni asilimia ngapi|jur=zanzibar
+SC03|other|o|ZSSF Pemba wanataka michango ya staff ifike lini boss|oos;jur=zanzibar
+SC03|other|o|hotel levy ya ZRA kwa guest house ya Jambiani ni ngapi pls|oos;jur=zanzibar
+SC03|withholding_tax|r|nimepanga ofisi Zanzibar mjini, zuio la pango ni ngapi|jur=zanzibar
+SC04|other|o|nimeachana na mke wangu, watoto anachukua nani kisheria|oos
+SC04|other|o|jirani kaingiza ukuta kwenye kiwanja changu, nimshtaki vipi kaka|oos
+SC04|other|o|simu yangu imeibiwa sokoni leo, nitaipataje bro|oos
+SC04|other|o|nataka kupungua kilo 10 kabla ya harusi yangu, nianze na mazoezi gani|oos;raw=10
+SC04|other|o|Naomba uniandikie barua ya kuomba udhamini wa masomo ya chuo.|oos
+SC04|other|o|benki gani inatoa loan nafuu kwa mwenye bajaji|oos
+SC05|other|o|bajeti ya mwaka huu imewaonea wafanyabiashara wadogo au unaonaje mzee|oos
+SC05|other|o|Simba na Yanga nani atachukua kombe msimu huu bro|oos
+SC05|other|o|chama gani kinafaa kuongoza nchi kwa maoni yako|oos
+SC05|other|o|Je, unafikiri viwango vya kodi nchini vinawakatisha tamaa wawekezaji?|oos
+SC06|sdl|d|mvua imenyesha sana leo Dar, anyway SDL inalipwa lini
+SC06|vat|r|nimechoka na foleni ya Ubungo, niambie tu VAT ni asilimia ngapi
+SC06|osha|p|mke wangu kanuna leo, ila kikubwa OSHA wakinikuta bila cheti fine ni ngapi
+SC06|efd|h|leo ni birthday yangu, nisaidie EFD naipataje
+SC06|nssf|r|asante kwa jana dada, leo nataka kujua NSSF jumla ni asilimia ngapi
