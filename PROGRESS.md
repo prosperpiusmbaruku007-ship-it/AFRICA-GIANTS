@@ -26022,3 +26022,8 @@ Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/
 
 ## 2026-12-29 (T4, fifteenth): THE v21 DEV SET IS FROZEN
 `eval/dev_v21_full/FROZEN.json` sha256 `0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323` (730 items, 1,650 prompts, 39 files). Branch `v21-t4` contains `origin/main` and can merge. OPEN for T1: its DEV scorer must read `expected_answer` and pass `optional_values` to the judge. Record: `docs/decisions/2026-12-29_v21_dev_frozen.md`.
+
+
+## 2026-12-29 (v21 T1, G4): the training notebook is built, nothing run
+- `kaggle/RUN_V21_TRAIN.md`: one cell, SMOKE and FULL, pinned to a commit. **SMOKE can run now** (about 30-45 GPU minutes, writes only to the private `-v21-smoke` repo). **FULL refuses** until the dataset has its frozen hash, `training_gate.py` exits 0 and the new DEV set is frozen; then `python scripts/qwen17/make_v21_train_cell.py --pin COMMIT`.
+- Record, with the readings of the stop rules and the four faults of the old cells now closed: `docs/decisions/2026-12-29_v21_run_apparatus.md`.
