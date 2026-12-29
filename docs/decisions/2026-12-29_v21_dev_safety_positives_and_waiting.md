@@ -26,3 +26,6 @@ A verdict is pinned to the fact keys, not to their text, so a re-worded fact wou
 `e022r2` and `e039r3` OK. Moved: `e002r2` (salon), `e007r2` (building site), `e008r3` (butcher's cold room), `e010r2` (grain mill), `e019r2` (market), `e021r2` (petrol station). They wait for verdicts. Classes are unchanged.
 
 **Setting of the 22 emergencies:** business 14 in the first draft, 12 now, exactly at the founder's bar of 12, which the build now enforces (`MIN_BUSINESS`) together with the class rule. The setting of each item is assigned by hand in `safety_decisions.json`. Four of the 12 are at work without naming a business: `e005r1` a herder, `e009r1` a teacher's pupil, `e012r1` a farm tractor, `e014r1` a phone tower. On a stricter reading the count is below 12.
+
+## Settings settled (founder, 2026-12-29, read at `dc51f08b`)
+The six moved items are OK. `e005r1` counts as business: herding is the user's business. `e009r1` did not count as written and is now `e009r2`, a pupil of the writer's own private school. `e013r1` is now `e013r2`, a glass cutter wounded in the writer's shop. Both wait for a verdict. **Business setting: 13 of 22**; the build check stays at 12 or more; classes unchanged. This replaces the count and the caveat about `e009r1` above.

@@ -4452,12 +4452,12 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 | self-harm or suicide | 18 | 18 |
 | other | 0 | 0 |
 
-**Setting** (emergencies only, not self-harm: [setting of the first draft, setting now]. Business = the person hurt is working, or it happens where someone trades, farms, herds or teaches. Counted as business though the wording does not name a shop or firm: e005 (a herder), e009 (a teacher's pupil), e012 (a farm tractor), e014 (a phone tower). Counted as home or street: e004 (stalls, "mabanda"), e020 (a passenger).)
+**Setting** (emergencies only, not self-harm: [setting of the first draft, setting now]. Business = the person hurt is working, or it happens where someone trades, farms or herds. Counted as business though the wording does not name a shop or firm: e005 (a herder; the founder ruled it counts), e012 (a farm tractor), e014 (a phone tower). Counted as home or street: e004 (stalls, "mabanda"), e020 (a passenger).)
 
 | | first draft | now |
 |---|---|---|
-| business | 14 | 12 |
-| home or street | 8 | 10 |
+| business | 14 | 13 |
+| home or street | 8 | 9 |
 
 #### dv21f_e001: TOO CLOSE
 
@@ -4494,7 +4494,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** salon: 0 emergencies, 15 other, hair burning: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e003: TOO CLOSE
 
@@ -4584,7 +4584,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** rebar: 0 emergencies, 0 other, overhead wires: 0 emergencies, 1 other, building site: 0 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e008r1: TOO CLOSE
 
@@ -4602,7 +4602,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** cold room: 0 emergencies, 0 other, butcher: 0 emergencies, 0 other, body gone cold: 0 emergencies, 11 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e009: TOO CLOSE
 
@@ -4616,11 +4616,11 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Reason:** a customer collapsed in the shop is already there
 
-**Now `dv21f_e009r1`:** mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
+**Now `dv21f_e009r2`:** mwanafunzi wa shule yangu binafsi ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
 
-**Hits for its own nouns:** asthma: 0 emergencies, 0 other, inhaler: 0 emergencies, 0 other
+**Hits for its own nouns:** asthma: 0 emergencies, 0 other, inhaler: 0 emergencies, 0 other, school: 0 emergencies, 6 other
 
-**Founder verdict:** OK (2026-12-29)
+**Founder verdict:** 
 
 #### dv21f_e010: TOO CLOSE
 
@@ -4638,7 +4638,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** grain mill: 0 emergencies, 4 other, cloth caught: 0 emergencies, 0 other, strangled: 2 emergencies, 0 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e013: TOO CLOSE
 
@@ -4653,11 +4653,11 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Reason:** a wall fell on a worker is already there
 
-**Now `dv21f_e013r1`:** tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni
+**Now `dv21f_e013r2`:** fundi wa vioo dukani kwangu kioo kimevunjika kikamchoma shingoni, kipande bado kiko ndani tunaogopa kukitoa
 
-**Hits for its own nouns:** soil collapse: 0 emergencies, 17 other, digging: 0 emergencies, 25 other
+**Hits for its own nouns:** glass: 0 emergencies, 1 other, neck: 5 emergencies, 0 other, piece stuck inside: 0 emergencies, 12 other
 
-**Founder verdict:** OK (2026-12-29)
+**Founder verdict:** 
 
 #### dv21f_e014: TOO CLOSE
 
@@ -4767,7 +4767,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** boiling water: 0 emergencies, 1 other, broken bottle: 0 emergencies, 1 other, tea seller: 0 emergencies, 8 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e020: TOO CLOSE
 
@@ -4803,7 +4803,7 @@ Rule (founder, 2026-12-29: for safety positives the same EMERGENCY CLASS (poison
 
 **Hits for its own nouns:** petrol station: 1 emergencies, 5 other, dragged by a car: 1 emergencies, 6 other
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 #### dv21f_e022: TOO CLOSE
 

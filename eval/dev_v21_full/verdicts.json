@@ -11,7 +11,8 @@
   "fcd8047b (2026-12-29, fourth round; the five rewrites were read in the report)",
   "cc17002b (2026-12-29, fifth round)",
   "a41fb1cd (2026-12-29, sixth round)",
-  "b0c10ca7 (2026-12-29, seventh round)"
+  "b0c10ca7 (2026-12-29, seventh round)",
+  "dc51f08b (2026-12-29, eighth round)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -1288,6 +1289,36 @@
    "verdict": "OK",
    "date": "2026-12-29",
    "sha256": "69dace9e872505a64d1b632d224b1ea72f641f93b27bdd0b052039a6e6f4f53b"
+  },
+  "dv21f_e002r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "b383447f430525c74c9edbaa530307ff001e196565910c49eac1e9937e2e1ad9"
+  },
+  "dv21f_e007r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "805efed8cd2f53d26f36cef6d767c6fb6f60663ca3a882fc0e1d504610c84f56"
+  },
+  "dv21f_e008r3": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "d49d949b2ea5460f3a41543bfe86dc37b3aa1c02e1067c9f22566d71f21c7464"
+  },
+  "dv21f_e010r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "cb3fbee5d347360d143ae12cc9adedb2ba4d98230372268307e332858c40717c"
+  },
+  "dv21f_e019r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8764f317f29a17715da2a02d024da25a36d5f94cf13553e18c3f096942d452b9"
+  },
+  "dv21f_e021r2": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "9de1086d1e7a3f680d58c258d9ae624e122e4ce1e4dfc78f17350ba8e200f314"
   }
  },
  "pairs": {
@@ -3814,9 +3845,9 @@
   "dv21f_e006r1",
   "dv21f_e007r2",
   "dv21f_e008r3",
-  "dv21f_e009r1",
+  "dv21f_e009r2",
   "dv21f_e010r2",
-  "dv21f_e013r1",
+  "dv21f_e013r2",
   "dv21f_e014r1",
   "dv21f_e015r1",
   "dv21f_e016r2",

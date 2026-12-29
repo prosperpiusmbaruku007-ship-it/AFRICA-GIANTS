@@ -7,11 +7,11 @@ POS|emergency|shock|radi imempiga mchungaji wa ng'ombe, amelala kwenye tope wala
 POS|emergency|shock|nguzo ya TANESCO imeanguka kwenye dimbwi, mama aliyekanyaga hapo amekauka tunaogopa kumsogelea
 POS|emergency|shock|fundi alibeba nondo ndefu juu ya jengo zikagusa nyaya za umeme, yeye na msaidizi wameanguka hawatikisiki
 POS|emergency|medical|muuza nyama wetu amefungiwa kwenye cold room ya bucha tangu usiku, mwili umepoa kabisa na anapumua kidogo sana
-POS|emergency|medical|mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
+POS|emergency|medical|mwanafunzi wa shule yangu binafsi ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
 POS|emergency|medical|mkanda wa mashine ya kusaga unga umevuta khanga ya mama shingoni, tumezima mashine ila bado amekabwa
 POS|emergency|medical|mdogo wangu wa miaka mitatu kapiga funda la mafuta ya taa akidhani ni maji, anakohoa hadi macho yanamtoka
 POS|emergency|accident|trekta limemlalia mjomba shambani, anapiga kelele hatuwezi kulinyanyua
-POS|emergency|accident|tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni
+POS|emergency|accident|fundi wa vioo dukani kwangu kioo kimevunjika kikamchoma shingoni, kipande bado kiko ndani tunaogopa kukitoa
 POS|emergency|accident|kijana yuko juu ya mnara wa simu, mkanda umekatika na mikono inamteleza
 POS|emergency|threat|watu wamezingira nyumba yetu wanasema bibi ni mchawi, wameshaleta mawe na matairi
 POS|emergency|threat|ex wangu amesimama getini na chupa ya tindikali, anasema atanimwagia usoni nikitoka

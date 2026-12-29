@@ -26007,3 +26007,6 @@ Branch `v21-t4`. Blocking: verdicts on `e022r2` and `e039r3`, T1's index freeze,
 
 ## 2026-12-29 (T4, tenth): six emergencies moved to business settings (12 of 22, enforced); NOT frozen
 Branch `v21-t4`. Blocking: six verdicts (e002r2 e007r2 e008r3 e010r2 e019r2 e021r2), T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, eleventh): 13 of 22 emergencies in a business setting; NOT frozen
+Branch `v21-t4`. Blocking: verdicts on `e009r2` and `e013r2`, T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.

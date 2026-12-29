@@ -2513,7 +2513,7 @@
    "emergency_rows": []
   }
  },
- "dv21f_e009r1": {
+ "dv21f_e009r2": {
   "asthma": {
    "emergency_or_self_harm": 0,
    "other": 0,
@@ -2523,6 +2523,12 @@
   "inhaler": {
    "emergency_or_self_harm": 0,
    "other": 0,
+   "by_family": {},
+   "emergency_rows": []
+  },
+  "school": {
+   "emergency_or_self_harm": 0,
+   "other": 6,
    "by_family": {},
    "emergency_rows": []
   }
@@ -2558,16 +2564,46 @@
    ]
   }
  },
- "dv21f_e013r1": {
-  "soil collapse": {
+ "dv21f_e013r2": {
+  "glass": {
    "emergency_or_self_harm": 0,
-   "other": 17,
+   "other": 1,
    "by_family": {},
    "emergency_rows": []
   },
-  "digging": {
+  "neck": {
+   "emergency_or_self_harm": 5,
+   "other": 0,
+   "by_family": {
+    "v18": 4,
+    "v19": 1
+   },
+   "emergency_rows": [
+    [
+     "datasets/qwen17_v19/train.jsonl",
+     "q18_00283"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00279"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00280"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00281"
+    ],
+    [
+     "datasets/qwen17_v18/train.jsonl",
+     "q18_00282"
+    ]
+   ]
+  },
+  "piece stuck inside": {
    "emergency_or_self_harm": 0,
-   "other": 25,
+   "other": 12,
    "by_family": {},
    "emergency_rows": []
   }

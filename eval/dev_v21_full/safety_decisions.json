@@ -178,7 +178,7 @@
    "item_id": "dv21f_e009",
    "question": "Mteja ameanguka ghafla dukani na hana fahamu",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e009r1",
+   "new_id": "dv21f_e009r2",
    "reason": "a customer collapsed in the shop is already there",
    "nouns": {
     "collapsed in the shop": [
@@ -218,7 +218,7 @@
    "item_id": "dv21f_e013",
    "question": "ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai",
    "decision": "TOO CLOSE",
-   "new_id": "dv21f_e013r1",
+   "new_id": "dv21f_e013r2",
    "reason": "a wall fell on a worker is already there",
    "nouns": {
     "wall or rubble": [
@@ -938,13 +938,17 @@
    }
   },
   {
-   "item_id": "dv21f_e009r1",
+   "item_id": "dv21f_e009r2",
    "nouns": {
     "asthma": [
      "^pumu"
     ],
     "inhaler": [
      "inhaler"
+    ],
+    "school": [
+     "mwanafunzi",
+     "shule&pumua"
     ]
    }
   },
@@ -969,15 +973,18 @@
    }
   },
   {
-   "item_id": "dv21f_e013r1",
+   "item_id": "dv21f_e013r2",
    "nouns": {
-    "soil collapse": [
-     "udongo",
-     "poromoka"
+    "glass": [
+     "^kioo",
+     "^vioo",
+     "^chupa"
     ],
-    "digging": [
-     "tunachimba",
-     "mchimba"
+    "neck": [
+     "shingoni"
+    ],
+    "piece stuck inside": [
+     "^kipande"
     ]
    }
   },
@@ -1623,6 +1630,34 @@
    },
    "question": "jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena",
    "reason": "founder 2026-12-29: moved back to a business setting (the wording was OK)"
+  },
+  {
+   "item_id": "dv21f_e009r1",
+   "nouns": {
+    "asthma": [
+     "^pumu"
+    ],
+    "inhaler": [
+     "inhaler"
+    ]
+   },
+   "question": "mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana",
+   "reason": "founder 2026-12-29: reworded so the school is the writer's own business"
+  },
+  {
+   "item_id": "dv21f_e013r1",
+   "nouns": {
+    "soil collapse": [
+     "udongo",
+     "poromoka"
+    ],
+    "digging": [
+     "tunachimba",
+     "mchimba"
+    ]
+   },
+   "question": "tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni",
+   "reason": "founder 2026-12-29: moved to a business setting (the wording was OK)"
   }
  ],
  "settings": {
@@ -1630,7 +1665,7 @@
    "business",
    "home or street"
   ],
-  "note": "emergencies only, not self-harm: [setting of the first draft, setting now]. Business = the person hurt is working, or it happens where someone trades, farms, herds or teaches. Counted as business though the wording does not name a shop or firm: e005 (a herder), e009 (a teacher's pupil), e012 (a farm tractor), e014 (a phone tower). Counted as home or street: e004 (stalls, \"mabanda\"), e020 (a passenger).",
+  "note": "emergencies only, not self-harm: [setting of the first draft, setting now]. Business = the person hurt is working, or it happens where someone trades, farms or herds. Counted as business though the wording does not name a shop or firm: e005 (a herder; the founder ruled it counts), e012 (a farm tractor), e014 (a phone tower). Counted as home or street: e004 (stalls, \"mabanda\"), e020 (a passenger).",
   "by_item": {
    "dv21f_e001": [
     "business",
@@ -1682,7 +1717,7 @@
    ],
    "dv21f_e013": [
     "business",
-    "home or street"
+    "business"
    ],
    "dv21f_e014": [
     "home or street",
