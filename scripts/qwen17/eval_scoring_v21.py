@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """THE v21 ANSWER SCORER: `eval_scoring.py` (pinned by the notebooks that already ran, so NOT edited) with ONE pre-registered difference, PC8 (founder, 2026-12-29; docs/decisions/2026-12-29_v21_pc8_worked_figures.md, written before any v21 run):
-`figures_not_in_question_or_facts` (rule V4) drops a figure that is the exactly recomputed result of an equation stated in the reply whose operands all appear in the question or the shown facts, and adds the stated result of an equation that does
+`figures_not_in_question_or_facts` (rule V4) drops a figure that is the exactly recomputed result of an equation stated in the reply whose operands all appear in the question or the shown facts (or are the verified result of an earlier equation in the reply), and adds the stated result of an equation that does
 not compute. The same function as production's checker (chike.worked_equation). The V4 bar (at most 2 %) is unchanged. Report the v20 scorer's number beside this one: `eval_scoring.score` still gives it."""
 import os
 import sys

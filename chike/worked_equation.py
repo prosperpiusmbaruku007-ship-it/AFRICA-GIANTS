@@ -7,7 +7,7 @@ R19: this is not a check of a derived amount by guesswork. The reply itself name
 NARROW BY CONSTRUCTION:
   - An equation is written with '=' and an operator (x, division, +, minus, or 'asilimia N ya ...'). 'ni TZS 217,000' is not one.
   - A RATE operand must be stated as a rate, a plain operand as a plain number: the 10 of '10 employees' is not 10%.
-  - A result is not an operand of the next equation (the rule names the question and the facts only).
+  - AMENDED 2026-12-29 (founder, before any v21 run): an operand may also be the result of an equation stated EARLIER in the same reply that was verified here. A wrong, unverified or later one does not count.
   - '270,001-520,000 = 8%' is a band, not a subtraction: a minus needs a space on both sides, and an amount never equals a rate.
   - An equation cut by a word after an operator ('99 + mshahara 3.5% x ...') is not read at all, so its figures fire.
 An operand the question states in WORDS ('laki tatu na nusu') is in the question: read with chike.swahili_numbers, the reader production already uses for slots, and only inside a verified equation."""
@@ -192,6 +192,7 @@ def read(reply, texts):
             wrong.append((res[0] * 100 if res[1] else res[0], work[0] * 100 if res[1] else work[0]))
         elif res[3] == 0 and all(v in (pct if rate else plain) for v, rate in work[2]):
             accepted.add(res[2][0][0])
+            (pct if res[1] else plain).add(res[2][0][0])                          # proved: a LATER equation may use it
             accepted |= {v for v, _rate in work[2]}
     return accepted, wrong
 

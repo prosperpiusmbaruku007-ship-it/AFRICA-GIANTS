@@ -5,6 +5,8 @@
 ## The rule
 Production's figure checker and the stage-2 figure instrument accept a figure that is in neither the question nor a shown fact **only when it equals the recomputed result of an equation stated in the reply whose operands all appear in the question or the shown facts. Any mismatch still fires.**
 
+**AMENDED the same day, before any v21 run: see the last section.**
+
 ## Why
 A COMPUTE reply ("5% x TZS 900,000 = TZS 45,000") must hold a worked figure, and both instruments refused every such figure. In production the reply would be thrown away; at stage 2 it would count as an invented figure.
 
@@ -44,3 +46,11 @@ A COMPUTE reply ("5% x TZS 900,000 = TZS 45,000") must hold a worked figure, and
 
 ## Found on the way, not changed
 `chike.swahili_numbers.parse_amounts` reads "kila mmoja laki tatu na nusu" as 3 and 4.5: "mmoja" is taken as a multiplier. PC8 works around it for its own reading only; the slot reader is unchanged.
+
+## AMENDMENT (founder with the advisor, 2026-12-29, before any v21 model run)
+**An operand may also be the result of an equation stated EARLIER in the same reply that the checker has already verified exactly. Nothing else changes.** It replaces the line "A result is not an operand of the next equation" above.
+
+- Still fires: a chain whose first step is wrong; a first step built on a figure from nowhere; an intermediate stated without an equation; a step proved only later in the reply; a wrong second step.
+- A proved amount does not become a rate: `20 - 5 = 15` does not allow 15%.
+- Same shared function, so production's checker and `eval_scoring_v21.py` both follow it.
+- Measured again: the v20 counts do not move (V4 19 of 3,643). T3's worked drafts, now 141 with an equation: 138 refused before PC8, **0 after**. T3 does not have to rewrite its chains.

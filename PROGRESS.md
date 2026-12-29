@@ -25964,3 +25964,9 @@ Record: `docs/decisions/2026-12-28_v21_g1_verdicts.md`. 10 facts approved as wri
 - **Text 11**: "na kwa Kamishna Mkuu" (two reports, GN 101/2016 reg 35(7)): a drafting error corrected before any V2 run. The V2 replay cell is pinned to `fe31e68b`. NOT RUN: the founder runs it.
 - **PC8** (`docs/decisions/2026-12-29_v21_pc8_worked_figures.md`, pre-registered before any v21 run): a figure outside the question and the facts passes only as the exact result of an equation in the reply whose operands are all in the question or the facts. Production's checker and V4 share `chike/worked_equation.py`; the frozen v19 / v20 scorers are untouched, v21 uses `eval_scoring_v21.py`. Bars unchanged, the v20 V4 count unchanged (19 of 3,643). NOT DEPLOYED.
 - T3: 5 of 33 COMPUTE drafts are two-step chains and are still refused; write them as one equation. Open there: audits A1 / A17 and spec AN02.
+
+## 2026-12-29 (v21 T1): the V2 replay result, and PC8 amended
+- **V2 ran (founder, Kaggle CPU): 16 of 54 changes kept, final index 389 rows, (b) and (e) hold, 3 of 14 targets reached (029, 076, 151).** Record: `docs/decisions/2026-12-29_v21_v2_result.md`; steps: `docs/v21_v2_steps.md`. Result and vectors committed, pinned, and rebuilt from the repo.
+- **NOT FROZEN: waits for the founder's verdicts on 20 rows**, `docs/review/v21_v2_to_read.md` (assistant's reading: 16 harmless, 3 better, 1 to look at, eval_051).
+- **For T3 and T4: `docs/v21_index_final_changes.json`** (kept texts, rejected changes, rejected new facts). Its `status` says when it is final.
+- **PC8 amended before any v21 run:** the verified result of an earlier equation in the reply may be an operand. T3's 5 refused chains now pass; nothing to rewrite there.

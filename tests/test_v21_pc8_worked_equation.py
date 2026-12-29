@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """v21 PC8 (founder, 2026-12-29): a figure that is in neither the question nor a shown fact is accepted ONLY when it equals the recomputed result of an equation stated in the reply whose operands all appear in the question or
-the shown facts. Any mismatch still fires. Tested on production's checker (checker.trace_check, locality.trace, phrase.check_phrased) and on the stage-2 figure instrument (V4, eval_scoring_v21)."""
+the shown facts, or are the verified result of an EARLIER equation in the same reply (amended the same day, before any v21 run). Any mismatch still fires. Tested on production's checker (checker.trace_check, locality.trace, phrase.check_phrased) and on the stage-2 figure instrument (V4, eval_scoring_v21)."""
 import importlib.util
 import json
 import os
@@ -78,11 +78,31 @@ def test_a_false_equation_fires_even_when_its_result_is_a_known_figure():
     assert verdicts(q, [SDL], "Umelipa TZS 45,000.") == ALL, "positive control: the figure alone traces"
 
 
-def test_a_result_is_not_an_operand_of_the_next_equation():
-    """the founder's rule names the question and the shown facts only: a two-step chain passes when it is written as one equation."""
-    q = "Mshahara wa 420,000 unakatwa PAYE ngapi?"
-    chain = "TZS 420,000 − TZS 270,000 = TZS 150,000, kisha 8% × TZS 150,000 = TZS 12,000."
-    assert verdicts(q, [PAYE], chain) == NONE and v4(q, [PAYE], chain) == ["12000"]
+PAYE_Q = "Mshahara wa 420,000 unakatwa PAYE ngapi?"
+CHAIN = "TZS 420,000 − TZS 270,000 = TZS 150,000, kisha 8% × TZS 150,000 = TZS 12,000."
+
+
+def test_a_verified_result_is_an_operand_of_a_later_equation():
+    """AMENDED 2026-12-29 (founder, before any v21 run). Until then this test asserted the opposite, because the first rule named the question and the shown facts only."""
+    assert verdicts(PAYE_Q, [PAYE], CHAIN) == ALL and v4(PAYE_Q, [PAYE], CHAIN) == []
+
+
+@pytest.mark.parametrize("answer, figure", [
+    ("TZS 420,000 − TZS 270,000 = TZS 160,000, kisha 8% × TZS 160,000 = TZS 12,800.", "12800"),                   # the first step does not compute; the second does
+    ("TZS 420,000 − TZS 260,000 = TZS 160,000, kisha 8% × TZS 160,000 = TZS 12,800.", "12800"),                   # the first step computes from a figure that is from nowhere: not verified
+    ("Kinachozidi ni TZS 150,000, kisha 8% × TZS 150,000 = TZS 12,000.", "12000"),                                # the intermediate is stated without an equation
+    ("8% × TZS 150,000 = TZS 12,000, kwa kuwa TZS 420,000 − TZS 270,000 = TZS 150,000.", "12000"),                # proved only LATER
+    ("TZS 420,000 − TZS 270,000 = TZS 150,000, kisha 8% × TZS 150,000 = TZS 12,500.", "12500"),                   # the second step does not compute
+    ("TZS 420,000 − TZS 270,000 = TZS 150,000, kisha 9% × TZS 150,000 = TZS 13,500.", "13500"),                   # the second step's rate is from nowhere
+], ids=["wrong first step", "unverified first step", "intermediate without an equation", "proved later", "wrong second step", "second rate from nowhere"])
+def test_a_chain_with_anything_unverified_still_fires(answer, figure):
+    assert verdicts(PAYE_Q, [PAYE], answer) == NONE and figure in v4(PAYE_Q, [PAYE], answer)
+
+
+def test_a_proved_amount_is_not_a_proved_rate():
+    q, f = "Nina 20 na 5, na mauzo ya TZS 1,000,000.", ["Kiwango ni asilimia 3."]
+    assert verdicts(q, f, "20 − 5 = 15, kisha 3% × TZS 1,000,000 = TZS 30,000.") == ALL
+    assert verdicts(q, f, "20 − 5 = 15, kisha 15% × TZS 1,000,000 = TZS 150,000.") == NONE
 
 
 def test_an_amount_the_question_says_in_words_is_in_the_question():
