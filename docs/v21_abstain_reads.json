@@ -25,6 +25,12 @@
    "read_on": "2026-12-29",
    "result": "no shown fact answers its question"
   },
+  "abstain_group_03": {
+   "digest": "f45a2956525e90af49d4a12d41000f12db1c14d543c84239585ee4cdb52a1951",
+   "rows": 46,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
   "abstain_h08_01": {
    "digest": "fc4f85ad797907ac1aa798f5ce9aea34386672b845ca33cfa7a18d229114b904",
    "rows": 31,

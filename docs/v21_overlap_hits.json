@@ -31,6 +31,7 @@
   "docs/v21_new_rows/abstain_adjacent_02.txt": "c945fc2f74e6b690e18eec502d85dc041e3354950e0cbfe3f93196b5309f0721",
   "docs/v21_new_rows/abstain_group_01.txt": "5826a67a3b9fbd504c2102870b97f3f21ec7f5bb250555c722ae9839ac66198f",
   "docs/v21_new_rows/abstain_group_02.txt": "da7a8bfa42fc955b6137d0a183d9eb42a0006f1eebd9a5db247605cb362168a3",
+  "docs/v21_new_rows/abstain_group_03.txt": "7f3e6ce2591c640c917ce26b7fc9a40cacd24df828baef92a60f7efd2dab4608",
   "docs/v21_new_rows/abstain_h08_01.txt": "0add46b0303a715000f7e07cc6827ea3ae127d8282c74d750b6f9b8e359514c4",
   "docs/v21_new_rows/abstain_h08_02.txt": "abae56eca8602b3bd194b298a9720f3f5e18bf2053eae3158717c03edd00dd74",
   "docs/v21_new_rows/abstain_no_row_01.txt": "29822d718ea6a2a2d7108b440b5efb86aba083e74400d11f9a5a03c90ec90b83",
@@ -70,7 +71,7 @@
   "docs/v21_new_rows/yes_no_01.txt": "140110f15f0e6ccbe8b69cb1eed6cebfa98e6d7aa169510f5c75c7a863af0f1b",
   "docs/v21_new_rows/yes_no_02.txt": "ed255fb1f65bb5671da340fb1c324c904f0b631f4ee689fe1a0354918309e711"
  },
- "questions_checked": 16480,
+ "questions_checked": 16526,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",
