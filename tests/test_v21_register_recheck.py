@@ -47,14 +47,22 @@ def test_every_known_word_has_a_sentence_that_really_holds_it(drawn):
         assert n >= 1 and w in [t.lower() for t in D._TOKEN.findall(q)], w
 
 
-def test_the_committed_sheet_holds_the_sample_and_the_list(drawn):
+def test_the_read_sheet_keeps_every_row_and_word_with_the_founders_verdicts():
+    """the sheet was READ on 2026-12-29 and the detector changed after it, so today's draw is no longer the sheet's: what is pinned is the sheet itself."""
+    import hashlib
+    import re
     t = open(M.SHEET, encoding="utf-8").read()
     assert t.count(R.HEADING) == 1
     sec = t[t.index(R.HEADING):]
-    for i, r in enumerate(drawn[1], 41):
-        assert "| %d | %s |" % (i, R.cell(r["question"])) in sec
-    for w in D.known_words():
-        assert "| `%s` |" % w in sec
+    rows = {int(m[1]): (m[2], m[3]) for m in re.finditer(r"(?m)^\| (\d+) \| (.*?) \| (?:answer|understand) / .* \| ([^|]*) \|$", sec)}
+    assert sorted(rows) == list(range(41, 81))
+    assert hashlib.sha256("\n".join(rows[i][0] for i in sorted(rows)).encode()).hexdigest()[:16] == "a09d44a4ab14b58e"
+    assert [i for i, r in rows.items() if r[1].startswith("DISAGREE")] == [58]
+    assert sorted(i for i, r in rows.items() if r[1].startswith("acceptable miss")) == [42, 54, 60, 65] and sorted(i for i, r in rows.items() if r[1].startswith("MISS, fixed")) == [43, 48]
+    assert sum(r[1] == "AGREE" for r in rows.values()) == 33
+    words = dict(re.findall(r"(?m)^\| `(\w+)` \| .* \| ([^|]+) \|$", sec))
+    assert len(words) == 131 and {w for w, v in words.items() if v.startswith("WRONG")} == {"adabu", "inakua"}
+    assert {w for w, v in words.items() if v == "OK"} == set(D.known_words())
 
 
 def test_a_second_run_refuses_to_write_over_the_sheet(tmp_path):

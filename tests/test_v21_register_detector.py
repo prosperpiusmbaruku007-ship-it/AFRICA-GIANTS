@@ -238,3 +238,40 @@ def test_the_committed_sheet_holds_the_forty_founder_verdicts():
     assert len(v) == 40
     assert sorted(n for n, t in v.items() if t.startswith("DISAGREE")) == [8, 22, 25]
     assert sorted(n for n, t in v.items() if "acceptable miss" in t) == [13, 19]
+
+
+# ---- founder / advisor verdicts on rows 41-80 and the known-word list, 2026-12-29
+V43 = "mkuu nimefukuzwa kinyume cha sheria, nalipwa fidia ya miezi mingapi?"
+V48 = "Bosi, SDL ikilipwa inatoka mfukoni mwako au kwetu wafanyakazi na nimechelewa kidogo kulipa SDL mwezi huu, mwisho ulikuwa lini?"
+V58 = "when must I give a leaving employee their tax certificate?"
+
+
+def test_verdict_43_and_48_mkuu_and_bosi_are_address_words():
+    for q in (V43, V48, "oya mkuu, WCF inaanza kwa wafanyakazi wangapi?", "sdl nilipe kabla ya siku gani mwezi huu mkuu", "bos, PAYE nalipa lini?", "jaman SDL ni ngapi?", "aise nisaidie na VAT?", "brazza TIN napata wapi?"):
+        d = D.detect(q, lexicon=_real())
+        assert "slang" in d["strong"] and d["verdict"] == "real_user", q
+
+
+def test_mkuu_in_a_title_and_bos_the_brela_system_are_not_address_words():
+    for q in ("Mkurugenzi mkuu wa kampuni analipa PAYE?", "Je, barua iende kwa kamishna mkuu?", "Ofisi ya mhasibu mkuu, inalipa lini?", "Ni huduma zipi nachagua kwenye BOS kusajili kampuni?", "nikiingia kwenye bos.brela.go.tz nachagua huduma gani?", "akaunti ya BOS BRELA"):
+        assert "slang" not in D.detect(q, lexicon=_real())["strong"], q
+
+
+def test_verdict_58_pure_english_is_not_code_mixing_and_a_mixed_message_still_is():
+    lex = _real()
+    for q in (V58, "what is the late payment penalty for NSSF contributions?", "What is the deadline for filing the VAT return?", "how do I get a business licence?", "VAT return deadline"):
+        assert "code_mix" not in D.detect(q, lexicon=lex)["strong"], q
+        assert "code_mix" not in D.detect(q)["strong"], q
+    assert D.detect(V58, lexicon=lex)["verdict"] == "formal"
+    for q in ("Employee ameresign, tax certificate nimpe within how many days?", "WCF inahusu employer mwenye staff mmoja tu?", "Zanzibar business registration inafanyikaje?", "when must I file VAT return and pay VAT for domestic sales kila mwezi?", "deadline ya return ni lini?"):
+        assert "code_mix" in D.detect(q, lexicon=lex)["strong"], q
+
+
+def test_verdict_the_two_wrong_known_words_count_as_slips():
+    assert not {"adabu", "inakua"} & D.known_words() and len(D.known_words()) == 129
+    assert _typos("adabu ya kuchelewa PAYE ni ipi") == ["adabu"] and _typos("If I pay NSSF late kwa miezi mingi, penalty inaongezeka tu au inakua flat?") == ["inakua"]
+
+
+def test_verdicts_42_54_60_65_stay_acceptable_misses():
+    for q in ("kodi ya mafunzo ya ufundi ya kumi inakuwaje?", "kampuni ikiingia dse kodi ndogo inaisha lini baada ya kuorodheshwa", "WHT mwisho wa kulipa", "rafiki yangu anasema paye ya mabano ya pili ni asilimia 9, kiwango halisi cha sasa ni kipi"):
+        assert D.detect(q, lexicon=_real())["verdict"] == "formal", q

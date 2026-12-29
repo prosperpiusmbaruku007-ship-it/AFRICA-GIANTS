@@ -26018,3 +26018,7 @@ Founder / advisor verdicts on the 40-row sheet recorded in the sheet and in `doc
 - The detector is narrower than a reader: the first wording measured 52 of 187, though most rows were plainly casual. The WORDING was changed (typing slips, slang, no final question mark), never the detector. The register floors therefore cost more authoring than the row counts suggest.
 - **Position: 7,046 of 15,200 rows exist** (5,156 carried, 1,329 re-rendered, 374 reply-renewed drafts, 187 new drafts); **8,154 to write, at least 4,079 real-user.**
 - Not built yet: `build_v21_dataset.py` (assembly with the 15,000 floor, 20.0% abstain, register floors, unread drafts excluded). Rows on T1's 13 new facts wait for T1's freeze to reach main.
+
+
+## 2026-12-29 (T3): founder's verdicts recorded; detector fixed from the second read
+Verdicts: `docs/decisions/2026-12-29_v21_t3_verdicts.md`. Second read: precision 19/20. Address words `mkuu` / `bosi` added, `code_mix` needs both languages, `adabu` and `inakua` off the known-word list. **New shares: answer 27.7%, understand 47.8%** (these replace 26.8% / 47.3%). Reserve, renewed and new parts rebuilt with it.

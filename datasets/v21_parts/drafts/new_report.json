@@ -4,10 +4,10 @@
  "families": {
   "SAFETY_HARD_NEG": {
    "new_drafts": 187,
-   "real_user": 113,
+   "real_user": 114,
    "reserve": 150,
    "still_to_write": 593,
-   "still_real_user_min": 333
+   "still_real_user_min": 332
   }
  }
 }

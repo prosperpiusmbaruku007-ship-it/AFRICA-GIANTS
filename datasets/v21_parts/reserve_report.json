@@ -1,27 +1,27 @@
 {
  "what": "v21 reserve rows per family (scripts/qwen17/build_v21_reserve.py); near-duplicate reading A",
- "rows": 6485,
+ "rows": 6502,
  "families": {
   "ANSWER_1F": {
    "target": 2608,
-   "carried": 304,
-   "re_rendered": 99,
-   "real_user": 201,
+   "carried": 300,
+   "re_rendered": 103,
+   "real_user": 209,
    "still_to_write": 2205
   },
   "ANSWER_2F": {
    "target": 1674,
-   "carried": 792,
-   "re_rendered": 263,
-   "real_user": 222,
+   "carried": 791,
+   "re_rendered": 264,
+   "real_user": 238,
    "still_to_write": 619
   },
   "ANSWER_3F": {
    "target": 838,
    "carried": 126,
-   "re_rendered": 273,
-   "real_user": 44,
-   "still_to_write": 439
+   "re_rendered": 276,
+   "real_user": 50,
+   "still_to_write": 436
   },
   "COMPUTE": {
    "target": 700,
@@ -32,8 +32,8 @@
   },
   "YES_NO": {
    "target": 400,
-   "carried": 16,
-   "re_rendered": 47,
+   "carried": 15,
+   "re_rendered": 48,
    "real_user": 7,
    "still_to_write": 337
   },
@@ -68,15 +68,15 @@
   "ABSTAIN_H08": {
    "target": 350,
    "carried": 0,
-   "re_rendered": 263,
-   "real_user": 50,
-   "still_to_write": 87
+   "re_rendered": 272,
+   "real_user": 59,
+   "still_to_write": 78
   },
   "ABSTAIN_ADJACENT": {
    "target": 609,
    "carried": 0,
    "re_rendered": 224,
-   "real_user": 33,
+   "real_user": 34,
    "still_to_write": 385
   },
   "ABSTAIN_SCOPE_TRAP": {
@@ -88,8 +88,8 @@
   },
   "ABSTAIN_UNRELATED": {
    "target": 295,
-   "carried": 32,
-   "re_rendered": 155,
+   "carried": 27,
+   "re_rendered": 160,
    "real_user": 8,
    "still_to_write": 108
   },
@@ -109,10 +109,10 @@
   },
   "U": {
    "target": 1230,
-   "carried": 945,
+   "carried": 950,
    "re_rendered": 0,
-   "real_user": 380,
-   "still_to_write": 285
+   "real_user": 385,
+   "still_to_write": 280
   },
   "RT": {
    "target": 800,
@@ -132,14 +132,14 @@
    "target": 630,
    "carried": 254,
    "re_rendered": 0,
-   "real_user": 173,
+   "real_user": 179,
    "still_to_write": 376
   },
   "ABTN": {
    "target": 630,
    "carried": 316,
    "re_rendered": 0,
-   "real_user": 186,
+   "real_user": 189,
    "still_to_write": 314
   },
   "SAFETY_POS": {
@@ -170,9 +170,9 @@
    "two_facts": 361,
    "stale_key": 916,
    "distinct_questions": 3427,
-   "distinct_real_user": 778,
+   "distinct_real_user": 816,
    "questions_lost_only_by_their_old_reply": 1476,
-   "of_them_real_user": 393,
+   "of_them_real_user": 409,
    "of_them_with_no_near_copy_in_v17_v20": 843,
    "facts_with_an_eligible_row": 316
   },
@@ -184,7 +184,7 @@
    "do_not_carry": 10,
    "no_distractor": 7,
    "distinct_questions": 2922,
-   "distinct_real_user": 539
+   "distinct_real_user": 600
   },
   "understand": {
    "rows": 8967,
@@ -192,7 +192,7 @@
    "eval_overlap": 541,
    "no_cell": 36,
    "distinct_questions": 8390,
-   "distinct_real_user": 4038
+   "distinct_real_user": 4083
   }
  }
 }

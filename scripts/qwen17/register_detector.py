@@ -12,8 +12,11 @@ _WORD = r"(?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi|\d+)"
 COLLOQUIAL_AMOUNT = re.compile(
     r"\blaki\s+(?:" + _WORD + r"|nusu)\b|\bnusu\s+(?:laki|milioni)\b|\bmilioni\s+" + _WORD + r"\b|\belfu\s+" + _WORD + r"\b|\bmia\s+" + _WORD + r"\b"
     r"|\b\d+\s?k\b|\bbuku\b|\bndoo\b|\bmil\s?\d+\b|\bmilioni?\s+\d", re.I)
-SLANG = ("mambo", "poa", "boss", "bro", "aisee", "dah", "niaje", "mzee", "kaka", "bana", "wakubwa", "braza", "oya", "mdau", "jamani", "mchongo", "mwanangu", "nisadie", "nisaidie bro", "dada")
+SLANG = ("mambo", "poa", "boss", "bro", "aisee", "dah", "niaje", "mzee", "kaka", "bana", "wakubwa", "braza", "oya", "mdau", "jamani", "mchongo", "mwanangu", "nisadie", "nisaidie bro", "dada",
+         "bosi", "aise", "asee", "jaman", "jmn", "brazza", "brada")                          # founder verdicts 2026-12-29: "bosi", and spelling variants of the words above; `bos` and `mkuu` need the address position below
 _SLANG_RE = re.compile(r"\b(?:" + "|".join(re.escape(s) for s in SLANG) + r")\b", re.I)
+# `mkuu` ("chief") is also a title word (mkurugenzi mkuu) and BOS is BRELA's old system, so both count only where they ADDRESS someone: opening the message (after a greeting or not), or closing a clause and not behind a title noun
+_ADDRESS = re.compile(r"^\W*(?:(?:oya|habari|samahani|mambo|poa|sasa|eti|hi|hello|hey)\W+)*(?:mkuu\b|bos\b(?=\s*,|\s+(?!brela)[a-z]))|(?<!mkurugenzi )(?<!kamishna )(?<!mhasibu )(?<!mwalimu )(?<!katibu )(?<!hakimu )(?<!waziri )(?<!meneja )(?<!afisa )(?<!mkaguzi )(?<!msajili )(?<!mtendaji )(?<!wakala )\bmkuu\b(?=\s*(?:[,.?!]|$))", re.I)
 CHAT_ABBREV = re.compile(r"\b(?:pls|plz|thx|tnx|cz|coz|btw|okey)\b", re.I)
 ELONGATION = re.compile(r"([a-z])\1{2,}", re.I)
 LOANWORDS = ("invoice", "receipt", "business", "salary", "payroll", "staff", "supplier", "customer", "stock", "profit", "loan", "account", "online", "license", "licence", "return", "manager", "cash", "deposit", "withdraw", "bill", "tax", "shop", "employee", "employer", "company", "overtime", "contract", "register", "registration", "deadline", "penalty", "fine", "income", "sales", "order", "delivery", "payment", "number")
@@ -22,6 +25,8 @@ CASUAL_OPENER = re.compile(r"^\s*(?:naomba\s+(?:kuuliza|msaada|kujua)|samahani|h
 FORMAL_MARKERS = (r"^\s*je,", r"\bkwa mujibu\b", r"\bkifungu\b", r"\bvifungu\b", r"\bkulingana na sheria\b", r"\bkisheria\b", r"\bsheria ya\b", r"\bkanuni\b", r"\bmlipakodi\b", r"\bkamishna\b", r"\bnini maana\b")
 _FORMAL_RE = [re.compile(p, re.I) for p in FORMAL_MARKERS]
 NEIGHBOUR_MIN = 15                                                                     # a lexicon word must be this common to count as the word a slip was aimed at
+_SWAHILI = frozenset("na ya wa kwa ni la za cha vya je nini gani ngapi mangapi wangapi lini vipi wapi yupi ipi upi zipi yangu wangu zangu langu changu yetu yake wake kama au hii hizi huu hiyo si mimi sisi nani kwenye bila ili naomba kuna sasa hapa tu kila pia bado lazima kodi biashara "
+                     "kampuni mfanyakazi wafanyakazi mwajiri mwezi mwaka siku mshahara duka mwenye mmoja moja mbili hapana ndiyo ndio kaka dada jamani mzee mkuu bosi asilimia tarehe".split())
 _TOKEN = re.compile(r"[a-zA-Z']+")
 
 
@@ -144,6 +149,12 @@ def typos(tokens, lexicon, known=None):
     return out
 
 
+def has_swahili(tokens, lexicon=None):
+    """a message holds Swahili when one token is a common Swahili word or, with a lexicon, a Swahili verb form."""
+    low = [t.lower() for t in tokens]
+    return any(t in _SWAHILI for t in low) or (bool(lexicon) and any(len(t) >= 5 and is_verb_form(t, lexicon) for t in low)) or any(re.fullmatch(r"(?:ina|ana|wana|tuna|nina|zina)[a-z]{3,}(?:je)?", t) for t in low)
+
+
 def detect(question, lexicon=None):
     """-> {'verdict': 'real_user' | 'formal', 'strong': [...], 'weak': [...], 'formal': [...]}. Deterministic and total (any string)."""
     q = question or ""
@@ -151,7 +162,7 @@ def detect(question, lexicon=None):
     strong, weak, formal = [], [], []
     if COLLOQUIAL_AMOUNT.search(q):
         strong.append("colloquial_amount")
-    if _SLANG_RE.search(q):
+    if _SLANG_RE.search(q) or _ADDRESS.search(q):
         strong.append("slang")
     if typos(toks, lexicon):
         strong.append("typo")
@@ -160,7 +171,7 @@ def detect(question, lexicon=None):
     if CHAT_ABBREV.search(q):
         strong.append("chat_abbrev")
     loans = {m.group(0).lower().rstrip("s") for m in _LOAN_RE.finditer(q)}
-    if len(loans) >= 2:
+    if len(loans) >= 2 and has_swahili(toks, lexicon):                                 # pure English is not mixed language (founder verdict on row 58)
         strong.append("code_mix")
     elif loans:
         weak.append("loanword")

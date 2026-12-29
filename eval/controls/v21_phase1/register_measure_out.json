@@ -5,80 +5,80 @@
  "lexicon_sha256": "8843670525cc20c14b8f099840db0c222d1575aa99e09879ada9d29d0e6c90c9",
  "verdict_by_group": {
   "answer": {
-   "formal": 5163,
-   "real_user": 1889
+   "formal": 5096,
+   "real_user": 1956
   },
   "family:AB": {
-   "formal": 181,
-   "real_user": 157
+   "formal": 172,
+   "real_user": 166
   },
   "family:AN": {
-   "formal": 3966,
-   "real_user": 1226
+   "formal": 3909,
+   "real_user": 1283
   },
   "family:CV": {
-   "real_user": 1431,
-   "formal": 1332
+   "real_user": 1438,
+   "formal": 1325
   },
   "family:H": {
-   "formal": 864,
-   "real_user": 432
+   "formal": 860,
+   "real_user": 436
   },
   "family:RT": {
    "formal": 350,
    "real_user": 450
   },
   "family:SC": {
-   "formal": 323,
-   "real_user": 227
+   "formal": 309,
+   "real_user": 241
   },
   "family:SF": {
-   "real_user": 1327,
-   "formal": 905
+   "real_user": 1339,
+   "formal": 893
   },
   "family:TN": {
-   "formal": 218,
-   "real_user": 164
+   "formal": 221,
+   "real_user": 161
   },
   "family:U": {
-   "formal": 1750,
-   "real_user": 716
+   "formal": 1735,
+   "real_user": 731
   },
   "register_field:None": {
-   "formal": 2055,
-   "real_user": 1611
+   "formal": 2054,
+   "real_user": 1612
   },
   "register_field:business_market": {
-   "formal": 4844,
-   "real_user": 3099
+   "formal": 4745,
+   "real_user": 3198
   },
   "register_field:formal": {
-   "formal": 1648,
-   "real_user": 794
+   "formal": 1642,
+   "real_user": 800
   },
   "register_field:rural": {
-   "formal": 583,
-   "real_user": 426
+   "formal": 582,
+   "real_user": 427
   },
   "register_field:rural_conversational": {
-   "formal": 759,
-   "real_user": 200
+   "formal": 751,
+   "real_user": 208
   },
   "understand": {
-   "formal": 4726,
-   "real_user": 4241
+   "formal": 4678,
+   "real_user": 4289
   }
  },
  "signal_counts": {
   "casual_opener": 1388,
-  "typo": 1656,
-  "slang": 2048,
-  "loanword": 554,
+  "typo": 1663,
+  "slang": 2191,
+  "loanword": 579,
   "fragment": 2467,
   "lowercase_nopunct": 3916,
   "colloquial_amount": 1271,
   "elongation": 12,
-  "code_mix": 95
+  "code_mix": 70
  },
  "sheet_ids": [
   "q20_00438",

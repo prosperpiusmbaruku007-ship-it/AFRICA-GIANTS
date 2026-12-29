@@ -1,8 +1,8 @@
 {
+ "verdicts_2026_12_29": "Founder with the advisor: 129 of the 131 words OK; adabu (a slip for adhabu) and inakua (a slip for inakuwa) were WRONG and are removed.",
  "what": "Real words the register detector's typo signal must never fire on. HOW IT WAS MADE (2026-12-28, after the founder / advisor validation verdicts): every distinct token the signal fired on over the 16,019 v17-v20 rows (1,181 before the fix) was read, with its questions where the word was ambiguous; a token went in only if it is a correct word IN THE SENTENCES IT APPEARS IN. Misspellings that people really write (wajiri, wafanyikazi, serekali, anaefanya, naeza) are NOT here: they are the signal. `inaliwa`, `mawali`, `kuiua`, `naliza` look like words but are slips of inalipwa, maswali, kujiua, nauliza in every question that holds them, so they are not here. Swahili verb forms are cleared by rule (is_verb_form), not by this list. Six more were taken out on 2026-12-28 for the same reason, on a second read (hapuui, inaipa, kuidhuru, kutua, niumie, usaili = hapumui, inalipa, kujidhuru, kuua, nitumie, usajili). Three stay although one question each uses them as a slip, because the word is real and likely in new questions: kucha (salon), shabani (a name), kuipa.",
  "count": 131,
  "words": [
-  "adabu",
   "akifia",
   "akija",
   "akina",
@@ -38,7 +38,6 @@
   "hayaruhusiwi",
   "ikijumuishwa",
   "ikitaka",
-  "inakua",
   "inamruhusu",
   "inanipa",
   "inaongeza",
