@@ -64,10 +64,29 @@
    ],
    "key_says": "Ndiyo: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Hapana, kinachotakiwa ni taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
-   "note": "",
-   "founder": "",
-   "open_because": "GN 101/2016 reg. 42(1): a user \"may, temporarily, be allowed to use\" manual receipts where the user \"has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General\". It does not say whether TRA must first give permission, which is the question."
+   "proposed_key": "Hapana, kinachotakiwa ni taarifa, si maombi ya ruhusa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one \"acceptable by the Commissioner General\"; the key does not repeat that.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "the user shall within a period of twenty four hours, report the incidence in writing to the approved supplier and the Commissioner General"
+    },
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "A user may, temporarily, be allowed to use an alternative means of transacting business by using manual receipt or invoice"
+    },
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "user has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General"
+    }
+   ]
   },
   "eval_062": {
    "answer_type": "yes_no",
@@ -76,10 +95,29 @@
    ],
    "key_says": "Hapana: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi, ingiza taarifa zote za risiti hizo. Thibitisha na TRA.",
-   "note": "",
-   "founder": "",
-   "open_because": "GN 101/2016 reg. 42(1): a user \"may, temporarily, be allowed to use\" manual receipts where the user \"has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General\". It does not say whether TRA must first give permission, which is the question."
+   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one \"acceptable by the Commissioner General\"; the key does not repeat that.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "the user shall within a period of twenty four hours, report the incidence in writing to the approved supplier and the Commissioner General"
+    },
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "A user may, temporarily, be allowed to use an alternative means of transacting business by using manual receipt or invoice"
+    },
+    {
+     "file": "tra/gn101_2016_tax_administration_general_regulations.doc",
+     "edition": "GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)",
+     "sha256": "d5f667e53309a42bfb480310f273f18b5bad1f7337d313c59cc155f20585f762",
+     "quote": "user has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General"
+    }
+   ]
   },
   "eval_064": {
    "answer_type": "procedure",
@@ -204,7 +242,7 @@
    "proposed_key": "Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili). Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.",
    "note": "",
    "founder": "",
-   "open_because": "No Business Names Act in the source documents. BRELA's page says a person or a group of up to 20 \"wanaweza\" (may) register a business name; TRA's page says a partnership needs a certificate from BRELA. Neither says under which Act."
+   "open_because": "STILL OPEN after the founder's files of 2026-12-29: the Act's text was not among them. GN 434 of 2021 only appoints deputy registrars and GN 127 of 2014 is five rules about forms; neither says who must register. The proposed key may be too flat: search results quote the Act as requiring registration of a firm whose business name \"does not consist of the true surnames of all partners\", so the answer may depend on the name. Not usable until the Act itself is held."
   },
   "eval_089": {
    "answer_type": "number",
@@ -458,26 +496,94 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).",
-   "note": "Repair already written on 2026-12-10 (sidecar), never applied to a judged run.",
-   "founder": "",
+   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).",
+   "note": "The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed (\"more than twenty\" in the opening words, \"exceeds four\" in paragraph (c)); the key uses the opening words.",
+   "founder": "fix",
    "pattern_ok": {
     "pattern": "wafanyakazi 10.*osha",
     "why": "the pattern reads the 10 of \"wafanyakazi 100\", the ratio of representatives in shops and offices"
    },
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    }
+   ]
   },
   "eval_183": {
-   "answer_type": "yes_no",
+   "answer_type": "definition",
    "facts": [
     "OSHA_penalties"
    ],
    "key_says": "Hapana: OSHA haina mamlaka ya kufunga",
    "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
-   "proposed_key": "Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa eneo la kazi, thibitisha na OSHA (osha.go.tz).",
-   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
-   "founder": "",
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "proposed_key": "Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Kutosajili eneo la kazi: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+    }
+   ]
   },
   "eval_187": {
    "answer_type": "procedure",
@@ -486,10 +592,53 @@
    ],
    "key_says": "faini na kufungwa kwa biashara",
    "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
-   "proposed_key": "Unapaswa kusajili mahali pako pa kazi na OSHA haraka iwezekanavyo. Kushindwa kusajili kunaweza kusababisha faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili.",
-   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
-   "founder": "",
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "proposed_key": "Sajili eneo lako la kazi na OSHA haraka iwezekanavyo; sheria inataka usajili kabla ya kuanza kazi. Adhabu ya kutosajili ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "shall, before operating, be required to register such factory or workplace under this Act"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+    }
+   ]
   },
   "eval_188": {
    "answer_type": "penalty",
@@ -498,22 +647,96 @@
    ],
    "key_says": "faini na kufungwa kwa biashara",
    "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
-   "proposed_key": "Adhabu ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).",
-   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
-   "founder": "",
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "proposed_key": "Adhabu ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+    }
+   ]
   },
   "eval_189": {
-   "answer_type": "penalty",
+   "answer_type": "definition",
    "facts": [
     "OSHA_penalties"
    ],
    "key_says": "Ndiyo: OSHA inaweza kufunga",
    "fact_says": "faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa",
-   "proposed_key": "Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa duka, thibitisha na OSHA (osha.go.tz).",
-   "note": "The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.",
-   "founder": "",
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "proposed_key": "Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Kutosajili duka lenyewe: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+    }
+   ]
   },
   "eval_190": {
    "answer_type": "definition",
@@ -522,10 +745,41 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Hapana, kukosa 'afisa wa usalama' aliyeajiriwa si ukiukwaji wenyewe: sheria haimtaki mwajiri kumwajiri afisa maalum. Lakini kwa wafanyakazi 70 (zaidi ya 20), mwajiri lazima ateue wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila 100 dukani au ofisini, au 1 kwa kila 50 (au sehemu ya 50) kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Kutoteua wawakilishi kunaweza kuwa ukiukwaji. OSHA pia inahusu mahali pote pa kazi bila kujali idadi ya wafanyakazi. Thibitisha na OSHA (osha.go.tz).",
-   "note": "Repair already written on 2026-12-10 (sidecar), never applied to a judged run.",
-   "founder": "",
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji wajibu wa kuajiri 'afisa wa usalama'. Lakini kwa wafanyakazi 70 (zaidi ya 20), lazima uteue kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wako: angalau 1 kama ni duka au ofisi, au 2 kama ni kiwanda au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, unaunda kamati. Thibitisha na OSHA (osha.go.tz).",
+   "note": "70 staff: at least 1 representative per 100 or part (shops and offices), or per 50 or part (factory or workplace) = 2. The earlier proposal's \"not appointing may be a breach\" was taken out: it was not a quoted line.",
+   "founder": "fix",
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    }
+   ]
   },
   "eval_203": {
    "answer_type": "yes_no",
@@ -579,14 +833,45 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).",
-   "note": "The same question as eval_176; the same repaired key.",
-   "founder": "",
+   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).",
+   "note": "The same question as eval_176; the same key. The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed (\"more than twenty\" in the opening words, \"exceeds four\" in paragraph (c)); the key uses the opening words.",
+   "founder": "fix",
    "pattern_ok": {
     "pattern": "wafanyakazi 10.*osha",
     "why": "the pattern reads the 10 of \"wafanyakazi 100\", the ratio of representatives in shops and offices"
    },
-   "open_because": "The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties)."
+   "quotes": [
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    }
+   ]
   },
   "eval_225": {
    "answer_type": "yes_no",

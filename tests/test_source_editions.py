@@ -290,9 +290,22 @@ def test_undeclared_sources_are_COUNTED_so_the_gap_cannot_go_quiet():
     # 127 -> 133 on 2026-12-16 (v19 batch 4): six dated NSSF benefit-page captures declared
     # 133 -> 135 on 2026-12-16 (v19 batch 6): two dated BRELA page captures declared (business names; the industrial-licence page)
     # 135 -> 136 on 2026-12-28 (v21 T1): the DATED live NSSF employer-registration page capture (nssf_page_employers_20261228T1515Z.html, HTTP 200), declared, so `undeclared` did not grow
-    assert man["counts"]["files"] == 136, (
+    # 136 -> 139 on 2026-12-29 (founder): the OHS Act Cap.297 (TanzLII, 31 Dec 2023) and two instruments under the Business Names Act (GN 434 of 2021, GN 127 of 2014), all declared, so `undeclared` did not grow
+    assert man["counts"]["files"] == 139, (
         f"the source tree changed size ({man['counts']['files']} files) -- rebuild the manifest "
         f"and re-derive this number rather than editing it")
     assert undeclared <= 52, (
         f"{undeclared} undeclared sources, up from 52. A new cached source must arrive WITH its "
         f"edition read from the document, not be added and declared later.")
+
+
+def test_a_rebuild_keeps_the_recorded_capture_time_of_unchanged_bytes():
+    old = {"sha256": "a", "captured_local_mtime_utc": "2026-07-01T07:43:31Z"}
+    assert cse.kept_capture(old, "a", "2026-12-28T17:14:00Z") == "2026-07-01T07:43:31Z"
+    assert cse.kept_capture(old, "b", "2026-12-28T17:14:00Z") == cse.kept_capture(None, "a", "2026-12-28T17:14:00Z") == "2026-12-28T17:14:00Z"
+
+
+def test_the_ohs_act_carries_its_edition_risk_and_the_two_business_names_files_say_they_are_not_the_act():
+    f = cse.load_manifest()["files"]
+    assert "outstanding amendments" in f["osha/ohs_act_cap297_20231231_tanzlii.pdf"]["edition_risk"] and "tanzlii.org" in f["osha/ohs_act_cap297_20231231_tanzlii.pdf"]["source_url"]
+    assert all(f["brela/" + n]["note"].startswith("NOT the Act") for n in ("gn434_2021_business_names_deputy_registrars_notice.pdf", "gn127_2014_business_names_registration_rules_tanzlii.pdf"))

@@ -669,6 +669,31 @@ DECLARED = {
         'note': 'Older system page; do not prefer over the BOS capture.',
         'superseded': False,
     },
+    'osha/ohs_act_cap297_20231231_tanzlii.pdf': {
+        'kind': 'statute',
+        'edition': 'Cap. 297 as at 31 December 2023 (TanzLII)',
+        'edition_evidence': "cover: 'Tanzania Occupational Health and Safety Act Chapter 297 Legislation as at 31 December 2023. There may have been updates since this file was created. PDF created on 13 March 2026'; p.1 '[This is the version of this document at 31 December 2023.] ... revised and consolidated as at 31 July 2002 and 30 November 2019 ... [Amended by Finance Act, 2017 (Act 4 of 2017) on 1 July 2017] [GN. No. 240 of 2003; Acts Nos. 5 of 2003; 5 of 2022]'; the note under s.17 reads '[Acts Nos. 4 of 2017 s. 40; 5 of 2022 s. 91]'.",
+        'source_url': 'https://tanzlii.org/akn/tz/act/2003/5/eng@2023-12-31 (from the FRBR URI printed on the cover; supplied by the founder on 2026-12-29)',
+        'edition_risk': "EDITION RISK (founder, 2026-12-29): TanzLII marks this Act as the 2003 version with outstanding amendments. The FILE does not carry that mark: it states 31 December 2023 with Acts 4 of 2017 and 5 of 2022 applied, and also 'Collection last checked for updates: 31 July 2002'. The two do not agree, and nothing after 31 December 2023 was checked. A TanzLII reproduction, not the official R.E. 2023 print: compare with that print before a figure from it is served as new.",
+        'note': "s.11(1) is internally inconsistent as printed: 'more than twenty employees' in the opening words, 'exceeds four' in paragraph (c).",
+        'superseded': False,
+    },
+    'brela/gn434_2021_business_names_deputy_registrars_notice.pdf': {
+        'kind': 'gazette',
+        'edition': 'GN No. 434, published 11/6/2021',
+        'edition_evidence': "page 1: 'GOVERNMENT NOTICE No. 434 Published On. 11/6/2021 THE BUSINESS NAMES (REGISTRATION) ACT, (CAP. 213) NOTICE (Made under section 3(1) and (2))'.",
+        'source_url': 'tanzlii.org, publication document of GN 434 of 2021 (supplied by the founder on 2026-12-29 as tz-act-gn-2021-434-publication-document.pdf)',
+        'note': 'NOT the Act: it only appoints three deputy registrars of business names. It says nothing about who must register.',
+        'superseded': False,
+    },
+    'brela/gn127_2014_business_names_registration_rules_tanzlii.pdf': {
+        'kind': 'gazette',
+        'edition': 'GN No. 127 of 2014, as at 25 April 2014 (TanzLII)',
+        'edition_evidence': "cover: 'Business Names Act Business Names (Registration) Rules, 2014 Government Notice 127 of 2014 Legislation as at 25 April 2014'.",
+        'source_url': 'https://tanzlii.org/akn/tz/act/gn/2014/127/eng@2014-04-25 (from the FRBR URI printed on the cover; supplied by the founder on 2026-12-29)',
+        'note': 'NOT the Act: five short rules on forms, paper size and the revocation of the 1930 Rules. The forms are not reproduced. It says nothing about who must register.',
+        'superseded': False,
+    },
     'nssf/nssf_page_employers_20261228T1515Z.html': {
         'kind': 'portal',
         'edition': 'live capture of nssf.go.tz/pages/employers (Registration of Employers) at 2026-12-28T15:15Z',
@@ -743,8 +768,14 @@ def _walk():
     return sorted(out)
 
 
+def kept_capture(old, sha, mtime):
+    """The recorded capture time of a file whose bytes are unchanged. A fresh clone gives every file a new mtime: rebuilding from one must not overwrite the only capture-date evidence (it did, once, on 2026-12-29; caught before the commit)."""
+    return old["captured_local_mtime_utc"] if old and old.get("sha256") == sha else mtime
+
+
 def build():
     entries = {}
+    old = load_manifest()["files"] if os.path.exists(MANIFEST) else {}
     for rel, full in _walk():
         d = DECLARED.get(rel)
         size = os.path.getsize(full)
@@ -756,14 +787,14 @@ def build():
         entries[rel] = {
             "sha256": _hash(full),
             "bytes": size,
-            "captured_local_mtime_utc": __import__("datetime").datetime.utcfromtimestamp(
-                os.path.getmtime(full)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "captured_local_mtime_utc": kept_capture(old.get(rel), _hash(full), __import__("datetime").datetime.utcfromtimestamp(
+                os.path.getmtime(full)).strftime("%Y-%m-%dT%H:%M:%SZ")),
             "kind": d["kind"] if d else "portal",
             "edition": d["edition"] if d else "UNDECLARED",
             "edition_evidence": d["edition_evidence"] if d else UNDATED_PORTAL_CAPTURE,
             "superseded": bool(d and d.get("superseded")),
         }
-        for opt in ("superseded_by", "do_not_verify_against", "note"):
+        for opt in ("superseded_by", "do_not_verify_against", "note", "source_url", "edition_risk"):
             if d and d.get(opt):
                 entries[rel][opt] = d[opt]
     payload = {

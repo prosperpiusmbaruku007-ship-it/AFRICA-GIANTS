@@ -96,7 +96,7 @@ def _settled():
     return v
 
 
-OPEN = {"eval_057", "eval_062", "eval_079", "eval_176", "eval_183", "eval_187", "eval_188", "eval_189", "eval_190", "eval_217"}
+OPEN = {"eval_079"}
 
 
 def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
@@ -108,7 +108,7 @@ def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
         for q in x.get("quotes", []):
             assert (man[q["file"]]["sha256"], man[q["file"]]["edition"]) == (q["sha256"], q["edition"]) and "UNDECLARED" not in q["edition"], i
             n += 1
-    assert n >= 50
+    assert n >= 100
     v = _settled()
     v["conflicts"]["eval_164"]["quotes"] = []
     with pytest.raises(ValueError, match="without a quoted primary-source line .eval_164"):
@@ -118,13 +118,13 @@ def test_a_key_is_fixed_only_on_a_quoted_source_line_and_the_rest_are_open(L):
 def test_the_audit_names_a_bare_fix_a_silent_open_row_and_a_wrong_edition(K, monkeypatch, tmp_path):
     v = _verdicts()
     v["conflicts"]["eval_164"]["quotes"] = []
-    v["conflicts"]["eval_183"]["open_because"] = ""
+    v["conflicts"]["eval_079"]["open_because"] = ""
     v["conflicts"]["eval_098"]["quotes"][0]["edition"] = "R.E. 2015"
     p = tmp_path / "v.json"
     p.write_text(json.dumps(v), encoding="utf-8")
     monkeypatch.setattr(K, "VERDICTS", str(p))
     bad = "\n".join(K.audit()[4])
-    assert "eval_164: fixed without a quoted source line" in bad and "eval_183: open, and nothing says why" in bad and "eval_098: nssf/nssf_act_cap50_re2023.pdf is not in the manifest with this edition" in bad and bad.count("\n") == 2
+    assert "eval_164: fixed without a quoted source line" in bad and "eval_079: open, and nothing says why" in bad and "eval_098: nssf/nssf_act_cap50_re2023.pdf is not in the manifest with this edition" in bad and bad.count("\n") == 2
 
 
 @pytest.fixture(scope="module")
@@ -139,6 +139,7 @@ def test_the_quote_check_covers_the_quotes_as_they_are_and_is_not_inert(Q):
     find = lambda t: Q.find(v, read=lambda p: [Q.norm(t)], assert_edition=lambda p, e: ed.append(e))      # noqa: E731
     assert find("shall be liable to a FINE of not less\n than ten million  shillings or") == [] and ed == ["e"]
     assert find("shall be liable to a fine of not less than five million shillings") and find("")
+    assert Q.norm("a speci\ufb01ed of\ufb01ce") == Q.norm("a specified office")
     v["conflicts"]["a"]["quotes"][0]["quote"] = "ten million"
     assert find("a fine of ten million"), "two common words are not a source line"
 
@@ -159,6 +160,21 @@ def test_the_gn487a_keys_say_fine_or_prison_with_revocation_word_for_word():
         assert "na/au" not in k and any("ten million shillings or imprisonment" in q["quote"] for q in c[i]["quotes"]), i
     for i in ("eval_167", "eval_332"):
         assert "faini ya TZS 5,000,000 au kifungo kisichozidi miezi 3" in c[i]["proposed_key"], i
+
+
+def test_the_four_osha_closure_keys_give_one_answer_from_the_act():
+    c = _verdicts()["conflicts"]
+    one = "Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi."
+    for i in ("eval_183", "eval_187", "eval_188", "eval_189"):
+        k, q = c[i]["proposed_key"], " | ".join(x["quote"] for x in c[i]["quotes"])
+        assert one in k and "TZS 1,000,000 hadi TZS 5,000,000" in k and "miezi 12" in k and "TZS 100,000 kwa kila siku" in k, i
+        assert all(w in q for w in ("in writing prohibit that employer", "barricade or fence off that part", "prohibit the operation of the factory or workplace", "not more than five million shillings", "one hundred thousand shillings")), i
+
+
+def test_the_safety_officer_keys_name_no_officer_and_the_efd_keys_ask_for_notice():
+    c = _verdicts()["conflicts"]
+    assert c["eval_176"]["proposed_key"] == c["eval_217"]["proposed_key"] and all("haitaji" in c[i]["proposed_key"] and "zaidi ya 20" in c[i]["proposed_key"] for i in ("eval_176", "eval_190", "eval_217"))
+    assert c["eval_057"]["proposed_key"].startswith("Hapana") and c["eval_062"]["proposed_key"].startswith("Ndiyo") and all("saa 24" in c[i]["proposed_key"] and "taarifa" in c[i]["proposed_key"] for i in ("eval_057", "eval_062"))
 
 
 def test_the_self_employed_keys_say_the_law_does_not_settle_it():

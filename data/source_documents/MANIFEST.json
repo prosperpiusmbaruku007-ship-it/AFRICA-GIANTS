@@ -4,8 +4,8 @@
   "_contract": "Any check that reads a cached source MUST call assert_edition(path, expected) first. A file whose edition is UNDECLARED may not be used to settle a figure.",
   "_generated_by": "scripts/check_source_editions.py --build",
   "counts": {
-    "files": 136,
-    "declared": 89,
+    "files": 139,
+    "declared": 92,
     "undeclared": 47,
     "superseded": 4
   },
@@ -249,6 +249,28 @@
       "edition": "R.E. 2023",
       "edition_evidence": "page header on every page: 'THE COMPANIES ACT [CAP. 212 R.E. 2023]'; cover 'CHAPTER 212 THE COMPANIES ACT [PRINCIPAL LEGISLATION]'. Read 2026-11-17 for the annual-return deadline: Part 'ANNUAL RETURN', s.131(1) 'A company shall deliver to the Registrar, successive annual returns each of which is made up to a date not later than the \"return date\", that is- (a) the anniversary of the company's incorporation; or (b) if the company's last return ... was made up to a different date, the anniversary of that date'; s.131(3) 'fails to deliver an annual return in accordance with this Chapter within twenty eight days of the return date, the company and every officer of the company who is in default shall be liable to a fine'. The file's own page furniture carries a 2025 OAG copyright watermark, so the text extraction is scrambled in layout mode: read in raw mode.",
       "superseded": false
+    },
+    "brela/gn127_2014_business_names_registration_rules_tanzlii.pdf": {
+      "sha256": "1df7d56db6abc30fde416f16bcc963f708e8e9c0ae3721f37a9dcfb7831bbf32",
+      "bytes": 298520,
+      "captured_local_mtime_utc": "2026-12-29T15:00:19Z",
+      "kind": "gazette",
+      "edition": "GN No. 127 of 2014, as at 25 April 2014 (TanzLII)",
+      "edition_evidence": "cover: 'Business Names Act Business Names (Registration) Rules, 2014 Government Notice 127 of 2014 Legislation as at 25 April 2014'.",
+      "superseded": false,
+      "note": "NOT the Act: five short rules on forms, paper size and the revocation of the 1930 Rules. The forms are not reproduced. It says nothing about who must register.",
+      "source_url": "https://tanzlii.org/akn/tz/act/gn/2014/127/eng@2014-04-25 (from the FRBR URI printed on the cover; supplied by the founder on 2026-12-29)"
+    },
+    "brela/gn434_2021_business_names_deputy_registrars_notice.pdf": {
+      "sha256": "5ab72cfa0a8161195fe3eccf30bd2293cecc73c37aa0d43aaa2e05107c3b08a5",
+      "bytes": 578731,
+      "captured_local_mtime_utc": "2026-12-29T15:00:19Z",
+      "kind": "gazette",
+      "edition": "GN No. 434, published 11/6/2021",
+      "edition_evidence": "page 1: 'GOVERNMENT NOTICE No. 434 Published On. 11/6/2021 THE BUSINESS NAMES (REGISTRATION) ACT, (CAP. 213) NOTICE (Made under section 3(1) and (2))'.",
+      "superseded": false,
+      "note": "NOT the Act: it only appoints three deputy registrars of business names. It says nothing about who must register.",
+      "source_url": "tanzlii.org, publication document of GN 434 of 2021 (supplied by the founder on 2026-12-29 as tz-act-gn-2021-434-publication-document.pdf)"
     },
     "brela/ors-home_20261215T110051Z.html": {
       "sha256": "cd88eef44556b3245346bc3d9f4693f3cc51e30f54a31aa9f13e4329f2f6ee12",
@@ -598,6 +620,18 @@
       "edition_evidence": "fetched with curl, 31815 bytes, sha256 d2ac1a84b97909af... (prefix). The capture timestamp is IN THE FILENAME. Reads 'Payment through GePG ... supporting document (NSSF/CON.05) reaches respective NSSF office immediately ... an area inspector ... within two working days'; its own text cites 'Cap. 50 R.E. 2018', which is a superseded print, so the page is used for PROCEDURE only and never for a figure or section.",
       "superseded": false,
       "note": "Page cites R.E. 2018; procedure only (founder rule 2026-12-15)."
+    },
+    "osha/ohs_act_cap297_20231231_tanzlii.pdf": {
+      "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+      "bytes": 919074,
+      "captured_local_mtime_utc": "2026-12-29T15:00:19Z",
+      "kind": "statute",
+      "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+      "edition_evidence": "cover: 'Tanzania Occupational Health and Safety Act Chapter 297 Legislation as at 31 December 2023. There may have been updates since this file was created. PDF created on 13 March 2026'; p.1 '[This is the version of this document at 31 December 2023.] ... revised and consolidated as at 31 July 2002 and 30 November 2019 ... [Amended by Finance Act, 2017 (Act 4 of 2017) on 1 July 2017] [GN. No. 240 of 2003; Acts Nos. 5 of 2003; 5 of 2022]'; the note under s.17 reads '[Acts Nos. 4 of 2017 s. 40; 5 of 2022 s. 91]'.",
+      "superseded": false,
+      "note": "s.11(1) is internally inconsistent as printed: 'more than twenty employees' in the opening words, 'exceeds four' in paragraph (c).",
+      "source_url": "https://tanzlii.org/akn/tz/act/2003/5/eng@2023-12-31 (from the FRBR URI printed on the cover; supplied by the founder on 2026-12-29)",
+      "edition_risk": "EDITION RISK (founder, 2026-12-29): TanzLII marks this Act as the 2003 version with outstanding amendments. The FILE does not carry that mark: it states 31 December 2023 with Acts 4 of 2017 and 5 of 2022 applied, and also 'Collection last checked for updates: 31 July 2002'. The two do not agree, and nothing after 31 December 2023 was checked. A TanzLII reproduction, not the official R.E. 2023 print: compare with that print before a figure from it is served as new."
     },
     "osha/osha_faq_full.html": {
       "sha256": "483aaf2e205dc405371f867fa62885c8d43c799686a584122237ee7b5bd7c5bd",

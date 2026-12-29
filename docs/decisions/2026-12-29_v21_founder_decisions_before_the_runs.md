@@ -9,6 +9,8 @@ Recorded before any v21 adapter exists. Sealed-set sizes are in `2026-12-29_v21_
 - On PARTIAL items a required phrase given in other words goes to a person, as before.
 
 ## B. Gate answer keys
+**Superseded in part the same day: `2026-12-29_v21_gate_keys_settled.md` (40 fixed, 1 open).**
+
 **Rule:** a key changes only where a primary-source line is quoted, from a file whose edition and hash match the manifest. Agreement with our index is not enough.
 - **31 fixed, 54 quoted lines**, each found in its source by `check_quotes_v21.py`. The loader and the audit refuse a fix without a quote.
 - **10 open:** `eval_057`, `eval_062`, `eval_079`, `eval_176`, `eval_183`, `eval_187`, `eval_188`, `eval_189`, `eval_190`, `eval_217`. The live re-judge refuses until they are settled.

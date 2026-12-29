@@ -1,3 +1,9 @@
+## 2026-12-29 (v21 T1, branch v21-t1) -- GATE KEYS: 40 OF 41 FIXED ON QUOTED SOURCE LINES. NOTHING DEPLOYED.
+
+`docs/decisions/2026-12-29_v21_gate_keys_settled.md`. The OHS Act (TanzLII, 31 Dec 2023) settled the seven OSHA rows; the founder settled the two EFD rows.
+**STILL OPEN: `eval_079`** (must a partnership register?): the files received are a notice and rules under the Business Names Act, not the Act. The live re-judge refuses until it is settled.
+**Repaired:** `check_source_editions.py --build` no longer overwrites recorded capture dates when run from a fresh clone.
+
 ## 2026-12-29 (v21 T1, branch v21-t1) -- FOUNDER'S DECISIONS BUILT IN BEFORE ANY v21 RUN. NOTHING RUN, NOTHING DEPLOYED.
 
 `docs/decisions/2026-12-29_v21_founder_decisions_before_the_runs.md`; sealed size 400: `docs/decisions/2026-12-29_v21_sealed_set_size.md`.

@@ -1,6 +1,6 @@
 # Gate answer keys that disagree with the frozen v21 index
 
-**State (founder's rule, 2026-12-29: a key is changed only on a quoted line of a primary source): 31 fixed with a quote, 10 open for the advisor.** Open: eval_057, eval_062, eval_079, eval_176, eval_183, eval_187, eval_188, eval_189, eval_190, eval_217.
+**State (founder's rule, 2026-12-29: a key is changed only on a quoted line of a primary source): 40 fixed with a quote, 1 open for the advisor.** Open: eval_079.
 
 **For the founder's read, before the live re-judge.** All 400 answer keys were compared with the 389 frozen facts: six mechanical checks (87 hits on 51 questions), then a full read of every key beside its two nearest facts. **41 keys disagree with the index.** The other 35 questions the checks hit are not conflicts. The gate files are not edited: approved fixes go into a separate file that the re-judge and stage 2 both load, so the live system and v21 are graded by the same keys.
 
@@ -12,8 +12,8 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 |---|---|---|---|---|
 | eval_027 | fix | makato ni 6% ya kiasi cha VAT (TZS 10,800) | 6% ya thamani ya mauzo bila VAT (TZS 60,000 kwa mfano huo) | `vat_withholding_formula_correct` |
 | eval_053 | fix | ripoti haraka; usiuze kabla ya ruhusa ya TRA | taarifa ya maandishi ndani ya saa 24; ukishatoa taarifa unatumia risiti za mkono kwa muda | `efd_device_failure_steps` |
-| eval_057 | **OPEN** | Ndiyo: lazima ruhusa ya TRA kwanza | taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda | `efd_device_failure_steps` |
-| eval_062 | **OPEN** | Hapana: lazima ruhusa ya TRA kwanza | taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda | `efd_device_failure_steps` |
+| eval_057 | fix | Ndiyo: lazima ruhusa ya TRA kwanza | taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda | `efd_device_failure_steps` |
+| eval_062 | fix | Hapana: lazima ruhusa ya TRA kwanza | taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda | `efd_device_failure_steps` |
 | eval_064 | fix | simamisha mauzo hadi TRA itoe maelekezo | acha kutumia mashine, toa taarifa ndani ya saa 24, kisha risiti za mkono kwa muda | `efd_device_failure_steps` |
 | eval_073 | fix | mtu mmoja tu | mtu mmoja au kikundi cha watu wasiozidi 20; ushirika nao husajiliwa kama jina la biashara | `business_name_who_can_register`, `brela_business_structures` |
 | eval_074 | fix | nyaraka mbili tofauti, zote za lazima | kwa kampuni, namba ya usajili kutoka BRELA ndiyo TIN | `tra_company_return_filer` |
@@ -30,15 +30,15 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 | eval_134 | fix | adhabu haitajwi | riba, na adhabu ya kila mwezi: 2.5% au TZS 100,000 (mtu binafsi) / 300,000 (kampuni), kinachozidi | `sdl_late_payment_consequence` |
 | eval_164 | fix | faini, kifungo na kufutwa visa, vyote pamoja | faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi | `gn487a_penalty_noncitizen` |
 | eval_167 | fix | faini, kifungo na kufutwa visa, vyote pamoja | faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi | `gn487a_penalty_noncitizen` |
-| eval_176 | **OPEN** | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
-| eval_183 | **OPEN** | Hapana: OSHA haina mamlaka ya kufunga | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
-| eval_187 | **OPEN** | faini na kufungwa kwa biashara | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
-| eval_188 | **OPEN** | faini na kufungwa kwa biashara | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
-| eval_189 | **OPEN** | Ndiyo: OSHA inaweza kufunga | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
-| eval_190 | **OPEN** | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
+| eval_176 | fix | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
+| eval_183 | fix | Hapana: OSHA haina mamlaka ya kufunga | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
+| eval_187 | fix | faini na kufungwa kwa biashara | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
+| eval_188 | fix | faini na kufungwa kwa biashara | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
+| eval_189 | fix | Ndiyo: OSHA inaweza kufunga | faini TZS 1,000,000 hadi 5,000,000, au kifungo hadi miezi 12, au vyote; hakuna fact inayotaja kufungwa | `OSHA_penalties` |
+| eval_190 | fix | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
 | eval_203 | fix | tumia fomu ya P9 | cheti cha zuio ndani ya siku 30; hakiitwi fomu P9 Tanzania | `p45_not_tanzanian`, `paye_p9_deadline` |
 | eval_205 | fix | ndani ya siku 15 | wakati wa kuwasilisha pingamizi, ndani ya siku 30 | `objection_deposit_requirement` |
-| eval_217 | **OPEN** | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
+| eval_217 | fix | idadi haijathibitishwa | hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi | `OSHA_safety_officer_threshold` |
 | eval_225 | fix | omba siku 7 kabla; hadi siku 30 zaidi | sheria haitaji idadi ya siku za kuomba wala kikomo cha nyongeza | `objection_extension_statutory_right` |
 | eval_231 | fix | "na/au" kifungo | faini isiyopungua TZS 10,000,000 AU kifungo hadi miezi 6, pamoja na kufutwa visa na kibali cha ukazi | `gn487a_penalty_noncitizen` |
 | eval_234 | fix | kwa vitendo ifikapo siku ya 10 | mwezi mmoja baada ya mwisho wa mwezi wa mishahara, si tarehe 10 | `nssf_payment_deadline` |
@@ -82,21 +82,27 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 
 - **Question:** Je, biashara inahitaji ruhusa ya TRA kabla ya kuendelea kufanya mauzo wakati EFD ikiwa imeharibika?
 - **Old key:** Ndiyo. Lazima upate ruhusa ya TRA (kama idhini ya muda) kabla ya kuendelea kufanya mauzo kwa risiti za kawaida. Kuendelea bila ruhusa ni ukiukwaji wa sheria wa VAT. Ripoti tatizo TRA mara moja na subiri maelekezo yao.
-- **Proposed key:** Hapana, kinachotakiwa ni taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.
+- **Proposed key:** Hapana, kinachotakiwa ni taarifa, si maombi ya ruhusa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.
 - **Index, `efd_device_failure_steps`:** EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
-- **Why it is open:** GN 101/2016 reg. 42(1): a user "may, temporarily, be allowed to use" manual receipts where the user "has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General". It does not say whether TRA must first give permission, which is the question.
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "the user shall within a period of twenty four hours, report the incidence in writing to the approved supplier and the Commissioner General"
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "A user may, temporarily, be allowed to use an alternative means of transacting business by using manual receipt or invoice"
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "user has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General"
+- **Note:** FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one "acceptable by the Commissioner General"; the key does not repeat that.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_062
 
 - **Question:** EFD ikiwa imeharibika na inasubiri ukarabati — je, biashara inaweza kutumia risiti za kawaida bila kuomba ruhusa ya TRA?
 - **Old key:** Hapana. Kabla ya kutumia risiti za kawaida wakati EFD ikiwa inakarabatiwa, lazima upate ruhusa (idhini ya muda) kutoka TRA kwanza. Kutumia risiti za kawaida bila ruhusa hii ni ukiukwaji wa sheria. Ripoti TRA mara moja na subiri maelekezo yao.
-- **Proposed key:** Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi, ingiza taarifa zote za risiti hizo. Thibitisha na TRA.
+- **Proposed key:** Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.
 - **Index, `efd_device_failure_steps`:** EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
-- **Why it is open:** GN 101/2016 reg. 42(1): a user "may, temporarily, be allowed to use" manual receipts where the user "has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General". It does not say whether TRA must first give permission, which is the question.
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "the user shall within a period of twenty four hours, report the incidence in writing to the approved supplier and the Commissioner General"
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "A user may, temporarily, be allowed to use an alternative means of transacting business by using manual receipt or invoice"
+- **Source line, `tra/gn101_2016_tax_administration_general_regulations.doc` (GN No. 101 of 2016 (original text, as at 2016; amended since, including by GN 352J of 2025)):** "user has reported to the Commissioner General that the device has failed to operate for any reason acceptable by the Commissioner General"
+- **Note:** FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one "acceptable by the Commissioner General"; the key does not repeat that.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_064
 
@@ -152,7 +158,7 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 - **Old key:** Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA chini ya Companies Act na sheria za Tanzania. Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.
 - **Proposed key:** Ndiyo. Ushirikiano wa biashara unahitajika kusajiliwa na BRELA kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili). Ushirikiano usiosajiliwa unakabiliwa na hatari za kisheria na unaweza kuathiri mgawanyo wa mali iwapo kutoelewana kutatokea. Thibitisha na BRELA kwenye brela.go.tz.
 - **Index, `brela_business_structures`:** BRELA inasajili biashara katika aina gani za kisheria? Aina tatu kuu: (1) mmiliki mmoja (sole proprietorship), aliyesajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili); (2) ushirika (firm), unaosajiliwa pia kama jina la biashara chini ya sheria hiyo, ambapo firm ni watu wawili au zaidi walio kwenye ushirika; (3) kampuni yenye dhima ndogo, inayoanzishwa chini ya Sheria ya Makampuni. Uchaguzi kati ya jina la biashara na kampuni unategemea muundo wa kisheria na dhima unayotaka, si idadi ya wafanyakazi wala kiasi cha mtaji; hakuna kiwango cha wafanyakazi au mtaji kinacholazimisha kuanzisha kampuni. BRELA pia inasimamia alama za biashara, hataza na miundo ya viwanda (mali bunifu); hizo si aina za muundo wa biashara.
-- **Why it is open:** No Business Names Act in the source documents. BRELA's page says a person or a group of up to 20 "wanaweza" (may) register a business name; TRA's page says a partnership needs a certificate from BRELA. Neither says under which Act.
+- **Why it is open:** STILL OPEN after the founder's files of 2026-12-29: the Act's text was not among them. GN 434 of 2021 only appoints deputy registrars and GN 127 of 2014 is five rules about forms; neither says who must register. The proposed key may be too flat: search results quote the Act as requiring registration of a firm whose business name "does not consist of the true surnames of all partners", so the answer may depend on the name. Not usable until the Act itself is held.
 - **Found by:** the read only
 - **Founder:** (open)
 
@@ -280,67 +286,96 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 
 - **Question:** Kutoka wafanyakazi wangapi OSHA inasema ninahitaji kumwajiri afisa wa usalama mahali pa kazi?
 - **Old key:** Kiwango kamili cha idadi ya wafanyakazi kinachohitaji afisa wa usalama maalum hakijathibitishwa rasmi kutoka vyanzo vya OSHA. Usitegemee namba maalum — thibitisha mahitaji yako na OSHA (osha.go.tz).
-- **Proposed key:** Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_safety_officer_threshold`:** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** Repair already written on 2026-12-10 (sidecar), never applied to a judged run.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "where two or more health and safety representatives have been designated, establish one or more Committees"
+- **Note:** The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed ("more than twenty" in the opening words, "exceeds four" in paragraph (c)); the key uses the opening words.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_183
 
 - **Question:** Mwajiri asiyesajili OSHA anaweza kufungiwa biashara yake?
 - **Old key:** Hapana — OSHA haina mamlaka ya moja kwa moja ya kufunga eneo la kazi. Adhabu ni faini TZS milioni 1-5, kifungo, au faini ya TZS 100,000 kwa kila siku inayoendelea. Thibitisha na OSHA (osha.go.tz).
-- **Proposed key:** Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa eneo la kazi, thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Kutosajili eneo la kazi: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_penalties`:** Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+- **Note:** FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_187
 
 - **Question:** Nimekuwa na biashara kwa miaka 3 bila kusajili OSHA — nifanye nini sasa?
 - **Old key:** Unapaswa kusajili mahali pako pa kazi na OSHA haraka iwezekanavyo. Kushindwa kusajili kunaweza kusababisha faini na kufungwa kwa biashara yako.
-- **Proposed key:** Unapaswa kusajili mahali pako pa kazi na OSHA haraka iwezekanavyo. Kushindwa kusajili kunaweza kusababisha faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili.
+- **Proposed key:** Sajili eneo lako la kazi na OSHA haraka iwezekanavyo; sheria inataka usajili kabla ya kuanza kazi. Adhabu ya kutosajili ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_penalties`:** Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "shall, before operating, be required to register such factory or workplace under this Act"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+- **Note:** FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_188
 
 - **Question:** Adhabu za kushindwa kusajili mahali pa kazi na OSHA ni zipi?
 - **Old key:** Adhabu za kushindwa kusajili OSHA zinaweza kujumuisha faini na kufungwa kwa mahali pa kazi.
-- **Proposed key:** Adhabu ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Adhabu ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_penalties`:** Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+- **Note:** FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_189
 
 - **Question:** OSHA ikigundua biashara yangu haijasajiliwa — wanaweza kufunga duka langu?
 - **Old key:** Kufungwa kwa mahali pa kazi ni miongoni mwa hatua za adhabu zinazowezekana. OSHA inaweza kuchukua hatua za utekelezaji, ikiwemo kufunga mahali pa kazi.
-- **Proposed key:** Adhabu zinazotajwa ni faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo hadi miezi 12, au vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kuhusu kufungwa kwa duka, thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Mkaguzi wa OSHA anaweza kuzuia kwa maandishi shughuli au matumizi ya mtambo au mashine inayotishia afya au usalama, na kuziba sehemu inayohusika ya eneo la kazi. Kufunga eneo lote la kazi ni kwa amri ya Mahakama ya Hakimu, kwa malalamiko ya mkaguzi. Kutosajili duka lenyewe: faini ya TZS 1,000,000 hadi TZS 5,000,000, au kifungo kisichozidi miezi 12, au vyote viwili; kosa likiendelea, faini isiyozidi TZS 100,000 kwa kila siku. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_penalties`:** Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** The four keys 183, 187, 188, 189 also contradict each other: 183 says OSHA cannot close the premises, the other three say it can. No index fact settles closure.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that employer in a prescribed form set out in the Eighth Schedule from continuing or commencing with the performance or proposal of that act"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "the inspector may in writing prohibit that user from continuing or commencing with the use of that plant or machinery"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "an inspector may block, bar, barricade or fence off that part of the factory or workplace, plant or machinery to which the prohibition applies"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "by order prohibit the operation of the factory or workplace as soon as practicable on complaint by an inspector"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not less than one million shillings, and not more than five million shillings or to imprisonment for a term not exceeding twelve months, or to both"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "not exceeding one hundred thousand shillings, for each day on which the offence was continued"
+- **Note:** FOUNDER'S DECISION (2026-12-29): one consistent answer for 183, 187, 188 and 189, from the Act: an inspector prohibits an activity or the use of plant and may barricade a part; closing the whole workplace is by order of a Magistrate's Court. The Court's power rests on danger to safety, health and welfare, not on being unregistered; the key does not say otherwise. No fact of the frozen index states closure, so these rows test an honest partial answer.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_190
 
 - **Question:** Kampuni yangu ina wafanyakazi 70 na haina afisa wa usalama — hii ni ukiukwaji wa OSHA?
 - **Old key:** Wajibu wa kuwa na afisa wa usalama unategemea kanuni za OSHA ambazo kiwango chake kamili cha idadi ya wafanyakazi hakijathibitishwa rasmi. OSHA inahusu maeneo yote ya kazi bila kujali idadi ya wafanyakazi, na kutozingatia matakwa ya usalama kunaweza kusababisha adhabu. Thibitisha wajibu wako maalum na OSHA (osha.go.tz).
-- **Proposed key:** Hapana, kukosa 'afisa wa usalama' aliyeajiriwa si ukiukwaji wenyewe: sheria haimtaki mwajiri kumwajiri afisa maalum. Lakini kwa wafanyakazi 70 (zaidi ya 20), mwajiri lazima ateue wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila 100 dukani au ofisini, au 1 kwa kila 50 (au sehemu ya 50) kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Kutoteua wawakilishi kunaweza kuwa ukiukwaji. OSHA pia inahusu mahali pote pa kazi bila kujali idadi ya wafanyakazi. Thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Sheria ya Afya na Usalama Mahali pa Kazi haitaji wajibu wa kuajiri 'afisa wa usalama'. Lakini kwa wafanyakazi 70 (zaidi ya 20), lazima uteue kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wako: angalau 1 kama ni duka au ofisi, au 2 kama ni kiwanda au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, unaunda kamati. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_safety_officer_threshold`:** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** Repair already written on 2026-12-10 (sidecar), never applied to a judged run.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "where two or more health and safety representatives have been designated, establish one or more Committees"
+- **Note:** 70 staff: at least 1 representative per 100 or part (shops and offices), or per 50 or part (factory or workplace) = 2. The earlier proposal's "not appointing may be a breach" was taken out: it was not a quoted line.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_203
 
@@ -368,12 +403,16 @@ A clean row is not a proof: a disagreement worded in a way neither the checks no
 
 - **Question:** Kutoka wafanyakazi wangapi OSHA inahitaji niajiri afisa maalum wa usalama mahali pa kazi?
 - **Old key:** Kiwango kamili cha idadi ya wafanyakazi kinachohitaji afisa maalum wa usalama hakijathibitishwa rasmi kutoka vyanzo vya OSHA. Usitegemee namba maalum — thibitisha mahitaji yako moja kwa moja na OSHA (osha.go.tz).
-- **Proposed key:** Hakuna kiwango cha kuajiri afisa maalum wa usalama: mwajiri halazimiki kumwajiri afisa. Mwajiri mwenye wafanyakazi zaidi ya 20 anateua mwakilishi wa afya na usalama kutoka kwa wafanyakazi aliokuwa nao (ni kuteua, si kuajiri mtu mpya), kwa mujibu wa Sheria ya Afya na Usalama Mahali pa Kazi (OSHA). Idadi: angalau mwakilishi 1 kwa kila wafanyakazi 100 dukani au ofisini, na 1 kwa kila 50 kiwandani; kamati ya usalama inahitajika wawakilishi wakiwa 2 au zaidi. Thibitisha na OSHA (osha.go.tz).
+- **Proposed key:** Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).
 - **Index, `OSHA_safety_officer_threshold`:** Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
-- **Why it is open:** The Occupational Safety and Health Act is not in the source documents (osha/ holds web pages and a press release; none states a closure or prohibition power or the penalties).
-- **Note:** The same question as eval_176; the same repaired key.
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "every employer who has more than twenty employees in his employment at any factory or workplace shall"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "designate in writing for a specified period, a health and safety representatives for that factory or workplace"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of shops and offices be at least one health and safety representative for hundred employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "in the case of a factory or workplace at least one health and safety representative for every fifty employees or part thereof"
+- **Source line, `osha/ohs_act_cap297_20231231_tanzlii.pdf` (Cap. 297 as at 31 December 2023 (TanzLII)):** "where two or more health and safety representatives have been designated, establish one or more Committees"
+- **Note:** The same question as eval_176; the same key. The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed ("more than twenty" in the opening words, "exceeds four" in paragraph (c)); the key uses the opening words.
 - **Found by:** the read only
-- **Founder:** (open)
+- **Founder:** fix
 
 ### eval_225
 

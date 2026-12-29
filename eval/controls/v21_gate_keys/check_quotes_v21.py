@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -21,7 +22,7 @@ VERDICTS, RECORD = os.path.join(HERE, "verdicts.json"), os.path.join(HERE, "quot
 
 
 def norm(s):
-    return re.sub(r"[^a-z0-9]+", "", s.lower())
+    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKC", s).lower())      # NFKC: a PDF prints "fi" as one joined letter
 
 
 def texts(path):
