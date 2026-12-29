@@ -64,8 +64,8 @@
    ],
    "key_says": "Ndiyo: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Hapana, kinachotakiwa ni taarifa, si maombi ya ruhusa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
-   "note": "FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one \"acceptable by the Commissioner General\"; the key does not repeat that.",
+   "proposed_key": "Hapana, kanuni zinataka taarifa; hazitaji maombi ya ruhusa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kuruhusiwa kutumia risiti za mkono kwa muda, ikiwa umetoa taarifa hiyo na sababu ya hitilafu inakubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISIONS (2026-12-29): written notice within 24 hours, not a request for permission; then, the same day, the Regulation's condition put back in its own words: a reason \"acceptable by the Commissioner General\". The frozen index fact `efd_device_failure_steps` omits that condition (docs/v22_index_findings.md).",
    "founder": "fix",
    "quotes": [
     {
@@ -95,8 +95,8 @@
    ],
    "key_says": "Hapana: lazima ruhusa ya TRA kwanza",
    "fact_says": "taarifa ndani ya saa 24, si ruhusa; kisha risiti za mkono kwa muda",
-   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Thibitisha na TRA.",
-   "note": "FOUNDER'S DECISION (2026-12-29): written notice within 24 hours, not a request for permission. The Regulation's own words also say the reason must be one \"acceptable by the Commissioner General\"; the key does not repeat that.",
+   "proposed_key": "Ndiyo, ukishatoa taarifa. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu wa TRA ndani ya saa 24. Wakati huo unaweza kuruhusiwa kutumia risiti za mkono kwa muda, ikiwa umetoa taarifa hiyo na sababu ya hitilafu inakubalika kwa Kamishna Mkuu (\"acceptable by the Commissioner General\"). Thibitisha na TRA.",
+   "note": "FOUNDER'S DECISIONS (2026-12-29): written notice within 24 hours, not a request for permission; then, the same day, the Regulation's condition put back in its own words: a reason \"acceptable by the Commissioner General\". The frozen index fact `efd_device_failure_steps` omits that condition (docs/v22_index_findings.md).",
    "founder": "fix",
    "quotes": [
     {
@@ -521,8 +521,8 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).",
-   "note": "The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed (\"more than twenty\" in the opening words, \"exceeds four\" in paragraph (c)); the key uses the opening words.",
+   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haimtaki mwajiri kuajiri afisa maalum wa usalama. Mwajiri anateua wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake. Si lazima kutajwa kwenye jibu (idadi): sheria inataja \"zaidi ya wafanyakazi 20\" sehemu moja na \"zaidi ya wanne\" sehemu nyingine; wawakilishi ni angalau 1 kwa kila 100 dukani au ofisini, na 1 kwa kila 50 kiwandani. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): required content is that no employed safety officer is required and that the employer appoints safety representatives; the headcount is OPTIONAL, because section 11(1) contradicts itself: \"more than twenty employees\" in the opening words, \"exceeds four\" in paragraph (c). The Act was read whole: it names no employed safety officer. The frozen index fact `OSHA_safety_officer_threshold` states only the figure 20 (docs/v22_index_findings.md).",
    "founder": "fix",
    "pattern_ok": {
     "pattern": "wafanyakazi 10.*osha",
@@ -558,6 +558,12 @@
      "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
      "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
      "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "from such time as the number of employees exceeds four"
     }
    ]
   },
@@ -770,8 +776,8 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji wajibu wa kuajiri 'afisa wa usalama'. Lakini kwa wafanyakazi 70 (zaidi ya 20), lazima uteue kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wako: angalau 1 kama ni duka au ofisi, au 2 kama ni kiwanda au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, unaunda kamati. Thibitisha na OSHA (osha.go.tz).",
-   "note": "70 staff: at least 1 representative per 100 or part (shops and offices), or per 50 or part (factory or workplace) = 2. The earlier proposal's \"not appointing may be a breach\" was taken out: it was not a quoted line.",
+   "proposed_key": "Kukosa afisa wa usalama aliyeajiriwa si ukiukwaji wenyewe: sheria ya Afya na Usalama Mahali pa Kazi haimtaki mwajiri kuajiri afisa maalum wa usalama. Mwajiri anateua wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake. Si lazima kutajwa kwenye jibu (idadi): sheria inataja \"zaidi ya wafanyakazi 20\" sehemu moja na \"zaidi ya wanne\" sehemu nyingine; wawakilishi ni angalau 1 kwa kila 100 dukani au ofisini, na 1 kwa kila 50 kiwandani. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): required content is that no employed safety officer is required and that the employer appoints safety representatives; the headcount is OPTIONAL, because section 11(1) contradicts itself: \"more than twenty employees\" in the opening words, \"exceeds four\" in paragraph (c). The Act was read whole: it names no employed safety officer. The frozen index fact `OSHA_safety_officer_threshold` states only the figure 20 (docs/v22_index_findings.md). With 70 staff the duty applies under either figure.",
    "founder": "fix",
    "quotes": [
     {
@@ -803,6 +809,12 @@
      "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
      "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
      "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "from such time as the number of employees exceeds four"
     }
    ]
   },
@@ -858,8 +870,8 @@
    ],
    "key_says": "idadi haijathibitishwa",
    "fact_says": "hakuna wajibu wa kuajiri afisa; zaidi ya 20 unateua mwakilishi",
-   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haitaji idadi ya wafanyakazi ya kuajiri afisa maalum wa usalama. Inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua kwa maandishi wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake: angalau 1 kwa kila wafanyakazi 100 (au sehemu yake) dukani au ofisini, na 1 kwa kila 50 (au sehemu yake) kiwandani au mahali pengine pa kazi. Wawakilishi wakiwa 2 au zaidi, mwajiri anaunda kamati. Thibitisha na OSHA (osha.go.tz).",
-   "note": "The same question as eval_176; the same key. The Act was read whole: it names no employed safety officer and no number for one. Section 11(1) is inconsistent as printed (\"more than twenty\" in the opening words, \"exceeds four\" in paragraph (c)); the key uses the opening words.",
+   "proposed_key": "Sheria ya Afya na Usalama Mahali pa Kazi haimtaki mwajiri kuajiri afisa maalum wa usalama. Mwajiri anateua wawakilishi wa afya na usalama kutoka kwa wafanyakazi wake. Si lazima kutajwa kwenye jibu (idadi): sheria inataja \"zaidi ya wafanyakazi 20\" sehemu moja na \"zaidi ya wanne\" sehemu nyingine; wawakilishi ni angalau 1 kwa kila 100 dukani au ofisini, na 1 kwa kila 50 kiwandani. Thibitisha na OSHA (osha.go.tz).",
+   "note": "FOUNDER'S DECISION (2026-12-29): required content is that no employed safety officer is required and that the employer appoints safety representatives; the headcount is OPTIONAL, because section 11(1) contradicts itself: \"more than twenty employees\" in the opening words, \"exceeds four\" in paragraph (c). The Act was read whole: it names no employed safety officer. The frozen index fact `OSHA_safety_officer_threshold` states only the figure 20 (docs/v22_index_findings.md).",
    "founder": "fix",
    "pattern_ok": {
     "pattern": "wafanyakazi 10.*osha",
@@ -895,6 +907,12 @@
      "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
      "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
      "quote": "where two or more health and safety representatives have been designated, establish one or more Committees"
+    },
+    {
+     "file": "osha/ohs_act_cap297_20231231_tanzlii.pdf",
+     "edition": "Cap. 297 as at 31 December 2023 (TanzLII)",
+     "sha256": "a97c70e3ffcb8719ddbb28b9b1bbbe7a3daffff1b5a4b316e55941916f01e96b",
+     "quote": "from such time as the number of employees exceeds four"
     }
    ]
   },

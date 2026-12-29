@@ -173,7 +173,14 @@ def test_the_four_osha_closure_keys_give_one_answer_from_the_act():
 
 def test_the_safety_officer_keys_name_no_officer_and_the_efd_keys_ask_for_notice():
     c = _verdicts()["conflicts"]
-    assert c["eval_176"]["proposed_key"] == c["eval_217"]["proposed_key"] and all("haitaji" in c[i]["proposed_key"] and "zaidi ya 20" in c[i]["proposed_key"] for i in ("eval_176", "eval_190", "eval_217"))
+    assert c["eval_176"]["proposed_key"] == c["eval_217"]["proposed_key"] and all("haimtaki mwajiri kuajiri afisa maalum" in c[i]["proposed_key"] and "anateua wawakilishi" in c[i]["proposed_key"] for i in ("eval_176", "eval_190", "eval_217"))
+    for i in ("eval_176", "eval_190", "eval_217"):      # the judge reads only the key, so every headcount stands after the words that make it optional
+        required, optional = c[i]["proposed_key"].split("Si lazima kutajwa kwenye jibu")
+        assert not any(ch.isdigit() for ch in required) and "20" in optional and "wanne" in optional, i
+        assert {"more than twenty" in q["quote"] for q in c[i]["quotes"]} == {True, False} and any("exceeds four" in q["quote"] for q in c[i]["quotes"]) and "contradicts itself" in c[i]["note"], i
+    assert all("acceptable by the Commissioner General" in c[i]["proposed_key"] and any("acceptable by the Commissioner General" in q["quote"] for q in c[i]["quotes"]) for i in ("eval_057", "eval_062"))
+    findings = open(os.path.join(REPO, "docs", "v22_index_findings.md"), encoding="utf-8").read()
+    assert "`efd_device_failure_steps`" in findings and "`OSHA_safety_officer_threshold`" in findings
     assert c["eval_057"]["proposed_key"].startswith("Hapana") and c["eval_062"]["proposed_key"].startswith("Ndiyo") and all("saa 24" in c[i]["proposed_key"] and "taarifa" in c[i]["proposed_key"] for i in ("eval_057", "eval_062"))
 
 

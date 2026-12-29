@@ -2,6 +2,7 @@
 
 `docs/decisions/2026-12-29_v21_gate_keys_settled.md`. The OHS Act (TanzLII, 31 Dec 2023) settled the seven OSHA rows; the founder settled the two EFD rows.
 `eval_079` rests on the Business Names Act R.E. 2023, fetched from brela.go.tz. **The live re-judge is READY to run** (`kaggle/RUN_V21_LIVE_REJUDGE.md`).
+**Five keys adjusted by the founder before the re-judge ran** (057, 062: the condition on the reason; 176, 190, 217: headcount optional). Two gaps in the frozen index are recorded for v22: `docs/v22_index_findings.md`.
 **Repaired:** `check_source_editions.py --build` no longer overwrites recorded capture dates when run from a fresh clone.
 
 ## 2026-12-29 (v21 T1, branch v21-t1) -- FOUNDER'S DECISIONS BUILT IN BEFORE ANY v21 RUN. NOTHING RUN, NOTHING DEPLOYED.
