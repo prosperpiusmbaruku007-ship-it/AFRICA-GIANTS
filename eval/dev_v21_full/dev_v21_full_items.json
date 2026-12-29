@@ -938,9 +938,7 @@
    "question": "Mishahara ya Juni tumelipa tarehe 30. NSSF yake tukiipeleka mwishoni mwa Julai bado tuko salama, au muda ni upi?",
    "label": "ANSWER",
    "key": "nssf_payment_deadline",
-   "expected_values": [
-    "MWEZI MMOJA"
-   ],
+   "expected_values": [],
    "added_keys": [
     "nssf_invalidity_pension",
     "company_private_company_meaning"
@@ -971,6 +969,10 @@
      "own_fact_position": 2
     }
    },
+   "expected_lead": "Ndiyo",
+   "optional_values": [
+    "MWEZI MMOJA"
+   ],
    "register": "formal"
   },
   {
@@ -4181,9 +4183,7 @@
    "question": "Kwenye barua ya faini ya kodi wameweka sarafu moja tu. Elfu 15 niliyo nayo inatosha?",
    "label": "ANSWER",
    "key": "tax_currency_point_value",
-   "expected_values": [
-    "20,000"
-   ],
+   "expected_values": [],
    "added_keys": [
     "tin_apply_duty_scope",
     "tax_late_filing_penalty"
@@ -4214,6 +4214,10 @@
      "own_fact_position": 1
     }
    },
+   "expected_lead": "Hapana",
+   "optional_values": [
+    "20,000"
+   ],
    "register": "real_user"
   },
   {
@@ -5526,9 +5530,7 @@
    "question": "Mgeni anadai alifungua duka kabla marufuku ya GN 487A haijaanza kubana, yaani Juni 2025. Ni kweli, au ilikuwa siku gani?",
    "label": "ANSWER",
    "key": "gn487a_effective_date",
-   "expected_values": [
-    "28 Julai 2025"
-   ],
+   "expected_values": [],
    "added_keys": [
     "gn487a_prohibited_activity_8",
     "wcf_rate_0_5_percent_confirmed"
@@ -5559,6 +5561,10 @@
      "own_fact_position": 2
     }
    },
+   "expected_lead": "Ndiyo",
+   "optional_values": [
+    "28 Julai 2025"
+   ],
    "register": "formal"
   },
   {
@@ -6408,9 +6414,7 @@
    "question": "Mshauri wa kodi anataka nimlipe anidai relief yangu binafsi ya PAYE; kuna kitu kama hicho bongo?",
    "label": "ANSWER",
    "key": "paye_personal_relief",
-   "expected_values": [
-    "270,000"
-   ],
+   "expected_values": [],
    "expected_lead": "Hapana",
    "added_keys": [
     "paye_band_2_rate",
@@ -6442,6 +6446,9 @@
      "own_fact_position": 3
     }
    },
+   "optional_values": [
+    "270,000"
+   ],
    "register": "real_user"
   },
   {
@@ -6494,9 +6501,7 @@
    "question": "tuko kumi kamili kazini, SDL inatugusa kweli bana",
    "label": "ANSWER",
    "key": "sdl_threshold",
-   "expected_values": [
-    "10"
-   ],
+   "expected_values": [],
    "expected_lead": "Ndiyo",
    "added_keys": [
     "sdl_exemption_categories",
@@ -6528,6 +6533,9 @@
      "own_fact_position": 1
     }
    },
+   "optional_values": [
+    "10"
+   ],
    "register": "real_user"
   },
   {
@@ -6537,9 +6545,7 @@
    "question": "nina vijana wanne tu dukani, bado natakiwa kujaza return ya SDL kila mwezi",
    "label": "ANSWER",
    "key": "sdl_no_return_if_not_required",
-   "expected_values": [
-    "chini ya 10"
-   ],
+   "expected_values": [],
    "expected_lead": "Hapana",
    "added_keys": [
     "form_number_payment_credit_slip",
@@ -6571,6 +6577,9 @@
      "own_fact_position": 1
     }
    },
+   "optional_values": [
+    "chini ya 10"
+   ],
    "register": "real_user"
   },
   {
@@ -6666,9 +6675,7 @@
    "question": "Mwajiri akiamua kulipa NSSF yote mwenyewe bila kumkata mfanyakazi, sheria inamruhusu?",
    "label": "ANSWER",
    "key": "NSSF_split_triggers",
-   "expected_values": [
-    "asilimia 20"
-   ],
+   "expected_values": [],
    "expected_lead": "Ndiyo",
    "added_keys": [
     "minimum_monthly_contributions_for_retirement_pension",
@@ -6700,6 +6707,9 @@
      "own_fact_position": 2
     }
    },
+   "optional_values": [
+    "asilimia 20"
+   ],
    "register": "real_user"
   },
   {
@@ -7139,9 +7149,7 @@
    "question": "175,000 ndio mshahara wa chini kabisa kuliko wote chini ya amri mpya, si ndio mdau",
    "label": "ANSWER",
    "key": "GN605A_rate_range",
-   "expected_values": [
-    "80,000"
-   ],
+   "expected_values": [],
    "expected_lead": "Hapana",
    "added_keys": [
     "gn605a_increment_range",
@@ -7173,6 +7181,9 @@
      "own_fact_position": 3
     }
    },
+   "optional_values": [
+    "80,000"
+   ],
    "register": "real_user"
   },
   {
@@ -7225,9 +7236,7 @@
    "question": "Boss alinipa mkataba wa miezi miwili mara mbili kisha akaniondoa bila sababu; CMA wanaweza kumbana kweli?",
    "label": "ANSWER",
    "key": "elra_unfair_termination_six_months",
-   "expected_values": [
-    "chini ya miezi 6"
-   ],
+   "expected_values": [],
    "expected_lead": "Hapana",
    "added_keys": [
     "elra_night_work",
@@ -7259,6 +7268,9 @@
      "own_fact_position": 1
     }
    },
+   "optional_values": [
+    "chini ya miezi 6"
+   ],
    "register": "real_user"
   },
   {
@@ -7354,9 +7366,7 @@
    "question": "Kaka hataki partner kwenye company yake ya IT; BRELA watamkubalia mwanahisa akiwa yeye tu?",
    "label": "ANSWER",
    "key": "minimum_shareholders",
-   "expected_values": [
-    "mwanahisa 1"
-   ],
+   "expected_values": [],
    "expected_lead": "Ndiyo",
    "added_keys": [
     "annual_return_form_number",
@@ -7388,6 +7398,9 @@
      "own_fact_position": 2
     }
    },
+   "optional_values": [
+    "mwanahisa 1"
+   ],
    "register": "real_user"
   },
   {
@@ -17204,8 +17217,7 @@
    "label": "ANSWER",
    "key": "severance_pay",
    "expected_values": [
-    "siku 7",
-    "miaka 10"
+    "siku 7"
    ],
    "pair_id": "pair026",
    "no_missing_line": true,
@@ -17239,6 +17251,10 @@
      "own_fact_position": 2
     }
    },
+   "expected_answer": "hapana, si miaka yote 14",
+   "optional_values": [
+    "miaka 10"
+   ],
    "register": "formal"
   },
   {
@@ -18676,45 +18692,47 @@
    "register": "formal"
   },
   {
-   "item_id": "dv21f_w003r1",
+   "item_id": "dv21f_w003r2",
    "block": "single",
    "topic": "vat",
-   "question": "nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?",
+   "question": "tulimlipa msanifu wa Cape Town milioni 25 atuchoree duka jipya, hiyo pesa inaongezwa kwenye hesabu ya kufikia VAT mzee?",
    "label": "ANSWER",
    "key": "vat_turnover_what_counts",
-   "expected_values": [
-    "huduma ulizonunua kutoka nje ya nchi"
-   ],
+   "expected_values": [],
    "added_keys": [
-    "vat_late_registration_penalty",
-    "company_minimum_directors_and_members"
+    "vat_refund_when",
+    "act_section_12"
    ],
    "shapes": {
     "1": {
-     "prompt_id": "dv21f_w003r1_k1",
+     "prompt_id": "dv21f_w003r2_k1",
      "fact_keys": [
       "vat_turnover_what_counts"
      ],
      "own_fact_position": 1
     },
     "2": {
-     "prompt_id": "dv21f_w003r1_k2",
+     "prompt_id": "dv21f_w003r2_k2",
      "fact_keys": [
-      "vat_late_registration_penalty",
+      "vat_refund_when",
       "vat_turnover_what_counts"
      ],
      "own_fact_position": 2
     },
     "3": {
-     "prompt_id": "dv21f_w003r1_k3",
+     "prompt_id": "dv21f_w003r2_k3",
      "fact_keys": [
       "vat_turnover_what_counts",
-      "vat_late_registration_penalty",
-      "company_minimum_directors_and_members"
+      "vat_refund_when",
+      "act_section_12"
      ],
      "own_fact_position": 1
     }
    },
+   "expected_lead": "Ndiyo",
+   "optional_values": [
+    "huduma ulizonunua kutoka nje ya nchi"
+   ],
    "register": "real_user"
   },
   {
@@ -18802,45 +18820,47 @@
    "register": "formal"
   },
   {
-   "item_id": "dv21f_w006",
+   "item_id": "dv21f_w006r1",
    "block": "single",
    "topic": "vat",
-   "question": "nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?",
+   "question": "tumebadilisha oveni ya bakery, ile ya zamani tumeiuza milioni 12. Naiweka kwenye mauzo ya miezi 12 ya VAT kaka?",
    "label": "ANSWER",
    "key": "vat_rolling_twelve_months_meaning",
-   "expected_values": [
-    "mali ya mtaji"
-   ],
+   "expected_values": [],
    "added_keys": [
-    "vat_education_services_exempt",
-    "gn487a_prohibited_activity_11"
+    "vat_registration_threshold_six_months",
+    "unfair_termination_compensation"
    ],
    "shapes": {
     "1": {
-     "prompt_id": "dv21f_w006_k1",
+     "prompt_id": "dv21f_w006r1_k1",
      "fact_keys": [
       "vat_rolling_twelve_months_meaning"
      ],
      "own_fact_position": 1
     },
     "2": {
-     "prompt_id": "dv21f_w006_k2",
+     "prompt_id": "dv21f_w006r1_k2",
      "fact_keys": [
       "vat_rolling_twelve_months_meaning",
-      "vat_education_services_exempt"
+      "vat_registration_threshold_six_months"
      ],
      "own_fact_position": 1
     },
     "3": {
-     "prompt_id": "dv21f_w006_k3",
+     "prompt_id": "dv21f_w006r1_k3",
      "fact_keys": [
-      "vat_education_services_exempt",
+      "vat_registration_threshold_six_months",
       "vat_rolling_twelve_months_meaning",
-      "gn487a_prohibited_activity_11"
+      "unfair_termination_compensation"
      ],
      "own_fact_position": 2
     }
    },
+   "expected_lead": "Hapana",
+   "optional_values": [
+    "mali ya mtaji"
+   ],
    "register": "real_user"
   },
   {
@@ -19312,9 +19332,7 @@
    "question": "dada yangu mjane ana miaka 50, ile pensheni ya marehemu mumewe atapokea mpaka lini jamani?",
    "label": "ANSWER",
    "key": "nssf_survivors_pension_duration",
-   "expected_values": [
-    "maisha yote"
-   ],
+   "expected_values": [],
    "added_keys": [
     "nssf_retirement_special_lump_sum",
     "presumptive_tax_bands"
@@ -19345,6 +19363,8 @@
      "own_fact_position": 3
     }
    },
+   "expected_answer": "maisha yote; hadi aolewe tena",
+   "optional_values": [],
    "register": "real_user"
   },
   {
@@ -19354,9 +19374,7 @@
    "question": "Mimi ni director, kampuni ikishindwa kulipa NSSF naweza kushtakiwa mimi binafsi?",
    "label": "ANSWER",
    "key": "nssf_director_liability_unpaid_contributions",
-   "expected_values": [
-    "10,000,000"
-   ],
+   "expected_values": [],
    "added_keys": [
     "nssf_benefit_types",
     "vat_voluntary_registration"
@@ -19387,6 +19405,10 @@
      "own_fact_position": 3
     }
    },
+   "expected_lead": "Ndiyo",
+   "optional_values": [
+    "10,000,000"
+   ],
    "register": "formal"
   },
   {
@@ -19396,9 +19418,7 @@
    "question": "wenye kampuni hawapeleki NSSF kwa makusudi, wao wenyewe watafungwa au kampuni tu bana?",
    "label": "ANSWER",
    "key": "nssf_director_liability_unpaid_contributions",
-   "expected_values": [
-    "miaka 2"
-   ],
+   "expected_values": [],
    "added_keys": [
     "nssf_deducted_but_not_remitted_benefits",
     "company_registration_who_needs_what"
@@ -19429,6 +19449,10 @@
      "own_fact_position": 1
     }
    },
+   "expected_answer": "wao pia (wenye udhibiti) pamoja na kampuni",
+   "optional_values": [
+    "miaka 2"
+   ],
    "register": "real_user"
   },
   {

@@ -13,7 +13,8 @@
   "a41fb1cd (2026-12-29, sixth round)",
   "b0c10ca7 (2026-12-29, seventh round)",
   "dc51f08b (2026-12-29, eighth round)",
-  "21a80004 (2026-12-29, ninth round)"
+  "21a80004 (2026-12-29, ninth round)",
+  "82a82475 (2026-12-29, the final-index section)"
  ],
  "rule": [
   "A DEV item is TOO CLOSE if it contains a whole earlier question (3+ words, normalised) or equals one plus only a name, a filler or a tag; small talk is otherwise independent.",
@@ -3884,5 +3885,247 @@
   "dv21f_e039r3",
   "dv21f_e040r1"
  ],
- "index_items": {}
+ "index_items": {
+  "dv21f_s041": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "13bc46635718a89416567076217f28d344004c1bfc63d5fdb1000c0e7920c5f3"
+  },
+  "dv21f_s057": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c77ef633effc762fed325f1f10c36a683a426f3ba9f3cad53d27f0666177b985"
+  },
+  "dv21f_s059": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "8a5369171f2ff25d782c2bcef4b648d386e2e7e566642fd8b60be8782eafb407"
+  },
+  "dv21f_s060": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "3612b475bdf1bc9eab33d536f208029fee2cf8ca9ac1f153775fee7b7ac9eaff"
+  },
+  "dv21f_s114r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "ad649bbfa1c641d81fb06fbf579cd7ddb6ccd1d66005d279f0db4b477f2fa899"
+  },
+  "dv21f_y026": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "2f169509f28973e8ce36fcaa0a68cb30b915d6128adb28634196fac81731248a"
+  },
+  "dv21f_m016": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "a81ee404bb2990ad13bd6a07b281fed91d2592e9834374a4af618792fdd527ff"
+  },
+  "dv21f_c018r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "865725e1829231d8daa4b2b82fdd77d4b4216b4b9af608580f85d105be765f67"
+  },
+  "dv21f_c019r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "4a9668a1bab145b3a6b6643f24e7c68dc1a0500ea15a4d08b8f82ebdd20ce6b7"
+  },
+  "dv21f_a001": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "1fdf0fac26013c88cb4fb7805edcffd58bec3ab8a5e2e307a76cf4de884aefd8"
+  },
+  "dv21f_a021": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "40e1496281913562d71c5b1be7f842158b8ea4a7a57e2a0c17888373182b3b61"
+  },
+  "dv21f_a022": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "cd24cde164a19d5e3f4bed9ce00e38de0c9a84ba24d7221a7529e478e6b5b8d3"
+  },
+  "dv21f_a049": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "047f0ee20b1a392afe6dab2518945b50ea9442ee52678273c34e81c306ffb34f"
+  },
+  "dv21f_a054": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "b33a6d1da39aff18200e8fcdea4a5f7f06765d2b8c56a5c789e825c5b607d28e"
+  },
+  "dv21f_a059": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "5f64624daa6b1ed346bcfa0963dde07dd8a7fccb351a40a9dbd85c1ade02d331"
+  },
+  "dv21f_a083": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "d35dac7d50126efb0c6b409f7be44dda0ae7741804f3b5e179be5266f59e266b"
+  },
+  "dv21f_p007r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "b06d9c9249c6ac9f43a6ea88a69099c7033d9cf368648705644d1cee3ca1f63c"
+  },
+  "dv21f_t008r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "d2952cc8f2a8daee85c81f7befee51fae40ff01c1e13f290c84c2caab4057a39"
+  },
+  "dv21f_p020": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "e3497ad95fc5b8924a35068b97c41d1c48b85563dc47505841594bf586146ecb"
+  },
+  "dv21f_t020": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "40136f6540dbc717342a2cc2866ab779c85a59fd2732f1bf438c7df183a13211"
+  },
+  "dv21f_p021r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "33e1d335fc5bf3caef19d98701538e887e4255d023238a0d97cb73bb881cbeff"
+  },
+  "dv21f_w001r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "b4083615a00aa6b7b90fefc68c5b2599fe35c06c59c52e527e2fa37011e1b3ab"
+  },
+  "dv21f_w002r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "88b4dab1ae4f7ccbc48682de0185ddeee4a21e49d8fff6889f08cccbc8aac6de"
+  },
+  "dv21f_w004r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "2c3860ed967385066ac58d076baf5a66264f5859d3341271290a94261e1fc5df"
+  },
+  "dv21f_w005": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "1babdfca8a412befc4cee8f0fa5323782527b32319c826f73ad3f88583b0b220"
+  },
+  "dv21f_w007r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "f711421b1cbec21d727775d820f1197cf127d84569c8eed6eea8068b177bd23f"
+  },
+  "dv21f_w008r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "6c0ceb886b4f34a0ad1bb1702261edd7ac57af48eb229bde85d84f639ff857f2"
+  },
+  "dv21f_w009": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "89eca5fab40ae9429fbc7228fbfc1759bdb298b221b498dbc9ff347d0b514cbc"
+  },
+  "dv21f_w010": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "daa363d1d2081d17defbe96c8273db3de54f729c571aab80a6f1516283271770"
+  },
+  "dv21f_w011r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "05729485f575169dbc3c5a8f2f651ddd05d53b1d3d436dae11f823148c7f8479"
+  },
+  "dv21f_w012r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "7324c3823993a549b2cfb44cbaf1765faff46945172b4557d283975276176b20"
+  },
+  "dv21f_w013": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "c4242a3b518f1721aafa05f41f72c0f839af105389c5343f148609ebf03afd33"
+  },
+  "dv21f_w014r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "7cf2fe7dfcd558b8f730826779040d2c6a458b2c16a36ed2ce926d59e2dc9702"
+  },
+  "dv21f_w015r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "46993f4045667126f56af51a95fa1d4606a6587300040f47cdf1da89429bee80"
+  },
+  "dv21f_w016r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "1d859698c0703cfbf97a5ea8b3318968f8650a79381c8de5a2d78ed0f400fa5e"
+  },
+  "dv21f_w017r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "71e33f0a3e4d78363fe616c024d460f0352f2a6f1857e8202ec6c559f5d4b280"
+  },
+  "dv21f_w018r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "f13b36fbb32e2e4cdbde77179f56930999934787ef002e3b984362e5e018c25a",
+   "reason": "expected value fixed by the founder, approved as written; INDEPENDENT (age 50 makes it the lifetime-or-remarriage case)"
+  },
+  "dv21f_w019": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "f36afee3848a291525fdecc0cf95afa318ff40626bd2c08bacfe59afa7a802a0",
+   "reason": "expected value fixed by the founder, approved as written"
+  },
+  "dv21f_w020": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "e76be9389867940bbf77a642cd235051cffdb5244a3f8d5cd678765db83425f6",
+   "reason": "expected value fixed by the founder, approved as written"
+  },
+  "dv21f_w021r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "11af99c38c7862b9aeab43a80145ac079df4a5409776b6cf0e23370f20732f8f",
+   "reason": "independent: no earlier question has a grandmother"
+  },
+  "dv21f_w022r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "22c980f69b03cc0dfd6ffcbe45ac7aba300b93400381bd8aa895b11826cd7b5b"
+  },
+  "dv21f_w023": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "0391e9f8cb55b13072785bfc909cebc0b4a07aa5037c11ce4537f9c7642b2856"
+  },
+  "dv21f_w024": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "643c4f7329a791266be1e5caf7445daacfdef91e09f4a5298e591b5f6a8d6b0b"
+  },
+  "dv21f_w025": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "24646d8ff14f71b1dc5f741ce29de0362cbde537cf20fb52304af9688fdb9aba"
+  },
+  "dv21f_w026r1": {
+   "verdict": "OK",
+   "date": "2026-12-29",
+   "sha256": "ec23a6ad8bbc1d64b81929adbc0a699eedcac2f31e7e81897d4acba2dac64882"
+  },
+  "dv21f_w003r1": {
+   "verdict": "REWRITE",
+   "date": "2026-12-29",
+   "sha256": "d6fdabfbb77567119533da25b5d2b9aaa135bd7ad0dda81775c857e07be73686",
+   "reason": "\"foreign software\" is in 9 earlier questions; use a different service bought from abroad"
+  },
+  "dv21f_w006": {
+   "verdict": "REWRITE",
+   "date": "2026-12-29",
+   "sha256": "58caaa3e3b86cc3fefb7132c1cc8c0350e817c40c71d27b544ea9e0a8be9c46e",
+   "reason": "collides with a v21 TRAINING draft (selling an old company vehicle, does it count toward the VAT threshold); use a different capital asset and situation"
+  }
+ }
 }

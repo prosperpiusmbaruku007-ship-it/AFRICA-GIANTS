@@ -1,10 +1,10 @@
 # topic|index key|expected value(s), each must occur in the fact|question  -- single-fact items added at T1's index freeze: 12 on its new facts, 14 on facts the index already had
 vat|vat_deferment_form_number|ITX.247.02.E|nataka kuahirisha VAT ya trekta jipya lililo bandarini, najaza fomu namba ngapi boss?
 vat|vat_withholding_mixed_supply|3:2|Fundi wa AC amenipa ankara moja yenye vipuri na kazi yake; thamani ya VAT ya zuio inagawanywaje?
-vat|vat_turnover_what_counts|huduma ulizonunua kutoka nje ya nchi|nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+vat|vat_turnover_what_counts|huduma ulizonunua kutoka nje ya nchi|tulimlipa msanifu wa Cape Town milioni 25 atuchoree duka jipya, hiyo pesa inaongezwa kwenye hesabu ya kufikia VAT mzee?
 vat|vat_deferment_threshold_percentage|asilimia 90|Kiwanda cha chupa kinataka kuahirisha VAT ya mitambo mipya. Mauzo yake yanayotozwa kodi yawe angalau asilimia ngapi?
 vat|vat_rolling_twelve_months_meaning|miezi 12 iliyoishia|Mhasibu anasema tupime VAT kwa rolling 12 months badala ya Januari hadi Desemba, ndio nini hiyo?
-vat|vat_rolling_twelve_months_meaning|mali ya mtaji|nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
+vat|vat_rolling_twelve_months_meaning|mali ya mtaji|tumebadilisha oveni ya bakery, ile ya zamani tumeiuza milioni 12. Naiweka kwenye mauzo ya miezi 12 ya VAT kaka?
 vat|vat_exempt_unprocessed_agricultural_produce|yamesamehewa VAT|Kiwanda cha sukari kinanunua miwa ya shamba langu; ankara yao iwe na VAT?
 vat|vat_withholding_buyer_remits_directly|moja kwa moja TRA|halmashauri imenikata ile VAT ya zuio, sasa kuipeleka TRA ni kazi yangu au yao pls?
 efd|efd_transmits_to_tra_automatically|kiotomatiki|nikitoa risiti kwenye EFD, TRA wanaona hapohapo au mpaka nitume mwenyewe?

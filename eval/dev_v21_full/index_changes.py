@@ -64,6 +64,19 @@ def load(path=FILE):
         return json.load(f)
 
 
+def frozen_texts():
+    """{key: text} of T1's frozen index, through its own load_frozen() (which refuses when the texts or the vectors moved). An `entry:` row repeats a landed fact's text, so it is no fact of its own."""
+    for p in (REPO, os.path.join(REPO, "scripts")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    from v21_index_final import load_frozen
+    keys, texts, _ = load_frozen()
+    out = {k: t for k, t in zip(keys, texts) if not k.startswith("entry:")}
+    if len(out) + sum(k.startswith("entry:") for k in keys) != len(keys) or set(texts) != set(out.values()):
+        raise ValueError("the frozen index repeats a key, or an entry: row has a text of its own")
+    return out
+
+
 def _show(ref, path):
     return json.loads(subprocess.run(["git", "show", "%s:%s" % (ref, path)], cwd=REPO, check=True, stdout=subprocess.PIPE).stdout.decode("utf-8"))
 

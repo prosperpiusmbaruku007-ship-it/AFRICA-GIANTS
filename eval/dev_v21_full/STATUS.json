@@ -8,7 +8,9 @@
  "same_fact_items": 29,
  "safety_rewrites": 34,
  "index_items": 47,
+ "to_read_now": 13,
+ "read_elsewhere": 3,
  "to_read_again": 13,
- "verdict_fields_empty": 47,
- "draft_sha256": "44b7ef3141902e7e8cfe5513663f467c6836afcc6dd54441269297152140aa74"
+ "verdict_fields_empty": 13,
+ "draft_sha256": "57950a2c7a07e4c430004f3a7dd6466f52bbdb40652726206518607f1d0a4af7"
 }

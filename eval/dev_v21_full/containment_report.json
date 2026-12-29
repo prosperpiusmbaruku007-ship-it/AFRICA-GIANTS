@@ -7,7 +7,7 @@
   "KEYWORDS"
  ],
  "by_class": {
-  "TOPIC": 37,
+  "TOPIC": 35,
   "QUESTION": 2
  },
  "hits": [
@@ -240,24 +240,6 @@
    "item_id": "dv21f_t015",
    "class": "TOPIC",
    "share": 0.17,
-   "family": "v18",
-   "file": "datasets/qwen17_v18/train.jsonl",
-   "row_id": "q18_05903",
-   "ruled_independent": false
-  },
-  {
-   "item_id": "dv21f_w003r1",
-   "class": "TOPIC",
-   "share": 0.21,
-   "family": "v18",
-   "file": "datasets/qwen17_v18/train.jsonl",
-   "row_id": "q18_05903",
-   "ruled_independent": false
-  },
-  {
-   "item_id": "dv21f_w006",
-   "class": "TOPIC",
-   "share": 0.23,
    "family": "v18",
    "file": "datasets/qwen17_v18/train.jsonl",
    "row_id": "q18_05903",

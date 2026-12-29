@@ -7,62 +7,6 @@
   "air conditioner": [],
   "parts and labour on one invoice": []
  },
- "dv21f_w003r1": {
-  "foreign software": [
-   {
-    "family": "gate",
-    "file": "eval/accuracy_gate/eval_questions_003.jsonl",
-    "row_id": "eval_271"
-   },
-   {
-    "family": "v20",
-    "file": "datasets/qwen17_v20/train.jsonl",
-    "row_id": "q17_12685"
-   },
-   {
-    "family": "v20",
-    "file": "datasets/qwen17_v20/train.jsonl",
-    "row_id": "q17_12687"
-   },
-   {
-    "family": "v20",
-    "file": "datasets/qwen17_v20/valid.jsonl",
-    "row_id": "q18_12173"
-   },
-   {
-    "family": "v20",
-    "file": "datasets/qwen17_v20/valid.jsonl",
-    "row_id": "q18_12182"
-   },
-   {
-    "family": "v17",
-    "file": "datasets/qwen17/train.jsonl",
-    "row_id": "q17_12684"
-   },
-   {
-    "family": "v17",
-    "file": "datasets/qwen17/train.jsonl",
-    "row_id": "q17_13781"
-   },
-   {
-    "family": "v17",
-    "file": "datasets/qwen17/train.jsonl",
-    "row_id": "q17_13782"
-   },
-   {
-    "family": "v17",
-    "file": "datasets/qwen17/train.jsonl",
-    "row_id": "q17_13783"
-   }
-  ],
-  "bought abroad and the threshold": [
-   {
-    "family": "v20",
-    "file": "datasets/qwen17_v20/train.jsonl",
-    "row_id": "q20_00818"
-   }
-  ]
- },
  "dv21f_w004r1": {
   "bottle factory": [
    {
@@ -362,6 +306,56 @@
     "family": "v17",
     "file": "datasets/qwen17/train.jsonl",
     "row_id": "q17_09112"
+   }
+  ]
+ },
+ "dv21f_w003r2": {
+  "architect": [],
+  "service bought abroad and the threshold": [
+   {
+    "family": "gate",
+    "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+    "row_id": "hm_10"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/train.jsonl",
+    "row_id": "q20_00818"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_11156"
+   }
+  ]
+ },
+ "dv21f_w006r1": {
+  "oven": [],
+  "capital asset sold and the threshold": [
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q17_06865"
+   },
+   {
+    "family": "v20",
+    "file": "datasets/qwen17_v20/valid.jsonl",
+    "row_id": "q18_11434"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_03919"
+   },
+   {
+    "family": "v18",
+    "file": "datasets/qwen17_v18/train.jsonl",
+    "row_id": "q18_11376"
+   },
+   {
+    "family": "v17",
+    "file": "datasets/qwen17/train.jsonl",
+    "row_id": "q17_07903"
    }
   ]
  }

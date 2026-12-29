@@ -26016,3 +26016,6 @@ Branch `v21-t4`. No verdict field is empty. Blocking: T1's index freeze and the 
 
 ## 2026-12-29 (T4, thirteenth): T1's final index applied to the DEV set; 47 items to read; NOT frozen
 Branch `v21-t4`. T1's index is FROZEN (`bb22d8c5`) and is the one this set is built on. 1,650 prompts, no WAITING item left. Blocking: 47 verdicts in the section "Items to read because of the final index" of `docs/review/v21_dev_full_review.md` (21 re-rendered, 26 new). Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Record: `docs/decisions/2026-12-29_v21_dev_final_index.md`.
+
+## 2026-12-29 (T4, fourteenth): 45 of 47 verdicts recorded; 2 rewrites; 11 expected answers changed; NOT frozen
+Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/v21_index_frozen.json` via `load_frozen()`. Only blocker: 13 verdicts in "Items to read now" of `docs/review/v21_dev_full_review.md`. Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Any scorer of this set must read `expected_required.json` semantics (required vs optional). Record: `docs/decisions/2026-12-29_v21_dev_required_answers.md`.

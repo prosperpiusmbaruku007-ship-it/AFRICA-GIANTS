@@ -68,7 +68,7 @@ def test_the_set_is_a_draft_and_never_marked_frozen_without_verdicts():
     s = _json("STATUS.json")
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     verdicts = re.findall(r"\*\*Founder verdict:\*\* *(.*)", sheet)
-    assert len(verdicts) == s["review_items"] + s["independence_pairs"] + s["same_fact_items"] + s["safety_rewrites"] + s["index_items"] - s["to_read_again"] and sum(not v for v in verdicts) == s["verdict_fields_empty"] and s["review_items"] > 0 and s["independence_pairs"] >= 20
+    assert len(verdicts) == s["review_items"] + s["independence_pairs"] + s["same_fact_items"] + s["safety_rewrites"] + s["index_items"] + s["to_read_now"] - s["to_read_again"] - s["read_elsewhere"] and sum(not v for v in verdicts) == s["verdict_fields_empty"] and s["review_items"] > 0 and s["independence_pairs"] >= 20
     assert s["frozen"] is False or all(verdicts)
     assert not [n for n in os.listdir(D) if n.upper().startswith("FROZEN")] or s["frozen"]
 
@@ -136,7 +136,7 @@ def test_partial_and_twin_rules(built):
     for k, p in pa.items():
         assert p["key"] == tw[k]["key"] and p["missing_part"] and p["label"] == "PARTIAL"
         assert not re.search(r"\d", re.sub(r"2027|WCR-3|M-Pesa", "", p["missing_part"])), "a figure in the missing-part line: " + p["missing_part"]
-        assert tw[k]["label"] == "ANSWER" and tw[k]["no_missing_line"] and len(tw[k]["expected_values"]) >= 2
+        assert tw[k]["label"] == "ANSWER" and tw[k]["no_missing_line"] and len(tw[k]["expected_values"]) + ("expected_answer" in tw[k]) >= 2
     assert all("missing_part" not in i for i in w if i["label"] == "ANSWER")
 
 
@@ -208,7 +208,7 @@ def test_the_reference_population_holds_every_burned_family_and_no_sealed_file(b
 def test_a_rewritten_item_carries_a_new_id_and_the_old_wording_is_gone(built, tmp_path):
     rec = L.replaced()
     w = {i["item_id"]: i for i in built["writer"] + built["frames"]}
-    assert len(rec) == len({r["old_id"] for r in rec}) == 250 and _json("replaced_items.json")["items"] == rec
+    assert len(rec) == len({r["old_id"] for r in rec}) == 252 and _json("replaced_items.json")["items"] == rec
     body = io.open(os.path.join(D, "dev_v21_full.jsonl"), encoding="utf-8").read()
     again = {r["old_id"]: r["new_id"] for r in rec}                                       # rewritten twice: x -> xr1 -> xr2
     for r in rec:
@@ -444,22 +444,64 @@ def test_the_items_of_the_final_index_are_read_in_one_section_and_a_verdict_ther
     assert (len(old), len(new)) == (21, 26) and not {i["item_id"] for i in old} & {i["item_id"] for i in new}
     sheet = io.open(B.REVIEW, encoding="utf-8").read()
     part = sheet[sheet.index("## Items to read because of the final index"):sheet.index("## Independence pairs")]
-    assert part.count("**Founder verdict:**") == 47 and all("### %s (" % i["item_id"] in part for i in old + new) and part.count("**Old text of") == part.count(", NEW TEXT") >= 21
+    assert part.count("**Founder verdict:**") == 45 and part.count("**Verdict:** rewritten") == 2 and all("### %s (" % i["item_id"] in part for i in old + new) and part.count("**Old text of") == part.count(", NEW TEXT") >= 21
     judged = [i["item_id"] for i in old if B.V.current(v["items"], i["item_id"], B.V.item_sha(i))]
     when = _json("index_freeze.json")["text_sha256_when_read"]
     assert len(judged) == 13 and sheet.count("to be read again in the section on the final index") == 13
-    if not v["index_items"]:
-        assert sorted(B.V.read_on_an_older_text(v, built["writer"], when, chk.T)) == sorted(judged)
+    assert sorted(B.V.read_on_an_older_text(dict(v, index_items={}), built["writer"], when, chk.T)) == sorted(judged) and B.V.read_on_an_older_text(v, built["writer"], when, chk.T) == []
+    ok = {i["item_id"] for i in old + new if B.V.current(v["index_items"], i["item_id"], B.V.item_text_sha(i, chk.T)).startswith("OK")}
+    assert {i["item_id"] for i in old + new} - ok <= {"dv21f_w003r2", "dv21f_w006r1"} and {k for k, x in v["index_items"].items() if x["verdict"] == "REWRITE"} == {"dv21f_w003r1", "dv21f_w006"}
     it = next(i for i in old if i["item_id"] == judged[0])
     read = dict(v, index_items={it["item_id"]: {"verdict": "OK", "date": "d", "sha256": B.V.item_text_sha(it, chk.T)}})
     assert it["item_id"] not in B.V.read_on_an_older_text(read, [it], when, chk.T) and [it["item_id"]] == B.V.read_on_an_older_text(read, [it], when, dict(chk.T, **{it["key"]: "moved", it["added_keys"][0]: "moved"}))
 
 
+def test_the_texts_are_the_frozen_index_and_nothing_else(built):
+    rows = json.load(io.open(os.path.join(REPO, "scripts", "v21_index_frozen.json"), encoding="utf-8"))["rows"]
+    T, x = built["chk"].T, B.X.load()
+    assert T == B.X.frozen_texts() == {r["key"]: r["text"] for r in rows if not r["key"].startswith("entry:")} and {r["text"] for r in rows} == set(T.values()) and len(T) >= 380
+
+    class Fake:
+        T = {}
+    for planted in (dict(T, **{next(iter(x["changed"])): "moved"}), {k: t for k, t in T.items() if k not in x["new"]}, dict(T, **{x["rejected_new"][0]: "back"})):
+        with pytest.raises(ValueError, match="disagree"):
+            B.set_texts(Fake, x, True, planted)
+    B.set_texts(Fake, x, False, T)
+    assert len(Fake.T) == len(T) - len(x["new"]) and all(Fake.T[k] == t["old"] for k, t in x["changed"].items())
+
+
+def test_a_figure_a_correct_reply_may_leave_out_is_never_required(built):
+    req, by, T = B.required(), {i["item_id"]: i for i in built["writer"]}, built["chk"].T
+    assert len(req["items"]) == 16 and len(B.to_read(req)) == 13 and L.figure_scan_problems(built["writer"], req["kept"]) == []
+    assert by["dv21f_w018r1"]["expected_answer"] == "maisha yote; hadi aolewe tena" and by["dv21f_w019"]["expected_lead"] == "Ndiyo" and by["dv21f_w019"]["optional_values"] == ["10,000,000"]
+    assert by["dv21f_w020"]["expected_answer"] == "wao pia (wenye udhibiti) pamoja na kampuni" and by["dv21f_w020"]["optional_values"] == ["miaka 2"]
+    assert all(i.get("expected_lead") or i.get("expected_answer") or i["expected_values"] for i in built["writer"] if i["label"] == "ANSWER")
+    y = by["dv21f_y003"]
+    assert set(L.figure_scan([dict(y, expected_values=["10"])])) == {"dv21f_y003"} and L.figure_scan([y]) == {}                     # planted: the state before the check fires, today's does not
+    assert L.figure_scan_problems([dict(y, expected_values=["10"])], {}) and L.figure_scan_problems([y], {"dv21f_y003": "x"})        # no decision recorded; a decision about nothing
+    raw, ok = {"item_id": "a", "label": "ANSWER", "key": "k", "expected_values": ["10"]}, {"expected_lead": "Ndiyo", "expected_values": [], "optional_values": ["10"], "support": ["watu 10"]}
+    assert L.apply_required([dict(raw)], {"a": ok}, {"k": "watu 10"})[0]["expected_values"] == []
+    for bad, word in ((dict(ok, support=["watu 11"]), "is not in"), (dict(ok, support=[]), "is not in"), (dict(ok, optional_values=[]), "neither"), (dict(ok, expected_lead="Labda"), "lead"), ({k: x for k, x in ok.items() if k != "expected_lead"}, "nothing but")):
+        with pytest.raises(ValueError, match=word):
+            L.apply_required([dict(raw)], {"a": bad}, {"k": "watu 10"})
+    with pytest.raises(ValueError, match="names no ANSWER"):
+        L.apply_required([dict(raw, label="ABSTAIN")], {"a": ok}, {"k": "watu 10"})
+    assert B.V.item_sha(dict(raw, question="q", optional_values=["10"])) != B.V.item_sha(dict(raw, question="q"))                    # a changed expected answer loses its verdict
+
+
+def test_only_the_rewrites_and_the_changed_answers_are_left_to_read(built):
+    sheet, ids, v = io.open(B.REVIEW, encoding="utf-8").read(), B.to_read(B.required()), _json("verdicts.json")
+    part = sheet[sheet.index("## Items to read now"):sheet.index("## Items to read because of the final index")]
+    assert part.count("**Founder verdict:**") == part.count("\n### ") == 13 and all("### %s (" % i in part for i in ids) and part.count("**Old question:**") == 2
+    empty = [l for l in sheet.split("\n") if l.strip() == "**Founder verdict:**"]
+    assert len(empty) == _json("STATUS.json")["verdict_fields_empty"] == sum(l.strip() == "**Founder verdict:**" for l in part.split("\n")) == sum(not B.V.current(v["index_items"], i["item_id"], B.V.item_text_sha(i, built["chk"].T)) for i in built["writer"] if i["item_id"] in ids)
+
+
 def test_every_replacement_was_searched_by_its_key_nouns(built):
     rep = _json("replacement_noun_report.json")
-    assert set(rep) == {i["item_id"] for i in built["writer"] if re.fullmatch(r"dv21f_w\d+r1", i["item_id"])} and len(rep) == 16 and all(len(g) >= 2 for g in rep.values())
+    assert set(rep) == {i["item_id"] for i in built["writer"] if re.fullmatch(r"dv21f_w\d+r\d", i["item_id"])} and len(rep) == 17 and all(len(g) >= 2 for g in rep.values())
     assert all(stems and all(stems) for g in _json("replacement_nouns.json")["nouns"].values() for stems in g.values())      # a group with no stem could never hit
-    assert all(any(not rows for rows in g.values()) or i in ("dv21f_w003r1", "dv21f_w004r1", "dv21f_w012r1", "dv21f_w014r1", "dv21f_w015r1", "dv21f_w026r1", "dv21f_w008r1") for i, g in rep.items())      # these seven share words, not the situation; read by hand
+    assert all(any(not rows for rows in g.values()) or i in ("dv21f_w004r1", "dv21f_w012r1", "dv21f_w014r1", "dv21f_w015r1", "dv21f_w026r1", "dv21f_w008r1") for i, g in rep.items())      # these six share words, not the situation; read by hand
     with pytest.raises(ValueError, match="does not name"):
         B.replacement_hits([], [])
 
@@ -480,7 +522,7 @@ def test_the_committed_files_are_the_builders_output_and_use_the_served_prompts(
 
 
 def test_the_review_sheet_holds_every_abstain_and_partial_item_and_the_top_pairs_in_full(built, near):
-    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, [x for x in near["near"] if x["score"] >= B.I_FLOOR], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"), _json("self_applied.json"), L.replaced(), B.safety_groups(near["rows"]), B.X.load(), {i: {g: len(r) for g, r in x.items()} for i, x in _json("replacement_noun_report.json").items()})
+    sheet, nb, ids = B.review_sheet(built["writer"], built["chk"].T, [x for x in near["near"] if x["score"] >= B.I_FLOOR], near["every"], B.same_fact(built["writer"], built["chk"].T, near["rows"])[1], _json("verdicts.json"), _json("self_applied.json"), L.replaced(), B.safety_groups(near["rows"]), B.X.load(), {i: {g: len(r) for g, r in x.items()} for i, x in _json("replacement_noun_report.json").items()}, B.required())
     assert io.open(B.REVIEW, encoding="utf-8").read() == sheet + "\n"
     want = {i["item_id"] for i in built["writer"] if i["label"] in ("ABSTAIN", "PARTIAL")}
     assert want <= set(ids) and len(ids) == len(want) + 30 and nb == len(re.findall(r"^## Batch ", sheet, re.M))
@@ -528,7 +570,7 @@ def test_the_freeze_command_refuses_today_and_writes_nothing(monkeypatch, capsys
     before = {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")}
     assert Z.main(["--freeze"]) == 1
     out = capsys.readouterr().out
-    assert "NOT FROZEN" in out and "empty verdict fields" in out and "older fact text" in out and "T1's index" not in out and "does not build" not in out and "WAITING" not in out and "--prepare" not in out and "builder makes" not in out      # the draft manifest is current
+    assert "NOT FROZEN" in out and "empty verdict fields" in out and "older fact text" not in out and "T1's index" not in out and "does not build" not in out and "WAITING" not in out and "--prepare" not in out and "builder makes" not in out      # the draft manifest is current
     assert before == {n: Z.file_sha(os.path.join(D, n)) for n in os.listdir(D) if n.endswith(".json")} and not os.path.exists(os.path.join(D, "FROZEN.json"))
 
 

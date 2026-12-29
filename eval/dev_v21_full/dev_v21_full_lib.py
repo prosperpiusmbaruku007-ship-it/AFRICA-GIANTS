@@ -148,6 +148,49 @@ def compute_problems(items, texts):
     return out
 
 
+# ---- what a correct reply must carry ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def apply_required(items, required, texts):
+    """put expected_required.json on the items (after the shapes, which still use the bank value). Raises when a record names no item, its support is not in the fact, or it loses a bank value."""
+    by = {it["item_id"]: it for it in items}
+    for i, r in required.items():
+        it = by.get(i)
+        if it is None or it["label"] != "ANSWER":
+            raise ValueError("expected_required.json names no ANSWER item: " + i)
+        lost = set(it["expected_values"]) - set(r["expected_values"]) - set(r["optional_values"])
+        if lost and not r.get("approved"):
+            raise ValueError("%s: the bank value %s is neither required nor optional" % (i, sorted(lost)))
+        if not r["support"] or [x for x in r["support"] + r["expected_values"] + r["optional_values"] if x not in texts[it["key"]]]:
+            raise ValueError("%s: a support or value is not in %s" % (i, it["key"]))
+        if r.get("expected_lead", "Ndiyo") not in ("Ndiyo", "Hapana") or "expected_lead" in it and it["expected_lead"] != r.get("expected_lead"):
+            raise ValueError("%s: the lead is wrong or differs from the bank" % i)
+        if not (r.get("expected_lead") or r.get("expected_answer")):
+            raise ValueError("%s: nothing but a figure is required" % i)
+        it.update({k: r[k] for k in ("expected_lead", "expected_answer", "expected_values", "optional_values") if k in r})
+    return items
+
+
+_NUMBER = r"\d|\b(?:mmoja|moja|wawili|mbili|miwili|wiki sita|tatu|mitatu|theluthi)\b"
+_ASKS_FIGURE = r"\b(?:\w*ngapi|lini|percent|kiasi gani|muda gani|bei gani|(?:mwisho|siku|mwezi|kiwango|muda) (?:ni )?(?:gani|upi|kipi|wa miezi ipi)|vipindi|kiwango|haraka kiasi gani|upi|ipi|kipi|takwimu gani|gani|vipi|nani|wapi|\w+je|how much)\b"
+_YES_NO = r"\b(?:ni kweli|inatosha|bado|yote|zote|naweza|unaweza|anaweza|inaruhusiwa|nayo|ndio|ndiyo|sawa)\b"
+
+
+def figure_scan(items):
+    """ANSWER items a figure is required of although the question may be answered without it: a yes/no lead beside a figure, a yes/no word in the question, or no word that asks for a figure. A finder, not a judge: every hit is read."""
+    out = {}
+    for it in items:
+        figs = [v for v in it["expected_values"] if re.search(_NUMBER, v, re.I)] if it["label"] == "ANSWER" and it["block"] != "compute" else []
+        q = it["question"].lower()
+        why = [w for w, hit in (("yes/no lead", "expected_lead" in it), ("yes/no word", re.search(_YES_NO, q)), ("asks for no figure", not re.search(_ASKS_FIGURE, q))) if hit]
+        if figs and why:
+            out[it["item_id"]] = {"figures": figs, "why": why}
+    return out
+
+
+def figure_scan_problems(items, kept):
+    hits = figure_scan(items)
+    return ["a figure is required that a correct reply may leave out, no decision recorded: %s %s" % (i, h) for i, h in hits.items() if i not in kept] + ["expected_required.json keeps an item the scan no longer finds: " + i for i in kept if i not in hits]
+
+
 # ---- shapes ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def _h(*a):
     return hashlib.sha256("|".join(a).encode("utf-8")).hexdigest()

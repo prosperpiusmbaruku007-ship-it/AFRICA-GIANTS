@@ -4,8 +4,8 @@
  "items": 360,
  "listed": 29,
  "histogram": {
-  "0.0-0.1": 12,
-  "0.1-0.2": 82,
+  "0.0-0.1": 13,
+  "0.1-0.2": 81,
   "0.2-0.3": 137,
   "0.3-0.4": 66,
   "0.4-0.5": 20,
@@ -26,7 +26,7 @@
   "dv21f_t041",
   "dv21f_w001r1",
   "dv21f_w005",
-  "dv21f_w006",
+  "dv21f_w006r1",
   "dv21f_w009",
   "dv21f_w010",
   "dv21f_w013",
@@ -5216,22 +5216,6 @@
    ]
   },
   {
-   "item_id": "dv21f_w003r1",
-   "score": 0.1951,
-   "neighbours": [
-    {
-     "score": 0.1951,
-     "file": "datasets/qwen17_v20/train.jsonl",
-     "row_id": "q20_00818"
-    },
-    {
-     "score": 0.1707,
-     "file": "datasets/qwen17_v20/train.jsonl",
-     "row_id": "q20_01391"
-    }
-   ]
-  },
-  {
    "item_id": "dv21f_m029",
    "score": 0.1944,
    "neighbours": [
@@ -6915,6 +6899,22 @@
    ]
   },
   {
+   "item_id": "dv21f_w003r2",
+   "score": 0.0399,
+   "neighbours": [
+    {
+     "score": 0.0399,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_01391"
+    },
+    {
+     "score": 0.0373,
+     "file": "datasets/qwen17_v20/train.jsonl",
+     "row_id": "q20_00818"
+    }
+   ]
+  },
+  {
    "item_id": "dv21f_c005",
    "score": null,
    "neighbours": []
@@ -6960,7 +6960,7 @@
    "neighbours": []
   },
   {
-   "item_id": "dv21f_w006",
+   "item_id": "dv21f_w006r1",
    "score": null,
    "neighbours": []
   },

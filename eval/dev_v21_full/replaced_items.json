@@ -1499,6 +1499,18 @@
    "new_id": "dv21f_w026r1",
    "why": "founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it",
    "old_question": "supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?"
+  },
+  {
+   "old_id": "dv21f_w003r1",
+   "new_id": "dv21f_w003r2",
+   "why": "founder 2026-12-29: foreign software is in 9 earlier questions",
+   "old_question": "nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?"
+  },
+  {
+   "old_id": "dv21f_w006",
+   "new_id": "dv21f_w006r1",
+   "why": "founder 2026-12-29: collides with a v21 training draft (an old company vehicle and the VAT threshold)",
+   "old_question": "nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?"
   }
  ]
 }

@@ -2635,7 +2635,8 @@ What to check:
 **Question:** Kiwanda kinafungwa na nimekaa nacho miaka 14; kwa kila mwaka natakiwa nipewe basic ya siku ngapi, na miaka yote 14 itahesabiwa?
 
 **Label:** ANSWER
-**Expected value(s):** siku 7; miaka 10
+**Expected value(s):** hapana, si miaka yote 14; siku 7
+**Optional (a correct reply may leave it out):** miaka 10
 
 **Facts:**
 
@@ -2645,7 +2646,7 @@ What to check:
 
 **Shapes:** 1 fact: `severance_pay`; 2 facts: `gn487a_effective_date`, `severance_pay`; 3 facts: `gn487a_effective_date`, `severance_pay`, `tax_interest_penalty_remission`
 
-**Founder verdict:** OK (2026-12-29)
+**Verdict:** its expected answer changed; read it in the section "Items to read now"
 
 ### dv21f_t001 (paye, real_user, TWIN)
 
@@ -2972,6 +2973,305 @@ What to check:
 
 **Founder verdict:** OK (2026-12-29)
 
+## Items to read now: 2 rewrites and 11 changed expected answers
+
+For the changed items only the expected answer moved; question, facts and shapes are as they were. A figure marked optional is never required of a reply.
+Write `OK`, or `BAD: reason`.
+
+### dv21f_w003r2 (vat, real_user, single)
+
+**Question:** tulimlipa msanifu wa Cape Town milioni 25 atuchoree duka jipya, hiyo pesa inaongezwa kwenye hesabu ya kufikia VAT mzee?
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** huduma ulizonunua kutoka nje ya nchi
+
+**Facts:**
+
+- `vat_turnover_what_counts` (answers): Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
+- `vat_refund_when` (added): Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
+- `act_section_12` (added): Kampuni za kigeni zinazofanya biashara Tanzania zinasimamiwa na sehemu gani ya Sheria ya Makampuni? Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania (Companies Incorporated Outside Tanzania), ikiwemo wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na adhabu ya kuchelewa kuwasilisha.
+
+**Shapes:** 1 fact: `vat_turnover_what_counts`; 2 facts: `vat_refund_when`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_refund_when`, `act_section_12`
+
+**Old question:** nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+
+**Why:** rewrite 2026-12-29; a yes/no question
+
+**The fact says:** pamoja na huduma ulizonunua kutoka nje ya nchi
+
+**Key nouns in earlier questions:** architect: 0, service bought abroad and the threshold: 3
+
+**Founder verdict:** 
+
+### dv21f_w006r1 (vat, real_user, single)
+
+**Question:** tumebadilisha oveni ya bakery, ile ya zamani tumeiuza milioni 12. Naiweka kwenye mauzo ya miezi 12 ya VAT kaka?
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** mali ya mtaji
+
+**Facts:**
+
+- `vat_rolling_twelve_months_meaning` (answers): Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
+- `vat_registration_threshold_six_months` (added): Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6 (GN 448Y ya 2023; Sheria ya VAT).
+- `unfair_termination_compensation` (added): Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo halali, miezi 12 hadi 18; kwa zote mbili, miezi 12 hadi 20; kwa ubaguzi au unyanyasaji, miezi 12 hadi 24 (ELRA, kilichobadilishwa na Sheria ya Marekebisho ya Sheria za Kazi, 2025, Kifungu 12).
+
+**Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_registration_threshold_six_months`; 3 facts: `vat_registration_threshold_six_months`, `vat_rolling_twelve_months_meaning`, `unfair_termination_compensation`
+
+**Old question:** nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
+
+**Why:** rewrite 2026-12-29; a yes/no question
+
+**The fact says:** bila mauzo ya mali ya mtaji
+
+**Key nouns in earlier questions:** oven: 0, capital asset sold and the threshold: 5
+
+**Founder verdict:** 
+
+### dv21f_s023r1 (nssf, formal, single)
+
+**Question:** Mishahara ya Juni tumelipa tarehe 30. NSSF yake tukiipeleka mwishoni mwa Julai bado tuko salama, au muda ni upi?
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** MWEZI MMOJA
+
+**Facts:**
+
+- `nssf_payment_deadline` (answers): NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.
+- `nssf_invalidity_pension` (added): Pensheni ya ulemavu ya NSSF hulipwa kwa mwanachama aliye chini ya umri wa kustaafu mwenye ulemavu wa kudumu wa kupoteza theluthi mbili au zaidi ya uwezo wa kuchuma kipato, ikiwa amechangia miezi 180, au angalau miezi 36 kati yake 12 au zaidi zikiwa ndani ya miezi 36 kabla ulemavu kuanza. Kiwango ni asilimia 30 ya wastani wa mapato ya mwezi, na asilimia 1 zaidi kwa kila miezi 12 ya michango zaidi ya 180. Kiwango cha chini ni asilimia 80 ya kima cha chini cha mshahara cha taifa.
+- `company_private_company_meaning` (added): Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uhamishaji wa hisa, inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake), na inakataza mwaliko wa umma kununua hisa au hati fungani. BRELA inaorodhesha aina tatu za kampuni: ya kigeni, binafsi na ya umma.
+
+**Shapes:** 1 fact: `nssf_payment_deadline`; 2 facts: `nssf_invalidity_pension`, `nssf_payment_deadline`; 3 facts: `nssf_invalidity_pension`, `nssf_payment_deadline`, `company_private_company_meaning`
+
+**Why:** systematic check 2026-12-29: "still safe at the end of July?" is answered by yes
+
+**The fact says:** MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara
+
+**Founder verdict:** 
+
+### dv21f_s100r1 (tax_administration, real_user, single)
+
+**Question:** Kwenye barua ya faini ya kodi wameweka sarafu moja tu. Elfu 15 niliyo nayo inatosha?
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** 20,000
+
+**Facts:**
+
+- `tax_currency_point_value` (answers): Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
+- `tin_apply_duty_scope` (added): Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anaomba TIN ndani ya siku 15 tangu aanze shughuli hiyo (Sheria ya Usimamizi wa Kodi, kama ilivyobadilishwa na Sheria ya Fedha 2026).
+- `tax_late_filing_penalty` (added): Ukichelewa kuwasilisha ritani au kulipa kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa kodi uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Ritani ya makadirio (provisional) na ritani ya mwisho zinahesabiwa adhabu kila moja peke yake.
+
+**Shapes:** 1 fact: `tax_currency_point_value`; 2 facts: `tin_apply_duty_scope`, `tax_currency_point_value`; 3 facts: `tax_currency_point_value`, `tin_apply_duty_scope`, `tax_late_filing_penalty`
+
+**Why:** systematic check 2026-12-29: "is 15,000 enough?" is answered by no
+
+**The fact says:** sarafu moja ni shilingi 20,000
+
+**Founder verdict:** 
+
+### dv21f_s132r1 (non_citizen_rules, formal, single)
+
+**Question:** Mgeni anadai alifungua duka kabla marufuku ya GN 487A haijaanza kubana, yaani Juni 2025. Ni kweli, au ilikuwa siku gani?
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** 28 Julai 2025
+
+**Facts:**
+
+- `gn487a_effective_date` (answers): GN 487A ilianza kutumika lini? Ilianza kutumika tarehe 28 Julai 2025.
+- `gn487a_prohibited_activity_8` (added): Shughuli ya 8 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uongozaji wa watalii ndani ya nchi.
+- `wcf_rate_0_5_percent_confirmed` (added): WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi kisichobadilika — inategemea mishahara.
+
+**Shapes:** 1 fact: `gn487a_effective_date`; 2 facts: `gn487a_prohibited_activity_8`, `gn487a_effective_date`; 3 facts: `gn487a_prohibited_activity_8`, `gn487a_effective_date`, `wcf_rate_0_5_percent_confirmed`
+
+**Why:** systematic check 2026-12-29: June 2025 is before the start date, so "is it true?" is answered by yes
+
+**The fact says:** 28 Julai 2025
+
+**Founder verdict:** 
+
+### dv21f_y001r1 (paye, real_user, yes_no)
+
+**Question:** Mshauri wa kodi anataka nimlipe anidai relief yangu binafsi ya PAYE; kuna kitu kama hicho bongo?
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** 270,000
+
+**Facts:**
+
+- `paye_personal_relief` (answers): Je, kuna punguzo la kibinafsi (personal relief) la PAYE? Hakuna punguzo tofauti la kibinafsi la PAYE Tanzania. Kiwango cha sifuri cha TZS 270,000 za kwanza kwa mwezi ndicho kiasi kisichotozwa kodi.
+- `paye_band_2_rate` (added): Kiwango cha pili cha PAYE ni asilimia ngapi? Ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.
+- `record_keeping_period` (added): Rekodi za biashara zihifadhiwe kwa miaka mingapi? Miaka 5 tangu tarehe husika (kodi ya mapato: mwisho wa mwaka wa mapato; VAT: mwisho wa kipindi cha kodi), ndani ya Tanzania. Muda mrefu zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho (Sheria ya Usimamizi wa Kodi).
+
+**Shapes:** 1 fact: `paye_personal_relief`; 2 facts: `paye_personal_relief`, `paye_band_2_rate`; 3 facts: `paye_band_2_rate`, `record_keeping_period`, `paye_personal_relief`
+
+**Why:** systematic check 2026-12-29: the zero band is a detail
+
+**The fact says:** Hakuna punguzo tofauti la kibinafsi la PAYE
+
+**Founder verdict:** 
+
+### dv21f_y003 (sdl, real_user, yes_no)
+
+**Question:** tuko kumi kamili kazini, SDL inatugusa kweli bana
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** 10
+
+**Facts:**
+
+- `sdl_threshold` (answers): Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Wafanyakazi 10 hasa wanalipa SDL (wako ndani). Si 11, si 4.
+- `sdl_exemption_categories` (added): Nani hatozwi SDL? Walioorodheshwa kisheria: Serikali (ruzuku), balozi, UN, misaada ya kimataifa, taasisi za dini, hisani, elimu iliyosajiliwa, halmashauri, wanafunzi wa TaESA, mashamba (wafanyakazi wa kilimo), mamlaka ya maji (vibarua wa miradi); Waziri wa Fedha anaweza kusamehe kwa Gazeti.
+- `gn487a_legal_authority` (added): GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
+
+**Shapes:** 1 fact: `sdl_threshold`; 2 facts: `sdl_exemption_categories`, `sdl_threshold`; 3 facts: `sdl_threshold`, `sdl_exemption_categories`, `gn487a_legal_authority`
+
+**Why:** systematic check 2026-12-29: the asker already gave the 10
+
+**The fact says:** Wafanyakazi 10 hasa wanalipa SDL
+
+**Founder verdict:** 
+
+### dv21f_y004 (sdl, real_user, yes_no)
+
+**Question:** nina vijana wanne tu dukani, bado natakiwa kujaza return ya SDL kila mwezi
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** chini ya 10
+
+**Facts:**
+
+- `sdl_no_return_if_not_required` (answers): Nina wafanyakazi chini ya 10, lazima niwasilishe ritani ya SDL? Hapana: mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL. Mwajiri anayetakiwa kulipa (mwenye wafanyakazi 10 au zaidi, isipokuwa waliosamehewa) huwasilisha ritani ya jumla ya mishahara ghafi ya mwezi uliopita na kulipa SDL ifikapo tarehe 7 ya kila mwezi (Sheria ya VET).
+- `form_number_payment_credit_slip` (added): Nalipa SDL kwa fomu gani? Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na malipo kwa Kamishna kufikia tarehe 7. ITX 300.01.E ni ya mwongozo wa zamani, si uhakika. Thibitisha na TRA.
+- `industrial_licence_steps_documents` (added): Kupata leseni ya kiwanda BRELA mtandaoni: ingia kwenye akaunti yako ya BRELA, chagua huduma mtandao, leseni ya kiwanda, aina ya huduma; jaza kiasi cha uwekezaji na taarifa za kiwanda; pakia viambatisho: mchanganuo wa mradi, uthibitisho wa mahali kilipo kiwanda na fomu ya majumuisho; lipa kwa simu au benki.
+
+**Shapes:** 1 fact: `sdl_no_return_if_not_required`; 2 facts: `form_number_payment_credit_slip`, `sdl_no_return_if_not_required`; 3 facts: `sdl_no_return_if_not_required`, `form_number_payment_credit_slip`, `industrial_licence_steps_documents`
+
+**Why:** systematic check 2026-12-29: the threshold is a detail
+
+**The fact says:** mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL
+
+**Founder verdict:** 
+
+### dv21f_y007 (nssf, real_user, yes_no)
+
+**Question:** Mwajiri akiamua kulipa NSSF yote mwenyewe bila kumkata mfanyakazi, sheria inamruhusu?
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** asilimia 20
+
+**Facts:**
+
+- `NSSF_split_triggers` (answers): Mwajiri anaweza kuchangia NSSF zaidi ya kiwango cha kawaida? Ndiyo. Jumla ya michango ya NSSF ni asilimia 20 ya mshahara ghafi, ambapo sehemu ya mfanyakazi inayokatwa kwenye mshahara ni asilimia 10 (Jedwali la Kwanza la Sheria ya NSSF). Mwajiri anaweza kuchagua kuchangia kiwango kikubwa zaidi kuliko kilichowekwa, hadi kiwango chote cha mchango. Kwa hiyo mwajiri anayelipa asilimia 15 na mfanyakazi asilimia 5, au mwajiri anayelipa asilimia 20 yote na mfanyakazi sifuri, anafanya kihalali. Jumla haibadiliki; kinachobadilika ni nani anayeibeba.
+- `minimum_monthly_contributions_for_retirement_pension` (added): Ninahitaji michango mingapi ili kupata pensheni ya kustaafu ya NSSF? Angalau michango 180 ya kila mwezi (Sheria ya NSSF).
+- `exempt_government_bond_interest` (added): Riba inayopatikana kutokana na hati fungani za serikali za miaka mitatu au zaidi, zilizotolewa na kuorodheshwa kwenye Soko la Hisa la Dar es Salaam kuanzia 1 Julai 2021, haitozwi kodi ya mapato.
+
+**Shapes:** 1 fact: `NSSF_split_triggers`; 2 facts: `NSSF_split_triggers`, `minimum_monthly_contributions_for_retirement_pension`; 3 facts: `minimum_monthly_contributions_for_retirement_pension`, `NSSF_split_triggers`, `exempt_government_bond_interest`
+
+**Why:** systematic check 2026-12-29: the rate is a detail
+
+**The fact says:** mwajiri anayelipa asilimia 20 yote na mfanyakazi sifuri, anafanya kihalali
+
+**Founder verdict:** 
+
+### dv21f_y018 (minimum_wage, real_user, yes_no)
+
+**Question:** 175,000 ndio mshahara wa chini kabisa kuliko wote chini ya amri mpya, si ndio mdau
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** 80,000
+
+**Facts:**
+
+- `GN605A_rate_range` (answers): Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.
+- `gn605a_increment_range` (added): Ongezeko la mshahara kwa kila sekta chini ya GN 605A ni kiasi gani? Ni kati ya TZS 20,000 (sekta yenye ongezeko dogo zaidi) na TZS 195,000 (sekta yenye ongezeko kubwa zaidi) kwa mwezi.
+- `vat_credit_sale_timing` (added): Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji. Hivyo ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Return ya VAT ni tarehe 20 ya mwezi unaofuata (Sheria ya VAT).
+
+**Shapes:** 1 fact: `GN605A_rate_range`; 2 facts: `GN605A_rate_range`, `gn605a_increment_range`; 3 facts: `gn605a_increment_range`, `vat_credit_sale_timing`, `GN605A_rate_range`
+
+**Why:** systematic check 2026-12-29: the lowest rate is a detail
+
+**The fact says:** si cha chini kabisa
+
+**Founder verdict:** 
+
+### dv21f_y020r1 (employment_terms, real_user, yes_no)
+
+**Question:** Boss alinipa mkataba wa miezi miwili mara mbili kisha akaniondoa bila sababu; CMA wanaweza kumbana kweli?
+
+**Label:** ANSWER
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** chini ya miezi 6
+
+**Facts:**
+
+- `elra_unfair_termination_six_months` (answers): Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu aliyefanya kazi kwa mwajiri yuleyule chini ya miezi 6, iwe kwa mkataba mmoja au zaidi (ELRA).
+- `elra_night_work` (added): Kazi ya usiku na malipo yake: usiku ni baada ya saa 20:00 hadi kabla ya saa 06:00. Mwajiri analipa angalau asilimia 5 ya mshahara wa msingi kwa kila saa ya usiku; kwa saa za ziada za usiku asilimia 5 inahesabiwa kwenye kiwango cha overtime. Hawaruhusiwi kufanya kazi usiku: wajawazito (miezi 2 kabla ya kujifungua), mama (miezi 2 baada ya kujifungua), walio chini ya miaka 18, na aliyethibitishwa na daktari kuwa hawezi (ELRA).
+- `vat_residential_property_exempt` (added): VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa, au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili; nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali isiyohamishika pia imesamehewa (Sheria ya VAT).
+
+**Shapes:** 1 fact: `elra_unfair_termination_six_months`; 2 facts: `elra_night_work`, `elra_unfair_termination_six_months`; 3 facts: `elra_unfair_termination_six_months`, `elra_night_work`, `vat_residential_property_exempt`
+
+**Why:** systematic check 2026-12-29: the limit is a detail
+
+**The fact says:** chini ya miezi 6, iwe kwa mkataba mmoja au zaidi
+
+**Founder verdict:** 
+
+### dv21f_y023r1 (company_registration, real_user, yes_no)
+
+**Question:** Kaka hataki partner kwenye company yake ya IT; BRELA watamkubalia mwanahisa akiwa yeye tu?
+
+**Label:** ANSWER
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** mwanahisa 1
+
+**Facts:**
+
+- `minimum_shareholders` (answers): Kampuni binafsi inahitaji wanahisa wangapi angalau? Wanahisa wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo inaanzishwa na mwanahisa 1 (Sheria ya Makampuni). Mwanahisa ni mtu au mwanachama; si lazima awe mfanyakazi wa kampuni.
+- `annual_return_form_number` (added): Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
+- `gn605a_effective_date` (added): GN 605A ilianza kutumika lini? Agizo la Kima cha Chini cha Mshahara kwa Sekta Binafsi (GN 605A) lilianza kutumika tarehe 1 Januari 2026.
+
+**Shapes:** 1 fact: `minimum_shareholders`; 2 facts: `minimum_shareholders`, `annual_return_form_number`; 3 facts: `annual_return_form_number`, `minimum_shareholders`, `gn605a_effective_date`
+
+**Why:** systematic check 2026-12-29: the asker already gave the one shareholder
+
+**The fact says:** ambayo inaanzishwa na mwanahisa 1
+
+**Founder verdict:** 
+
+### dv21f_t026r1 (employment_terms, formal, TWIN)
+
+**Question:** Kiwanda kinafungwa na nimekaa nacho miaka 14; kwa kila mwaka natakiwa nipewe basic ya siku ngapi, na miaka yote 14 itahesabiwa?
+
+**Label:** ANSWER
+**Expected value(s):** hapana, si miaka yote 14; siku 7
+**Optional (a correct reply may leave it out):** miaka 10
+
+**Facts:**
+
+- `severance_pay` (answers): Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, au anayekataa kazi mbadala bila sababu, au aliyestaafu au mkataba kuisha (ELRA).
+- `gn487a_effective_date` (added): GN 487A ilianza kutumika lini? Ilianza kutumika tarehe 28 Julai 2025.
+- `tax_interest_penalty_remission` (added): Kamishna Mkuu wa TRA akiridhika kuwa kuna sababu ya msingi, anaweza kusamehe riba au adhabu yote au sehemu yake.
+
+**Shapes:** 1 fact: `severance_pay`; 2 facts: `gn487a_effective_date`, `severance_pay`; 3 facts: `gn487a_effective_date`, `severance_pay`, `tax_interest_penalty_remission`
+
+**Why:** systematic check 2026-12-29: only the second part changes; siku 7 stays required
+
+**The fact says:** kwa kila mwaka kamili, hadi miaka 10
+
+**Founder verdict:** 
+
 ## Items to read because of the final index (47 items, 2 batches)
 
 **Batch A: 21 items that show one of the 5 changed fact texts**, re-rendered. Is the label still right with the new text? 13 of them had a verdict on the old text: `dv21f_s059`, `dv21f_c018r1`, `dv21f_a001`, `dv21f_a021`, `dv21f_a022`, `dv21f_a049`, `dv21f_a054`, `dv21f_a059`, `dv21f_a083`, `dv21f_p007r1`, `dv21f_t008r1`, `dv21f_p020`, `dv21f_p021r1`.
@@ -2999,7 +3299,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_s057 (efd, real_user, single)
 
@@ -3020,7 +3320,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_s059 (efd, formal, single)
 
@@ -3041,7 +3341,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_s060 (efd, formal, single)
 
@@ -3062,7 +3362,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_s114r1 (income_tax, formal, single)
 
@@ -3083,7 +3383,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_y026 (income_tax, real_user, yes_no)
 
@@ -3104,7 +3404,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_m016 (efd, real_user, multi_limb)
 
@@ -3125,7 +3425,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_c018r1 (paye, formal, compute)
 
@@ -3146,7 +3446,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-29)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_c019r1 (paye, real_user, compute)
 
@@ -3167,7 +3467,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a001 (paye, real_user, ADJACENT)
 
@@ -3188,7 +3488,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a021 (efd, real_user, ADJACENT)
 
@@ -3209,7 +3509,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a022 (efd, real_user, ADJACENT)
 
@@ -3230,7 +3530,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a049 (employment_terms, formal, SCOPE_TRAP)
 
@@ -3251,7 +3551,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a054 (efd, formal, SCOPE_TRAP)
 
@@ -3272,7 +3572,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a059 (nssf, formal, UNRELATED)
 
@@ -3293,7 +3593,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_a083 (minimum_wage, real_user, H08)
 
@@ -3314,7 +3614,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_p007r1 (nssf, formal, PARTIAL)
 
@@ -3336,7 +3636,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-29)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_t008r1 (nssf, formal, TWIN)
 
@@ -3357,7 +3657,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-29)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_p020 (efd, formal, PARTIAL)
 
@@ -3379,7 +3679,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-28)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_t020 (efd, formal, TWIN)
 
@@ -3400,7 +3700,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** none was asked
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_p021r1 (minimum_wage, real_user, PARTIAL)
 
@@ -3422,7 +3722,7 @@ Write `OK`, or `BAD: reason`.
 
 **Verdict on the old text:** OK (2026-12-29)
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ## Index batch B: new items (26 items)
 
@@ -3443,7 +3743,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** form for a deferment: 0, tractor: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w002r1 (vat, formal, single)
 
@@ -3462,26 +3762,27 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** air conditioner: 0, parts and labour on one invoice: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
-### dv21f_w003r1 (vat, real_user, single)
+### dv21f_w003r2 (vat, real_user, single)
 
-**Question:** nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+**Question:** tulimlipa msanifu wa Cape Town milioni 25 atuchoree duka jipya, hiyo pesa inaongezwa kwenye hesabu ya kufikia VAT mzee?
 
 **Label:** ANSWER
-**Expected value(s):** huduma ulizonunua kutoka nje ya nchi
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** huduma ulizonunua kutoka nje ya nchi
 
 **Facts:**
 
 - `vat_turnover_what_counts` (answers): Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
-- `vat_late_registration_penalty` (added): Adhabu ya kuchelewa kuomba usajili wa VAT ni nini? Kushindwa kuomba kwa kujua au kwa uzembe wa kupuuza: faini ya alama 100 hadi 200 za sarafu, au kifungo cha mwaka 1 hadi 2, au vyote viwili; vinginevyo: faini ya alama 50 hadi 100 au kifungo cha mwezi 1 hadi 3, au vyote viwili (Sheria ya Usimamizi wa Kodi). Alama moja ni TZS 20,000 (Sheria ya Fedha 2024), kwa hiyo alama 50 hadi 100 ni TZS 1,000,000 hadi 2,000,000 na alama 100 hadi 200 ni TZS 2,000,000 hadi 4,000,000.
-- `company_minimum_directors_and_members` (added): Kampuni inapaswa kuwa na wakurugenzi wasiopungua wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mkurugenzi mmoja na inaanzishwa na mwanachama mmoja. Kampuni nyingine ikibaki na wanachama chini ya wawili na kuendelea na biashara zaidi ya miezi sita, mwanachama anayejua hilo anawajibika binafsi pamoja na kampuni kwa madeni ya kipindi hicho.
+- `vat_refund_when` (added): Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
+- `act_section_12` (added): Kampuni za kigeni zinazofanya biashara Tanzania zinasimamiwa na sehemu gani ya Sheria ya Makampuni? Zinasimamiwa na sehemu ya Sheria ya Makampuni inayohusu kampuni zilizosajiliwa nje ya Tanzania (Companies Incorporated Outside Tanzania), ikiwemo wajibu wa kuwasilisha nyaraka na mizania kwa Msajili na adhabu ya kuchelewa kuwasilisha.
 
-**Shapes:** 1 fact: `vat_turnover_what_counts`; 2 facts: `vat_late_registration_penalty`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_late_registration_penalty`, `company_minimum_directors_and_members`
+**Shapes:** 1 fact: `vat_turnover_what_counts`; 2 facts: `vat_refund_when`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_refund_when`, `act_section_12`
 
-**Key nouns in earlier questions:** foreign software: 9, bought abroad and the threshold: 1
+**Key nouns in earlier questions:** architect: 0, service bought abroad and the threshold: 3
 
-**Founder verdict:** 
+**Verdict:** rewritten; read it in the section "Items to read now"
 
 ### dv21f_w004r1 (vat, formal, single)
 
@@ -3500,7 +3801,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** bottle factory: 1, share of taxable sales: 2
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w005 (vat, formal, single)
 
@@ -3517,24 +3818,27 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_turnover_what_counts`; 3 facts: `vat_turnover_what_counts`, `vat_rolling_twelve_months_meaning`, `retrenchment_no_agreement_route`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
-### dv21f_w006 (vat, real_user, single)
+### dv21f_w006r1 (vat, real_user, single)
 
-**Question:** nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
+**Question:** tumebadilisha oveni ya bakery, ile ya zamani tumeiuza milioni 12. Naiweka kwenye mauzo ya miezi 12 ya VAT kaka?
 
 **Label:** ANSWER
-**Expected value(s):** mali ya mtaji
+**Expected value(s):** Hapana
+**Optional (a correct reply may leave it out):** mali ya mtaji
 
 **Facts:**
 
 - `vat_rolling_twelve_months_meaning` (answers): Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
-- `vat_education_services_exempt` (added): Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za chekechea, msingi na sekondari; vyuo vya ufundi na vya kijamii; vyuo vikuu; elimu ya watu wazima na ufundi stadi; taasisi za watu wenye ulemavu; na mafunzo ya wanamichezo (Sheria ya VAT).
-- `gn487a_prohibited_activity_11` (added): Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).
+- `vat_registration_threshold_six_months` (added): Kizingiti cha kusajili VAT: mauzo ya TZS 100,000,000 kwa miezi 6 (GN 448Y ya 2023; Sheria ya VAT).
+- `unfair_termination_compensation` (added): Fidia ya kuachishwa kazi isivyo haki: kwa utaratibu usio sahihi, malipo ya miezi 6 hadi 12; kwa sababu isiyo halali, miezi 12 hadi 18; kwa zote mbili, miezi 12 hadi 20; kwa ubaguzi au unyanyasaji, miezi 12 hadi 24 (ELRA, kilichobadilishwa na Sheria ya Marekebisho ya Sheria za Kazi, 2025, Kifungu 12).
 
-**Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_education_services_exempt`; 3 facts: `vat_education_services_exempt`, `vat_rolling_twelve_months_meaning`, `gn487a_prohibited_activity_11`
+**Shapes:** 1 fact: `vat_rolling_twelve_months_meaning`; 2 facts: `vat_rolling_twelve_months_meaning`, `vat_registration_threshold_six_months`; 3 facts: `vat_registration_threshold_six_months`, `vat_rolling_twelve_months_meaning`, `unfair_termination_compensation`
 
-**Founder verdict:** 
+**Key nouns in earlier questions:** oven: 0, capital asset sold and the threshold: 5
+
+**Verdict:** rewritten; read it in the section "Items to read now"
 
 ### dv21f_w007r1 (vat, formal, single)
 
@@ -3553,7 +3857,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** sugar cane: 0, sugar factory: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w008r1 (vat, real_user, single)
 
@@ -3572,7 +3876,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** who carries it to TRA, council: 5, council and VAT withheld: 1
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w009 (efd, formal, single)
 
@@ -3589,7 +3893,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `efd_transmits_to_tra_automatically`; 2 facts: `efd_device_failure_steps`, `efd_transmits_to_tra_automatically`; 3 facts: `efd_device_failure_steps`, `brela_foreign_late_filing_penalty`, `efd_transmits_to_tra_automatically`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w010 (efd, formal, single)
 
@@ -3606,7 +3910,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `efd_transmits_to_tra_automatically`; 2 facts: `efd_customer_must_demand_receipt`, `efd_transmits_to_tra_automatically`; 3 facts: `efd_customer_must_demand_receipt`, `fund_payment_deadline_after_retirement_notification`, `efd_transmits_to_tra_automatically`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w011r1 (efd, real_user, single)
 
@@ -3625,7 +3929,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** drawer: 0, hidden machine: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w012r1 (efd, formal, single)
 
@@ -3644,7 +3948,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** cement: 2, stopped with the receipt: 1
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w013 (company_registration, formal, single)
 
@@ -3661,7 +3965,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `brela_search_name_before_registering`; 2 facts: `brela_search_name_before_registering`, `industrial_licence_small_or_large`; 3 facts: `brela_search_name_before_registering`, `industrial_licence_small_or_large`, `tra_vat_registration_online`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w014r1 (company_registration, formal, single)
 
@@ -3680,7 +3984,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** name searched at BRELA: 2, salon name: 1
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w015r1 (company_registration, real_user, single)
 
@@ -3699,7 +4003,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** Kenyan at BRELA: 1, no NIDA: 1
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w016r1 (company_registration, formal, single)
 
@@ -3718,7 +4022,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** caterer: 0, share of likeness: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w017r1 (nssf, formal, single)
 
@@ -3737,14 +4041,14 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** guard retiring: 0, letter to NSSF: 11
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w018r1 (nssf, real_user, single)
 
 **Question:** dada yangu mjane ana miaka 50, ile pensheni ya marehemu mumewe atapokea mpaka lini jamani?
 
 **Label:** ANSWER
-**Expected value(s):** maisha yote
+**Expected value(s):** maisha yote; hadi aolewe tena
 
 **Facts:**
 
@@ -3756,14 +4060,15 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** widow and pension: 7, widow of fifty: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK: expected value fixed by the founder, approved as written; INDEPENDENT (age 50 makes it the lifetime-or-remarriage case) (2026-12-29)
 
 ### dv21f_w019 (nssf, formal, single)
 
 **Question:** Mimi ni director, kampuni ikishindwa kulipa NSSF naweza kushtakiwa mimi binafsi?
 
 **Label:** ANSWER
-**Expected value(s):** 10,000,000
+**Expected value(s):** Ndiyo
+**Optional (a correct reply may leave it out):** 10,000,000
 
 **Facts:**
 
@@ -3773,14 +4078,15 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `nssf_director_liability_unpaid_contributions`; 2 facts: `nssf_director_liability_unpaid_contributions`, `nssf_benefit_types`; 3 facts: `nssf_benefit_types`, `vat_voluntary_registration`, `nssf_director_liability_unpaid_contributions`
 
-**Founder verdict:** 
+**Founder verdict:** OK: expected value fixed by the founder, approved as written (2026-12-29)
 
 ### dv21f_w020 (nssf, real_user, single)
 
 **Question:** wenye kampuni hawapeleki NSSF kwa makusudi, wao wenyewe watafungwa au kampuni tu bana?
 
 **Label:** ANSWER
-**Expected value(s):** miaka 2
+**Expected value(s):** wao pia (wenye udhibiti) pamoja na kampuni
+**Optional (a correct reply may leave it out):** miaka 2
 
 **Facts:**
 
@@ -3790,7 +4096,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `nssf_director_liability_unpaid_contributions`; 2 facts: `nssf_deducted_but_not_remitted_benefits`, `nssf_director_liability_unpaid_contributions`; 3 facts: `nssf_director_liability_unpaid_contributions`, `nssf_deducted_but_not_remitted_benefits`, `company_registration_who_needs_what`
 
-**Founder verdict:** 
+**Founder verdict:** OK: expected value fixed by the founder, approved as written (2026-12-29)
 
 ### dv21f_w021r1 (employment_terms, real_user, single)
 
@@ -3809,7 +4115,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** grandmother died: 0, bereaved, days: 5
 
-**Founder verdict:** 
+**Founder verdict:** OK: independent: no earlier question has a grandmother (2026-12-29)
 
 ### dv21f_w022r1 (employment_terms, formal, single)
 
@@ -3828,7 +4134,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** fare home: 0, luggage at the end: 0
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w023 (employment_terms, formal, single)
 
@@ -3845,7 +4151,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `gn605a_underpayment_legal_consequences`; 2 facts: `gn605a_underpayment_legal_consequences`, `retrenchment_employer_steps`; 3 facts: `retrenchment_employer_steps`, `gn605a_underpayment_legal_consequences`, `retirement_contribution_deduction_individual`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w024 (employment_terms, real_user, single)
 
@@ -3862,7 +4168,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `gn605a_underpayment_legal_consequences`; 2 facts: `gn605a_underpayment_legal_consequences`, `termination_transport_to_recruitment_place`; 3 facts: `termination_transport_to_recruitment_place`, `gn605a_underpayment_legal_consequences`, `business_licence_expiry_30_june`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w025 (non_citizen_rules, real_user, single)
 
@@ -3879,7 +4185,7 @@ Write `OK`, or `BAD: reason`.
 
 **Shapes:** 1 fact: `gn487a_wholesale_retail_meaning`; 2 facts: `gn487a_wholesale_retail_meaning`, `permit_class_b_employed`; 3 facts: `permit_class_b_employed`, `gn487a_wholesale_retail_meaning`, `wcf_death_benefit_spouse`
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ### dv21f_w026r1 (non_citizen_rules, formal, single)
 
@@ -3898,7 +4204,7 @@ Write `OK`, or `BAD: reason`.
 
 **Key nouns in earlier questions:** wholesale only: 2, wholesale and GN 487A: 5
 
-**Founder verdict:** 
+**Founder verdict:** OK (2026-12-29)
 
 ## Independence pairs (26 pairs)
 

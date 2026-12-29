@@ -14,7 +14,7 @@ def sha(obj):
 
 def item_sha(it):
     """what a reviewer judges in a batch item: question, label, expected answer and shown facts. The order of the facts and the `why` note are not judged."""
-    return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expression", "missing_part", "added_keys", "expected_frame", "history") if k in it})
+    return sha({k: sorted(it[k]) if k == "added_keys" else it[k] for k in ("question", "label", "key", "expected_values", "expected_lead", "expected_answer", "optional_values", "expression", "missing_part", "added_keys", "expected_frame", "history") if k in it})
 
 
 def item_text_sha(it, texts):

@@ -19,15 +19,6 @@
     "vipuri&zuio"
    ]
   },
-  "dv21f_w003r1": {
-   "foreign software": [
-    "software",
-    "marekani"
-   ],
-   "bought abroad and the threshold": [
-    "^nje&kizingiti"
-   ]
-  },
   "dv21f_w004r1": {
    "bottle factory": [
     "^chupa&vat",
@@ -147,6 +138,26 @@
     "jumla&487a",
     "epuka&487a",
     "kwepa&487a"
+   ]
+  },
+  "dv21f_w003r2": {
+   "architect": [
+    "msanifu",
+    "architect"
+   ],
+   "service bought abroad and the threshold": [
+    "^nje&kizingiti",
+    "^nje&vat&huduma"
+   ]
+  },
+  "dv21f_w006r1": {
+   "oven": [
+    "oveni",
+    "oven"
+   ],
+   "capital asset sold and the threshold": [
+    "mtaji&kizingiti",
+    "uza&zamani&vat"
    ]
   }
  }

@@ -249,3 +249,5 @@ dv21f_w018|dv21f_w018r1|founder 2026-12-29: T1 rejected the new fact nssf_employ
 dv21f_w021|dv21f_w021r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?
 dv21f_w022|dv21f_w022r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?
 dv21f_w026|dv21f_w026r1|founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it|supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?
+dv21f_w003r1|dv21f_w003r2|founder 2026-12-29: foreign software is in 9 earlier questions|nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+dv21f_w006|dv21f_w006r1|founder 2026-12-29: collides with a v21 training draft (an old company vehicle and the VAT threshold)|nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?
