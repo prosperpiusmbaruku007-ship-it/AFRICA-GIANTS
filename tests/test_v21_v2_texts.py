@@ -160,7 +160,7 @@ def test_the_recorded_verdicts_are_the_founders_and_match_the_texts(world):
     assert changed == {"nssf_penalty", "efd_device_failure_steps"} and all(v == "APPROVE (founder with the advisor, 2026-12-29)" for k, v in got.items() if k not in changed)
     assert rows["nssf_penalty"]["text"] == "NSSF inatoza kiasi gani mwajiri akichelewa kulipa michango (adhabu, wengi huiita riba)? Ni asilimia 5 ya michango isiyolipwa kwa kila mwezi."
     t = rows["efd_device_failure_steps"]["text"]
-    assert "ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda." in t and "baada ya hapo" not in t
+    assert "Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda." in t and "baada ya hapo" not in t
 
 
 def test_row_164_is_recorded_as_a_training_defect():

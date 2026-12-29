@@ -121,10 +121,11 @@
     3
    ],
    "old_text_sha256": "b04356bac630ecac1fca9f81a844d58255979a4077b4db8a19f6d7d9b22d6827",
-   "text": "EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).",
+   "text": "EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).",
    "why": "Adds the question of continuing to sell. The order of the duties is unchanged. 512 characters before.",
    "removed": "",
-   "founder_edit": "the right to use manual receipts starts once the report is made, not after 24 hours"
+   "founder_edit": "the right to use manual receipts starts once the report is made, not after 24 hours",
+   "founder_correction": "2026-12-29, founder with the advisor, before any V2 run: 'na kwa Kamishna Mkuu'. Two reports, to the approved supplier and to the Commissioner General (GN 101/2016 reg 35(7)). Corrects a drafting error."
   },
   "gn487a_prohibited_activity_1": {
    "role": "sibling (GN 487A list)",

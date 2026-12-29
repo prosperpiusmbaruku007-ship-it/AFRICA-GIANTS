@@ -3535,8 +3535,8 @@
    "by": "founder",
    "date": "2026-12-29",
    "number": 11,
-   "text_sha256": "25f27382198a181b224a29a59deea0d11cf7f45a2bc3a54c985933c24899b339",
-   "source": "v21 V2 text verdict (CHANGE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md"
+   "text_sha256": "e218408feee4f4ed9c74b5166a145e0fcf74f33f1421f248648eac7d0a517a96",
+   "source": "v21 V2 text verdict (CHANGE), founder with the advisor 2026-12-29; docs/decisions/2026-12-29_v21_v2_verdicts.md; corrected by the founder 2026-12-29 before any V2 run: na kwa Kamishna Mkuu"
   },
   "efd_customer_must_demand_receipt": {
    "by": "founder",

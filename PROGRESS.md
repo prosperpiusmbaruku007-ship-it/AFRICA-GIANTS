@@ -3,9 +3,9 @@
 `docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm. **Reading of V for verdicts:** `docs/review/v21_replay_v_reading.md` (18 rank-1 changes: the new fact answers in 3, partly in 2, not in 13; 52 rows to read: 43 harmless, 7 better, 2 real losses; the correct fact lost in VA is eval_170's).
 **Verdicts recorded (founder with the advisor, 2026-12-29):** 36 V2 texts approved, 2 changed (approvals.json batch 26); AGREE with the whole reading; row 164 is a training defect (`docs/v21_training_defects.json`, for T3). `docs/decisions/2026-12-29_v21_v2_verdicts.md`.
 **Founder decision: PER-CHANGE ADOPTION.** 54 candidate changes, one by one, in a fixed order on the cumulative index; kept only if no control row is harmed. Rule, order, expectations: `docs/decisions/2026-12-29_v21_v2_preregistration.md`. NOT RUN. Cell: `kaggle/RUN_V21_RETRIEVAL_REPLAY_V2.md`.
-**OPEN for the founder:** the EFD-failure text lost the word "kwa" and with it the report to the Commissioner General (section A of the verdict doc).
+**Corrected before the run (founder, 2026-12-29):** the EFD-failure text names both reports again, to the supplier and to the Commissioner General.
 **T3 and T4:** `docs/v21_v2_waiting_fact_keys.json` lists 54 facts whose text may still change. Rows and items that show one of them are WAITING until the freeze.
-**Next:** the founder answers the open word, then runs the cell; then the two files are read and the final index is frozen here if (b) and (e) hold.
+**Next:** the founder runs the cell; then the two files are read and the final index is frozen here if (b) and (e) hold.
 
 ## 2026-12-28 (v21 T2, branch v21-t1) -- PC1 TO PC7 WRITTEN AND TESTED OFFLINE. NOTHING DEPLOYED. THE CONVERSATION SUITE HAS NOT BEEN RE-RUN WITH THE MODEL.
 
