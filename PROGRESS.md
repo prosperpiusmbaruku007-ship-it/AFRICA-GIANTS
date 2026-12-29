@@ -25959,3 +25959,8 @@ Record: `docs/decisions/2026-12-28_v21_g1_verdicts.md`. 10 facts approved as wri
 - **Freeze:** `scripts/v21_index_freeze.json` pins 396 rows (383 landed + 13). Text frozen; vectors stay a PLAN until the replay bars pass.
 - **Replay:** `eval/controls/v21_phase1/replay_retrieval_v21.py`, run note `kaggle/RUN_V21_RETRIEVAL_REPLAY.md`, readings fixed before the run in `docs/decisions/2026-12-28_v21_replay_prerun.md`. The founder runs it on Kaggle CPU.
 - **Bar (e) already fails, found offline:** the regen guard "Zero-rated input VAT" is anchored on `input vat`, which the new `vat_output_tax_meaning` also contains. The regen is an R10 file: the proposed anchor waits for the founder.
+
+## 2026-12-29 (v21 T1): text 11 corrected, and PC8 (worked figures), offline
+- **Text 11**: "na kwa Kamishna Mkuu" (two reports, GN 101/2016 reg 35(7)): a drafting error corrected before any V2 run. The V2 replay cell is pinned to `fe31e68b`. NOT RUN: the founder runs it.
+- **PC8** (`docs/decisions/2026-12-29_v21_pc8_worked_figures.md`, pre-registered before any v21 run): a figure outside the question and the facts passes only as the exact result of an equation in the reply whose operands are all in the question or the facts. Production's checker and V4 share `chike/worked_equation.py`; the frozen v19 / v20 scorers are untouched, v21 uses `eval_scoring_v21.py`. Bars unchanged, the v20 V4 count unchanged (19 of 3,643). NOT DEPLOYED.
+- T3: 5 of 33 COMPUTE drafts are two-step chains and are still refused; write them as one equation. Open there: audits A1 / A17 and spec AN02.

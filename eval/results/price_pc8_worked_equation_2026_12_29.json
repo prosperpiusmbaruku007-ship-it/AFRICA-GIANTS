@@ -1,0 +1,218 @@
+{
+ "_what": "PC8 BLAST RADIUS, offline: every stored text the worked-equation rule could touch, before and after. Ids, figures and counts only. No model, nothing sealed read.",
+ "1_v4_stored_v20_predictions": {
+  "rows": 3643,
+  "flagged_before": 18,
+  "flagged_after": 18,
+  "now_accepted": [],
+  "false_equation": [],
+  "newly_flagged": []
+ },
+ "1b_v4_by_the_scorers_themselves": {
+  "rows": 3643,
+  "v20_scorer": 19,
+  "v21_scorer": 19
+ },
+ "2_v20_train_targets": {
+  "rows": 2392,
+  "flagged_before": 1,
+  "flagged_after": 1,
+  "now_accepted": [],
+  "false_equation": [],
+  "newly_flagged": []
+ },
+ "3_gate400_replies_false_equations_only": {
+  "rows": 400,
+  "with_an_equation": 62,
+  "false_equation": []
+ },
+ "4_v21_t3_compute_drafts": {
+  "rows": 33,
+  "flagged_before": 32,
+  "flagged_after": 5,
+  "now_accepted": [
+   [
+    "v21_0075e41bd14a",
+    [
+     "45000",
+     "900000"
+    ]
+   ],
+   [
+    "v21_1729a3676de5",
+    [
+     "6000000",
+     "900000"
+    ]
+   ],
+   [
+    "v21_1a754dbd271d",
+    [
+     "1200000",
+     "40000000"
+    ]
+   ],
+   [
+    "v21_3c1d47d8984c",
+    [
+     "4000000",
+     "600000"
+    ]
+   ],
+   [
+    "v21_3f63f5879a99",
+    [
+     "1600",
+     "80000"
+    ]
+   ],
+   [
+    "v21_493dea573e05",
+    [
+     "3200000"
+    ]
+   ],
+   [
+    "v21_4e1ce7c5166c",
+    [
+     "150000",
+     "2500000"
+    ]
+   ],
+   [
+    "v21_641533e2144d",
+    [
+     "1520000",
+     "38000000"
+    ]
+   ],
+   [
+    "v21_651834d8f032",
+    [
+     "490000",
+     "700000"
+    ]
+   ],
+   [
+    "v21_66e1a764ced5",
+    [
+     "120000"
+    ]
+   ],
+   [
+    "v21_73a9e0564b4a",
+    [
+     "35000"
+    ]
+   ],
+   [
+    "v21_75153b7b7a24",
+    [
+     "300000"
+    ]
+   ],
+   [
+    "v21_79df38ab9e81",
+    [
+     "23"
+    ]
+   ],
+   [
+    "v21_814c44f11f5b",
+    [
+     "350000"
+    ]
+   ],
+   [
+    "v21_9078b618f867",
+    [
+     "24000",
+     "4800000"
+    ]
+   ],
+   [
+    "v21_930c3328daa2",
+    [
+     "336000",
+     "9600000"
+    ]
+   ],
+   [
+    "v21_97d4e5559539",
+    [
+     "150000",
+     "60000000"
+    ]
+   ],
+   [
+    "v21_98dd43f44576",
+    [
+     "3"
+    ]
+   ],
+   [
+    "v21_ad7703e206f9",
+    [
+     "200000",
+     "50000"
+    ]
+   ],
+   [
+    "v21_b2c8d644ff8c",
+    [
+     "500000",
+     "90000"
+    ]
+   ],
+   [
+    "v21_cb578c8b80a8",
+    [
+     "163000000",
+     "37000000"
+    ]
+   ],
+   [
+    "v21_cd8f8a32a6c8",
+    [
+     "12000000",
+     "144000000"
+    ]
+   ],
+   [
+    "v21_d3bec4c5671c",
+    [
+     "66000"
+    ]
+   ],
+   [
+    "v21_efd9799c73a4",
+    [
+     "13500000",
+     "45000000"
+    ]
+   ],
+   [
+    "v21_efea2b5e9b36",
+    [
+     "42000",
+     "420000"
+    ]
+   ],
+   [
+    "v21_fadd19339aa5",
+    [
+     "90000"
+    ]
+   ],
+   [
+    "v21_fce2a21601ca",
+    [
+     "350000",
+     "70000"
+    ]
+   ]
+  ],
+  "false_equation": [],
+  "newly_flagged": []
+ }
+}
