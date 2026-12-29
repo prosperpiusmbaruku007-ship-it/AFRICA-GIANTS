@@ -1,3 +1,7 @@
+## 2026-12-29 (v21 T1, branch v21-t1) -- RETRIEVAL REPLAY RAN: NO ARM CLEARED. INDEX NOT FROZEN, NO BAR MOVES. NOTHING DEPLOYED.
+
+`docs/decisions/2026-12-29_v21_replay_result.md`; result file `eval/controls/v21_phase1/retrieval_replay_v21.json` (sha256 `076d596b`). R24 passed. V: (a) 1/14, (b) 18 rank-1 changes, 0 correct lost, 52 to read. VA: (a) 6/14, (b) 32/1/78. S and SA are rejected (116 and 121 rank-1 changes), the passage vectors stay. The 13 new facts pass (c) and (d) in every arm.
+
 ## 2026-12-28 (v21 T2, branch v21-t1) -- PC1 TO PC7 WRITTEN AND TESTED OFFLINE. NOTHING DEPLOYED. THE CONVERSATION SUITE HAS NOT BEEN RE-RUN WITH THE MODEL.
 
 **PC1** (`410afe3e`): limb-aware selection; see `docs/decisions/2026-12-28_v21_replay_prerun.md` section 5. **PC2**: figures the question already states are computed, not asked for (`tests/test_v21_pc2_amounts_already_given.py`). Causes: eval_281 "TZS 920,000 hivi" read as an approximation (now only a comma-grouped figure directly before "hivi" passes; "kama TZS 500,000 hivi" still asks); eval_334 basic pay + labelled allowances (summed for PAYE only, the sum shown); eval_318 VAT with no period but a figure over BOTH limbs; eval_326 one resident and one non-resident. Found on the way and fixed: "800k" was unread, "laki8" was read as 100,000 and computed, "wanne kila mmoja laki tatu" collapsed into one number, "salary ya 500k" was asked whether it is a salary.
