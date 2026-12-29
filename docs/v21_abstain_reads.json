@@ -1,0 +1,41 @@
+{
+ "what": "new abstain batches read beside their shown facts (scripts/qwen17/v21_abstain_reads.py)",
+ "batches": {
+  "abstain_adjacent_01": {
+   "digest": "6ec273dbd34975cdb69035c98a9ced09af665315807765c01291b3824616d9db",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_group_01": {
+   "digest": "30f1498ec151ead08e01ee3f75df3d8b146dc203f62833198fb6ffc9be3151cf",
+   "rows": 16,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_h08_01": {
+   "digest": "fc4f85ad797907ac1aa798f5ce9aea34386672b845ca33cfa7a18d229114b904",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_no_row_01": {
+   "digest": "ac803105d347d92039547e2de0f45cd8c0abfaed64fb0696796562f2910057bd",
+   "rows": 41,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_scope_trap_01": {
+   "digest": "d2ad203d174d927ff230b50c1dfaee1d6291bcdc9c96beaf2d2358193117e2d1",
+   "rows": 19,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_unrelated_01": {
+   "digest": "d3e2c763672c6422c7e2aa734ba075195d92bad1470665a16fa561ccdab93fab",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  }
+ }
+}

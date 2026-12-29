@@ -10,7 +10,8 @@ ONE ROW A LINE, fields separated by "|":
 options (";"): n=1..3 shown facts (else chosen by a fixed hash in the design's shape proportions); shown=key,key for an abstain that shows facts of its OWN topic (rule B5: at most 300 in the dataset, each read by a person); why=... for ABSTAIN_GROUP: the group's own rule (0g).
 EVERY row meets every check of a new row and ONE failing row stops the build with its reason: exact copy, near-duplicate (reading A) of any v17-v20 question, evaluation question, DEV item (by hash), reserve, renewed or new row outside its own pair; every W6 audit; the topic-against-fact rule; the same reply over the same facts;
 the per-fact cells; and per family: one-fact replies are not multi-part, a multi-limb reply needs every one of its facts, a PARTIAL names exactly one part and its facts truly lack it, a twin names none, a group abstain names the group's rule.
-COMPUTE: a figure that is in neither the facts nor the question stands only when the reply SHOWS its equation and the equation is right (Decimal arithmetic). Audits A1 and A17 refuse every derived figure, so for this family alone, and only for figures a shown and proven equation yields, their refusal is lifted here; audit_dataset.py is untouched.
+COMPUTE (founder, 2026-12-29): the reply shows its equation, which the audit recomputes (equation_rule; audits A1, A17, A25), and ENDS with the conclusion asked for; a question that production answers with an engine is refused. Only production's own checker ("untraced") is not applied to proven figures.
+EVERY figure, number word, date and name of any reply is in the question or a shown fact, or is a proven result. A row that shows a fact of T1's waiting list carries the keys in `v21_waiting` and enters no build before the freeze.
 Every row is marked `v21_gate_read: false`."""
 import collections
 import glob
@@ -19,7 +20,6 @@ import json
 import os
 import re
 import sys
-from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -29,8 +29,10 @@ for _p in (REPO, HERE):
 import build_v21_renewed as RN  # noqa: E402
 import build_v21_reserve as R  # noqa: E402
 import design_v21 as DS  # noqa: E402
+import equation_rule as EQ  # noqa: E402
 import v21_new_rows as W  # noqa: E402
 import v21_reserve_fit as V  # noqa: E402
+import v21_waiting as WT  # noqa: E402
 
 ANSWER = {"answer_1f": "ANSWER_1F", "answer_2f": "ANSWER_2F", "answer_3f": "ANSWER_3F", "compute": "COMPUTE", "yes_no": "YES_NO", "multi_limb": "MULTI_LIMB", "twin": "TWIN", "topic_floor_ip": "TOPIC_FLOOR_IP"}
 ABSTAIN = {"abstain_h08": "ABSTAIN_H08", "abstain_adjacent": "ABSTAIN_ADJACENT", "abstain_scope_trap": "ABSTAIN_SCOPE_TRAP", "abstain_unrelated": "ABSTAIN_UNRELATED", "abstain_group": "ABSTAIN_GROUP", "abstain_no_row": "ABSTAIN_NO_ROW"}
@@ -77,60 +79,57 @@ def read_batches(src=None):
 
 
 # ---- arithmetic -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-_UNIT = r"(?:(?:asilimia|TZS|shilingi|siku|miezi|mwezi|miaka|mwaka|wafanyakazi|watu|michango|saa|sarafu|alama|wiki|vipindi)\s+)*"
-_TERM = _UNIT + r"\d[\d,]*(?:\.\d+)?%?"
-_EQ = re.compile(r"(%s(?:\s*[×+\-−÷]\s*%s)+)\s*=\s*(%s)" % (_TERM, _TERM, _TERM))
-
-
-def _value(term):
-    v = Decimal(re.search(r"\d[\d,]*(?:\.\d+)?", term).group(0).replace(",", ""))
-    return v / 100 if "%" in term or re.search(r"asilimia\s+\d", term) else v
-
-
-def equations(reply):
-    """[(operand figures, result figure, right?)] of every equation written in the reply; × and ÷ before + and −."""
-    out = []
-    for m in _EQ.finditer(reply):
-        parts = re.split(r"\s*([×+\-−÷])\s*", m.group(1))
-        vals, ops = [_value(parts[0])], []
-        for op, t in zip(parts[1::2], parts[2::2]):
-            v = _value(t)
-            if op == "×":
-                vals[-1] *= v
-            elif op == "÷":
-                vals[-1] /= v
-            else:
-                ops.append(op)
-                vals.append(v)
-        got = vals[0]
-        for op, v in zip(ops, vals[1:]):
-            got = got + v if op == "+" else got - v
-        ops_f = set().union(*(V.figures(t) for t in parts[::2]))
-        out.append((ops_f, next(iter(V.figures(m.group(2)))), got == _value(m.group(2))))
-    return out
-
-
-def question_figures(question):
-    """the figures the user typed, spelled amounts included ("laki tatu" = 300000)."""
-    from chike.core_v2 import validate as CV
-    from chike import swahili_numbers as SN
-    return V.figures(question) | {str(int(x)) for x in CV._ints_in(question)} | {str(int(x)) for x in SN.parse_amounts(question)}
+equations = EQ.equations
+question_figures = EQ.question_figures
 
 
 def compute_problem(question, facts, reply):
-    """why the arithmetic of a COMPUTE reply may not stand, or None: every figure is in the facts, typed by the user, or the result of a shown, right equation whose operands are themselves so."""
-    have = V.figures(" ".join(facts)) | question_figures(question)
-    eqs = equations(reply)
-    if not eqs:
-        return "no equation is shown"
-    for ops, res, right in eqs:
-        if not right:
-            return "a wrong equation: = " + res
-        if ops - have:
-            return "an operand from nowhere: " + ",".join(sorted(ops - have))
-        have.add(res)
-    loose = V.figures(reply) - have
-    return "a figure with no equation: " + ",".join(sorted(loose)) if loose else None
+    """why the arithmetic of a COMPUTE reply may not stand, or None (equation_rule: the same rule the audit applies)."""
+    return EQ.check(question, facts, reply)[1] if equations(reply) else "no equation is shown"
+
+
+def lacks_conclusion(reply):
+    """a COMPUTE reply ENDS with the answer to what was asked (founder, 2026-12-29): a sentence after the last sum, holding a proven figure or a verdict."""
+    last = [m.end() for m in EQ.EQ.finditer(reply)][-1:]
+    tail = reply[last[0]:].strip(" .") if last else ""
+    return not (len(tail.split()) >= 3 and (EQ.figures(tail) or re.search(r"\b(?:hu|u|ha|a|m|ham|i|hai|wa|hawa)(?:ta|me|ja)(?:vuka|fika|fikia)\b|\bumezidi\b", tail)))
+
+
+def engine_route(question, key=None, CH=None):
+    """the engine that answers this question in production, or None. The writer never sees such a question (founder, 2026-12-29). Every part goes through the production router; a PAYE or SDL fact also counts, because the understanding step sends those topics to their engine when the router misses."""
+    from chike import decomposition, routing
+    for part in decomposition.decompose_query(question):
+        x = routing.detect_intent(part)
+        if x != "none":
+            return x
+    x = routing.detect_intent(question)
+    if x != "none":
+        return x
+    topic = CH._key_topics().get(key) if CH and key else None
+    return topic if topic in ("paye", "sdl") else None
+
+
+# ---- names, dates, number words -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+_MONTHS = "januari februari machi aprili mei juni julai agosti septemba oktoba novemba desemba jumatatu jumanne jumatano alhamisi ijumaa jumamosi jumapili".split()
+_WORDS = {"wili": "2", "mbili": "2", "tatu": "3", "nne": "4", "tano": "5", "sita": "6", "saba": "7", "nane": "8", "tisa": "9", "kumi": "10", "ishirini": "20", "thelathini": "30", "arobaini": "40", "hamsini": "50", "sitini": "60", "sabini": "70", "themanini": "80",
+          "tisini": "90", "mia": "100", "elfu": "1000", "laki": "100000", "milioni": "1000000", "nusu": "0.5", "robo": "0.25"}
+_WORD_RX = re.compile(r"\b(?:mi|ma|vi|wa|m)?(%s)\b" % "|".join(sorted(_WORDS, key=len, reverse=True)))
+
+
+def from_nowhere(question, facts, reply):
+    """the figures, number words, dates and names of a reply that neither the question nor a shown fact holds (founder, 2026-12-29); a proven equation result is allowed."""
+    src = " ".join(list(facts) + [question])
+    low, have = src.lower(), EQ.figures(src) | question_figures(question) | EQ.check(question, facts, reply)[0]
+    out = ["figure " + x for x in sorted(EQ.figures(reply) - have)]
+    heard = {m.group(1) for m in _WORD_RX.finditer(low)}
+    out += ["number word " + m.group(0) for m in _WORD_RX.finditer(reply.lower()) if m.group(1) not in heard and _WORDS[m.group(1)] not in have]
+    out += ["date " + x for x in re.findall(r"[a-z]+", reply.lower()) if x in _MONTHS and x not in low]
+    words = set(re.findall(r"[a-z]+", low)) | {"tzs"}                                   # TZS is the currency sign of a figure, not a name
+    for m in re.finditer(r"[A-Z][A-Za-z]+", reply):
+        opens = not reply[:m.start()].strip() or reply[:m.start()].rstrip()[-1] in ".:;?!"
+        if m.group(0).lower() not in words and not (opens and not m.group(0).isupper()):
+            out.append("name " + m.group(0))
+    return out
 
 
 # ---- rows --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -156,10 +155,12 @@ def make(J, BD, b):
         return None, "not a served fact: " + ",".join(lost)
     topic = b["topic"] or CH._key_topics().get(b["keys"][0])
     probe = {"id": V.norm(q), "question": q, "topic": topic, "qid": None, "source": "+".join(b["keys"] + b["missing_keys"])}
+    waits = WT.load()
+    avoid = set() if b["batch"].endswith("_01") else {k for k in T if R.sha(T[k]) in waits}           # from batch 02 on, no distractor is taken from T1's waiting list; the approved first batches keep the facts they were read with
     if b["keys"]:
         n = shape(b, len(b["keys"]))
         shown = list(b["keys"])
-        for i, k in enumerate((CH.different_family_keys(probe, n - len(shown), "v21new") if n > len(shown) else []) or []):
+        for i, k in enumerate((CH.different_family_keys(probe, n - len(shown), "v21new", avoid) if n > len(shown) else []) or []):
             shown.insert(V.H("pos|%d|%s" % (i, q)) % (len(shown) + 1), k)
         if n > len(b["keys"]):
             r0 = V.H("rot|" + q) % n
@@ -169,7 +170,7 @@ def make(J, BD, b):
         n = len(shown)
     else:
         n = shape(b, 1)
-        shown = CH.different_family_keys(probe, n, "v21new") or []
+        shown = CH.different_family_keys(probe, n, "v21new", avoid) or []
     if len(shown) != n or len(set(shown)) != n:
         return None, "no different-topic distractor"
     facts, covers, count = [T[k] for k in shown], bool(b["keys"]), len(BD.ROWS)
@@ -183,6 +184,7 @@ def make(J, BD, b):
                v21_answering_key="+".join(b["keys"]) or None, v21_gate_read=False, fact_sha256=[R.sha(t) for t in facts])
     if b["pair"]:
         row["pair_id"] = b["pair"]
+    row["v21_waiting"] = WT.keys_shown(row, waits)
     if not covers:
         fam = CH.row_family(probe)
         row["v21_same_topic_facts"] = [k for k in shown if CH.key_family(k) in (None, fam)]
@@ -200,14 +202,16 @@ def row_problems(J, BD, b, r):
     if fam == "COMPUTE":
         p = compute_problem(q, r["facts"], rep)
         why += [p] if p else []
-        if not p:                                                                       # only what the proven equations explain is lifted: the reply without its equations and their results must be grounded
-            import audit_dataset as AD
-            import v18_ground as GRD
-            proven = {res for _o, res, _k in equations(rep)} | question_figures(q)
-            left = [c for c in GRD.ungrounded(rep, r["facts"] + [q], BD.sentences, BD._AUTHORED) if not (V.figures(c) & proven)]
-            extra = {AD._norm_num(x) for x in V.figures(rep)} - {AD._norm_num(x) for x in proven} - AD._nums(" ".join(r["facts"]))
-            audits = [a for a in audits if not (a.startswith("A1_") and not extra) and not (a.startswith("A17") and not left) and not a.startswith("untraced:")]      # "untraced" lists the same figures; compute_problem has just proved every one
+        if not p:                                                                       # "untraced" is production's checker and lists the figures the audit has just proved
+            audits = [a for a in audits if not a.startswith("untraced:")]
+        if lacks_conclusion(rep):
+            why.append("the reply does not end with the conclusion asked for")
+        e = engine_route(q, b["keys"][0], J.CH)
+        if e:
+            why.append("engine route: %s answers this question, the writer never sees it" % e)
     why += audits
+    if rep:
+        why += ["from nowhere: " + x for x in from_nowhere(q, r["facts"], rep)]
     if not b["keys"]:
         if rep:
             why.append("an abstain has no reply")

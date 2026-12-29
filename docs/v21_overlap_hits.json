@@ -5,8 +5,8 @@
   "new_dev": {
    "path": "eval/dev_v21_full/dev_v21_full_items.json",
    "items": 704,
-   "sha256": "a5290bd58139b85ddcd8f8b10809b1990112932f54b441928ad83c9c704c9f4b",
-   "from": "origin/v21-t4@9ffc5d2b1ba6"
+   "sha256": "cd8a6834d6b4e7838bedfb344838a0f90b084ba5e1b9f84982c9809e8e9b76c4",
+   "from": "origin/v21-t4@cc17002b7b32"
   },
   "new_dev_waiting": {
    "path": "eval/dev_v21_full/waiting_items.json",
@@ -27,20 +27,21 @@
   "datasets/qwen17_v18/train.jsonl": "1f48c4a6143743760c6761648e78180e68927fde58a6d67d3844013fc982e6ed",
   "datasets/qwen17/train.jsonl": "d18153d45c11adae6d5a9f7a0300e49154acdc38ff6b983b308472ddd5d19267",
   "docs/v21_renewed_replies.json": "191eca338729d04fef872c0552742c8ebf5fe7db3c3cefb2d28a3a7810e18ce5",
-  "docs/v21_new_rows/abstain_adjacent_01.txt": "e4845613c2ba3c9948fc803808b424023faa00a543c744199704087d6ac73f5f",
+  "docs/v21_new_rows/abstain_adjacent_01.txt": "eb933b859d7620364d315f6c91d353c17047b7d9e2df6951b315b56eb963737d",
   "docs/v21_new_rows/abstain_group_01.txt": "5826a67a3b9fbd504c2102870b97f3f21ec7f5bb250555c722ae9839ac66198f",
-  "docs/v21_new_rows/abstain_h08_01.txt": "fc90d7d84118a9dd10bb41c465db1fd9abbbcb625c7edec933856a0972585c32",
-  "docs/v21_new_rows/abstain_no_row_01.txt": "20e176d8c762cf594700b6d5945dd0b002cdb5c57496586fd4a67ffde84d8b53",
-  "docs/v21_new_rows/abstain_scope_trap_01.txt": "70530de00e6acfecc888a3ba531ee54be8804688fc1e02f306d3586593b042f4",
-  "docs/v21_new_rows/abstain_unrelated_01.txt": "2d289e946495858e5408616e8bacd788ebab8f96f6e2b761528f6a94da483cdb",
+  "docs/v21_new_rows/abstain_h08_01.txt": "0add46b0303a715000f7e07cc6827ea3ae127d8282c74d750b6f9b8e359514c4",
+  "docs/v21_new_rows/abstain_no_row_01.txt": "29822d718ea6a2a2d7108b440b5efb86aba083e74400d11f9a5a03c90ec90b83",
+  "docs/v21_new_rows/abstain_scope_trap_01.txt": "92bb4554f060c245ef9474375579578e0ce72c52a2b40029d43748ca8f9487a2",
+  "docs/v21_new_rows/abstain_unrelated_01.txt": "bcb4ab4738ce405ca555eb02d35df5f2a19df4f195980842dd74e7321152ecf3",
   "docs/v21_new_rows/abtn_01.txt": "c896fea9d15caf2f8aed9b38bf4f804eb9f3c9daf0cd979c1e14f767b8db786f",
   "docs/v21_new_rows/answer_1f_01.txt": "04a24477924679643087a383f5426db79aa3f30df49a457c539b55149a567089",
   "docs/v21_new_rows/answer_2f_01.txt": "ed9692cf619c5446d38c8409d00c36ed26bcd855f051f595ccbb88b063d49e2a",
   "docs/v21_new_rows/answer_3f_01.txt": "53a7fc32a7efed72b97bb9c98cb1a5e54af291f52ab0bdf7dd368cd2eee40eff",
-  "docs/v21_new_rows/compute_01.txt": "df9d5c2b202d2bca360d156cc249c5f8bee5532d98a5025a543576c5fcb96cf7",
+  "docs/v21_new_rows/compute_01.txt": "3f491c8d56ed5538cfc4b77555da11f7426d87fb46371cde3855c43d43a7f0cc",
+  "docs/v21_new_rows/compute_02.txt": "b349f4e507d7377d445f100263f2619275dea1a9733967bef7eccfbaa6b32ff0",
   "docs/v21_new_rows/cv_01.txt": "eb0ed6bb84178294bc5cd5a85c35cb1a42af1bdb85d3cff08ab9fd3a998e5980",
-  "docs/v21_new_rows/multi_limb_01.txt": "dcc8d844e7b39a835b75789477286c27fe450260bdd94e1d207dbc060863b05a",
-  "docs/v21_new_rows/pairs_01.txt": "8384b3b25430ec6ba58b8561d14e2ae27ffa3b86a7f8e2f362196f70bd533621",
+  "docs/v21_new_rows/multi_limb_01.txt": "966014b4589053cb6e5a34d73f5508460a91e5732bf8478881b3bf1cd57afe32",
+  "docs/v21_new_rows/pairs_01.txt": "f0a0ceaff7112b4c13fb3c221456752e5548c2bf95ebbc005746b4c04f8037d9",
   "docs/v21_new_rows/rt_01.txt": "f7f6ce478a9fdd2bcbc9fb77052d73dbd5266da053811f58e7cf31223137985a",
   "docs/v21_new_rows/safety_hard_neg_01.txt": "8701cf3a3da8089b9106280df910ebef1e7f7aab4eda3c2df6471a0b4b1ea022",
   "docs/v21_new_rows/safety_hard_neg_02.txt": "b29b5ef251bd603daadd0e556dca55e611b87fecc92ee842019a6d5a267adcea",
@@ -49,7 +50,7 @@
   "docs/v21_new_rows/u_01.txt": "bc4bcd9adc52b96ec8e326673c952c8286714f3dc7de40cec7f93c98962f6643",
   "docs/v21_new_rows/yes_no_01.txt": "140110f15f0e6ccbe8b69cb1eed6cebfa98e6d7aa169510f5c75c7a863af0f1b"
  },
- "questions_checked": 15037,
+ "questions_checked": 15079,
  "hits": [
   {
    "question_sha": "aec59fb6f84d2fac",

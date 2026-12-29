@@ -139,3 +139,31 @@ def test_an_unknown_fact_and_an_unknown_file_name_are_refused(ctx, tmp_path):
 def test_the_two_builders_share_the_folder_without_overlap():
     assert not WW.families() & set(W.FAMILIES)
     assert all(DS.FAMILIES[f][0] == "understand" for f, _c in W.FAMILIES.values())
+
+
+GOOD = "Kiwango ni asilimia 5 ya malipo: 5% × TZS 2,000,000 = TZS 100,000. Hivyo zuio ni TZS 100,000."
+
+
+@pytest.mark.parametrize("reply,lacking", [(GOOD, False), (GOOD.split(" Hivyo")[0], True), ("Ni TZS 12,000,000 × 12 = TZS 144,000,000. Hivyo hutavuka kizingiti cha miezi 12.", False),
+                                           ("Ni TZS 12,000,000 × 12 = TZS 144,000,000. Tafadhali uliza tena hapa.", True)])
+def test_a_compute_reply_ends_with_the_conclusion(reply, lacking):
+    assert WW.lacks_conclusion(reply) is lacking
+
+
+@pytest.mark.parametrize("q,key,engine", [("payroll yangu yote ni milioni 9.6 na tuko 14, SDL ya mwezi ni sh ngapi", "sdl_rate", "sdl"), ("nalipwa laki 4 kwa mwezi, PAYE yangu inakuja ngapi bro", "paye_bands_with_examples", "paye"),
+                                          ("tuko staff 7 sasa hivi, bado watu wangapi SDL ituguse", "sdl_threshold", "sdl"), ("invoice ya ulinzi ni laki 25 bila VAT, zuio la VAT la huduma ni hela gani hapo", "vat_withholding_services", None)])
+def test_a_question_an_engine_answers_is_named(ctx, q, key, engine):
+    assert WW.engine_route(q, key, ctx[0].CH) == engine
+
+
+def test_an_engine_question_is_refused_as_a_compute_row(ctx, tmp_path):
+    got = _run(ctx, tmp_path, "compute_99", "AN01|sdl_rate|r|bwashee payroll ni milioni 7, SDL ya mwezi sh ngapi|Kiwango cha SDL ni asilimia 3.5 ya mishahara: 3.5% × TZS 7,000,000 = TZS 245,000. Hivyo SDL ni TZS 245,000.")
+    assert any("engine route" in x for x in got), got
+
+
+@pytest.mark.parametrize("reply,bad", [
+    ("Ni tarehe 7 Machi, asilimia 3.5.", None), ("Ni tarehe 7 Aprili.", "date aprili"), ("Ni asilimia 4.", "figure 4"), ("Lipa kwa NBC.", "name NBC"), ("Lipa kwa benki ya Mwanga.", "name Mwanga"),
+    ("Ni miaka mitano.", "number word mitano"), ("Ni siku saba.", None), ("Hivyo ni TZS 7.", None)])
+def test_a_figure_date_or_name_from_nowhere_is_named(reply, bad):
+    got = WW.from_nowhere("nalipa lini", ["SDL ni asilimia 3.5, ifikapo tarehe 7 Machi."], reply)
+    assert (got == []) if bad is None else (bad in got), got

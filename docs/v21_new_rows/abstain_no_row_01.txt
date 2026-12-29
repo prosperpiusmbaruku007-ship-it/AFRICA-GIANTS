@@ -3,7 +3,7 @@ H04|paye|h|nimekata PAYE zaidi mwezi uliopita, namrudishiaje staff wangu
 H04|paye|o|mfanyakazi ana ajira mbili, PAYE ya kazi ya pili inakatwaje
 H04|sdl|h|cheti cha nusu mwaka cha SDL nakijaza sehemu gani za payroll
 H04|nssf|r|mama lishe aliyejiajiri akijiunga NSSF anachangia elfu ngapi kwa mwezi
-H04|nssf|o|naweza kukopa kwenye michango yangu ya NSSF kaka
+H04|nssf|o|naweza kuchukua loan kwenye michango yangu ya NSSF
 H04|nssf|d|Kadi ya uanachama ya NSSF inatolewa baada ya wiki ngapi?
 H04|wcf|h|WCF wamenikatalia dai, narufaa wapi
 H04|wcf|t|Je, mwanafunzi wa field anayeumia kiwandani anafidiwa na WCF?
@@ -23,10 +23,20 @@ H04|company_registration|h|Naunganisha kampuni mbili kuwa moja; BRELA inataka ny
 H04|company_registration|r|kuongeza mtaji wa hisa kutoka mil 5 hadi milioni 50, BRELA natoa sh ngapi
 H04|business_licence_levies|r|license ya boda boda ya abiria ni elfu ngapi kwa mwaka
 H04|business_licence_levies|r|bango la duka barabarani halmashauri wanatoza sh ngapi kwa mita
-H04|employment_terms|o|bosi amenihamishia mkoa mwingine bila kuniuliza, ana haki hiyo kaka
+H04|employment_terms|o|manager amenihamishia mkoa mwingine bila kuniuliza, ana haki hiyo
 H04|employment_terms|o|simu ya kazi nimeiharibu, employer anaweza kukata salary yangu yote
 H04|minimum_wage|r|Mwanafunzi wa mafunzo kwa vitendo analipwa kima gani cha chini kwa mwezi?
 H04|non_citizen_rules|h|kibali cha kazi cha mgeni wetu kimeisha, renewal naanzia ofisi gani
 H04|non_citizen_rules|r|mgeni akizidisha muda wa kibali chake, fine ya kila siku ni sh ngapi
 H04|trademarks_ip|h|mtu anatumia logo yangu iliyosajiliwa bila ruhusa, namshtaki wapi
 H04|trademarks_ip|o|naweza kumkodishia mtu trademark yangu kwa mkataba wa mwaka mmoja
+H04|income_tax|r|nimeuza kiwanja milioni 60, kodi ya faida ya mtaji ni ngapi bro
+H04|vat|r|import duty ya gari la 2015 kutoka Japan ni asilimia ngapi
+H04|withholding_tax|r|stamp duty ya mkataba wa pango la miaka 3 ni sh ngapi pls
+H04|tax_administration|o|forodha wamezuia container langu la nguo Dar, nalitoaje boss
+H04|vat|r|excise duty ya bia kwa lita ni elfu ngapi siku hizi
+H04|income_tax|r|kodi ya majengo ya nyumba yangu Kinondoni ni elfu ngapi kwa mwaka
+H04|business_licence_levies|r|royalty ya kuchimba dhahabu serikalini ni asilimia ngapi
+H04|withholding_tax|o|Mkataba wa kodi mara mbili kati ya Tanzania na India unasema nini kuhusu gawio?
+H04|tax_administration|o|bei ya uhamisho (transfer pricing) kwa kampuni tanzu yetu inaandaliwa vipi kwa document
+H04|income_tax|r|bahati nasibu nimeshinda milioni 10, wanakata tax asilimia ngapi

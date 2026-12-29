@@ -113,3 +113,19 @@ def test_the_gate_checks_the_g0_signature_first(monkeypatch):
     monkeypatch.setattr(F.v21_g0, "require_g0", unsigned)
     with pytest.raises(SystemExit):
         F.require_register_floors(mix("U", 10, 10), LEX)
+
+
+ONLY_BY_ADDRESS = "SDL ni asilimia ngapi kaka"
+
+
+def test_the_address_word_cap_refuses_above_20_percent_and_passes_at_it():
+    assert F.address_only(ONLY_BY_ADDRESS, LEX) and not F.address_only(REAL, LEX) and not F.address_only(FORMAL, LEX)
+    assert not F.address_only(REAL + " kaka", LEX)                                                # real-user without the word too
+
+    def fam(k):
+        return [{"id": str(i), "v21_family": "CV", "topic": TOPICS[0], "question": ONLY_BY_ADDRESS if i < k else REAL} for i in range(100)]
+    assert F.problems(fam(20), LEX) == []
+    p = F.problems(fam(21), LEX)
+    assert len(p) == 1 and "21 of 100" in p[0] and "address word" in p[0]
+    with pytest.raises(SystemExit):
+        F.require_register_floors(fam(21), LEX)

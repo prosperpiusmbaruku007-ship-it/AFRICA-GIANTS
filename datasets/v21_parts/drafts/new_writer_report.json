@@ -1,6 +1,6 @@
 {
  "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
- "rows": 467,
+ "rows": 509,
  "same_topic_abstains_to_read": 78,
  "same_topic_cap": 240,
  "families": {
@@ -32,15 +32,15 @@
    "still_real_user_min": 279
   },
   "COMPUTE": {
-   "new_drafts": 32,
-   "real_user": 28,
+   "new_drafts": 75,
+   "real_user": 55,
    "by_shape": {
-    "1": 15,
-    "2": 12,
-    "3": 5
+    "1": 31,
+    "2": 31,
+    "3": 13
    },
-   "still_to_write": 668,
-   "still_real_user_min": 245
+   "still_to_write": 625,
+   "still_real_user_min": 218
   },
   "YES_NO": {
    "new_drafts": 32,
@@ -55,34 +55,34 @@
   },
   "MULTI_LIMB": {
    "new_drafts": 30,
-   "real_user": 19,
+   "real_user": 16,
    "by_shape": {
-    "2": 21,
-    "3": 9
+    "2": 22,
+    "3": 8
    },
    "still_to_write": 270,
-   "still_real_user_min": 98
+   "still_real_user_min": 101
   },
   "PARTIAL": {
    "new_drafts": 28,
-   "real_user": 17,
+   "real_user": 14,
    "by_shape": {
-    "1": 13,
-    "2": 11,
-    "3": 4
+    "1": 11,
+    "2": 14,
+    "3": 3
    },
    "still_to_write": 232,
-   "still_real_user_min": 85
+   "still_real_user_min": 88
   },
   "TWIN": {
    "new_drafts": 28,
-   "real_user": 17,
+   "real_user": 14,
    "by_shape": {
-    "2": 24,
-    "3": 4
+    "2": 25,
+    "3": 3
    },
    "still_to_write": 332,
-   "still_real_user_min": 124
+   "still_real_user_min": 127
   },
   "TOPIC_FLOOR_IP": {
    "new_drafts": 18,
@@ -97,12 +97,12 @@
   },
   "ABSTAIN_H08": {
    "new_drafts": 31,
-   "real_user": 20,
+   "real_user": 17,
    "by_shape": {
     "1": 31
    },
    "still_to_write": 51,
-   "still_real_user_min": 62
+   "still_real_user_min": 65
   },
   "ABSTAIN_ADJACENT": {
    "new_drafts": 31,
@@ -114,23 +114,23 @@
    "still_real_user_min": 186
   },
   "ABSTAIN_SCOPE_TRAP": {
-   "new_drafts": 30,
-   "real_user": 15,
+   "new_drafts": 19,
+   "real_user": 7,
    "by_shape": {
-    "1": 13,
-    "2": 12,
-    "3": 5
+    "1": 10,
+    "2": 8,
+    "3": 1
    },
-   "still_to_write": 295,
-   "still_real_user_min": 114
+   "still_to_write": 306,
+   "still_real_user_min": 122
   },
   "ABSTAIN_UNRELATED": {
    "new_drafts": 31,
    "real_user": 21,
    "by_shape": {
-    "1": 12,
+    "1": 13,
     "2": 13,
-    "3": 6
+    "3": 5
    },
    "still_to_write": 134,
    "still_real_user_min": 88
@@ -145,15 +145,15 @@
    "still_real_user_min": 36
   },
   "ABSTAIN_NO_ROW": {
-   "new_drafts": 31,
-   "real_user": 16,
+   "new_drafts": 41,
+   "real_user": 21,
    "by_shape": {
-    "1": 14,
-    "2": 10,
-    "3": 7
+    "1": 17,
+    "2": 14,
+    "3": 10
    },
-   "still_to_write": 69,
-   "still_real_user_min": 23
+   "still_to_write": 59,
+   "still_real_user_min": 18
   }
  }
 }

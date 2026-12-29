@@ -9,7 +9,7 @@ H01|nssf|p|nimechelewesha michango ya NSSF miezi 2, wananitoza asilimia ngapi|sh
 H01|nssf|t|mjane wa mwanachama wa NSSF hulipwa pensheni hadi lini?|shown=nssf_benefit_types
 H01|wcf|r|WCF mwajiri natoa asilimia ngapi ya payroll|shown=wcf_new_employer_registration
 H01|wcf|d|mfanyakazi ameumia jana, form ya WCF nipeleke ndani ya siku ngapi|shown=wcf_rate_0_5_percent_confirmed
-H01|vat|r|zuio la VAT kwa ushauri wa kitaalamu ni asilimia ngapi bosi|shown=vat_return_submission_deadline
+H01|vat|r|zuio la VAT kwenye invoice ya ushauri wa kitaalamu ni asilimia ngapi|shown=vat_return_submission_deadline
 H01|vat|t|sales zangu zikifika milioni ngapi kwa mwaka naingia VAT|shown=vat_late_payment_consequence
 H01|vat|d|Msamaha wa VAT kwa vitabu vya shule upo?|shown=vat_exempt_unprocessed_agricultural_produce
 H01|efd|p|nisipotoa receipt ya EFD fine yake ni sh ngapi|shown=efd_device_not_transferable_and_visible

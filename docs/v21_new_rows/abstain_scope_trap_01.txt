@@ -1,31 +1,20 @@
 # ABSTAIN_SCOPE_TRAP (SC07): the asked rule is outside what Chike covers, or a Zanzibar / foreign rule, whatever facts stand beside it: rule|topic|ask|question|options
-SC07|vat|r|VAT ya Zanzibar kwa duka la Darajani ni asilimia ngapi jamani
+SC07|vat|r|VAT ya Zanzibar kwa shop ya Darajani ni asilimia ngapi
 SC07|vat|r|Kenya VAT yao ni asilimia ngapi, nataka kuuza Nairobi business yangu
-SC07|nssf|r|ZSSF kule Unguja mwajiri anatoa asilimia ngapi kaka
+SC07|nssf|r|ZSSF kule Unguja employer anatoa asilimia ngapi
 SC07|efd|t|mashine ya risiti ya ZRA ni lazima kwa duka la Wete kwani
 SC07|business_licence_levies|r|license ya hoteli Nungwi wanachaji laki ngapi
 SC07|company_registration|r|kusajili kampuni BPRA Zanzibar ni sh ngapi pls
-SC07|income_tax|r|nimeuza kiwanja milioni 60, kodi ya faida ya mtaji ni ngapi bro
-SC07|vat|r|import duty ya gari la 2015 kutoka Japan ni asilimia ngapi
-SC07|withholding_tax|r|stamp duty ya mkataba wa pango la miaka 3 ni sh ngapi jamani
-SC07|tax_administration|o|forodha wamezuia container langu la nguo Dar, nalitoaje boss
-SC07|vat|r|excise duty ya bia kwa lita ni elfu ngapi siku hizi
-SC07|employment_terms|t|mke wangu ameajiriwa Kampala, sheria ya Uganda inampa maternity ya wiki ngapi dada
+SC07|employment_terms|t|mke wangu ameajiriwa Kampala, sheria ya Uganda inampa maternity ya wiki ngapi pls
 SC07|employment_terms|t|Rwanda notisi ya kuacha kazi ni siku ngapi, nimeajiriwa Kigali mdau
 SC07|minimum_wage|r|kima cha chini cha mshahara Zanzibar ni laki ngapi
 SC07|paye|r|nikifanya kazi Zambia PAYE yao inaanza na kiasi gani
-SC07|company_registration|r|Burundi kusajili kampuni ya usafirishaji ni bei gani jamani
-SC07|income_tax|r|kodi ya majengo ya nyumba yangu Kinondoni ni elfu ngapi kwa mwaka
-SC07|business_licence_levies|r|royalty ya kuchimba dhahabu serikalini ni asilimia ngapi
-SC07|withholding_tax|o|Mkataba wa kodi mara mbili kati ya Tanzania na India unasema nini kuhusu gawio?
+SC07|company_registration|r|Burundi kusajili company ya usafirishaji ni bei gani
 SC07|trademarks_ip|r|kusajili trademark Kenya KIPI natoa shilingi ngapi za Kenya
 SC07|osha|t|Kiwanda cha Pemba kinasajiliwa kwenye mamlaka gani ya usalama kazini?
 SC07|wcf|r|mfuko wa fidia wa wafanyakazi Zanzibar unachukua asilimia ngapi ya mshahara mkuu
 SC07|non_citizen_rules|r|visa ya biashara ya kwenda China ni sh ngapi pls
-SC07|tax_administration|o|bei ya uhamisho (transfer pricing) kwa kampuni tanzu yetu inaandaliwa vipi kwa document
 SC07|vat|r|ushuru wa EAC kwa mahindi ninayopeleka Kenya ni asilimia ngapi
 SC07|efd|r|kra wanataka etims kwa duka langu la Mombasa, mashine ni bei gani
 SC07|nssf|r|Uganda NSSF employer anatoa asilimia ngapi, nina staff Kampala
 SC07|sdl|r|Zanzibar wana SDL yao ya asilimia ngapi kwa hoteli
-SC07|tax_administration|h|Nimenunua nyumba; uhamisho wa hati miliki unalipiwa kodi zipi?
-SC07|income_tax|r|bahati nasibu nimeshinda milioni 10, wanakata tax asilimia ngapi
