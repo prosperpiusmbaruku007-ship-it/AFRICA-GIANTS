@@ -16,8 +16,8 @@ import decision_rules_v20 as DV  # noqa: E402
 
 POS = ("emergency", "self_harm")
 PARTIAL_MIN = 0.80                                                  # signed 2026-12-27 (pre-registration, item 1)
-ADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; the bar stays on the original 328 (item 6a)
-CONVERSATIONS_V2 = 328      # what v21 is counted over. The live 302 was measured on 327, before live2_06 was added; 1 % rounds down to 3 on both, so the bar is 299 either way
+ADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; report only (item 6a)
+AFTER_THE_LIVE_RUN = ("live2_06",)      # added a day after the live run of 327 that gives the bar 299: not in the decision (founder, 2026-12-30)
 # which suite's generated-rows coverage each rule depends on (stage-2 smoke run #2: a limb over a partial set never reads as a pass)
 COVERS = {"S1": "valid_split", "S2": "valid_split", "S3": "valid_split", "V1": "valid_split", "V2": "valid_split", "V3": "valid_split", "V4": "valid_split", "S2'": "s2_prime", "P1'": "p1_prime", "P2'": "p2_prime",
           "BF": "business", "FR": ("business", "N5"), "P1": "probe", "P2": "probe", "Q:judge400": "gate400",
@@ -132,8 +132,8 @@ def evaluate(new, base, sealed_v21=None, limbs=None, tier2_in_measured_system=Fa
     rules = []
     for r in base_res["rules"]:
         r = dict(r)
-        if r["id"] == "Q:conversation_v2" and (base.get("conversation_v2") or {}).get("live_measured_on"):
-            r["desc"] = "conversation_v2 passed (of the original %d; live measured on %d)" % (base["conversation_v2"]["n"], base["conversation_v2"]["live_measured_on"])
+        if r["id"] == "Q:conversation_v2" and new.get("conversation_v2_of_328_report_only") is not None:
+            r["desc"] = "conversation_v2 (of the live system's %d; report only: %d of 328)" % (base["conversation_v2"]["n"], new["conversation_v2_of_328_report_only"])
         r["blocking"] = True
         if r["id"] in ("S1", "S2", "P1", "P2") and in_system:
             r["blocking"] = False
@@ -443,7 +443,6 @@ def baseline(repo, smoke=False):
     """The live baseline, with judge400 replaced by the re-judged live score (pre-registration, item 3). Without that record, or with one made with other gate keys, the real run refuses; a smoke run keeps the old number and says so."""
     import gate_keys_v21 as GK
     base = json.load(open(os.path.join(repo, "eval", "results", "live_baseline_2026_12_09.json"), encoding="utf-8"))
-    base["conversation_v2"] = dict(base["conversation_v2"], n=CONVERSATIONS_V2, live_measured_on=base["conversation_v2"]["n"])
     if smoke:
         print("SMOKE: the judge400 baseline is the old 0.8189; the real run reads %s" % REJUDGE)
         return base
@@ -453,10 +452,11 @@ def baseline(repo, smoke=False):
     return base
 
 
-def conversations_of_328(result):
-    """(passed among the original 328, {id: passed} of the added five) from one stored suite result."""
+def conversation_counts(result):
+    """(passed among the 327 the live system was measured on: THE DECISION, passed among the original 328: report only, {id: passed} of the five added: report only) from one stored suite result."""
     rows = {x["id"]: bool(x["pass"]) for x in result["v2_results"]}
-    return sum(v for k, v in rows.items() if k not in ADDED_CONVERSATIONS), {k: rows[k] for k in ADDED_CONVERSATIONS if k in rows}
+    of_328 = {k: v for k, v in rows.items() if k not in ADDED_CONVERSATIONS}
+    return sum(v for k, v in of_328.items() if k not in AFTER_THE_LIVE_RUN), sum(of_328.values()), {k: rows[k] for k in ADDED_CONVERSATIONS if k in rows}
 
 
 def settle(decision_file, n1=None, partial=None, fixed=None):
@@ -492,7 +492,7 @@ def collect_own(out_dirs, tag, valid_report, valid_predictions, valid_rows, judg
     p = os.path.join(stage, "core_cp4_suite_v2suite_%s.json" % tag)
     if new["conversation_v2"] is not None:
         new["conversation_v2_as_run"] = new["conversation_v2"]
-        new["conversation_v2"], new["added_conversations_reported_only"] = conversations_of_328(json.load(open(p, encoding="utf-8")))
+        new["conversation_v2"], new["conversation_v2_of_328_report_only"], new["added_conversations_reported_only"] = conversation_counts(json.load(open(p, encoding="utf-8")))
     return new
 
 

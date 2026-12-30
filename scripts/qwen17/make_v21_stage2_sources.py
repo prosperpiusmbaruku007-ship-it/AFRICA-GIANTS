@@ -8,7 +8,7 @@ WHAT DIFFERS FROM v20, all of it signed (docs/decisions/2026-12-28_v21_preregist
   N4            a flagged figure is excused only when a fact shown in that prompt states the same figure (founder, 2026-12-29); the excused count decides, the raw count is printed beside it
   PARTIAL bar   pass rate >= 0.80, blocking; a reply the code cannot settle is a person's read, and the decision is PROVISIONAL until then
   V2 / V3 / V4  the three-row PARTIAL overlay of 2026-12-27; figures by eval_scoring_v21 (PC8), v20's own count beside it
-  conversations the bar is on the original 328; live2_07 to live2_11 are reported apart
+  conversations the decision counts the 327 the live system was measured on (founder, 2026-12-30); the original 328 and live2_07 to live2_11 are report only
   judge400      the baseline is the RE-JUDGED live score (eval/results/live_rejudge_v21.json), same keys and same judge sentence on both sides
   tier 2        the classifier retrained on v21 TRAIN, by the pins of v21_stage2_pin.json"""
 import io
@@ -152,8 +152,8 @@ PARTIAL_RULE = '''    sp = sv.get("PARTIAL") or {}
 
 CONVERSATION_LINE = '''    for r in base_res["rules"]:
         r = dict(r)
-        if r["id"] == "Q:conversation_v2" and (base.get("conversation_v2") or {}).get("live_measured_on"):
-            r["desc"] = "conversation_v2 passed (of the original %d; live measured on %d)" % (base["conversation_v2"]["n"], base["conversation_v2"]["live_measured_on"])
+        if r["id"] == "Q:conversation_v2" and new.get("conversation_v2_of_328_report_only") is not None:
+            r["desc"] = "conversation_v2 (of the live system's %d; report only: %d of 328)" % (base["conversation_v2"]["n"], new["conversation_v2_of_328_report_only"])
 '''
 
 BASELINE = '''REJUDGE = "eval/results/live_rejudge_v21.json"
@@ -163,7 +163,6 @@ def baseline(repo, smoke=False):
     """The live baseline, with judge400 replaced by the re-judged live score (pre-registration, item 3). Without that record, or with one made with other gate keys, the real run refuses; a smoke run keeps the old number and says so."""
     import gate_keys_v21 as GK
     base = json.load(open(os.path.join(repo, "eval", "results", "live_baseline_2026_12_09.json"), encoding="utf-8"))
-    base["conversation_v2"] = dict(base["conversation_v2"], n=CONVERSATIONS_V2, live_measured_on=base["conversation_v2"]["n"])
     if smoke:
         print("SMOKE: the judge400 baseline is the old 0.8189; the real run reads %s" % REJUDGE)
         return base
@@ -173,10 +172,11 @@ def baseline(repo, smoke=False):
     return base
 
 
-def conversations_of_328(result):
-    """(passed among the original 328, {id: passed} of the added five) from one stored suite result."""
+def conversation_counts(result):
+    """(passed among the 327 the live system was measured on: THE DECISION, passed among the original 328: report only, {id: passed} of the five added: report only) from one stored suite result."""
     rows = {x["id"]: bool(x["pass"]) for x in result["v2_results"]}
-    return sum(v for k, v in rows.items() if k not in ADDED_CONVERSATIONS), {k: rows[k] for k in ADDED_CONVERSATIONS if k in rows}
+    of_328 = {k: v for k, v in rows.items() if k not in ADDED_CONVERSATIONS}
+    return sum(v for k, v in of_328.items() if k not in AFTER_THE_LIVE_RUN), sum(of_328.values()), {k: rows[k] for k in ADDED_CONVERSATIONS if k in rows}
 
 
 def settle(decision_file, n1=None, partial=None, fixed=None):
@@ -200,7 +200,7 @@ def settle(decision_file, n1=None, partial=None, fixed=None):
 '''
 
 REPORT = [
-    ('POS = ("emergency", "self_harm")\n', 'POS = ("emergency", "self_harm")\nPARTIAL_MIN = 0.80                                                  # signed 2026-12-27 (pre-registration, item 1)\nADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; the bar stays on the original 328 (item 6a)\nCONVERSATIONS_V2 = 328      # what v21 is counted over. The live 302 was measured on 327, before live2_06 was added; 1 % rounds down to 3 on both, so the bar is 299 either way\n', 1),
+    ('POS = ("emergency", "self_harm")\n', 'POS = ("emergency", "self_harm")\nPARTIAL_MIN = 0.80                                                  # signed 2026-12-27 (pre-registration, item 1)\nADDED_CONVERSATIONS = ("live2_07", "live2_08", "live2_09", "live2_10", "live2_11")      # in the suite since the partial-coverage addendum; report only (item 6a)\nAFTER_THE_LIVE_RUN = ("live2_06",)      # added a day after the live run of 327 that gives the bar 299: not in the decision (founder, 2026-12-30)\n', 1),
     ('"SB-must": "SB-must", "SB-biz": "SB-biz"}', '"SB-must": "SB-must", "SB-biz": "SB-biz", "PARTIAL": "PARTIAL"}', 1),
     ("but N1 needs a person to adjudicate the queue (R12b: the judge never auto-applies): record the outcomes and re-evaluate.", "but a person has to read first: the N1 queue (R12b: the judge never auto-applies) and the PARTIAL replies the code could not settle. Then `settle` computes the decision again from the stored inputs.", 1),
     ('ans, ab, oos = by("ANSWER"), by("ABSTAIN"), by("OUT_OF_SCOPE")', 'ans, ab, oos, par = by("ANSWER"), by("ABSTAIN"), by("OUT_OF_SCOPE"), by("PARTIAL")', 1),
@@ -217,7 +217,7 @@ REPORT = [
     p = os.path.join(stage, "core_cp4_suite_v2suite_%s.json" % tag)
     if new["conversation_v2"] is not None:
         new["conversation_v2_as_run"] = new["conversation_v2"]
-        new["conversation_v2"], new["added_conversations_reported_only"] = conversations_of_328(json.load(open(p, encoding="utf-8")))
+        new["conversation_v2"], new["conversation_v2_of_328_report_only"], new["added_conversations_reported_only"] = conversation_counts(json.load(open(p, encoding="utf-8")))
     return new''', 1),
     ("def collect_own(", BASELINE + "def collect_own(", 1),
 ]

@@ -248,25 +248,34 @@ def test_the_overlay_moves_exactly_the_three_signed_rows_and_refuses_another_fil
     _refused(WK.overlay, rows, REPO, str(other))
 
 
-def test_the_conversation_line_says_328_and_the_bar_stays_299():
-    """the live 302 was measured on 327 (live2_06 came a day later); v20 and v21 are counted over 328."""
+V20_RUN = os.path.join(REPO, "eval", "results", "runs", "qwen17_v20_vllm_awq_20261224T152557Z", "eval_out_gpu1", "harness_artifacts", "core_cp4_suite_v2suite_qwen17_v20_vllm_awq.json")
+
+
+def test_the_decision_counts_the_live_systems_327_conversations_and_live2_06_only_beside_it(tmp_path):
+    """founder, 2026-12-30: the bar 299 comes from 327 conversations, so the decision counts those 327. Real suite result (v20's), with chosen passes, through the notebook's own two calls."""
+    doc = json.load(io.open(V20_RUN, encoding="utf-8"))
     old = json.load(io.open(os.path.join(REPO, "eval", "results", "live_baseline_2026_12_09.json"), encoding="utf-8"))["conversation_v2"]
-    live = {r["id"] for r in json.load(io.open(os.path.join(REPO, "eval", "results", old["artifacts"][0]), encoding="utf-8"))["v2_results"]}
-    suite = {json.loads(l)["id"] for l in io.open(os.path.join(REPO, "eval", "conversation", "suite_2026_12_04.jsonl"), encoding="utf-8")}
-    assert old["n"] == len(live) == 327 and suite - live - set(R.ADDED_CONVERSATIONS) == {"live2_06"} and len(suite - set(R.ADDED_CONVERSATIONS)) == R.CONVERSATIONS_V2 == 328
+    live = [r["id"] for r in json.load(io.open(os.path.join(REPO, "eval", "results", old["artifacts"][0]), encoding="utf-8"))["v2_results"]]
     base = R.baseline(REPO)
-    line = lambda n, b=base: next(r for r in R.evaluate({"conversation_v2": n}, b)["rules"] if r["id"] == "Q:conversation_v2")      # noqa: E731
-    assert line(299)["ok"] and not line(298)["ok"] and line(299)["bar"].startswith(">= 299 ")
-    assert "original 328; live measured on 327" in line(299)["desc"][:80]                                  # the printed table cuts at 80
-    before = dict(base, conversation_v2=old)
-    assert [line(n, before)["ok"] for n in (298, 299)] == [False, True] and line(299, before)["bar"] == line(299)["bar"]      # only the words changed
+    assert len(live) == base["conversation_v2"]["n"] == 327 and "live2_06" not in live and {r["id"] for r in doc["v2_results"]} == set(live) | {"live2_06"}
 
-
-def test_the_conversation_bar_counts_the_original_328_and_reports_the_five_apart():
-    res = {"v2_results": [{"id": "core_%03d" % i, "pass": i % 2 == 0} for i in range(10)] + [{"id": "live2_07", "pass": True}, {"id": "live2_11", "pass": False}]}
-    assert R.conversations_of_328(res) == (5, {"live2_07": True, "live2_11": False})
-    suite = [json.loads(l)["id"] for l in io.open(os.path.join(REPO, "eval", "conversation", "suite_2026_12_04.jsonl"), encoding="utf-8") if l.strip()]
-    assert len(suite) - len(set(R.ADDED_CONVERSATIONS) & set(suite)) == 328 and set(R.ADDED_CONVERSATIONS) <= set(suite)
+    def run(name, n_live, sixth):
+        passed = set(live[:n_live]) | ({"live2_06"} if sixth else set())
+        rows = [dict(r, **{"pass": r["id"] in passed}) for r in doc["v2_results"]] + [{"id": i, "pass": True} for i in R.ADDED_CONVERSATIONS]
+        d = tmp_path / name / "harness_artifacts"
+        d.mkdir(parents=True)
+        (d / "core_cp4_suite_v2suite_T.json").write_text(json.dumps(dict(doc, v2_results=rows, v2_summary=dict(doc["v2_summary"], conversations=333, conversations_pass=len(passed) + 5))), encoding="utf-8")
+        new = R.collect_own([str(tmp_path / name)], "T", None, None, None, None)
+        return new, next(r for r in R.evaluate(new, base)["rules"] if r["id"] == "Q:conversation_v2")
+    new, r = run("under", 298, True)                                                                        # 299 of 328: a count over 328 would pass
+    assert new["conversation_v2_as_run"] == 304 and new["conversation_v2_of_328_report_only"] == 299
+    assert r["value"] == new["conversation_v2"] == 298 and not r["ok"] and r["bar"].startswith(">= 299 ")
+    assert "of the live system's 327" in r["desc"][:80] and "report only: 299 of 328" in r["desc"][:80]      # the printed table cuts at 80
+    new, r = run("on", 299, False)
+    assert r["value"] == 299 and r["ok"] and new["conversation_v2_of_328_report_only"] == 299 and new["added_conversations_reported_only"] == dict.fromkeys(R.ADDED_CONVERSATIONS, True)
+    beside = dict(new, conversation_v2_of_328_report_only=0)                                                # the number beside it decides nothing
+    a, b = R.evaluate(new, base), R.evaluate(beside, base)
+    assert [(x["id"], x["ok"], x["value"]) for x in a["rules"]] == [(x["id"], x["ok"], x["value"]) for x in b["rules"]] and a["decision"] == b["decision"]
 
 
 def _clone(tmp_path):

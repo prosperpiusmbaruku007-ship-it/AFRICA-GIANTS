@@ -3,7 +3,7 @@
 Record: `docs/decisions/2026-12-30_v21_stage2_followups.md`. This closes the two OPEN notes of the entry below.
 - **Leak scan: kept as it is.** The founder's steps for withheld files are in `kaggle/RUN_V21_STAGE2.md`.
 - **Sealed-judge rerun: built** (`scripts/qwen17/v21_sealed_rejudge.py`, `tests/test_v21_sealed_rejudge.py`, `kaggle/RUN_V21_SEALED_REJUDGE.md`). Only after a judge API failure. NOT READY until the sealed set is frozen and the cell is pinned again. `v21_judge400.py rerun` now writes a full decision file, so the two repairs can follow each other.
-- **conversation_v2:** 327 is the live baseline's count (measured before `live2_06` existed); v21 is counted over 328. The printed line says both. The bar stays 299.
+- **conversation_v2 (founder, 2026-12-30):** the decision counts v21 over the 327 conversations the live system was measured on, without `live2_06`. The count over 328 is printed beside it, report only. The bar stays 299.
 
 ## 2026-12-30 (v21 T1, branch v21-t1) -- STAGE-2 SMOKE PASS (founder with the advisor, 2026-12-30). ALL THREE v21 SMOKES HAVE PASSED. NOTHING DEPLOYED.
 

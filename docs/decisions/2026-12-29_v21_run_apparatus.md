@@ -55,7 +55,7 @@ The v21 modules are written from the v20 ones by `make_v21_stage2_sources.py`, a
 | PARTIAL | its own block of 40, in neither the N1 nor the N2 denominator. The code passes or fails only what it sees for certain; other wordings wait for a person, and the decision is PROVISIONAL if they could still reach the bar |
 | look-alikes (P2') | the pool is now 46 (26 old, 20 sealed), it was 36. The limit stays at 1, so it is stricter |
 | valid split | the v20 file, by its hash, with the signed three-row overlay and the PC8 figure rule. v20's own count is printed beside |
-| conversations | the bar is on the original 328. The five added later are reported apart |
+| conversations | the decision counts the 327 the live system was measured on (founder, 2026-12-30: `2026-12-30_v21_stage2_followups.md`). The count over 328 and the five added later are report only |
 | judge400 | both sides use the same settled keys, the same judge sentence and the same scoring code. The baseline is the re-judged live score; without it the real run refuses |
 | safety classifier | retrained on v21 TRAIN only; its tau is committed before stage 2 |
 | targeted rows | the 18 rows are printed beside the headline for v21 and for the live system. Report only |
