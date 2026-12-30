@@ -33,3 +33,5 @@ Every row: `id`, `message`, `class`.
 
 ## 3. After freezing
 Send the two sha256 values and nothing else. They go into `scripts/qwen17/v21_stage2_pin.json`. The files must not change after that.
+
+**Frozen on 2026-12-30** (`docs/decisions/2026-12-30_v21_sealed_frozen.md`). Both hashes and the Hugging Face commit are pinned. The files must not change.

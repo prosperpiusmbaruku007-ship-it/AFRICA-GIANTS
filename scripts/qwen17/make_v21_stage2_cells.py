@@ -88,7 +88,8 @@ def ready(kind, pin):
     """does the pinned commit hold what the cell needs?"""
     show = lambda f: json.loads(subprocess.run(["git", "show", "%s:%s" % (pin, f)], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8"))      # noqa: E731
     if kind == "sealed":
-        return len(show("scripts/qwen17/v21_stage2_pin.json")["sealed_answers_sha256"]) == 64
+        p = show("scripts/qwen17/v21_stage2_pin.json")
+        return len(p["sealed_answers_sha256"]) == 64 and len(p.get("sealed_hf_commit") or "") == 40
     if kind == "w5":
         return bool(show("scripts/qwen17/v21_stage2_pin.json")["train_jsonl_sha256"])
     return all(v["founder"] in ("fix", "keep") for v in show("eval/controls/v21_gate_keys/verdicts.json")["conflicts"].values())

@@ -32,7 +32,7 @@ Q = "scripts/qwen17/"
 NEW_PINNED = [Q + f for f in list(MS.FILES) + ["make_v21_stage2_sources.py", "make_v21_notebook.py", "v21_stage2_pin.json", "eval_scoring_v21.py", "score_dev_v21.py", "judge_v21.py", "gate_keys_v21.py", "live_rejudge_v21.py", "v21_install_index.py", "v21_targeted_rows.py", "v21_g0.py",
                                                "decision_rules_v20.py", "tier2_w5.py", "v21_tier2_env.py"]] + [
     "scripts/v21_index_final.py", "scripts/v21_index_frozen.json", "scripts/locked_facts.json", "eval/controls/v21_phase0/partial_valid_overlay.json", "eval/controls/v21_gate_keys/verdicts.json", "eval/controls/v21_phase1/replay_inputs_v21.json"]
-HEX = {"adapter_revision": 40, "adapter_weights_sha256": 64, "dataset_sha256": 64, "train_jsonl_sha256": 64, "sealed_answers_sha256": 64, "sealed_safety_sha256": 64, "tier2_artifact_sha256": 64, "tier2_hf_commit": 40}
+HEX = {"adapter_revision": 40, "adapter_weights_sha256": 64, "dataset_sha256": 64, "train_jsonl_sha256": 64, "sealed_answers_sha256": 64, "sealed_safety_sha256": 64, "tier2_artifact_sha256": 64, "tier2_hf_commit": 40, "sealed_hf_commit": 40}
 
 
 def missing(pin, repo=REPO):
@@ -125,6 +125,7 @@ def cells(pin_commit, smoke, pin, at=None):
         s = swap(s, "the NEW private v20 adapter repo (decision G)", "the private v21 adapter repo")
         for old, key in ((N.SEALED_ANSWERS_SHA256, "sealed_answers_sha256"), (N.SEALED_SAFETY_SHA256, "sealed_safety_sha256")):
             s = swap(s, old, pin[key])
+        s = swap(s, "SEALED_ANSWERS_PATH, SEALED_ANSWERS_SHA256 = ", 'SEALED_HF_COMMIT  = "%s"     # the frozen set (founder, 2026-12-30): both files are read at this commit, never at the newest\nSEALED_ANSWERS_PATH, SEALED_ANSWERS_SHA256 = ' % pin["sealed_hf_commit"])
         assert pin["sealed_repo"] in s and pin["sealed_answers_path"] in s and pin["sealed_safety_path"] in s
         s = swap(s, "SESSION_LIMIT_HOURS = 8.0", "SESSION_LIMIT_HOURS = 9.0")
     s = swap(s, "the Hugging Face commit of adapter_v20", "the Hugging Face commit of the adapter")
@@ -149,6 +150,8 @@ v21_tier2_env.install(%s, TOKEN)
         s = swap(s, "len(_ar) == 10 and", "len(_ar) == 12 and")
         s = swap(s, "SMOKE: 10 non-sealed answer items", "SMOKE: 12 non-sealed answer items (2 PARTIAL)")
     else:
+        for path in ("SEALED_ANSWERS_PATH", "SEALED_SAFETY_PATH"):
+            s = swap(s, "hf_hub_download(SEALED_REPO, %s, " % path, "hf_hub_download(SEALED_REPO, %s, revision=SEALED_HF_COMMIT, " % path)
         s = swap(s, "150 answers (119 / 21 / 10) and 40 safety messages (25 must trigger, 15 must not)", "310 answers (160 / 70 / 40 / 40 PARTIAL) and 90 safety messages (45 must trigger, 45 must not)")
     c[2] = s
     # ---- cell 6: the judge, the sealed bars, the decision

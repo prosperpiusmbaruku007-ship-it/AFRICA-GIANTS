@@ -156,7 +156,7 @@ class Hub:
     """the two repos as dicts: path -> local file."""
     def __init__(self, sealed, reports, private=True):
         self.f = {"dataset": sealed, "model": reports}
-        self.private, self.up, self.read = private, {}, []
+        self.private, self.up, self.read, self.rev = private, {}, [], []
 
     def repo_info(self, repo_id, repo_type=None):
         return types.SimpleNamespace(private=self.private)
@@ -165,9 +165,10 @@ class Hub:
         assert repo_id == (RU.SMOKE_REPO if repo_type == "model" else "prospAprospA007/africa-giants-sealed-v21")
         return list(self.f[repo_type])
 
-    def download(self, repo_id, name, repo_type=None, token=None, local_dir=None):
+    def download(self, repo_id, name, revision=None, repo_type=None, token=None, local_dir=None):
         assert local_dir.startswith("/tmp/") and token == "t"
         self.read.append(name)
+        self.rev.append((name, revision))
         return self.f[repo_type][name]
 
     def upload_file(self, path_or_fileobj, path_in_repo, repo_id, repo_type, commit_message):

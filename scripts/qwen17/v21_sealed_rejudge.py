@@ -126,7 +126,7 @@ def fetch(api, download, pin, token):
     replies = "results/%s/replies.json" % RUN
     if replies not in names:
         raise SystemExit("REFUSED: the stored sealed replies are not in the private repo (%s)" % replies)
-    get = lambda rid, f, t: download(rid, f, repo_type=t, token=token, local_dir=os.path.join(PRIVATE_DIR, t))      # noqa: E731
+    get = lambda rid, f, t, rev=None: download(rid, f, revision=rev, repo_type=t, token=token, local_dir=os.path.join(PRIVATE_DIR, t))      # noqa: E731
     found = [(RU.SMOKE_REPO, f, "model") for f in api.list_repo_files(RU.SMOKE_REPO) if f.startswith("reports/%s/" % RUN) and f.endswith("/" + DECISION)]
     if not found:
         found = [(repo, f, "dataset") for f in names if f == "results/%s/withheld/%s" % (RUN, DECISION)]
@@ -134,7 +134,7 @@ def fetch(api, download, pin, token):
         raise SystemExit("REFUSED: %d stage-2 decision files for this run, expected exactly 1" % len(found))
     dec = _json(get(*found[0]))
     failed_or_refuse(dec)                                                    # before any sealed file is opened
-    return get(repo, pin["sealed_answers_path"], "dataset"), get(repo, replies, "dataset"), dec
+    return get(repo, pin["sealed_answers_path"], "dataset", pin["sealed_hf_commit"]), get(repo, replies, "dataset"), dec
 
 
 def main(clone, api=None, download=None, secrets=None, judge=None):
@@ -145,7 +145,7 @@ def main(clone, api=None, download=None, secrets=None, judge=None):
     v21_g0.require_g0()
     import eval_sealed_v21 as SV
     pin = _json(os.path.join(clone, "scripts", "qwen17", "v21_stage2_pin.json"))
-    if len(pin["sealed_answers_sha256"]) != 64:
+    if len(pin["sealed_answers_sha256"]) != 64 or len(pin["sealed_hf_commit"]) != 40:
         raise SystemExit("REFUSED: NOT READY. The sealed v21 set is not frozen and pinned, so no stage 2 has run.")
     if secrets is None:
         from kaggle_secrets import UserSecretsClient

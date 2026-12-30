@@ -25,7 +25,7 @@ It uses the v20 adapter, open practice rows and the v20 classifier. It reads not
 1. ~~The 41 gate keys and the live re-judge~~ DONE: the judge400 bar is 0.8378.
 2. ~~The frozen v21 dataset~~ DONE (2026-12-30). ~~The classifier~~ DONE (2026-12-30): tau, artifact hash and commit are pinned.
 3. Training finished (`kaggle/RUN_V21_TRAIN.md`), then the DEV check with PASS (`kaggle/RUN_V21_DEV_CHECK.md`).
-4. The two sealed files frozen (`docs/sealed_v21_schema.md`).
+4. ~~The two sealed files frozen~~ DONE (2026-12-30): both hashes and the Hugging Face commit are pinned. The notebook reads that commit only.
 
 I put each value into `scripts/qwen17/v21_stage2_pin.json`, push, and write the notebook with that commit. You then import `qwen17_kaggle/eval_vllm_awq_v21_qwen17.ipynb` with the same settings as above.
 

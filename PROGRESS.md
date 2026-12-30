@@ -1,3 +1,10 @@
+## 2026-12-30 (v21 T1, branch v21-t1) -- THE SEALED v21 SET IS FROZEN AND PINNED (founder with the advisor). NOTHING RUN, NOTHING DEPLOYED.
+
+- 400 items (founder 60, independent author 340), five independent review rounds, all clean. Private repo, commit `7d0b00c4fcf5...`; answers `7cf140090d15...` (310 rows), safety `6aa841e65be2...` (90 rows). Record: `docs/decisions/2026-12-30_v21_sealed_frozen.md`.
+- Both hashes and the Hugging Face commit are in `scripts/qwen17/v21_stage2_pin.json`. The stage-2 notebook and the sealed-judge rerun read that commit and refuse any other file. Before this, both would have downloaded the newest version and relied on the hash alone.
+- **v22 index finding:** F13 and F14 (rows 13 `vat_standard_rate`, 14 `vat_reduced_rates`) disagree on whether the 16% VAT rate is in force; the locked fact agrees with row 14 (`docs/v22_index_findings.md`).
+- The real stage-2 notebook still waits for the adapter and the DEV check. Nobody has verified the files' hashes from here: the notebook does it before GPU work.
+
 ## 2026-12-30 (v21 T1, branch v21-t1) -- THE CLASSIFIER'S scikit-learn AND joblib VERSIONS ARE INSTALLED BEFORE IT IS LOADED (founder with the advisor). NOTHING RUN, NOTHING DEPLOYED.
 
 - `scripts/qwen17/v21_tier2_env.py`: reads the recorded versions from the classifier's stored results file at the pinned Hugging Face commit, runs `pip install scikit-learn==<recorded> joblib==<recorded>`, and checks what is installed. No version is typed in the repo: the number was not relayed and cannot be read from here.
