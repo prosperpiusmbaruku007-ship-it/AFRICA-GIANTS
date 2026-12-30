@@ -18,9 +18,10 @@ import v21_train_run as R  # noqa: E402
 
 PIN = os.path.join(HERE, "v21_train_pin.json")
 OUT = os.path.join(REPO, "kaggle", "RUN_V21_TRAIN.md")
-CELL = '''MODE = "smoke"        # "smoke" first, once. Then "full", in every session until it says FINISHED
+SMOKE_PASSED = "PASSED on 2026-12-30 (commit `9c984e32`). Do not run it again"
+CELL = '''MODE = "%(mode)s"        # %(mode_note)s
 PIN = "%(pin)s"
-DATASET_SHA256 = "%(sha)s"      # empty: the dataset is not frozen yet, and "full" refuses
+DATASET_SHA256 = "%(sha)s"      # %(sha_note)s
 
 import os
 import subprocess
@@ -66,8 +67,8 @@ Nothing here deploys anything. The recipe and the stop rules are master plan sec
 Training and stage 2 do not fit in one 30 h quota week. Check the real quota on your account before session 1.
 
 ## Steps
-1. **Smoke, now.** `MODE = "smoke"`. It trains 64 rows of the old v20 data, stops itself at step 5 as a session limit would, then a fresh launch resumes from the mirrored checkpoint and finishes. It writes only to `%(smoke_repo)s`. Send me the RELAY lines. It must end with `SMOKE PASS`.
-2. **Wait** until the FULL line above says READY. That needs T3's dataset, your 30 approved rows and the frozen DEV set. I then send you a page with the new pin and the dataset hash.
+1. **Smoke: done.** It trained 64 rows of the old v20 data, stopped itself at step 5 as a session limit would, then a fresh launch resumes from the mirrored checkpoint and finishes. It writes only to `%(smoke_repo)s`. Send me the RELAY lines. It must end with `SMOKE PASS`.
+2. **Dataset:** the FULL line above must say READY. It then carries the hash of the frozen dataset, your 30 approved rows are recorded and the DEV set is frozen.
 3. **Session 1.** Paste the new cell with `MODE = "full"`. It refuses unless the dataset has the pinned hash and `training_gate.py` exits 0. After about 11 h it saves, mirrors and stops with `NOT FINISHED`.
 4. **Sessions 2 and 3.** The same cell, unchanged. The first RELAY lines must say `this session starts from step N`, where N is the last mirrored step. **If it says step 0 in session 2, stop it and tell me.**
 5. **The end** is the line `FINISHED: ... revision ... weights sha256 ...`. Send me that line whole: the DEV check is pinned to it.
@@ -112,7 +113,9 @@ def pin():
 
 def cell(p=None):
     p = p or pin()
-    s = CELL % {"pin": p["pin"], "sha": p["dataset_sha256"]}
+    note = {True: {"mode": "full", "mode_note": '"full" in every session until it says FINISHED. The smoke has passed', "sha_note": "sha256 of the bytes of train.jsonl followed by valid.jsonl (FROZEN.json calls it dataset_sha256); not the hash of train.jsonl alone"},
+            False: {"mode": "smoke", "mode_note": '"smoke" first, once. Then "full", in every session until it says FINISHED', "sha_note": 'empty: the dataset is not frozen yet, and "full" refuses'}}[bool(p["dataset_sha256"])]
+    s = CELL % dict(note, pin=p["pin"], sha=p["dataset_sha256"])
     compile(s, "v21_train_cell", "exec")
     assert not any(ln.lstrip().startswith(("!", "%")) for ln in s.splitlines())
     return s
@@ -121,7 +124,7 @@ def cell(p=None):
 def page(p=None):
     p = p or pin()
     full = "READY, dataset `%s`" % p["dataset_sha256"] if p["dataset_sha256"] else "NOT READY: the v21 dataset is not frozen yet, so the cell refuses"
-    return PAGE % {"smoke_state": "READY to run now, pinned to `%s`" % p["pin"][:8], "full_state": full, "repo": R.ADAPTER_REPO, "smoke_repo": R.SMOKE_REPO, "cell": cell(p)}
+    return PAGE % {"smoke_state": SMOKE_PASSED, "full_state": full, "repo": R.ADAPTER_REPO, "smoke_repo": R.SMOKE_REPO, "cell": cell(p)}
 
 
 def _show(commit, path):

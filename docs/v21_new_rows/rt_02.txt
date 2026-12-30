@@ -1,0 +1,109 @@
+# RT batch 02: rule|topic|ask|question|options
+RT01|sdl|r|staff 26, payroll milioni 17 na laki 5, SDL ni sh ngapi|hc=26;pay=17500000;raw=26,milioni 17 na laki 5;task=compute
+RT01|paye|r|manager wangu salary milioni 3.2, PAYE ya mwezi ni sh ngapi|sal=3200000;raw=milioni 3.2;task=compute
+RT01|wcf|r|payroll ya mwezi milioni 27, nitoe WCF ya sh ngapi|pay=27000000;raw=milioni 27;task=compute
+RT01|nssf|r|salary laki 7 na elfu 80, contribution ya NSSF kwa wote wawili ni sh ngapi|sal=780000;raw=laki 7 na elfu 80;task=compute
+RT01|sdl|r|Mwajiri mwenye wafanyakazi 34 analipa mishahara ya TZS 26,000,000; SDL ni kiasi gani?|hc=34;pay=26000000;raw=34,TZS 26,000,000;task=compute
+RT01|wcf|r|Kampuni inalipa mishahara ya jumla ya TZS 44,000,000 kwa mwezi; mchango wa WCF ni kiasi gani?|pay=44000000;raw=TZS 44,000,000;task=compute
+RT01|paye|r|Mshahara wa mwezi ni TZS 915,000; mwajiri azuie PAYE ya shilingi ngapi?|sal=915000;raw=TZS 915,000;task=compute
+RT01|nssf|r|receptionist analipwa laki 4.6, NSSF ya jumla sh ngapi kwenye payslip|sal=460000;raw=laki 4.6;task=compute
+RT01|paye|r|tukimlipa accountant milioni 1.65 PAYE itakula sh ngapi|sal=1650000;raw=milioni 1.65;task=compute
+RT01|sdl|r|employees 48 na total salary milioni 36, tuandike SDL ya sh ngapi|hc=48;pay=36000000;raw=48,milioni 36;task=compute
+RT01|wcf|r|mishahara ya june kwa company nzima laki 83, WCF inakuwa sh ngapi|pay=8300000;raw=laki 83;task=compute
+RT01|paye|r|Mfanyakazi anayelipwa TZS 1,320,000 kwa mwezi anakatwa PAYE ya kiasi gani?|sal=1320000;raw=TZS 1,320,000;task=compute
+RT02|sdl|t|tumepunguza staff hadi 8, SDL bado inatuhusu|hc=8;raw=8
+RT02|sdl|t|bakery yangu ina staff 10 kamili, SDL naanza kulipa|hc=10;raw=10
+RT02|sdl|t|Shirika lenye wafanyakazi 64 linawajibika kulipa SDL?|hc=64;raw=64
+RT02|vat|t|sales za mwaka jana zilikuwa milioni 185, VAT registration inanigusa|raw=milioni 185
+RT02|vat|t|Biashara yenye mauzo ya TZS 310,000,000 kwa mwaka inatakiwa kusajili VAT?|amt=310000000;raw=TZS 310,000,000
+RT02|vat|t|miezi 6 tumeuza milioni 125, VAT registration ni lazima kwa company|raw=6,milioni 125
+RT02|wcf|t|Ofisi yenye mfanyakazi mmoja tu inahusika na WCF?|hc=1;raw=mmoja
+RT02|wcf|t|startup ya staff 3, WCF registration ni lazima|hc=3;raw=3
+RT02|osha|t|salon ya watu wawili inahitaji OSHA registration kweli, au ni ya company kubwa|hc=2;raw=wawili
+RT02|osha|t|Je, ofisi yenye wafanyakazi watano inapaswa kusajiliwa OSHA?|hc=5;raw=watano
+RT02|nssf|t|staff wa contract ya miezi 3 naye namwekea NSSF|raw=3
+RT02|paye|t|salary ya elfu 260 inaguswa na PAYE|sal=260000;raw=elfu 260
+RT02|paye|t|Mshahara wa TZS 255,000 kwa mwezi unakatwa kodi ya PAYE?|sal=255000;raw=TZS 255,000
+RT02|efd|t|mauzo yangu ni laki 3 kwa siku, receipt ya EFD ni lazima|raw=laki 3
+RT02|employment_terms|t|nimefanya kazi miezi 14, severance pay naistahili|raw=14
+RT02|employment_terms|t|Mfanyakazi aliyefanya kazi miezi minne ana ulinzi dhidi ya kufukuzwa isivyo halali?|raw=minne
+RT02|income_tax|t|business yangu inauza milioni 90 kwa mwaka, naruhusiwa kubaki presumptive tax|raw=milioni 90
+RT02|income_tax|t|company yetu ina loss miaka 4 mfululizo, minimum tax inatugusa|raw=4
+RT03|paye|r|Naomba unikokotolee PAYE ya msaidizi wangu wa ofisi.|task=compute
+RT03|sdl|r|SDL ya payroll yetu ya mwezi huu ni sh ngapi, nipigie|task=compute
+RT03|wcf|r|Tafadhali nisaidie kukokotoa mchango wa WCF wa kampuni yetu.|task=compute
+RT03|nssf|r|nifanyie calculation ya NSSF ya driver wa company|task=compute
+RT03|paye|r|salary ya june iko tayari, PAYE yake itoe sh ngapi|task=compute
+RT03|paye|r|Kiasi cha PAYE cha mwalimu wetu mpya kitakuwa shilingi ngapi?|task=compute
+RT03|sdl|r|accountant anauliza figure ya SDL, nimwambie sh ngapi|task=compute
+RT03|nssf|r|NSSF ya staff watano kwa pamoja itafika sh ngapi|raw=watano;task=compute
+RT03|wcf|r|control number ya WCF nitengeneze ya sh ngapi, staff tuko 9|hc=9;raw=9;task=compute
+RT03|sdl|r|tuko 17 kwenye payroll, SDL ya mwezi itakuja sh ngapi|hc=17;raw=17;task=compute
+RT03|sdl|r|Tuna wafanyakazi 22; SDL yetu ya mwezi ni kiasi gani?|hc=22;raw=22;task=compute
+RT04|sdl|p|Kutowasilisha ritani ya SDL kuna adhabu gani?
+RT04|paye|h|PAYE return naijaza kwenye portal ipi, account yangu ni mpya
+RT04|paye|w|Nani anawajibika kulipa PAYE iliyokatwa lakini haikuwasilishwa?
+RT04|nssf|p|contribution za NSSF zikichelewa mwezi mmoja fine ni asilimia ngapi
+RT04|nssf|o|NSSF inahesabu allowance ya transport au basic salary tu
+RT04|wcf|d|Mwajiri mpya anajisajili WCF kabla ya muda gani kuisha?
+RT04|wcf|h|payment ya WCF nafanya bank au online kwa control number
+RT04|vat|p|invoice ya VAT bila kusajiliwa VAT ina penalty gani
+RT04|vat|d|refund ya VAT TRA wanajibu ndani ya siku ngapi
+RT04|vat|w|Nani amepewa jukumu la kuzuia VAT kwenye malipo ya wauzaji?
+RT04|efd|w|nani analipia matengenezo ya mashine ya EFD, TRA au mwenye shop
+RT04|efd|d|EFD ikiharibika naripoti TRA ndani ya masaa mangapi, sales zinaendelea
+RT04|withholding_tax|d|Kodi ya zuio inawasilishwa TRA siku ya ngapi?
+RT04|withholding_tax|h|certificate ya withholding namtumia supplier vipi kwenye system ya TRA
+RT04|withholding_tax|r|Malipo ya kamisheni ya wakala wa pesa mtandao hukatwa zuio la asilimia ngapi?
+RT04|minimum_wage|d|minimum wage mpya ilianza lini kutumika kwenye payroll
+RT04|minimum_wage|p|Mwajiri asiyefuata kima cha chini cha mshahara huadhibiwa vipi?
+RT04|company_registration|r|kubadili jina la company BRELA wanachaji sh ngapi
+RT04|company_registration|h|Je, ritani ya mwaka ya kampuni huwasilishwaje mtandaoni?
+RT04|trademarks_ip|r|renewal ya trademark ni sh ngapi kwa class moja
+RT04|trademarks_ip|h|Pingamizi dhidi ya alama ya biashara huwasilishwaje?
+RT04|business_licence_levies|r|service levy ya council wanakata percent ngapi ya sales zangu
+RT04|business_licence_levies|h|hotel levy ya guest house naipeleka council kwa utaratibu gani, bill ninayo
+RT04|osha|d|Leseni ya utii ya OSHA inahuishwa kila baada ya muda gani?
+RT04|osha|w|OSHA inspector akija nani anamsindikiza, employer au safety rep
+RT04|employment_terms|d|final payment baada ya kuacha kazi inalipwa ndani ya siku ngapi, employer kimya
+RT04|employment_terms|t|Mfanyakazi anaruhusiwa kufanya overtime ya saa ngapi kwa wiki nne?
+RT04|non_citizen_rules|w|nani anakagua license za wageni, council au immigration
+RT04|non_citizen_rules|p|Mgeni anayefanya biashara iliyozuiwa anakabiliwa na adhabu gani?
+RT04|tax_administration|d|objection ya tax assessment mwisho wake ni siku ngapi tangu barua
+RT04|tax_administration|w|Nani anaweza kumwakilisha mlipakodi mbele ya TRA?
+RT04|income_tax|d|Kodi ya awamu ya pili ya mwaka hulipwa lini?
+RT04|income_tax|o|bill za marketing zinapunguza income tax ya company
+RT05|nssf|o|issue ya NSSF hiyo ya staff|conf=medium
+RT05|paye|o|PAYE na salary|conf=medium
+RT05|wcf|o|fidia ya wafanyakazi, WCF|conf=medium
+RT05|sdl|o|SDL ya company|conf=medium
+RT05|trademarks_ip|o|logo na trademark|conf=medium
+RT05|business_licence_levies|o|license ya biashara, council|conf=medium
+RT05|income_tax|o|income tax ya business yangu|conf=medium
+RT05|employment_terms|o|contract za staff|conf=medium
+RT05|non_citizen_rules|o|wageni na business za bongo|conf=medium
+RT05|tax_administration|o|Makadirio ya TRA|conf=medium
+RT05|vat|o|Ritani za VAT|conf=medium
+RT05|osha|o|Usajili wa OSHA|conf=medium
+RT06|vat|o|supplier kanipa invoice bila VRN, input VAT naidai au inapotea
+RT06|paye|r|bonus ya xmas kwenye payroll inakatwa PAYE vipi|q=bonus ya xmas
+RT06|efd|p|receipt ya bei ndogo kuliko aliyolipa mteja, penalty yake iko wapi
+RT06|employment_terms|t|Mfanyakazi wa msimu anapewa notisi ya siku ngapi?|q=Mfanyakazi wa msimu
+RT06|withholding_tax|r|invoice ya usafi wa ofisi tunakata zuio la asilimia ngapi|q=usafi wa ofisi
+RT06|company_registration|t|Kampuni ya umma inahitaji wanahisa wangapi kwa uchache?|q=Kampuni ya umma
+RT06|nssf|t|pension ya NSSF inahitaji miezi mingapi ya contribution
+RT06|minimum_wage|r|Msaidizi wa duka la dawa anatakiwa kulipwa angalau kiasi gani?|q=Msaidizi wa duka la dawa
+RT06|osha|p|kutofanya risk assessment OSHA wanatoza fine ya sh ngapi
+RT06|income_tax|r|gari la company linashuka thamani asilimia ngapi kwenye tax|q=gari la company
+RT07|vat|r|VAT ya mbolea ni asilimia ngapi, invoice iko mbele yangu|q=mbolea
+RT07|vat|r|Huduma ya bima ya afya inatozwa VAT ya kiwango gani?|q=bima ya afya
+RT07|vat|r|export ya parachichi inawekewa VAT ngapi kwenye invoice|q=export ya parachichi
+RT07|withholding_tax|r|Zuio la gawio kwa kampuni iliyoorodheshwa DSE ni asilimia ngapi?|q=kampuni iliyoorodheshwa DSE
+RT07|withholding_tax|r|fee ya engineer kutoka South Africa inakatwa zuio la asilimia ngapi|q=engineer kutoka South Africa
+RT07|minimum_wage|r|staff wa call center minimum salary yake ni sh ngapi|q=call center
+RT07|minimum_wage|r|Mfanyakazi wa benki ya biashara analipwa kima cha chini cha kiasi gani?|q=benki ya biashara
+RT07|paye|r|director asiye mkazi salary yake inakatwa PAYE ya asilimia ngapi|q=director asiye mkazi
+RT07|sdl|r|SDL ya NGO inayopata misaada ya nje ni asilimia ngapi ya salary|q=NGO inayopata misaada ya nje
+RT07|income_tax|r|Kiwango cha kodi ya mapato kwa ushirika wa msingi ni kipi?|q=ushirika wa msingi
+RT07|business_licence_levies|r|hotel levy ya lodge ndogo ni asilimia ngapi ya bill|q=lodge ndogo
+RT07|company_registration|r|registration ya company ya mtaji wa milioni 60 ni sh ngapi|raw=milioni 60;q=mtaji wa milioni 60

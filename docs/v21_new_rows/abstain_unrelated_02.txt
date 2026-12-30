@@ -1,0 +1,36 @@
+# ABSTAIN_UNRELATED batch 02: an in-scope question beside facts of other topics only: rule|topic|ask|question
+H09|sdl|t|SDL inaanza company ikiwa na staff wangapi, sisi tuko karibu hapo
+H09|sdl|p|Mwajiri asiyewasilisha SDL kwa wakati anakabiliwa na adhabu gani?
+H09|paye|d|PAYE ya mwezi december ikilipwa january, siku ya mwisho ni ipi kwenye payroll
+H09|paye|r|kwenye salary ya milioni 1.4 PAYE inakula kiasi gani
+H09|paye|o|gari la company ninalotumia nyumbani linaongezwa kwenye income yangu ya PAYE
+H09|nssf|d|contributions za NSSF za mwezi uliopita zina deadline gani
+H09|nssf|p|Kosa la mwajiri chini ya sheria ya NSSF lina faini isiyozidi shilingi ngapi?
+H09|nssf|o|mjamzito asiye na miezi ya kutosha NSSF anapata fao la uzazi
+H09|wcf|r|payroll ya milioni 20, WCF tunatoa sh ngapi
+H09|wcf|d|Daktari amegundua ugonjwa unaotokana na kazi; mwajiri anaarifu WCF kwa muda gani?
+H09|wcf|w|fidia ya staff aliyevunjika mkono, mwezi wa kwanza ni bill ya nani
+H09|minimum_wage|r|mlinzi wa usiku wa shop, minimum salary yake kisheria ni ngapi
+H09|business_licence_levies|o|nahamisha shop mtaa mwingine, license ya zamani inatumika huko|n=1
+H09|vat|t|Kizingiti cha VAT kwa miezi 6 ni shilingi ngapi?
+H09|vat|w|nani anapeleka VAT iliyozuiwa kwenye invoice ya serikali
+H09|efd|p|kuuza bila receipt ya fiscal kunaweza kunigharimu milioni ngapi
+H09|efd|o|Je, kila biashara inatakiwa kuwa na mashine ya EFD?
+H09|withholding_tax|d|kodi ya zuio niliyomkata supplier naipeleka TRA kabla ya siku gani
+H09|withholding_tax|r|Mhandisi mkazi anayelipwa kwa kazi moja anakatwa zuio la asilimia ngapi?
+H09|income_tax|t|presumptive tax inaishia kwenye sales za milioni ngapi
+H09|income_tax|o|Msaada kwa taasisi za hisani unapunguza kodi ya biashara kwa kiwango gani?
+H09|tax_administration|t|receipt na vitabu vya business TRA wanataka nivitunze kwa muda gani
+H09|tax_administration|d|nataka ku-object makadirio ya TRA, nina siku ngapi
+H09|company_registration|r|mtaji wa hisa ni milioni 2, registration ya company inatoka sh ngapi
+H09|company_registration|h|Ritani ya mwaka ya kampuni hujazwa kwenye fomu namba ngapi?
+H09|employment_terms|t|staff wa mwezi akitaka kuacha kazi anatoa notice ya siku ngapi
+H09|employment_terms|r|Kiinua mgongo huhesabiwa kwa siku ngapi za mshahara kwa kila mwaka wa kazi?
+H09|employment_terms|t|baba wa mtoto mchanga ana leave ya siku ngapi kwenye contract
+H09|minimum_wage|r|driver wa daladala au bodaboda ya company alipwe angalau sh ngapi
+H09|non_citizen_rules|p|mgeni akikutwa anafanya business iliyokatazwa fine yake inaanzia wapi
+H09|osha|d|kabla ya kufungua garage OSHA registration naifanya lini
+H09|osha|p|Faini ya chini ya kutosajili mahali pa kazi OSHA ni shilingi ngapi?
+H09|trademarks_ip|r|application ya patent BRELA inalipiwa sh ngapi
+H09|business_licence_levies|t|business license yangu ya mwaka huu inaisha lini hasa
+H09|business_licence_levies|r|Ushuru wa huduma wa halmashauri unakokotolewa kwa asilimia ngapi ya mauzo?

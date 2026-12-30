@@ -1,0 +1,32 @@
+# ABSTAIN_UNRELATED: an in-scope question beside facts of other topics only: rule|topic|ask|question
+H09|sdl|d|SDL ya mwezi uliopita bado haijachelewa, mwisho wake lini
+H09|sdl|r|payroll ya milioni 11 staff 13, SDL inatoka kiasi gani
+H09|sdl|o|kirefu cha SDL ni nini
+H09|paye|r|napokea laki 6 na nusu, PAYE wanakata sh ngapi
+H09|paye|o|chakula cha kantini ya kazini kinahesabiwa kwenye PAYE ya salary yangu
+H09|nssf|w|kwenye NSSF mimi nakatwa ngapi na bosi anaongeza ngapi
+H09|nssf|o|Fao la mazishi la NSSF hulipwa kwa mwanafamilia yupi?
+H09|nssf|t|ili nipate pensheni ya NSSF nichangie miezi mingapi
+H09|wcf|w|shop yangu ina mtu mmoja, WCF nalipa au nasubiri waongezeke
+H09|wcf|o|staff wetu amefariki kazini, mke wake WCF wanampa nini
+H09|vat|t|je nikifikisha sales za milioni 105 ndani ya miezi 6 VAT inanihusu bro
+H09|efd|o|customer amekataa receipt ya EFD, bado niitoe au niache|n=1
+H09|vat|d|wakala amenizuia VAT, cheti chake anipe lini
+H09|efd|o|supplier wa EFD halali namtambuaje mzee
+H09|efd|t|risiti ya EFD kwa biskuti ya mia 5 ni lazima kweli
+H09|withholding_tax|r|nalipa pango la godown elfu 800, zuio la mwenye nyumba asilimia ngapi
+H09|withholding_tax|r|Mirabaha inayolipwa kwa mwandishi wa vitabu hukatwa zuio la kiwango gani?
+H09|income_tax|t|faida ya kampuni inakatwa tax asilimia ngapi
+H09|income_tax|o|biashara ya mil 3 kwa mwaka inalipa makadirio jamani
+H09|tax_administration|d|TRA wananipa siku ngapi za kuchukua TIN tangu nifungue shop pls
+H09|tax_administration|p|nikichelewa kuwasilisha return kama mtu binafsi penalty ni ngapi
+H09|company_registration|r|annual return ya BRELA natoa elfu ngapi dada
+H09|company_registration|t|company private inaanza na wanahisa wangapi
+H09|employment_terms|t|naumwa wiki 2, sick leave yangu ina siku ngapi bosi
+H09|employment_terms|o|Mwajiri anaweza kunifukuza kazi kwa sababu nimejiunga na chama cha wafanyakazi?
+H09|minimum_wage|r|mfanyakazi wa shambani nimlipe kuanzia elfu ngapi kwa mwezi
+H09|minimum_wage|d|kima kipya cha mshahara kimeanza lini
+H09|non_citizen_rules|o|Mchina anaruhusiwa kufungua duka la mpesa bro
+H09|osha|w|ofisi ndogo ya watu watatu OSHA wanaihesabu
+H09|trademarks_ip|w|kitabu changu nakisajili BRELA au COSOTA mdau
+H09|business_licence_levies|p|nimekutwa bila license ya biashara, fine ni laki ngapi

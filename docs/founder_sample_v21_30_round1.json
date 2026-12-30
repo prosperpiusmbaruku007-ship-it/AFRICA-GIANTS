@@ -1,0 +1,161 @@
+{
+ "train_sha256": "0c116ef85861993179ceb9809d9c553597ba0c93cd9628c003e680425a300b16",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "drawn_from": "train.jsonl only",
+ "seed": 202469112,
+ "n": 30,
+ "picks": [
+  {
+   "id": "v21_3f7bb9b53057",
+   "family": "AB",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_5872130acc1d",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_91c322d7da04",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_a3cf7bb058c2",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_e0cb15427fa8",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_465119dd0c69",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_0490bcbbfab5",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_39e99f189ab5",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_4a4af97a7742",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_bf164b3785a2",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_984d37eb24ea",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_92b8e1d8b984",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_ff736c8b6d2b",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_05f828fd708c",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_15abbd168300",
+   "family": "AN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_1d068effa50c",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_aaee775833a1",
+   "family": "CV",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_c9d4087af561",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_498d44669d27",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_c6fb5369724e",
+   "family": "H",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_b263c3651c20",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_75a7f7b4cff6",
+   "family": "RT",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_9bfd3f2b1f4c",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_ef5a8ca8d4de",
+   "family": "SC",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_070f31d09473",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_a616f64e0897",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_39a76aadf40f",
+   "family": "SF",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_bf77452b03ad",
+   "family": "TN",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_604fb536e36b",
+   "family": "U",
+   "verdict": "approve"
+  },
+  {
+   "id": "v21_af21671ffc75",
+   "family": "U",
+   "verdict": "approve"
+  }
+ ],
+ "recorded_by": "founder",
+ "recorded_date": "2026-12-30"
+}

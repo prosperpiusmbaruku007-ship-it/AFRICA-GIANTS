@@ -1,0 +1,36 @@
+# U: understanding one message (abbreviations, dialects of asking, amounts, dates, fragments, two asks): rule|topic|ask|question|options
+U01|sdl|r|ile levy ya skills ya TRA ni ngapi siku hizi
+U01|nssf|d|deadline ya social security ya staff wangu lini
+U01|trademarks_ip|h|brand name yangu nataka protection, napitia wapi kaka
+U01|efd|p|receipt ya mashine nisipotoa penalty yake ikoje
+U01|income_tax|d|instalment za income tax zinalipwa lini jamani
+U02|wcf|o|naomba unipe picha kamili ya fidia kwa wafanyakazi
+U02|company_registration|h|nataka ku-register company, hatua ya kwanza ni ipi pls
+U02|non_citizen_rules|o|hii order ya wageni kwenye biashara inakataza nini jamani
+U02|business_licence_levies|p|nisipokuwa na license ya duka wananifanya nini
+U03|minimum_wage|r|kima cha mhudumu wa baa ni sh ngapi mkuu|q=mhudumu wa baa
+U03|vat|r|VAT ya matikiti maji sokoni ni asilimia ngapi|q=matikiti maji
+U03|paye|r|PAYE ya mtu asiye mkazi inakuwaje|q=mtu asiye mkazi
+U03|withholding_tax|r|zuio la fundi seremala mkazi ni ngapi bana|q=fundi seremala mkazi
+U04|vat|o|nina duka Mwanza na godown Shinyanga, VAT naweka kwenye invoice moja au mbili
+U04|tax_administration|h|kampuni iko Dar ila mimi naishi Oman, return naijaza vipi online
+U05|wcf|r|payroll nzima ni laki 85, WCF yake tafadhali|pay=8500000;raw=laki 85;task=compute
+U05|paye|r|jamaa analipwa milioni 1 na laki 3 kwa mwezi, PAYE inakatwa ngapi|sal=1300000;raw=milioni 1 na laki 3;task=compute
+U05|sdl|r|tuko 21 na mishahara jumla ni milioni 14, nipigie SDL|hc=21;pay=14000000;raw=21,milioni 14;task=compute
+U06|nssf|r|dereva wangu nampa elfu 480, NSSF yake ikoje|sal=480000;raw=elfu 480;task=compute
+U06|wcf|r|kwa mwezi natoa milioni 6 kwa staff wote kwa pamoja, WCF ni ngapi|pay=6000000;raw=milioni 6;task=compute
+U06|paye|r|mimi binafsi napokea laki 7 kila mwisho wa mwezi, PAYE yangu ni ipi|sal=700000;raw=laki 7;task=compute
+U07|vat|d|return ya VAT ya Oktoba nilisahau, ilitakiwa lini jamani|dates=Oktoba
+U07|sdl|d|SDL ya mwezi wa pili bado sijalipa, deadline yake ilikuwa lini|dates=mwezi wa pili
+U07|company_registration|d|tulisajili kampuni tarehe 9 Mei, annual return ya kwanza ni lini bosi|dates=tarehe 9 Mei
+U08|osha|w|nani anatakiwa kwenda OSHA, mwenye jengo au mwenye business
+U08|employment_terms|t|nimefanya kazi miaka 4, leave ya mwaka ni siku ngapi|raw=4
+U08|wcf|d|ajali imetokea site leo asubuhi, natoa ripoti lini kaka|q=ajali;dates=leo asubuhi
+U09|other|o|ni kama laki 6 hivi jamani|conf=low;raw=laki 6
+U09|other|o|elfu 40 kwa siku tu|conf=low;raw=elfu 40
+U09|other|o|tuko 33 boss|conf=low;raw=33
+U10|vat|d|VAT return napeleka lini, na leseni ya biashara nahuisha wapi|mt=vat,business_licence_levies;parts=VAT return napeleka lini,leseni ya biashara nahuisha wapi
+U10|nssf|r|NSSF ni asilimia ngapi, halafu likizo ya ugonjwa ni siku ngapi pls|mt=nssf,employment_terms;parts=NSSF ni asilimia ngapi,likizo ya ugonjwa ni siku ngapi
+U10|efd|t|EFD ni lazima kwa kibanda cha chips, na TIN naipata vipi|mt=efd,tax_administration;parts=EFD ni lazima kwa kibanda cha chips,TIN naipata vipi
+U11|sdl|t|una uhakika staff 10 ndio mwanzo wa SDL jamani|raw=10
+U11|vat|r|18% ndio VAT ya kawaida au nimekosea|raw=18

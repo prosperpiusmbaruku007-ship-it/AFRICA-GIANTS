@@ -1,0 +1,23 @@
+# CV: conversations (h = the earlier turns, "~" between them; assistant turns are production strings by alias): rule|topic|ask|question|options
+CV01|sdl|t|na wakiongezeka wakafika 16 je|hc=16;raw=16;fu;h=Tuko staff 7, SDL inanihusu?~@a
+CV01|paye|r|je kama nikimpandisha hadi laki 9|sal=900000;raw=laki 9;task=compute;fu;h=PAYE ya mshahara wa laki 5 ni ngapi?~@a
+CV01|wcf|r|na payroll ikishuka mpaka milioni 4 itakuwa ngapi|pay=4000000;raw=milioni 4;task=compute;fu;h=WCF ya mishahara ya milioni 7 ni kiasi gani?~@a
+CV02|sdl|t|jumla yetu ni kumi na nane|hc=18;raw=kumi na nane;fu;h=SDL inanihusu mimi?~@sdl
+CV02|paye|r|huwa namlipa laki 6 na nusu|sal=650000;raw=laki 6 na nusu;task=compute;fu;h=PAYE ya fundi wangu ni ngapi?~@paye
+CV02|paye|r|milioni 1 na laki 8 kabla ya makato boss|sal=1800000;raw=milioni 1 na laki 8;task=compute;fu;h=nikate PAYE kiasi gani?~@paye
+CV03|sdl|t|sorry sio 7, tuko 17 kwenye payroll|hc=17;raw=7,17;fu;corr;h=Tuko 7, SDL inanihusu?~@a
+CV03|paye|r|nimechanganya, salary yake ni laki 8 sio laki 5|sal=800000;raw=laki 8,laki 5;task=compute;fu;corr;h=PAYE ya mshahara wa laki 5 ni ngapi?~@a
+CV04|nssf|r|na upande wa NSSF nao ni asilimia ngapi|fu;h=WCF ni asilimia ngapi?~@a
+CV04|vat|d|sawa mzee, na ile return ya VAT nayo inaenda lini|fu;h=PAYE inalipwa lini?~@a
+CV04|osha|h|nikimalizana na WCF OSHA nao naanzaje|fu;h=Mwajiri mpya anajisajilije WCF?~@a
+CV06|efd|p|sijaelewa vizuri, rudia hiyo faini ya kutotoa risiti|fu;h=Nisipotoa risiti ya EFD adhabu ni ipi?~@a
+CV07|employment_terms|o|nipe details zaidi za hiyo likizo ya uzazi bosi|fu;h=Likizo ya uzazi ni siku ngapi?~@a
+CV08|other|o|mambo vipi boss|st
+CV08|other|o|shikamoo mzee wangu|st
+CV09|trademarks_ip|o|mambo ya hataza|conf=medium
+CV09|nssf|o|pensheni ya wazee NSSF|conf=medium
+CV10|nssf|d|nataka hiyo ya 2 kaka|raw=2;fu;h=na NSSF je?~@menu:nssf
+CV10|paye|p|namba 3 hapo bro|raw=3;fu;h=na PAYE je?~@menu:paye
+CV11|other|o|mh hata sijui niulize nini|conf=low;fu;h=WCF?~@topic~VAT?~@topic
+CV13|sdl|t|wapo wanne tu kwa sasa mkuu|hc=4;raw=wanne;fu;h=je, SDL inanihusu?~@sdl
+CV13|sdl|t|staff ni ishirini na tano bosi|hc=25;raw=ishirini na tano;fu;h=je, SDL inanihusu?~@sdl

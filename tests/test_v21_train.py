@@ -267,7 +267,8 @@ def _git(*a):
 
 def test_the_page_is_generated_and_the_cell_is_one_pure_python_cell():
     s = open(M.OUT, encoding="utf-8").read()
-    assert s == M.page() and s.count("```python") == 1 and 'MODE = "smoke"' in s
+    assert s == M.page() and s.count("```python") == 1
+    assert ('MODE = "full"' in M.cell()) == bool(M.pin()["dataset_sha256"]) and 'MODE = "smoke"' in M.cell({"pin": "a" * 40, "dataset_sha256": ""})
     p = M.pin()
     assert re.fullmatch("[0-9a-f]{40}", p["pin"]) and ("**FULL: NOT READY" in s) == (not p["dataset_sha256"])
     ready = M.page({"pin": "a" * 40, "dataset_sha256": "b" * 64})
@@ -282,3 +283,11 @@ def test_the_pinned_commit_holds_the_files_this_suite_tested():
         assert r.returncode == 0, (f, r.stderr[-200:])
         assert r.stdout.replace(b"\r\n", b"\n") == open(os.path.join(REPO, f), "rb").read().replace(b"\r\n", b"\n"), "%s changed since the pinned commit: pin the cell again" % f
     assert M.dataset_sha_at(p["pin"]) == p["dataset_sha256"]
+
+
+def test_the_two_run_pages_carry_the_frozen_dataset():
+    """the training cell checks train + valid together, the classifier checks train.jsonl alone: each pin is the one its own run compares."""
+    fz = json.load(open(os.path.join(REPO, "datasets", "qwen17_v21", "FROZEN.json"), encoding="utf-8"))
+    st = json.load(open(os.path.join(REPO, "scripts", "qwen17", "v21_stage2_pin.json"), encoding="utf-8"))
+    assert M.pin()["dataset_sha256"] == st["dataset_sha256"] == fz["dataset_sha256"] == R.dataset_sha256(os.path.join(REPO, "datasets", "qwen17_v21"))
+    assert st["train_jsonl_sha256"] == fz["train_sha256"] != fz["dataset_sha256"]

@@ -1,0 +1,2 @@
+# COMPUTE batch 05: rule|key|ask|question|reply|options
+AN01|minimum_monthly_contributions_for_retirement_pension|t|Mwanachama amelipa michango 97 ya kila mwezi. Anahitaji michango kiasi gani zaidi kwa pensheni ya kustaafu?|180 - 97 = 83. Hivyo anahitaji michango 83 zaidi.|n=2

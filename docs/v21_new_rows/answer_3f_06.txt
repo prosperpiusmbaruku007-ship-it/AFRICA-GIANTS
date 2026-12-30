@@ -1,0 +1,4 @@
+# ANSWER_3F batch 06: rule|key|ask|question|reply
+AN13|vat_withholding_goods|r|tumeuza cement kwa wizara, wanazuia asilimia ngapi ya VAT kwenye bidhaa zetu|VAT ya zuio kwa bidhaa ni asilimia 3 ya thamani ya mauzo (ankara bila VAT).
+AN13|vat_withholding_services|r|Kampuni ya usafi inapotoa huduma kwa wakala wa kuzuia, asilimia ngapi ya VAT huzuiwa?|VAT ya zuio kwa huduma ni asilimia 6 ya thamani ya mauzo (ankara bila VAT).
+AN13|wcf_funeral_grant|o|fundi wetu amefariki kwa ajali site, gharama za mazishi WCF wanasaidia|Mfanyakazi akifa kwa jeraha la ajali kazini, Mfuko wa Fidia (WCF) hulipa gharama za mazishi zinazofaa.

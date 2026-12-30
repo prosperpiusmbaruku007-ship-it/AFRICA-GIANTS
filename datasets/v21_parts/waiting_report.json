@@ -1,0 +1,13 @@
+{
+ "what": "rows waiting for T1's index freeze (scripts/qwen17/v21_waiting.py)",
+ "facts_waiting": 0,
+ "rows_waiting": 0,
+ "by_family": {},
+ "files": {
+  "drafts/new_understand.jsonl": [],
+  "drafts/new_writer.jsonl": [],
+  "drafts/renewed_writer.jsonl": [],
+  "reserve_understand.jsonl": [],
+  "reserve_writer.jsonl": []
+ }
+}

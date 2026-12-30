@@ -32,8 +32,8 @@ def family(key):
 
 
 class Checker:
-    def __init__(self):
-        self.T, self.key_of, self.DECL, self.DS, self.flag, self.ANS = _audit_module().setup()
+    def __init__(self, texts=None):
+        self.T, self.key_of, self.DECL, self.DS, self.flag, self.ANS = _audit_module().setup(texts)
 
     def declared(self, authored_id, source=None):
         ks = set(self.DECL.get(authored_id) or []) if authored_id else set()
@@ -122,13 +122,13 @@ def row_family(self, row):
     return None
 
 
-def different_family_keys(self, row, need, salt):
-    """`need` index keys of a DIFFERENT topic family than the row's question that also pass `fact_ok`, in a deterministic hash order; None when fewer exist."""
+def different_family_keys(self, row, need, salt, avoid=()):
+    """`need` index keys (none of `avoid`) of a DIFFERENT topic family than the row's question that also pass `fact_ok`, in a deterministic hash order; None when fewer exist."""
     import hashlib
     fam = self.row_family(row)
     if fam is None:
         return None
-    cand = sorted((k for k in self.T if self.key_family(k) not in (None, fam)), key=lambda k: hashlib.sha256((salt + "|" + row["id"] + "|" + k).encode("utf-8")).hexdigest())
+    cand = sorted((k for k in self.T if k not in avoid and self.key_family(k) not in (None, fam)), key=lambda k: hashlib.sha256((salt + "|" + row["id"] + "|" + k).encode("utf-8")).hexdigest())
     out = []
     for k in cand:
         if self.fact_ok(row["question"], k, row.get("qid"), row.get("source")):

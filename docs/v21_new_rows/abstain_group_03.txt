@@ -1,0 +1,47 @@
+# ABSTAIN_GROUP batch 03: rule|topic|ask|question|options
+AN11|osha|r|Kituo cha mafuta kijijini kinalipa OSHA ada gani ya ukaguzi wa umeme?|shown=osha_licence_renewal_frequency;why=electrical_test_fee_reduction (rural fuel stations)
+AN11|withholding_tax|r|mkurugenzi anayekuja vikao vya board tu, sitting fee yake inakatwa asilimia ngapi|shown=rent_wht_rate;why=wht_director_fees (directors who are not full time)
+AN11|tax_administration|p|Aliyemdanganya afisa wa TRA kwa makusudi anapigwa adhabu ya asilimia ngapi?|shown=late_return_penalty;why=tax_false_statement_penalty (done knowingly)
+AN11|withholding_tax|r|company yetu iko listed DSE, gawio la wanahisa tunakata asilimia ngapi|shown=rent_wht_rate;why=dividend_withholding_rate (a listed company)
+AN11|withholding_tax|r|nimeiuzia TV haki za movie yangu, kwenye mirabaha wanakata asilimia ngapi|shown=professional_service_fee_wht;why=royalties_wht_rate (film royalties)
+AN11|vat|t|Ofisi ya wahandisi washauri inajisajili VAT mauzo yakifika kiasi gani?|shown=vat_threshold_200m_july2024_increase;why=vat_registration_who_must (professionals register whatever their turnover)
+AN11|tax_administration|p|accountant aliyenishauri kukwepa kodi, yeye mwenyewe adhabu yake ni ipi|shown=tax_interest_penalty_assessment_notice;why=tax_aiding_penalty (one who aids or advises)
+AN11|vat|t|Mwenye kliniki binafsi yenye mapato ya milioni 260 anatakiwa kuwa na namba ya VAT?|shown=vat_threshold_200m_july2024_increase;why=medical_services_vat_exempt (exempt services are not counted)
+AN11|employment_terms|t|wife kajifungua mapacha, likizo yake ya uzazi inakuwa siku ngapi|shown=paternity_leave_days;why=maternity_leave_days (more than one child)
+AN11|sdl|t|Chuo kikuu binafsi chenye wahadhiri 75 kinaingia kwenye SDL?|shown=sdl_threshold;why=sdl_exemption_categories (registered education institutions)
+AN11|business_licence_levies|o|dogo ana miaka 17 anataka kufungua shop, council watampa license|shown=business_licence_late_penalty;why=business_licence_eligibility_age_other_permits (under 18)
+AN11|business_licence_levies|o|Mkulima anayeuza mazao yake mwenyewe gengeni anatozwa ushuru wa soko?|shown=market_dues_no_national_amount;why=market_dues_exemptions (farmers selling their own crops)
+AN11|efd|o|VAT number ninayo ila sales ni milioni 4 kwa mwaka, machine ya EFD ninunue|shown=efd_receipt_per_transaction_no_minimum;why=efd_not_every_business (a VAT-registered trader always)
+AN11|sdl|d|consulate yetu ina drivers na walinzi 13, deadline ya SDL ni ipi|shown=sdl_payment_deadline;why=sdl_exemption_categories (embassies)
+AN11|company_registration|o|Raia wa Kongo asiye na NIDA anafunguaje akaunti ya BRELA mtandaoni?|shown=company_name_reservation_period;why=brela_online_account (a non-citizen uses a passport)
+AN11|paye|r|consultant wa Kenya asiye resident ni staff wetu wa miezi 3, salary milioni 2, PAYE tunahesabu kwa bands|shown=paye_bands_monthly_2025_26;why=paye_nonresident_flat_rate
+AN11|paye|r|Mfanyakazi asiye mkazi anayelipwa milioni moja anaanza kukatwa kodi kwenye ngazi ipi?|shown=paye_bands_monthly_2025_26;why=paye_nonresident_flat_rate
+AN11|paye|o|afisa kilimo wa halmashauri anapata posho ya usafiri kila mwezi, payroll iikate PAYE|shown=paye_base_employment_income;why=paye_government_employee_allowances
+AN11|paye|o|Katibu mkuu wa wizara analipwa posho ya kazi ya ziada; inaingia kwenye PAYE?|shown=paye_base_employment_income;why=paye_government_employee_allowances
+AN11|income_tax|o|Hospitali ya kampuni yenye hasara miaka minne inadaiwa kodi ya asilimia ya mauzo (AMT)?|shown=corporate_tax_rate;why=minimum_turnover_tax (health companies are outside the AMT)
+AN11|non_citizen_rules|o|saluni iliyo ndani ya hotel yetu anaiendesha Mfilipino, order ya wageni inamgusa|shown=gn487a_effective_date;why=gn487a_prohibited_activity_4 (a salon in a hotel)
+AN11|income_tax|o|Mhasibu wa kujitegemea mwenye mauzo ya milioni 90 anaingia kwenye makadirio?|shown=presumptive_tax_ceiling;why=presumptive_excluded_services (independent professions)
+AN11|non_citizen_rules|o|mwenye casino ni Mchina na mashine za kamari ziko humo humo ndani, yuko salama kisheria|shown=gn487a_legal_authority;why=gn487a_prohibited_activity_14 (inside a casino)
+AN11|non_citizen_rules|h|Mtafiti kutoka Ujerumani anayefanya utafiti chuoni anaomba kibali cha daraja lipi?|shown=permit_class_a_investor;why=permit_class_d_does_not_exist (Class C: researchers and volunteers)
+AN11|employment_terms|r|walinzi wa godown wanaingia saa 3 usiku, kila saa naongeza asilimia ngapi kwenye salary|shown=working_hours_limits;why=elra_night_work (night hours)
+AN11|employment_terms|t|mtoto kazaliwa njiti wiki ya 30, mama anarudi kazini baada ya muda gani|shown=elra_other_paid_leave;why=maternity_leave_premature_birth
+AN11|income_tax|r|Programu ya kompyuta iliyonunuliwa kwa leseni ya miaka minne inashuka thamani kwa kiwango gani?|shown=depreciation_classes_rates;why=depreciation_buildings_intangibles (class 7: intangibles)
+AN11|company_registration|o|nafungua company peke yangu bila partner, mkurugenzi wa pili ni lazima|shown=company_registration_who_needs_what;why=minimum_directors (a single-member company)
+AN11|minimum_wage|r|bank teller mpya wa benki ya biashara, minimum salary yake ni sh ngapi|shown=gn605a_effective_date;why=GN605A_key_sector_rates (commercial banks)
+AN11|minimum_wage|r|Fundi wa minara ya simu analipwa angalau kiasi gani kwa mwezi?|shown=gn605a_increment_range;why=GN605A_key_sector_rates (telecommunications)
+AN11|minimum_wage|r|vibarua wa kudumu wa shamba la mpunga nawalipa kuanzia laki ngapi, contract ziko tayari|shown=gn605a_effective_date;why=GN605A_key_sector_rates (agriculture)
+AN11|minimum_wage|r|Mpishi wa mgahawa wa mtaani analipwa kima gani cha chini?|shown=gn605a_average_increase;why=GN605A_key_sector_rates (bars and restaurants)
+AN11|minimum_wage|r|mtunza bustani wa nyumba ya balozi, salary yake ya chini ni ngapi|shown=gn605a_increment_range;why=domestic_worker_minimum_wage (employed by a diplomat)
+AN11|employment_terms|t|Afisa wa jeshi la magereza akiomba mapumziko ya mwaka, anastahili muda gani?|shown=annual_leave_days;why=elra_application_scope (the prisons service is outside ELRA)
+AN11|employment_terms|r|afisa uhamiaji akifanya overtime ya usiku analipwa mara ngapi ya salary|shown=overtime_pay_rate;why=elra_application_scope (the immigration department is outside ELRA)
+AN11|employment_terms|t|Zimamoto wanafanya kazi saa ngapi kwa wiki kwa mujibu wa sheria?|shown=working_hours_limits;why=elra_application_scope (the fire and rescue force is outside ELRA)
+AN11|employment_terms|t|nimeanza kazi wiki 6 zilizopita, sick leave yenye full salary napata siku ngapi|shown=elra_sick_leave;why=elra_paid_leave_six_months (under 6 months of service)
+AN11|employment_terms|o|Mfanyakazi wa miezi mitatu aliyefukuzwa bila kusikilizwa anarudishwa kazini na CMA?|shown=unfair_termination_remedies_compensation;why=unfair_termination_six_month_rule (under 6 months)
+AN11|company_registration|p|Tawi la kampuni ya Uganda lisipopeleka ritani kwa miezi mitatu linatozwa faini gani?|shown=late_filing_penalty_monthly_fee;why=brela_foreign_late_filing_penalty (foreign companies)
+AN11|company_registration|r|foreign company inataka ku-file balance sheet BRELA, fee ni sh ngapi|shown=annual_return_filing_fee;why=brela_filing_fees (Part XII companies)
+AN11|trademarks_ip|h|Mfanyabiashara wa Dubai anasajili nembo yake Tanzania kwa hatua zipi?|shown=trademark_registration_steps;why=trademark_foreigners_and_companies (a foreigner goes through an agent)
+AN11|business_licence_levies|o|Mfugaji anayeuza ng'ombe wake mwenyewe mnadani anahitaji leseni ya biashara?|shown=business_licence_renewal_tax_clearance;why=business_licence_who_needs (own livestock)
+AN11|business_licence_levies|o|ninayo mining license ya dhahabu, na business license ya council nayo niwe nayo|shown=business_licence_display_inspection;why=business_licence_who_needs (minerals trade with a mining licence)
+AN11|business_licence_levies|r|nakaanga samaki jioni pale sokoni, market dues zangu ni sh ngapi kwa siku|shown=council_hotel_levy_rate_current;why=market_dues_exemptions (small sellers of cooked food)
+AN11|non_citizen_rules|o|mke wangu ni raia wa Burundi, anataka kufungua salon, ndoa yetu inamruhusu|shown=gn487a_effective_date;why=gn487a_marriage_no_exemption
+AN11|non_citizen_rules|o|Mwanahisa wa kigeni asiyeendesha biashara anaguswa na agizo la wasio raia?|shown=gn487a_legal_authority;why=gn487a_shareholder_vs_operator_distinction

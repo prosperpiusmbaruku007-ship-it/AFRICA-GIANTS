@@ -1,0 +1,59 @@
+# ABSTAIN_SCOPE_TRAP batch 02 (SC07): a Zanzibar rule of another body, or a foreign rule, whatever facts stand beside it: rule|topic|ask|question|options
+SC07|vat|t|Zanzibar mtu anaingia VAT sales zikifika sh ngapi, shop yangu iko Mkunazini
+SC07|vat|r|VAT ya Uganda kwenye vifaa vya ujenzi ni asilimia ngapi
+SC07|vat|d|Ritani ya VAT ya ZRA huwasilishwa tarehe ngapi?
+SC07|vat|r|supplier wa Rwanda ameniwekea VAT kwenye invoice, kiwango chao halali ni ngapi
+SC07|vat|r|Afrika Kusini VAT yao ni asilimia ngapi kwa mzigo ninaonunua online
+SC07|nssf|t|ZSSF pension ya uzeeni wanalipa ukiwa na miaka mingapi
+SC07|nssf|r|Kenya NSSF tier II employee anakatwa sh ngapi, nimeajiriwa Nakuru
+SC07|nssf|h|Mwanachama wa ZSSF anapataje taarifa ya michango yake?
+SC07|nssf|r|RSSB ya Rwanda employer anachangia asilimia ngapi ya salary
+SC07|efd|h|etims ya Kenya naiunganishaje na mashine ya receipt ya duka langu Nairobi
+SC07|efd|p|Zanzibar kutotoa risiti ya VFMS kuna faini ya kiasi gani?
+SC07|efd|h|EFRIS ya Uganda naifungulia account wapi, nina branch Kampala
+SC07|business_licence_levies|r|baraza la manispaa Mjini Magharibi Zanzibar wanachaji license ya duka sh ngapi
+SC07|business_licence_levies|h|county ya Mombasa business permit naiombaje, naenda na nini
+SC07|business_licence_levies|o|Leseni ya biashara ya Pemba hutolewa na ofisi gani?
+SC07|business_licence_levies|r|trading license ya Kampala city ni sh ngapi kwa shop ndogo
+SC07|company_registration|h|company ya Rwanda RDB inasajiliwa online kwa hatua gani
+SC07|company_registration|r|Kusajili kampuni Uganda URSB kunagharimu kiasi gani?
+SC07|company_registration|t|Zanzibar BPRA wanataka directors wangapi kwa company mpya
+SC07|company_registration|r|kufungua LLC Marekani nikiwa Dar ni dollar ngapi za registration
+SC07|company_registration|d|annual return ya company ya Kenya inawasilishwa lini kwa registrar wao
+SC07|employment_terms|t|Kenya annual leave ni siku ngapi kisheria, contract yangu ni ya Kisumu
+SC07|employment_terms|t|Mfanyakazi mjamzito aliyeajiriwa Unguja anapewa mapumziko ya uzazi ya muda gani na sheria ya huko?
+SC07|employment_terms|r|Oman mfanyakazi wa ndani overtime analipwaje, dada yangu ana contract ya Muscat
+SC07|employment_terms|o|sheria ya kazi ya Zanzibar inaruhusu probation ya miezi mingapi kwenye contract
+SC07|employment_terms|t|Malawi notice ya kuacha kazi ni siku ngapi kwa mwenye salary ya mwezi
+SC07|employment_terms|r|Dubai end of service nalipwa siku ngapi za salary kwa kila mwaka
+SC07|minimum_wage|r|minimum wage ya Kenya kwa mlinzi wa usiku Nairobi ni sh ngapi, naandika contract yake
+SC07|minimum_wage|r|Mfanyakazi wa hoteli Zanzibar analipwa kima cha chini cha shilingi ngapi?
+SC07|minimum_wage|r|Uganda wana minimum wage ya sh ngapi kwa kiwandani, tunafungua branch ya company
+SC07|minimum_wage|r|Qatar mshahara wa chini wa fundi ujenzi ni riyal ngapi kwenye contract
+SC07|paye|r|KRA wanakata PAYE ngapi kwa salary ya shilingi elfu 50 za Kenya
+SC07|paye|r|Kodi ya mshahara nchini Burundi inaanzia kiwango gani?
+SC07|paye|t|Uganda PAYE inaanza kwa salary ya sh ngapi kwa mwezi, URA wananichanganya
+SC07|paye|d|Rwanda PAYE deadline yake ni tarehe ngapi, payroll ya Kigali iko kwangu
+SC07|sdl|r|Kenya NITA levy kwa kila staff ni sh ngapi kwa mwezi
+SC07|sdl|t|South Africa SDL inaanza payroll ikifika kiasi gani
+SC07|sdl|o|Zanzibar ushuru wa kuendeleza ujuzi unakusanywa na chombo gani huko
+SC07|wcf|p|employer wa Zanzibar asipochangia mfuko wa fidia wa huko anapewa penalty gani
+SC07|wcf|h|WIBA ya Kenya ajali ya kazini naripoti kwa form gani
+SC07|wcf|t|Fidia ya ajali kazini nchini Uganda hudaiwa ndani ya muda gani?
+SC07|osha|r|DOSH Kenya registration ya workshop ni sh ngapi
+SC07|osha|h|Zanzibar ukaguzi wa usalama kazini unafanywa na nani, hotel yetu iko Kiwengwa na staff 40
+SC07|withholding_tax|r|zuio la consultant nchini Kenya ni asilimia ngapi, invoice yangu ni ya client wa Nairobi
+SC07|withholding_tax|r|Zambia withholding tax ya pango ni asilimia ngapi
+SC07|withholding_tax|r|Gawio la kampuni ya Uganda linakatwa zuio la asilimia ngapi huko?
+SC07|income_tax|r|corporate tax ya Rwanda ni asilimia ngapi, tunafungua company Kigali
+SC07|income_tax|r|turnover tax ya Kenya kwa duka dogo ni asilimia ngapi ya sales
+SC07|income_tax|d|Uingereza return ya self assessment mwisho wake lini, nafanya kazi online London
+SC07|trademarks_ip|r|Uganda kusajili trademark ni sh ngapi kwa class moja
+SC07|trademarks_ip|h|Alama ya biashara inasajiliwaje Zanzibar?
+SC07|trademarks_ip|t|patent ya China inalinda miaka mingapi, nataka kuingiza stock ya product yangu huko
+SC07|non_citizen_rules|r|work permit ya Kenya kwa Mtanzania ni sh ngapi, nimepata contract Mombasa
+SC07|non_citizen_rules|h|Mtanzania anayetaka kufungua duka Kigali anahitaji kibali gani?
+SC07|non_citizen_rules|r|visa ya kazi Dubai employer analipa sh ngapi
+SC07|tax_administration|h|PIN ya KRA naipataje nikiwa raia wa Tanzania, supplier wa Kenya ananiomba
+SC07|tax_administration|d|ZRA objection ya tax inawasilishwa ndani ya siku ngapi
+SC07|tax_administration|p|URA penalty ya kuchelewa return ni sh ngapi kwa individual

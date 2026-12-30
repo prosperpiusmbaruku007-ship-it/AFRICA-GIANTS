@@ -1,0 +1,58 @@
+# YES_NO batch 02: a premise to confirm or deny, its mirror, a negated premise: rule|key|ask|question|reply
+AN08|sdl_no_return_if_not_required|o|tuko staff 5, SDL return ya sifuri tunapeleka kila mwezi kweli|Hapana. Mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL.
+AN08|sdl_deductible_for_income_tax|o|SDL tuliyolipa tunaruhusiwa kuitoa kama expense kwenye income tax|Ndiyo. SDL iliyotozwa na kulipwa inaondolewa kama gharama wakati wa kukokotoa mapato yanayotozwa kodi ya mapato.
+AN08|sdl_exemption_categories|o|embassy imo kwenye wasiotozwa SDL kwa staff wake|Ndiyo. Walioorodheshwa kisheria kutotozwa SDL ni pamoja na Serikali, balozi na misaada ya kimataifa.
+AN08|SDL_source_law|w|SDL inalipwa moja kwa moja VETA, si TRA, nipo sahihi kwenye return|Hapana. SDL inakusanywa na TRA.
+AN08|paye_personal_relief|o|mfanyakazi wangu anasema ana punguzo la kibinafsi kwenye PAYE ya payroll, ni kweli|Hapana. Hakuna punguzo tofauti la kibinafsi la PAYE Tanzania.
+AN08|paye_benefits_not_taxed|o|chakula cha canteen cha staff wote bila ubaguzi kinaongezwa kwenye PAYE|Hapana. Chakula kwenye kantini ya mwajiri inayopatikana kwa wote bila ubaguzi hakihesabiwi kwenye mapato ya ajira.
+AN08|paye_p9_deadline|d|cheti cha zuio cha mwaka natakiwa kumpa staff before 30 January, sawa|Ndiyo. Kinatolewa ifikapo tarehe 30 Januari ya mwaka unaofuata.
+AN08|zanzibar_individual_income_tax_same_bands|r|viwango vya PAYE vya mwezi kwa staff wa visiwani ni tofauti na vya bara kwenye payroll|Hapana. Viwango vya kila mwezi ni vilevile.
+AN08|nssf_retirement_age|t|kustaafu kwa NSSF ni miaka 55 siku hizi, employer kaniambia|Hapana. Umri wa kustaafu wa NSSF ni miaka 60.
+AN08|nssf_payment_deadline|d|Je, NSSF inalipwa ndani ya mwezi mmoja baada ya mwezi wa mishahara kuisha?|Ndiyo. NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara.
+AN08|fund_payment_deadline_after_retirement_notification|d|NSSF wana mwaka mzima wa kunilipa pension yangu nikistaafu, ni sahihi hiyo|Hapana. NSSF inatakiwa kulipa pensheni ya kustaafu ndani ya siku 60 baada ya tarehe ya kustaafu.
+AN08|duration_of_maternity_cash_benefit|r|Fao la uzazi la fedha la NSSF hulipwa kwa wiki 12?|Ndiyo. Fao la uzazi la fedha la NSSF linalipwa kwa wiki 12.
+AN08|maternity_cash_benefit_rate|r|likizo ya uzazi NSSF wananilipa nusu ya salary tu eti|Hapana. NSSF inamlipa mfanyakazi 100% ya mshahara wakati wa likizo ya uzazi.
+AN08|nssf_benefit_types|o|NSSF wana fao la kukosa ajira pia au rafiki yangu kadanganya kwenye account yake|Ndiyo. NSSF hulipa fao la kukosa ajira.
+AN08|NSSF_split_triggers|w|kama company tunaweza kumlipia staff NSSF yote asilimia 20 bila kumkata|Ndiyo. Mwajiri anaweza kuchagua kuchangia kiwango kikubwa zaidi kuliko kilichowekwa, hadi kiwango chote cha mchango.
+AN08|vat_reduced_rates|r|chakula kina VAT ya asilimia 5 siku hizi, receipt ya supermarket inanichanganya|Hapana. Hakuna viwango vya asilimia 5 au 10 kwa makundi ya bidhaa kama chakula au umeme.
+AN08|vat_change_notification_14_days|d|Taarifa ya mabadiliko ya mtu aliyesajiliwa VAT hutolewa ndani ya siku 14?|Ndiyo. Anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko.
+AN08|vat_withholding_only_when_buyer_is_agent|o|kila mteja mkubwa anaruhusiwa kunizuia VAT kwenye invoice yangu|Hapana. Kuzuiwa VAT kunatumika tu mauzo yanapouzwa kwa wakala wa kuzuia VAT.
+AN08|vat_withholding_buyer_remits_directly|w|zuio la VAT alilokata wakala mimi supplier ndio nalipeleka TRA kwenye return yangu|Hapana. Wakala wa kuzuia anapeleka VAT ya zuio moja kwa moja TRA, si kupitia ritani ya VAT ya muuzaji.
+AN08|vat_deferment_minimum_value|r|deferment ya VAT inakubali hata mashine yenye VAT ya milioni 2|Hapana. Kiwango cha chini ni TZS 10,000,000 za VAT inayolipwa kwa kila kipande cha bidhaa za mtaji zilizotengenezwa nchini.
+AN08|wht_agent_failure_to_withhold|w|nilisahau kumkata supplier zuio, kwa hiyo TRA hawawezi kunidai mimi hiyo kodi|Hapana. Wakala wa kodi ya zuio akishindwa kuzuia kodi, bado analazimika kuilipa TRA kama vile ameizuia.
+AN08|wht_agent_late_interest_not_recoverable|w|Riba ya wakala aliyechelewa kulipa zuio inaweza kudaiwa kwa aliyelipwa?|Hapana. Riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
+AN08|wht_director_fees|r|director wa bodi asiye mkazi anakatwa WHT zaidi ya mkazi kwenye payment yake|Hapana. Ni kiwango kimoja cha asilimia 15 kwa wakazi na wasio wakazi.
+AN08|presumptive_excluded_services|o|mimi ni injinia najitegemea, business yangu inaruhusiwa kodi ya makadirio|Hapana. Kodi ya makadirio haimhusu mtu binafsi mkazi ambaye mapato yake yanatokana na taaluma huru au huduma za kitaalamu.
+AN08|deduction_not_allowed_list|o|faini ya trafiki ya gari la company ni expense inayokubalika kwenye tax|Hapana. Faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria hazikatwi hata zikilipwa na biashara.
+AN08|deduction_wholly_and_exclusively|o|ada ya shule ya mtoto wangu naweza kuiandika expense ya business|Hapana. Gharama za matumizi binafsi au ya familia hazikatwi.
+AN08|exempt_scholarship_gift_maintenance|o|shamba nililorithi kwa wosia wa babu linatozwa income tax|Hapana. Kodi ya mapato haitozwi kwenye zawadi, urithi au wosia.
+AN08|severance_pay_income_tax|o|malipo ya kuachishwa kazi hayana kodi kabisa, nimesikia kwa staff wenzangu|Hapana. Malipo ya kuachishwa kazi ni mapato ya ajira na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi.
+AN08|corporate_tax_rate|r|Kampuni ya kawaida inatozwa kodi ya asilimia 30?|Ndiyo. Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida.
+AN08|tax_penalties_apply_to_which_taxes|o|penalty za usimamizi wa kodi zinagusa VAT peke yake, SDL ipo salama|Hapana. Zinatumika kwa kodi zote zinazotokana na sheria za kodi za TRA, ikiwemo kodi ya mapato, VAT na SDL.
+AN08|tax_interest_penalty_assessment_notice|o|nikishalipa penalty na interest ya TRA siwezi kushtakiwa tena, sawa|Hapana. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.
+AN08|tra_file_return_where|h|Ritani ya kodi inaweza kupelekwa ana kwa ana ofisi ya TRA?|Ndiyo. Unaweza kuwasilisha ritani ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa.
+AN08|minimum_directors|o|director wa company lazima awe ni staff wetu pia kwenye payroll|Hapana. Mkurugenzi ni mtu aliyeteuliwa kwenye bodi; si lazima awe mfanyakazi wa kampuni.
+AN08|name_similarity_threshold|o|BRELA wana sheria ya asilimia fulani ya kufanana kabla ya kukataa jina la company|Hapana. BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina.
+AN08|company_annual_return_deadline|d|BRELA wanataka return za company zote zitayarishwe hadi 30 September|Hapana. Kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni.
+AN08|company_private_company_meaning|t|Kampuni binafsi inaruhusiwa kuwa na wanachama 80?|Hapana. Kampuni binafsi inapunguza idadi ya wanachama hadi 50.
+AN08|company_name_reservation_period|t|nikihifadhi jina la company BRELA nalishikilia mwaka mzima|Hapana. Msajili anaweza kuhifadhi jina kwa siku 30, au muda mrefu zaidi usiozidi siku 60.
+AN08|brela_pay_channel|h|BRELA wanakubali malipo ya M-Pesa kwenye order za online|Ndiyo. BRELA inapokea malipo ya mobile money: Tigo Pesa, M-Pesa, Airtel Money.
+AN08|wcf_threshold_no_minimum|t|WCF ni kwa kampuni zenye staff 10 na kuendelea kama SDL tu|Hapana. WCF inawahusu waajiri wote wa Tanzania Bara kuanzia mfanyakazi wa kwanza.
+AN08|wcf_employer_pays_first_month|w|mwezi wa kwanza wa ajali kazini WCF ndio wanalipa salary ya fidia, sio employer|Hapana. Mwajiri wako ndiye analipa fidia ya ulemavu wa muda ya mwezi wa kwanza tangu tarehe ya ajali.
+AN08|wcf_late_contribution_interest|p|WCF nikichelewa kulipa nalipa contributions tu bila interest yoyote|Hapana. Mwajiri asiyelipa michango ya WCF ndani ya muda anatozwa riba isiyozidi asilimia 2 ya kiasi kilichocheleweshwa.
+AN08|small_headcount_still_register|o|biashara ya mtu mmoja na msaidizi mmoja haihitaji OSHA registration, kweli|Hapana. OSHA husajili maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
+AN08|osha_registration_before_operations|d|OSHA wananipa mwezi mmoja baada ya kufungua workshop ndio nifanye registration|Hapana. Usajili wa OSHA lazima ufanyike kabla ya kuanza biashara.
+AN08|business_licence_expiry_30_june|t|Leseni zote za biashara huisha tarehe 30 Juni?|Hapana. Leseni ni halali kwa miezi 12 tangu tarehe ilipotolewa.
+AN08|market_dues_no_national_amount|r|ushuru wa soko ni bei moja Tanzania nzima, au kila council ina yake kwenye receipt|Hapana. Hakuna kiwango kimoja cha kitaifa; kiasi hupangwa chini ya Sheria ya Masoko na sheria ndogo za kila halmashauri.
+AN08|business_licence_display_inspection|o|license ya biashara naweza kuiacha nyumbani kwenye drawer|Hapana. Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara.
+AN08|business_licence_eligibility_age_other_permits|t|kijana wa miaka 17 anaruhusiwa kupewa business license|Hapana. Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18.
+AN08|council_service_levy_in_lieu_of_produce_cess|o|company ikilipa service levy bado inadaiwa cess ya mazao|Hapana. Kampuni inayolipa ushuru wa huduma haitozwi ushuru wa mazao.
+AN08|cma_representation|o|CMA wananiruhusu niwakilishwe na mtu niliyemchagua mwenyewe asiye lawyer|Ndiyo. Katika usuluhishi na uamuzi wa CMA, mfanyakazi anaweza kuwakilishwa na mwakilishi binafsi unayemchagua mwenyewe.
+AN08|fixed_term_contract_breach_compensation|r|Mkataba wa muda maalum ukivunjwa na mwajiri kuna fidia ya muda uliobaki?|Ndiyo. Msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.
+AN08|trademark_foreigners_and_companies|h|mgeni anaweza kutuma mwenyewe maombi ya trademark BRELA bila wakala, business yake iko nje|Hapana. Mgeni anapitia wakala wa alama za biashara na huduma aliyepo nchini.
+AN08|patent_term|t|patent inalindwa milele nikishalipa registration|Hapana. Muda wa msingi ni miaka 10 tangu tarehe ya kuwasilisha ombi.
+AN08|gn487a_shareholder_vs_operator_distinction|o|GN 487A inakataza mgeni kuwa hata shareholder tu wa company ya Watanzania|Hapana. Umiliki wa hisa usio na ushiriki katika kampuni inayomilikiwa na kuendeshwa na Watanzania haujakatazwa waziwazi na GN 487A.
+AN08|gn487a_licensing_authority_no_issue_renew|o|council bado inaweza ku-renew license ya mgeni ya biashara iliyozuiwa na GN 487A|Hapana. Mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa.
+AN08|penalty_fine_tanzanian_citizen|p|raia anayemsaidia mgeni kuvunja GN 487A hana fine yoyote, anayelipa ni mgeni tu|Hapana. Faini kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni TZS 5,000,000.
+AN08|penalty_imprisonment_tanzanian_citizen|p|Mtanzania anayemsaidia mgeni kuvunja GN 487A anaweza kufungwa?|Ndiyo. Kifungo kwa raia wa Tanzania anayemsaidia mgeni kuvunja GN 487A ni kisichozidi miezi 3, kama mbadala wa faini ya TZS 5,000,000.
+AN08|penalty_imprisonment_non_citizen|p|mgeni akivunja GN 487A anafungwa miaka miwili eti, au ni chini ya hapo kwenye order|Hapana. Kifungo kwa mgeni anayevunja GN 487A ni kisichozidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000.

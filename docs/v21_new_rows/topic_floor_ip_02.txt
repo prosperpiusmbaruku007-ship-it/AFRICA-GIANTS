@@ -1,0 +1,16 @@
+# TOPIC_FLOOR_IP batch 02: rule|key|ask|question|reply
+AN01|BRELA_COSOTA_split|w|software yangu ya payroll nailinda kwa hakimiliki, ofisi ni ipi|COSOTA inasimamia hakimiliki na haki jirani.
+AN01|BRELA_COSOTA_split|w|Hataza za uvumbuzi zinasimamiwa na taasisi ipi nchini?|BRELA inasimamia alama za biashara, hataza na miundo ya viwanda.
+AN01|application_fee_patent|r|budget ya company ina patent application ya mashine ya juice, BRELA fee ni sh ngapi|Ada ya kuomba hataza ni TZS 12,000.
+AN01|application_fee_patent|r|company inataka kuomba hataza ya mtambo wake, fee ya ombi ni sh ngapi|Ada ya kuomba hataza ni TZS 12,000.
+AN01|patent_term|d|muda wa msingi wa patent ni miaka mingapi, tunaandika contract ya kuiuza|Muda wa msingi wa hataza ni miaka 10 tangu tarehe ya kuwasilisha ombi.
+AN01|patent_term|d|extension ya patent niombe miezi mingapi kabla haija-expire|Ombi la nyongeza ya hataza litolewe miezi 1 hadi 12 kabla ya kila kipindi kuisha.
+AN01|trademark_fees|r|renewal ya logo moja ya company BRELA wanachaji sh ngapi|Kuhuisha (renewal) alama ya biashara ni TZS 30,000.
+AN01|trademark_fees|r|Tumepokea taarifa ya pingamizi dhidi ya nembo yetu; kujibu kunalipiwa shilingi ngapi?|Ada ya kujibu pingamizi la alama ya biashara ni TZS 50,000.
+AN01|trademark_fees|r|hearing ya pingamizi la trademark BRELA inachajiwa sh ngapi kwa company|Ada ya kusikiliza pingamizi la alama ya biashara ni TZS 70,000.
+AN01|trademark_registration_criteria_documents|o|Jina la bidhaa linalotaja ubora wake tu, kama "Tamu Sana", linakubalika kama alama ya biashara?|Alama ya biashara inasajiliwa BRELA ikiwa haielezei sifa ya bidhaa au huduma.
+AN01|trademark_registration_criteria_documents|o|logo yangu inafanana kidogo na ya company nyingine ya class hiyo hiyo, registration itapita|Alama ya biashara inasajiliwa BRELA ikiwa haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo.
+AN01|trademark_registration_steps|h|payment ya trademark application online naifanya kwa njia gani|Lipa kwa simu au benki.
+AN01|trademark_foreigners_and_companies|h|customer wangu Mkenya anataka trademark ya hapa bongo, anaruhusiwa ku-apply mwenyewe|Mgeni hawezi kutuma maombi ya alama ya biashara moja kwa moja BRELA; anapitia wakala wa alama za biashara na huduma aliyepo nchini.
+AN01|trademark_stages_after_filing|o|baada ya ku-submit trademark, BRELA wanaanza na kitu gani kwenye application|Baada ya kutuma ombi la alama ya biashara, BRELA hufanya uchambuzi wa awali, hupa ombi namba, na hukagua kama jina au nembo tayari limesajiliwa katika daraja hilo.
+AN01|trademark_stages_after_filing|o|Ombi la nembo likikubaliwa na BRELA, nini kinafuata kabla ya cheti?|Ombi lililokubaliwa hutangazwa kwenye jarida la BRELA kuruhusu pingamizi; bila pingamizi mwombaji hulipa ada ya usajili na kupata cheti kupitia akaunti yake ya mtandaoni.

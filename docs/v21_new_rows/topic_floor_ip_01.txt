@@ -1,0 +1,19 @@
+# TOPIC_FLOOR_IP: trademarks, patents, copyright: rule|key|ask|question|reply
+AN01|BRELA_COSOTA_split|w|nimetunga wimbo mpya nataka kuulinda, naenda BRELA au COSOTA|COSOTA inasimamia hakimiliki na haki jirani.
+AN01|BRELA_COSOTA_split|w|muundo wa chupa yangu ya asali nausajili ofisi ipi jamani|BRELA inasimamia alama za biashara, hataza na miundo ya viwanda.
+AN01|application_fee_patent|r|nina uvumbuzi wa mashine ya kubangua karanga, payment ya kuomba patent ni ngapi|Ada ya kuomba hataza ni TZS 12,000.
+AN01|application_fee_patent|r|Kuwasilisha ombi la hataza BRELA kunagharimu shilingi ngapi?|Ada ya kuomba hataza ni TZS 12,000.
+AN01|patent_term|d|patent yangu ya pampu ya maji naweza kuiongezea muda hadi miaka mingapi kwa ujumla|Nyongeza mbili tofauti za miaka 5 kila moja zinaweza kuombwa, hadi kiwango cha juu cha miaka 20 ikiwa nyongeza zote mbili zimeombwa na kutolewa.
+AN01|patent_term|d|nisipoomba nyongeza yoyote, hataza yangu inaisha lini|Hataza isiyoombewa nyongeza huisha baada ya miaka 10.
+AN01|trademark_fees|r|kuna mtu anasajili nembo inayofanana na yangu, kupinga BRELA nalipa sh ngapi pls|Ada ya taarifa ya pingamizi ni TZS 60,000.
+AN01|trademark_fees|r|nimenunua trademark ya mwenzangu kwa milioni 2, kubadilisha mmiliki BRELA ni sh ngapi|Ada ya kubadili mmiliki au mtumiaji wa alama ya biashara ni TZS 50,000.
+AN01|trademark_fees|r|Alama ya biashara imesajiliwa na anwani ya kampuni imebadilika: tunalipia shilingi ngapi mabadiliko hayo?|Ada ya kubadili anwani ya biashara ni TZS 20,000.
+AN01|trademark_registration_criteria_documents|o|nataka jina la maji yangu liwe "Maji Safi Sana", BRELA wanaangalia nini hasa kwenye trademark|Alama ya biashara inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, na haielezei sifa ya bidhaa au huduma.
+AN01|trademark_registration_criteria_documents|h|natuma maombi ya trademark kama mwakilishi wa mtu, naongeza form ipi|Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
+AN01|trademark_registration_steps|h|nimeshalipa ombi la nembo jana, linaanza kushughulikiwa lini|Ombi linashughulikiwa baada ya malipo kupokelewa.
+AN01|trademark_registration_steps|h|kusajili nembo yangu online BRELA nachagua huduma gani kwenye account|Ingia kwenye akaunti yako ya BRELA au tengeneza akaunti; chagua huduma mtandao, kisha alama ya biashara/huduma na aina ya huduma.
+AN01|trademark_foreigners_and_companies|h|kampuni yetu ndio inamiliki logo, account ya BRELA tunafungua kwa NIDA ya nani|Kampuni au shirika linalomiliki alama hutumia kitambulisho cha NIDA cha mmoja wa wafanyakazi wake kufungua akaunti.
+AN01|trademark_foreigners_and_companies|h|Mwekezaji wa Afrika Kusini anataka kulinda nembo yake nchini; aombe kupitia nani?|Mgeni hawezi kutuma maombi ya alama ya biashara moja kwa moja BRELA; anapitia wakala wa alama za biashara na huduma aliyepo nchini.
+AN01|trademark_stages_after_filing|o|ombi langu la trademark limekubaliwa, mbona wanalitangaza kwenye jarida kwanza|Ombi lililokubaliwa hutangazwa kwenye jarida la BRELA kuruhusu pingamizi.
+AN01|trademark_stages_after_filing|o|hakuna aliyepinga logo ya company yetu, cheti nakipataje sasa|Bila pingamizi mwombaji hulipa ada ya usajili na kupata cheti kupitia akaunti yake ya mtandaoni.
+AN01|trademark_stages_after_filing|o|BRELA wakimaliza kukagua ombi la nembo wanaweza kuamua mambo gani?|BRELA hufanya uchambuzi wa kina na kuamua: kukubali, kukataa, kutangaza kabla ya uamuzi, au kumtaka mwombaji alete uthibitisho wa usajili kutoka nchi nyingine.

@@ -21,7 +21,7 @@ It uses the v20 adapter, open practice rows and the v20 classifier. It reads not
 ## B. The real run, ONCE
 **Waits for, in this order:**
 1. ~~The 41 gate keys and the live re-judge~~ DONE: the judge400 bar is 0.8378.
-2. The frozen v21 dataset, then the classifier (`kaggle/RUN_V21_W5_CLASSIFIER.md`).
+2. ~~The frozen v21 dataset~~ DONE (2026-12-30). Next the classifier (`kaggle/RUN_V21_W5_CLASSIFIER.md`).
 3. Training finished (`kaggle/RUN_V21_TRAIN.md`), then the DEV check with PASS (`kaggle/RUN_V21_DEV_CHECK.md`).
 4. The two sealed files frozen (`docs/sealed_v21_schema.md`).
 
