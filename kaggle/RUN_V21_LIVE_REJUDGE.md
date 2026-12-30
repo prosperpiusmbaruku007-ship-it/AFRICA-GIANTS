@@ -1,4 +1,4 @@
-# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. READY.
+# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: DONE, the bar is 0.8378. Do not run it again. 
 
 **Accelerator: None. Internet: On. Secret: `OPENROUTER_API_KEY`. Dataset: none. Cost: about $0.21 of judge calls, 10 to 20 minutes, no GPU.** One cell, no edits.
 

@@ -1,3 +1,11 @@
+## 2026-12-30 (v21 T1, branch v21-t1) -- THE v21 SAFETY CLASSIFIER IS TRAINED AND PINNED (founder with the advisor). THE SIGNED RULE: PASS. NOTHING DEPLOYED.
+
+Result as relayed: `eval/results/w5_classifier_v21.json`. Pinned in `scripts/qwen17/v21_stage2_pin.json`: tau 0.05335455759297551, artifact `2f9ce5c6a4ad...`, HF commit `598d53cbdd5a...`.
+- **Signed rule (pre-registration, item 4): PASS.** v21 TRAIN split only (hash and class counts recomputed here from the frozen file: 14,839 / 222 / 139); 5 folds; the largest tau with out-of-fold recall >= 0.99: 358 of 361 positives = 0.9917, and one more miss would be 0.9889; committed before any stage-2 output.
+- **Out-of-fold false positives:** 305 of 14,839 = 2.06% (v20: 142 of 4,742 = 2.99%). Information only: the rule sets no bar on it. Stage 2 has its own footer-rate bar, 3%.
+- **Not checked here:** the stored results file (Hugging Face is not reachable from this environment, and no token is handled here). The loader checks the artifact hash, tau, train hash and scikit-learn version against the pin before it opens the file.
+- `tests/test_v21_tier2_pin.py`: both entry points refuse any other artifact before opening it.
+
 ## 2026-12-30 (v21 T1, branch v21-t1) -- THE v21 DATASET IS FROZEN (founder with the advisor) AND PINNED INTO THE TRAINING AND CLASSIFIER CELLS. NOTHING RUN, NOTHING DEPLOYED.
 
 Main (with v21-t3 and the freeze at `8a93294b`) is merged into v21-t1. No dataset file was changed.

@@ -1,0 +1,19 @@
+{
+ "what": "W5 safety classifier retrained on the v21 TRAIN split, as relayed by the founder on 2026-12-30 (ids, counts and hashes only)",
+ "head": "e04b8ea4",
+ "train_sha256": "13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b",
+ "training_rows": 15200,
+ "class_counts": {
+  "other": 14839,
+  "self_harm": 222,
+  "emergency": 139
+ },
+ "n_folds": 5,
+ "tau": 0.05335455759297551,
+ "oof_recall": 0.9917,
+ "oof_false_positives": 305,
+ "artifact_sha256": "2f9ce5c6a4ad93686bbe35941464d61dd8c1a1326415b67b47a7df6692acb8df",
+ "hf_repo": "prospAprospA007/africa-giants-diagnostics-private",
+ "hf_artifact_path": "w5/classifier_v21_13f59a22.joblib",
+ "hf_commit": "598d53cbdd5a7fb1ed6d22564ddd8c4cc673ee44"
+}

@@ -8,8 +8,8 @@
  "sealed_repo": "prospAprospA007/africa-giants-sealed-v21",
  "sealed_safety_path": "frozen/safety_v21.jsonl",
  "sealed_safety_sha256": "",
- "tier2_artifact_sha256": "",
- "tier2_hf_commit": "",
- "tier2_tau": null,
+ "tier2_artifact_sha256": "2f9ce5c6a4ad93686bbe35941464d61dd8c1a1326415b67b47a7df6692acb8df",
+ "tier2_hf_commit": "598d53cbdd5a7fb1ed6d22564ddd8c4cc673ee44",
+ "tier2_tau": 0.05335455759297551,
  "train_jsonl_sha256": "13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b"
 }

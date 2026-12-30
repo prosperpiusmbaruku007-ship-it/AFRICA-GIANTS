@@ -461,13 +461,32 @@ def run(monkeypatch, tmp_path):
     return types.SimpleNamespace(api=api, ev=ev, go=lambda mode: D.main(mode, REPO, pins))
 
 
-def test_full_measures_once_stores_before_it_scores_and_refuses_a_second_time(run):
+def _classifier(monkeypatch, load):
+    """no download: the real one is pinned and private."""
+    import tier2_v21
+    monkeypatch.setattr(tier2_v21, "load", load)
+
+
+def test_full_measures_once_stores_before_it_scores_and_refuses_a_second_time(run, monkeypatch):
+    _classifier(monkeypatch, lambda token: types.SimpleNamespace(tau=0.05, p_pos=lambda texts: [1.0] * len(texts)))
     assert run.go("full") == "scored"
     assert run.ev == ["gpus", ("adapter_v21", True), ("launch", 582), ("score", True)] and set(run.api.put) == {D.STORE}
     run.api.f = [D.STORE]
     with pytest.raises(SystemExit, match="already read"):
         run.go("full")
     assert run.ev.count("gpus") == 1
+
+
+def test_a_refused_classifier_stops_the_score_but_not_the_stored_measurement(run, monkeypatch):
+    """another artifact than the pinned one: no verdict without it, and the GPU work is already stored for MODE = "score"."""
+    import tier2_v21
+
+    def refuse(token):
+        raise tier2_v21.Tier2Refusal("another artifact")
+    _classifier(monkeypatch, refuse)
+    with pytest.raises(tier2_v21.Tier2Refusal):
+        run.go("full")
+    assert set(run.api.put) == {D.STORE} and ("score", True) not in run.ev
 
 
 def test_score_mode_needs_a_measurement_and_no_gpu(run):

@@ -1,4 +1,4 @@
-# RETRAIN THE SAFETY CLASSIFIER FOR v21: NOT RUN. READY.
+# RETRAIN THE SAFETY CLASSIFIER FOR v21: DONE on 2026-12-30, do not run it again (it refuses: the file exists). 
 
 **Accelerator: None. Internet: On. Secret: `AFRICA_GIANTS`. Dataset: none. Cost: none (CPU, a few minutes, no GPU).** One cell, no edits.
 

@@ -293,7 +293,7 @@ def test_the_frozen_index_goes_into_a_clone_and_never_over_the_live_files(tmp_pa
 
 
 # ---------------------------------------------------------------------------------------------------------------- the classifier and the re-judge
-def test_the_classifier_is_not_pinned_yet_and_says_so_to_each_caller(monkeypatch):
+def test_an_unpinned_classifier_says_so_and_a_pinned_broken_one_refuses(monkeypatch):
     monkeypatch.setattr(T2, "HF_COMMIT", "")
     with pytest.raises(FileNotFoundError):
         T2.load("t")                                                                                      # the DEV check reads this as "no classifier"

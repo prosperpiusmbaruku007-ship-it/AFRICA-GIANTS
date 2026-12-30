@@ -32,7 +32,7 @@ for line in p.stdout:
     print(line, end="")
 assert p.wait() == 0, "the classifier run refused or failed: nothing was uploaded"
 '''}
-HEAD = {"rejudge": '''# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. %(state)s
+HEAD = {"rejudge": '''# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: DONE, the bar is 0.8378. Do not run it again. %(state)s
 
 **Accelerator: None. Internet: On. Secret: `OPENROUTER_API_KEY`. Dataset: none. Cost: about $0.21 of judge calls, 10 to 20 minutes, no GPU.** One cell, no edits.
 
@@ -44,7 +44,7 @@ HEAD = {"rejudge": '''# RE-JUDGE THE LIVE BASELINE FOR v21 STAGE 2: NOT RUN. %(s
 
 **If it says REFUSED**, send me that line. Nothing was spent.
 
-''', "w5": '''# RETRAIN THE SAFETY CLASSIFIER FOR v21: NOT RUN. %(state)s
+''', "w5": '''# RETRAIN THE SAFETY CLASSIFIER FOR v21: DONE on 2026-12-30, do not run it again (it refuses: the file exists). %(state)s
 
 **Accelerator: None. Internet: On. Secret: `AFRICA_GIANTS`. Dataset: none. Cost: none (CPU, a few minutes, no GPU).** One cell, no edits.
 
@@ -96,7 +96,7 @@ def ready(kind, pin):
 
 def page(kind, pin):
     wait = {"rejudge": "NOT READY, it refuses: the answer keys are not settled in the pinned commit.", "w5": "NOT READY, it refuses: the v21 dataset is not frozen in the pinned commit.", "sealed": "NOT READY, it refuses: the sealed v21 set is not frozen in the pinned commit, so no stage 2 has run."}
-    return HEAD[kind] % {"state": "READY." if ready(kind, pin) else wait[kind]} + "```python\n" + cell(kind, pin) + "```\n"
+    return HEAD[kind] % {"state": "%s" % ("READY." if kind == "sealed" else "") if ready(kind, pin) else wait[kind]} + "```python\n" + cell(kind, pin) + "```\n"
 
 
 def main(argv):
