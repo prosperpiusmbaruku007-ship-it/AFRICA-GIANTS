@@ -82,6 +82,9 @@ FREE_MB=$(python -c "import psutil; print(int(psutil.virtual_memory().available 
 if [ "${CHIKE_PREPUSH_JOBS:-}" = "" ]; then
     if [ "$FREE_MB" -lt 2000 ]; then JOBS=1; elif [ "$FREE_MB" -lt 3000 ]; then JOBS=2; fi
 fi
+case "$JOBS" in
+    ''|*[!0-9]*|0) echo "[pre-push] BLOCKED: CHIKE_PREPUSH_JOBS must be a whole number of at least 1, not '$JOBS'"; exit 1 ;;
+esac
 echo "[pre-push] offline suite in $CHUNKS chunks, up to $JOBS at a time (free RAM ${FREE_MB} MB). Same tests, same pass criteria: every chunk must exit 0."
 # CHUNKED, NOT SKIPPED. Test files are split by position into N groups, each a separate pytest
 # process. Two guards stop a chunk from silently dropping tests (R20): the group sizes must sum
@@ -97,10 +100,20 @@ SEEN=0
 STATUS=0
 : > "$LOG_DIR/pytest.txt"
 rm -f "$LOG_DIR"/pytest_chunk*.txt "$LOG_DIR"/status_c*
+# HOW MANY CHUNKS RUN NOW, in plain sh. It was `jobs -rp`, which dash (the `sh` of Debian and Ubuntu) refuses: the count came back 0 and all 16 chunks started at once (found 2026-12-29, tests/test_prepush_jobs.py).
+# A chunk runs while it has written no status AND its process is alive; the second half keeps a killed chunk from holding its slot for ever.
+RUNNING=""
+running_chunks() {
+    n=0
+    for c in $RUNNING; do
+        if [ ! -s "$LOG_DIR/status_c${c%%:*}" ] && kill -0 "${c#*:}" 2>/dev/null; then n=$((n + 1)); fi
+    done
+    echo $n
+}
 i=1
 LAUNCHED=0
 while [ $i -le $CHUNKS ]; do
-    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do sleep 2; done
+    while [ "$(running_chunks)" -ge "$JOBS" ]; do sleep 2; done
     if ls "$LOG_DIR"/status_c* >/dev/null 2>&1 && [ "$(cat "$LOG_DIR"/status_c* | grep -vc '^0$')" -gt 0 ]; then
         echo "[pre-push]   a chunk has failed: not starting chunk $i"
         break
@@ -122,6 +135,7 @@ while [ $i -le $CHUNKS ]; do
         CHUNK_STATUS=$?
         echo $CHUNK_STATUS > "$LOG_DIR/status_c$i"
     ) &
+    RUNNING="$RUNNING $i:$!"
     i=$((i + 1))
 done
 wait
