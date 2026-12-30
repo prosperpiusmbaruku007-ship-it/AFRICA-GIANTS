@@ -26129,3 +26129,6 @@ Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_r50_03_round.md`. 13 row
 
 ## 2026-12-30 (T3, fourth): the v21 dataset is FROZEN
 Branch `v21-t3`. R50_04 30 of 30 approved, reread_04 13 of 13 ok, training gate CLEARED. Train `13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b`, valid `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf` (`datasets/qwen17_v21/FROZEN.json`, `docs/decisions/2026-12-30_v21_dataset_frozen.md`). Not trained. Next on T3: the pre-push hook's job throttle, test-first.
+
+## 2026-12-30 (T3, fifth): the pre-push hook's limit on parallel chunks works under every sh
+Branch `v21-t3`, after the merge of `8a93294b` into main (a later PR). `.githooks/pre-push` counted running chunks with `jobs -rp`, which dash (the `sh` of Debian and Ubuntu) refuses: the count was 0, all 16 chunks started at once, and "no chunk starts after a failure" did nothing. Under bash (Git for Windows, the founder's PC) it already worked. The hook now counts chunks that have written no status and whose process is alive; `CHIKE_PREPUSH_JOBS` that is not a whole number of at least 1 is refused (0 used to hang). Same tests, same pass criteria. Kept by `tests/test_prepush_jobs.py` (the real hook under sh, dash and bash; 7 of 11 failed before the fix). No dataset file touched.
