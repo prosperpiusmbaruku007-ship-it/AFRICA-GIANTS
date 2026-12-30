@@ -107,6 +107,21 @@ def test_a_builder_of_the_v21_dataset_must_call_the_gate(tmp_path):
     assert F.builders_without_the_gate() == []
 
 
+def test_the_files_that_are_not_builders_are_a_closed_list(monkeypatch):
+    """five run scripts, each still needing its place on the list; without the list the gate names them all, and an unlisted file is caught (the test above)."""
+    assert len(F.NOT_BUILDERS) == 5
+    monkeypatch.setattr(F, "NOT_BUILDERS", {})
+    listed = F.builders_without_the_gate()
+    monkeypatch.undo()
+    assert sorted(listed) == sorted(F.NOT_BUILDERS)
+
+
+def test_a_training_run_leaves_the_frozen_folder_alone():
+    """the driver of v21_train_run.py opens the dataset folder for reading only."""
+    src = open(os.path.join(REPO, "scripts", "qwen17", "v21_train_run.py"), encoding="utf-8").read()
+    assert not [ln for ln in src.splitlines() if "DATASET" in ln and any(w in ln for w in ("write_data(", '"w"', "copy", "os.replace", "remove"))]
+
+
 def test_the_gate_checks_the_g0_signature_first(monkeypatch):
     def unsigned(*a, **k):
         raise SystemExit(1)

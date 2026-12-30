@@ -127,6 +127,13 @@ def require_register_floors(rows, lexicon=None):
 
 
 DATASET_DIR = "qwen17_v21"                                  # the v21 dataset folder: a build step that names it writes (or reads) the dataset
+NOT_BUILDERS = {                                            # named one by one: they run after the freeze, take the rows as they are and write no row into the folder. A new file is still caught
+    "scripts/qwen17/v21_train_run.py": "trains on the frozen files after checking their hash",
+    "scripts/qwen17/make_v21_train_cell.py": "hashes the files of a pinned commit",
+    "scripts/qwen17/make_v21_stage2_sources.py": "writes the path into the classifier's source, which reads train.jsonl",
+    "scripts/qwen17/make_v21_notebook.py": "the run label only",
+    "scripts/qwen17/v21_sealed_rejudge.py": "the run label only",
+}
 
 
 def builders_without_the_gate(root=None):
@@ -140,6 +147,6 @@ def builders_without_the_gate(root=None):
             nodes = list(ast.walk(ast.parse(f.read())))
         names = any(isinstance(n, ast.Constant) and isinstance(n.value, str) and DATASET_DIR in n.value for n in nodes)
         calls = any(isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", "")) == "require_register_floors" for n in nodes)
-        if names and not calls:
+        if names and not calls and p not in NOT_BUILDERS:
             out.append(p)
     return out
