@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """AFTER A FIX ROUND: which G2 verdicts still stand, one re-read sheet, a new R50 draw (founder with the advisor, 2026-12-30).
-    python scripts/qwen17/v21_g2_round.py REF          # REF = the commit whose datasets/qwen17_v21/train.jsonl the first sheets were drawn from
-CARRY-OVER RULE: a verdict stands when the row's content is unchanged. The content is what the reader saw: the block the sheet shows for the row, without number, verdict line and detector line; its sha256 is recorded. Every row whose
-content changed, on a sheet or not, goes on docs/review/v21_g2/reread_02.md. The R50 30 is drawn again from the rebuilt train file by the fixed rule (docs/founder_sample_v21_30.json, sheet r50_02.md); the first record is kept beside it.
+    python scripts/qwen17/v21_g2_round.py
+CARRY-OVER RULE: a verdict stands when the row's content is unchanged. The content is what the reader saw: the block the sheet shows for the row, without number, verdict line and detector line; its sha256 is recorded. READ below names every
+sheet that was read and the commit whose train file it shows. Every row changed since the last of them goes on the new re-read sheet (NOW). The R50 30 is drawn again from the rebuilt train file by the fixed rule (docs/founder_sample_v21_30.json).
 Writes docs/review/v21_g2/ledger.json. It READS verdicts and writes none: an empty verdict is `awaiting`, never a pass. It refuses to replace a new sheet or an R50 record that already holds a verdict."""
 import collections
 import hashlib
@@ -21,7 +21,9 @@ import make_v21_g2_sheets as G  # noqa: E402
 REPO, OUT = G.REPO, G.OUT
 R50 = os.path.join(REPO, "docs", "founder_sample_v21_30.json")
 R50_FIRST = os.path.join(REPO, "docs", "founder_sample_v21_30_round1.json")
-REREAD, R50_SHEET = os.path.join(OUT, "reread_02.md"), os.path.join(OUT, "r50_02.md")
+READ = ((1, "3b4b60313b65e10851f3f45008dd95aea4745e12", None), (2, "d2dcce1ae42c17ff4f980c84f03bc8020b87d647", "reread_02.md"))        # (round, commit, its re-read sheet; None = the 22 batches of index.json)
+NOW = len(READ) + 1
+REREAD, R50_SHEET = os.path.join(OUT, "reread_%02d.md" % NOW), os.path.join(OUT, "r50_%02d.md" % NOW)
 GOOD = ("ok", "agree", "approve")
 _HEAD = re.compile(r"(?m)^### \d+\. `(v21_[0-9a-f]{12})`$")
 
@@ -71,13 +73,18 @@ def record_problems(rec):
     return bool(rec.get("recorded_by") or any(p.get("verdict") for p in rec["picks"]))
 
 
-def main(argv):
-    if len(argv) != 1:
-        raise SystemExit(__doc__)
+def train_at(ref):
+    """{id: row} of the train file of a commit."""
+    raw = subprocess.run(["git", "show", ref + ":datasets/qwen17_v21/train.jsonl"], cwd=REPO, capture_output=True, check=True).stdout
+    return {r["id"]: r for r in map(json.loads, raw.decode("utf-8").splitlines())}
+
+
+def main():
     from v21_g0 import require_g0
     require_g0()
     from dev_isolation import forbid_dev
-    old = {r["id"]: r for r in map(json.loads, subprocess.run(["git", "show", argv[0] + ":datasets/qwen17_v21/train.jsonl"], cwd=REPO, capture_output=True, check=True).stdout.decode("utf-8").splitlines())}
+    olds = {n: train_at(ref) for n, ref, _s in READ}
+    old = olds[READ[-1][0]]
     forbid_dev()
     import founder_sample as FS
     import register_detector as RD
@@ -90,48 +97,43 @@ def main(argv):
     rows = [json.loads(x) for x in b.decode("utf-8").splitlines()]
     F.require_register_floors(rows)
     by, lex, ix = {r["id"]: r for r in rows}, F.load_lexicon(), json.loads(read(os.path.join(OUT, "index.json")))
-    first = json.loads(read(R50_FIRST if os.path.exists(R50_FIRST) else R50))
-    if has_verdict(REREAD) or has_verdict(R50_SHEET) or (os.path.exists(R50_FIRST) and record_problems(json.loads(read(R50)))):
+    first = json.loads(read(R50_FIRST))
+    if has_verdict(REREAD) or has_verdict(R50_SHEET) or record_problems(json.loads(read(R50))):
         raise SystemExit("REFUSED: a verdict is already on the new sheets or on the new R50 record")
     if first["train_sha256"] != ix["train_sha256"]:
         raise SystemExit("REFUSED: the first R50 record and the sheets are not of the same draw")
     led, tally = {}, {}
-    for x in ix["batches"]:
-        name, c = "batch_%02d_%s.md" % (x["batch"], x["category"]), collections.Counter()
-        got = parse(read(os.path.join(OUT, name)))
-        if list(got) != x["ids"]:
+    sheets = [(n, "batch_%02d_%s" % (x["batch"], x["category"]), x["ids"]) for n, _r, s in READ if s is None for x in ix["batches"]] + [(n, s[:-3], None) for n, _r, s in READ if s]
+    for n, name, ids in sheets:
+        c = collections.Counter()
+        got = parse(read(os.path.join(OUT, name + ".md")))
+        if ids is not None and list(got) != ids:
             raise SystemExit("REFUSED: %s does not hold the drawn rows" % name)
         for i, (v, s, was) in got.items():
-            if content_sha(old[i]) != s:
-                raise SystemExit("REFUSED: %s: the sheet does not show the row of %s" % (i, argv[0]))
+            if content_sha(olds[n][i]) != s:
+                raise SystemExit("REFUSED: %s: %s does not show the row of its round" % (i, name))
             st = status(v, s, by.get(i), was, G.detector_line(RD.detect(by[i]["question"], lex)) if was and i in by else "")
             c[st] += 1
-            led.setdefault(i, []).append({"batch": x["batch"], "verdict": v or None, "content_sha256": s, "status": st})
-        tally["%02d_%s" % (x["batch"], x["category"])] = dict(c)
+            led.setdefault(i, []).append({"sheet": name, "verdict": v or None, "content_sha256": s, "status": st})
+        tally[name] = dict(c)
     changed = [r["id"] for r in rows if r["id"] not in old or content_sha(old[r["id"]]) != content_sha(r)]
-    if os.path.exists(R50_FIRST) is False:
-        seen = parse(read(os.path.join(OUT, "batch_01_r50.md")))
-        first["picks"] = [dict(p, verdict=seen[p["id"]][0] or None) for p in first["picks"]]
-        if all(p["verdict"] for p in first["picks"]):
-            first.update(recorded_by="founder", recorded_date="2026-12-30")
-        G.write(R50_FIRST, json.dumps(first, ensure_ascii=False, indent=1) + "\n")
-    G.write(os.path.join(OUT, "ledger.json"), json.dumps({"what": "which verdict of the first sheets still stands after the fix round (scripts/qwen17/v21_g2_round.py)", "first_train_sha256": ix["train_sha256"], "train_sha256": sha, "by_batch": tally,
+    G.write(os.path.join(OUT, "ledger.json"), json.dumps({"what": "which verdict of every read sheet still stands after fix round %d (scripts/qwen17/v21_g2_round.py)" % (NOW - 1), "first_train_sha256": ix["train_sha256"], "train_sha256": sha, "by_sheet": tally,
             "changed_rows": changed, "gone_rows": sorted(set(old) - set(by)), "rows": led}, ensure_ascii=False, indent=1) + "\n")
     head = "Drawn from the CANDIDATE train file `%s` (not frozen)." % sha[:12]
-    L = ["# v21 G2, second round: every row changed by the fix round of 2026-12-30 (%d rows)" % len(changed), "", "Per row: **ok** or **BAD: reason**. The verdicts of all other rows stand, because their content is unchanged.", "", head, ""]
+    L = ["# v21 G2, round %d: every row changed by the final fix round of 2026-12-30 (%d rows)" % (NOW, len(changed)), "", "Per row: **ok** or **BAD: reason**. The verdicts of all other rows stand, because their content is unchanged.", "", head, ""]
     for k, i in enumerate(sorted(changed, key=lambda i: (by[i]["topic"], by[i]["v21_family"], i)), 1):
         L += G.show(k, by[i], "reread")
     G.write(REREAD, "\n".join(L))
     picks = FS.draw(rows, sha)
-    L = ["# v21 R50, second draw: the random 30 (30 rows)", "", "Reader: **founder**. " + G.CATS["r50"][2], "", head + " Drawn from train.jsonl only; the seed %d is the first 8 hex digits of that file's sha256." % FS.seed_of(sha), ""]
+    L = ["# v21 R50, draw %d: the random 30 (30 rows)" % NOW, "", "Reader: **founder**. " + G.CATS["r50"][2], "", head + " Drawn from train.jsonl only; the seed %d is the first 8 hex digits of that file's sha256." % FS.seed_of(sha), ""]
     for k, (i, _f) in enumerate(picks, 1):
         L += G.show(k, by[i], "r50")
     G.write(R50_SHEET, "\n".join(L))
     G.write(R50, json.dumps({"train_sha256": sha, "valid_sha256": rep["valid_sha256"], "drawn_from": "train.jsonl only", "seed": FS.seed_of(sha), "n": FS.N, "picks": [{"id": i, "family": f, "verdict": None} for i, f in picks],
             "recorded_by": None, "recorded_date": None}, ensure_ascii=False, indent=1) + "\n")
-    print(json.dumps({"changed": len(changed), "gone": len(set(old) - set(by)), "by_batch": tally}, ensure_ascii=False))
+    print(json.dumps({"changed": len(changed), "gone": len(set(old) - set(by)), "by_sheet": tally}, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

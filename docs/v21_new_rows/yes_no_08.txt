@@ -61,3 +61,4 @@ AN08|minimum_directors|t|company yangu nataka director mmoja tu, mimi mwenyewe, 
 AN08|annual_return_form_number|h|Fomu Na. 128 ndiyo inayotumika kwa ritani ya mwaka ya kampuni BRELA?|Ndiyo. Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128.|n=1
 AN08|nssf_register_employees_without_delay|o|employee mpya nimsubirishe mwaka mmoja kabla ya kumsajili NSSF, business imesajiliwa tayari|Hapana. Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mfanyakazi wake.|n=3
 AN08|tmda_replaces_tfda|o|Kwa duka la dawa, TFDA ndiyo mamlaka ya dawa hadi leo?|Hapana. Mamlaka ya dawa sasa ni TMDA (Tanzania Medicines and Medical Devices Authority).|n=1
+AN08|efd_threshold_tzs_11m|t|kuna kiwango cha sales za mwaka mzima ndipo nilazimike kununua machine ya EFD, shop ni mpya|Ndiyo. Asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT anatumia EFD bila kujali kiasi.|n=2

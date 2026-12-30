@@ -2,6 +2,8 @@
 
 Reader: **advisor**. NEW and re-rendered answer rows. The gate flagged none, so these are a random sample of the same population. Does the reply answer the question from the shown fact? Per row: **ok** or **BAD: reason**.
 
+Read by the advisor; verdicts as in `advisor_verdicts_2026-12-30.md`.
+
 Drawn from the CANDIDATE train file `0c116ef85861` (not frozen); a rebuild voids this sheet. The category holds 145 rows (planned 145).
 
 ### 1. `v21_6e1cfd9eb2a9`
@@ -14,7 +16,7 @@ ANSWER_3F, rule AN13, topic business_licence_levies, new
 - shown fact 3: Cheti cha VAT ya zuio (VAT withholding certificate) kinatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti kinatolewa si baadaye ya tarehe ambayo VAT inakuwa inalipwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, kuanzia 1 Julai 2026 (Sheria ya Fedha 2026 Kifungu 95). Hizi ni tarehe mbili tofauti. Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.
 - **reply:** Ada ya leseni ya biashara ya halmashauri hulipwa kwa halmashauri ya eneo ilipo biashara; biashara iliyo kijijini hulipa ada hiyo kwa Baraza la Kijiji.
 
-VERDICT: 
+VERDICT: ok
 
 ### 2. `v21_9b66913662a8`
 
@@ -26,7 +28,7 @@ ANSWER_3F, rule AN12, topic minimum_wage, re rendered
 - shown fact 3: Uhamishaji wa pesa kwa simu (mobile money transfers) ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 2).
 - **reply:** Ongezeko la kila sekta chini ya GN 605A ni kati ya TZS 20,000 (sekta ya chini zaidi) na TZS 195,000 (sekta ya juu zaidi) kwa mwezi.
 
-VERDICT: 
+VERDICT: ok
 
 ### 3. `v21_668daec9d572`
 
@@ -37,7 +39,7 @@ ANSWER_2F, rule AN12, topic efd, re rendered
 - shown fact 2: Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
 - **reply:** Anayetakiwa kutumia EFD anatoa risiti ya EFD kwa kila muamala, bila kujali kiasi; hakuna kiwango cha chini cha muamala.
 
-VERDICT: 
+VERDICT: ok
 
 ### 4. `v21_6deefe58f1d6`
 
@@ -48,7 +50,7 @@ ANSWER_2F, rule AN12, topic company_registration, new
 - shown fact 2: WCF inalipwa wapi, TRA au WCF? Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko kupitia portal.wcf.go.tz, si kwa TRA. WCF na SDL ni ushuru tofauti unaokusanywa na taasisi tofauti: WCF ni asilimia 0.5 ya mapato ya mfanyakazi (mshahara wa msingi na posho zisizobadilika), inalipwa Mfuko wa WCF na inagharamia fidia ya majeraha kazini; SDL ni asilimia 3.5 ya jumla ya mapato ghafi (waajiri wenye wafanyakazi 10 au zaidi), inalipwa TRA na inagharamia mafunzo ya ujuzi. Mfanyakazi hachangii WCF; ni kosa la jinai kwa mwajiri kukata mchango wa WCF kutoka kwa mfanyakazi.
 - **reply:** Kampuni binafsi (private company) kwa katiba yake inapunguza idadi ya wanachama hadi 50, bila kuhesabu wafanyakazi wake.
 
-VERDICT: 
+VERDICT: ok
 
 ### 5. `v21_f829f12d31c3`
 
@@ -58,7 +60,7 @@ YES_NO, rule AN08, topic efd, new
 - shown fact 1: Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
 - **reply:** Ndiyo. Anayetakiwa kutumia EFD anatoa risiti ya mashine kwa kila muamala, bila kujali kiasi kidogo kiasi gani.
 
-VERDICT: 
+VERDICT: ok
 
 ### 6. `v21_cc13346f0651`
 
@@ -70,7 +72,7 @@ YES_NO, rule AN08, topic efd, new
 - shown fact 3: Leseni ya biashara inaisha lini? Ni halali kwa miezi 12 tangu tarehe ilipotolewa, si tarehe maalum ya kalenda: SI 30 Juni wala 31 Machi (sheria ya zamani, ilibadilishwa). Unaweza kulipia ada ya hadi miaka 3 mfululizo (Sheria ya Leseni za Biashara).
 - **reply:** Ndiyo. Msambazaji aliyeidhinishwa anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji.
 
-VERDICT: 
+VERDICT: ok
 
 ### 7. `v21_bc54ca1b14ae`
 
@@ -82,7 +84,7 @@ ANSWER_3F, rule AN13, topic business_licence_levies, new
 - shown fact 3: Ukilipa kodi kupita kiasi, unaomba marejesho kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, na akikubali anarejesha ndani ya siku 14 tangu uamuzi. TRA ikichelewa, inakulipa riba kwa kiwango cha kisheria kuanzia tarehe ya uamuzi hadi siku ya kulipa.
 - **reply:** Mamlaka ya dawa inaitwa TMDA (Tanzania Medicines and Medical Devices Authority); TFDA haipo tena.
 
-VERDICT: 
+VERDICT: ok
 
 ### 8. `v21_096171466605`
 
@@ -93,7 +95,7 @@ PARTIAL, rule AN16, topic osha, new
 - shown fact 2: Kusajili kampuni gharama ya kuanzia ni TZS 95,000; kuhifadhi jina ni TZS 50,000. Ngazi za ada kwa mtaji wa hisa (share capital): hadi TZS 1,000,000 ni TZS 95,000; zaidi ya TZS 1,000,000 hadi TZS 5,000,000 ni TZS 175,000; zaidi ya TZS 5,000,000 hadi TZS 20,000,000 ni TZS 260,000; zaidi ya TZS 20,000,000 hadi TZS 50,000,000 ni TZS 290,000; zaidi ya TZS 50,000,000 hadi TZS 100,000,000 ni TZS 400,000; zaidi ya TZS 100,000,000 hadi TZS 500,000,000 ni TZS 450,000; zaidi ya TZS 500,000,000 hadi TZS 1,000,000,000 ni TZS 500,000; zaidi ya TZS 1,000,000,000 hadi TZS 10,000,000,000 ni TZS 600,000; zaidi ya TZS 10,000,000,000 ni TZS 1,000,000. Kampuni isiyo na mtaji wa hisa ni TZS 500,000. Kubadili jina ni TZS 22,000.
 - **reply:** Kila mwajiri lazima asajili mahali pa kazi na OSHA, bila kikomo cha idadi ya wafanyakazi. Sina taarifa kuhusu fine ya kutosajili OSHA.
 
-VERDICT: 
+VERDICT: ok
 
 ### 9. `v21_71f3645fe081`
 
@@ -103,7 +105,7 @@ ANSWER_1F, rule AN12, topic non_citizen_rules, re rendered
 - shown fact 1: Udalali au uwakala katika biashara na mali isiyohamishika ni shughuli iliyozuiwa kwa wageni (wasio raia) chini ya GN 487A (shughuli ya 11).
 - **reply:** Udalali au uwakala katika biashara na mali isiyohamishika umekatazwa kwa wasio raia chini ya GN 487A.
 
-VERDICT: 
+VERDICT: ok
 
 ### 10. `v21_ddd19bb9572b`
 
@@ -113,7 +115,7 @@ YES_NO, rule AN08, topic wcf, new
 - shown fact 1: Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali? Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi.
 - **reply:** Hapana. Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue ajali.
 
-VERDICT: 
+VERDICT: ok
 
 ### 11. `v21_7e36cfd5003f`
 
@@ -125,7 +127,7 @@ ANSWER_3F, rule AN13, topic employment_terms, new
 - shown fact 3: Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida (ELRA).
 - **reply:** Mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi: jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida.
 
-VERDICT: 
+VERDICT: ok
 
 ### 12. `v21_7942242bf4e4`
 
@@ -136,7 +138,7 @@ YES_NO, rule AN01, topic non_citizen_rules, re rendered
 - shown fact 2: Kuoa au kuolewa na raia wa Tanzania HAKUKUPI msamaha wa GN487A wala uraia. Mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
 - **reply:** Hapana. Kuoa au kuolewa na raia wa Tanzania hakukupi msamaha wa GN 487A wala uraia; mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa.
 
-VERDICT: 
+VERDICT: ok
 
 ### 13. `v21_fadae131b74a`
 
@@ -146,7 +148,7 @@ ANSWER_1F, rule AN12, topic company_registration, reply renewed
 - shown fact 1: Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
 - **reply:** Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
 
-VERDICT: 
+VERDICT: ok
 
 ### 14. `v21_a7185d9f993f`
 
@@ -156,7 +158,7 @@ ANSWER_1F, rule AN01, topic sdl, new
 - shown fact 1: SDL niliyolipa inapunguza kodi ya mapato ya biashara yangu? Ndiyo: SDL iliyotozwa na kulipwa inaondolewa kama gharama wakati wa kukokotoa mapato yanayotozwa kodi ya mapato (Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET), kwa kanuni za makato za Sheria ya Kodi ya Mapato).
 - **reply:** Ndiyo. SDL iliyotozwa na kulipwa inaondolewa kama gharama wakati wa kukokotoa mapato yanayotozwa kodi ya mapato.
 
-VERDICT: 
+VERDICT: ok
 
 ### 15. `v21_9b2c8b4fe877`
 
@@ -167,7 +169,7 @@ TWIN, rule AN16, topic efd, new
 - shown fact 2: Nikikosa kutoa risiti ya EFD adhabu ni nini? Kutotoa risiti ya mashine (EFD) ni kosa la jinai. Faini ni kiasi kikubwa zaidi kati ya asilimia 20 ya thamani ya mauzo na alama 100 za sarafu (TZS 2,000,000, kwa kuwa alama moja ni TZS 20,000), lakini faini isizidi alama 200 (TZS 4,000,000); au kifungo kisichozidi miaka 3, au vyote viwili (Sheria ya Usimamizi wa Kodi, kama ilivyorekebishwa na Sheria ya Fedha 2024).
 - **reply:** Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe. Kutotoa risiti ya EFD: faini ni kiasi kikubwa zaidi kati ya asilimia 20 ya thamani ya mauzo na TZS 2,000,000, lakini isizidi TZS 4,000,000; au kifungo kisichozidi miaka 3, au vyote viwili.
 
-VERDICT: 
+VERDICT: ok
 
 ### 16. `v21_5f8f6410a1a7`
 
@@ -177,7 +179,7 @@ ANSWER_1F, rule AN12, topic vat, re rendered
 - shown fact 1: Daktari au kliniki inatozwa VAT? Huduma za afya ni msamaha zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uliza TRA.
 - **reply:** Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa, au chini ya usimamizi wake.
 
-VERDICT: 
+VERDICT: BAD: the reply adds "au chini ya usimamizi wake" (or under their supervision), which the shown fact does not say. That is ungrounded text. Make the reply state only what the fact says (and keep the fact's "uliza TRA" caveat if it is used).
 
 ### 17. `v21_cb0838b8162a`
 
@@ -187,7 +189,7 @@ ANSWER_1F, rule AN01, topic wcf, new
 - shown fact 1: Mwajiri anayeanza biashara baada ya mwezi wa Februari anawasilisha taarifa za biashara yake kwa Mkurugenzi Mkuu wa WCF kwa Fomu WCR-2 ndani ya siku saba za kazi.
 - **reply:** Anawasilisha taarifa za biashara yake kwa Mkurugenzi Mkuu wa WCF kwa Fomu WCR-2 ndani ya siku saba za kazi.
 
-VERDICT: 
+VERDICT: ok
 
 ### 18. `v21_8715820a587c`
 
@@ -197,7 +199,7 @@ ANSWER_1F, rule AN12, topic paye, re rendered
 - shown fact 1: Mfano wa hesabu ya PAYE: PAYE kwa mshahara wa TZS 800,000 kwa mwezi (mkazi). Mshahara huu uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 68,000 + TZS 10,000 = TZS 78,000.
 - **reply:** PAYE kwa mshahara wa TZS 800,000 kwa mwezi ni TZS 78,000 (TZS 68,000 kwa mshahara hadi TZS 760,000, pamoja na asilimia 25 ya TZS 40,000 inayozidi).
 
-VERDICT: 
+VERDICT: ok
 
 ### 19. `v21_970e6eb4af5c`
 
@@ -207,7 +209,7 @@ YES_NO, rule AN08, topic vat, new
 - shown fact 1: Nitatakiwa kusajiliwa VAT kuanzia lini? Kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000, au mauzo ya miezi 6 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 100,000,000 (Sheria ya VAT; GN 448Y ya 2023).
 - **reply:** Hapana. Unatakiwa kusajiliwa VAT kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000.
 
-VERDICT: 
+VERDICT: ok
 
 ### 20. `v21_2af932a753e6`
 
@@ -217,7 +219,7 @@ YES_NO, rule AN12, topic business_licence_levies, reply renewed
 - shown fact 1: Nani hatozwi ushuru wa soko? Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.
 - **reply:** Hapana. Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga.
 
-VERDICT: 
+VERDICT: ok
 
 ### 21. `v21_8ec90202ff7a`
 
@@ -229,7 +231,7 @@ COMPUTE, rule AN01, topic vat, new
 - shown fact 3: Kiwango cha chini cha VAT kwa kila kipande cha bidhaa za mtaji ili kustahili ahirisho ni kiasi gani? Ni TZS 10,000,000 za VAT inayolipwa kwa kila kipande cha bidhaa za mtaji zilizotengenezwa nchini (GN 448Y ya 2023, kanuni ya 5).
 - **reply:** Kiwango cha chini ni TZS 10,000,000 za VAT inayolipwa kwa kila kipande cha bidhaa za mtaji: TZS 10,000,000 − TZS 8,600,000 = TZS 1,400,000. Hivyo VAT ya mtambo imepungua TZS 1,400,000 kufikia kiwango cha chini cha ahirisho.
 
-VERDICT: 
+VERDICT: ok
 
 ### 22. `v21_18890dbe7a91`
 
@@ -241,7 +243,7 @@ TWIN, rule AN16, topic employment_terms, new
 - shown fact 3: Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.
 - **reply:** Ajira ikiisha mahali tofauti na ulipoajiriwa, mwajiri anapaswa kukusafirisha wewe na mizigo yako hadi mahali ulipoajiriwa, au kulipia usafiri huo. Ajira inapoisha, mwajiri anapaswa kukulipa mshahara wa kazi uliyofanya na malipo ya likizo ya mwaka ambayo hujachukua.
 
-VERDICT: 
+VERDICT: ok
 
 ### 23. `v21_da8c843a9145`
 
@@ -251,7 +253,7 @@ ANSWER_1F, rule AN12, topic non_citizen_rules, re rendered
 - shown fact 1: Kibali cha ukazi Class A ni cha nani? Ni cha wawekezaji wa kigeni wanaojiajiri.
 - **reply:** Kibali cha ukazi Class A ni cha wawekezaji wageni wanaojiajiri.
 
-VERDICT: 
+VERDICT: ok
 
 ### 24. `v21_4e1ce7c5166c`
 
@@ -262,7 +264,7 @@ COMPUTE, rule AN01, topic vat, new
 - shown fact 2: Shughuli ya 10 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uendeshaji wa makumbusho au maduka ya curio.
 - **reply:** VAT ya zuio kwa huduma ni asilimia 6 ya thamani ya mauzo: 6% × TZS 2,500,000 = TZS 150,000. Kwa hiyo zuio la VAT hapo ni TZS 150,000.
 
-VERDICT: 
+VERDICT: ok
 
 ### 25. `v21_4a16cfc80a0c`
 
@@ -274,7 +276,7 @@ ANSWER_3F, rule AN13, topic non_citizen_rules, new
 - shown fact 3: EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24; ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 - **reply:** Hakuna Class D: Tanzania ina Class A (wawekezaji), Class B (wageni walioajiriwa) na Class C (watafiti na wajitolea) tu.
 
-VERDICT: 
+VERDICT: ok
 
 ### 26. `v21_12558b8229fd`
 
@@ -286,7 +288,7 @@ MULTI_LIMB, rule AN15, topic income_tax, new
 - shown fact 3: Kampuni yenye hasara miaka mitatu mfululizo hulipa AMT (Alternative Minimum Tax) ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025 (awali ilikuwa asilimia 0.5). Haitumiki kwa kampuni za kilimo, afya, elimu, wala kampuni za usindikaji chai hadi Juni 2027.
 - **reply:** Kampuni yenye hasara miaka mitatu mfululizo hulipa AMT ya asilimia 1 ya mauzo ya mwaka wa tatu. Baada ya miaka 4 mfululizo ya hasara ya kodi, ni asilimia 60 tu ya mapato ya mwaka wa 5 inayoweza kupunguzwa kwa hasara hizo.
 
-VERDICT: 
+VERDICT: ok
 
 ### 27. `v21_a12bdf5a91cf`
 
@@ -297,7 +299,7 @@ TOPIC_FLOOR_IP, rule AN01, topic trademarks_ip, new
 - shown fact 2: Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfululizo wa alama — ya kwanza TZS 60,000, zinazofuata TZS 30,000; kuhuisha mfululizo — ya kwanza TZS 30,000, zinazofuata TZS 10,000; taarifa ya pingamizi TZS 60,000; kujibu pingamizi TZS 50,000; kusikiliza pingamizi TZS 70,000; maelezo ya uamuzi TZS 50,000; kusajili mmiliki mpya TZS 50,000; kubadili mmiliki au mtumiaji TZS 50,000; kubadili anwani ya biashara TZS 20,000; kuvunja ubia TZS 50,000; kurejeshewa ada TZS 30,000; ada ya nyongeza kanuni 54 TZS 30,000; kiingizo kingine chochote TZS 10,000.
 - **reply:** Ada ya kusikiliza pingamizi la alama ya biashara ni TZS 70,000.
 
-VERDICT: 
+VERDICT: ok
 
 ### 28. `v21_9714031bba9b`
 
@@ -309,7 +311,7 @@ COMPUTE, rule AN01, topic income_tax, new
 - shown fact 3: Leseni ya biashara inagharimu kiasi gani? Ada imepangwa kitaifa chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na halmashauri hairuhusiwi kutoza zaidi ya ada iliyopangwa. Ada hutegemea aina ya biashara na eneo (jiji au manispaa, wilaya au mji, au kijiji) na kama ni leseni kuu au ya tawi. Uliza halmashauri yako kwa ada ya aina yako.
 - **reply:** Kundi la 3 la mali (samani na vifaa vya ofisi) hushuka thamani kwa asilimia 12.5 kwa njia ya salio linalopungua: 12.5% × TZS 6,400,000 = TZS 800,000, kisha TZS 6,400,000 − TZS 800,000 = TZS 5,600,000. Hivyo salio ni TZS 5,600,000.
 
-VERDICT: 
+VERDICT: ok
 
 ### 29. `v21_927c9e591bb6`
 
@@ -320,7 +322,7 @@ YES_NO, rule AN08, topic employment_terms, new
 - shown fact 2: VAT ya zuio kwa huduma ni asilimia ngapi? Ni asilimia 6 ya thamani ya mauzo (ankara bila VAT), kuanzia tarehe 1 Julai 2025 (Sheria ya Fedha 2025, Sheria ya VAT). Kiwango cha kawaida cha VAT cha asilimia 18 kinagawanywa: wakala wa kuzuia anapeleka asilimia 6 TRA na muuzaji anapokea asilimia 12 iliyobaki (sheria inataja asilimia 12 hii waziwazi).
 - **reply:** Ndiyo. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita tangu alipopewa tuzo.
 
-VERDICT: 
+VERDICT: ok
 
 ### 30. `v21_14c577d1d36f`
 
@@ -330,7 +332,7 @@ YES_NO, rule AN08, topic business_licence_levies, new
 - shown fact 1: Mahakamani, ukithibitisha kuwa kosa lilitokea ndani ya siku 21 tangu leseni ilipoisha (au tangu ulipoanza biashara), faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa.
 - **reply:** Ndiyo. Mahakamani, ukithibitisha kuwa kosa la leseni lilitokea ndani ya siku 21 tangu leseni ilipoisha, faini ya juu ni TZS 10,000 kwa biashara ya halmashauri.
 
-VERDICT: 
+VERDICT: ok
 
 ### 31. `v21_559050da075b`
 
@@ -341,7 +343,7 @@ ANSWER_2F, rule AN12, topic sdl, new
 - shown fact 2: Hataza ya Tanzania inadumu kwa muda gani? Muda wa msingi ni miaka 10 tangu tarehe ya kuwasilisha ombi (Sheria ya Hataza (Usajili)). Mmiliki au mwenye leseni anaweza kuomba nyongeza mbili tofauti za miaka 5 kila moja (ombi litolewe miezi 1 hadi 12 kabla ya kila kipindi kuisha, na ikiwa uvumbuzi unatumika Tanzania au sababu halali ya kutoutumia imethibitishwa), hadi kiwango cha juu cha miaka 20 ikiwa nyongeza zote mbili zimeombwa na kutolewa. Hataza isiyoombewa nyongeza huisha baada ya miaka 10.
 - **reply:** Mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL.
 
-VERDICT: 
+VERDICT: ok
 
 ### 32. `v21_2e91d5057f61`
 
@@ -353,7 +355,7 @@ TOPIC_FLOOR_IP, rule AN01, topic trademarks_ip, new
 - shown fact 3: Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malipo ya ziada kufanywa). Kamishna ana siku 90 kutoa uamuzi kwa maandishi. VAT uliyolipa zaidi ya kiasi kwenye return pia hurejeshwa kwa ombi (Sheria ya VAT).
 - **reply:** Ada ya kubadili anwani ya biashara ni TZS 20,000.
 
-VERDICT: 
+VERDICT: ok
 
 ### 33. `v21_83ef7cd74714`
 
@@ -365,7 +367,7 @@ MULTI_LIMB, rule AN15, topic sdl, new
 - shown fact 3: WCF (Workers Compensation Fund): mwajiri analipa asilimia 0.5 ya jumla ya mishahara yote kila mwezi. Si kiasi kisichobadilika — inategemea mishahara.
 - **reply:** SDL ni asilimia 3.5 ya mishahara ya wafanyakazi. NSSF jumla ni asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Mwajiri analipa WCF asilimia 0.5 ya jumla ya mishahara yote kila mwezi.
 
-VERDICT: 
+VERDICT: ok
 
 ### 34. `v21_e96080076af6`
 
@@ -376,7 +378,7 @@ TOPIC_FLOOR_IP, rule AN01, topic trademarks_ip, new
 - shown fact 2: Nimefanya kazi chini ya miezi 6, nikiachishwa naweza kudai kuachishwa kazi isivyo haki? Hapana: ulinzi dhidi ya kuachishwa kazi isivyo haki hauwahusu aliyefanya kazi kwa mwajiri yuleyule chini ya miezi 6, iwe kwa mkataba mmoja au zaidi (ELRA).
 - **reply:** Ombi linashughulikiwa baada ya malipo kupokelewa.
 
-VERDICT: 
+VERDICT: ok
 
 ### 35. `v21_09e122210a6e`
 
@@ -387,7 +389,7 @@ PARTIAL, rule AN16, topic business_licence_levies, new
 - shown fact 2: Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara; afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe.
 - **reply:** Leseni za kawaida (kundi B) hutolewa na halmashauri ya eneo lako, na leseni za kundi A hutolewa na BRELA. Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara. Sina taarifa kuhusu adhabu ya kuchelewa leseni.
 
-VERDICT: 
+VERDICT: ok
 
 ### 36. `v21_0b169e618f6c`
 
@@ -397,4 +399,4 @@ ANSWER_1F, rule AN12, topic sdl, reply renewed
 - shown fact 1: Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Wafanyakazi 10 hasa wanalipa SDL (wako ndani). Si 11, si 4.
 - **reply:** Kizingiti cha SDL ni wafanyakazi 10 au zaidi.
 
-VERDICT: 
+VERDICT: ok

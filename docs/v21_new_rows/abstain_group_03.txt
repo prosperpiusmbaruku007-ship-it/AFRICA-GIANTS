@@ -42,6 +42,6 @@ AN11|company_registration|r|foreign company inataka ku-file balance sheet BRELA,
 AN11|trademarks_ip|h|Mfanyabiashara wa Dubai anasajili nembo yake Tanzania kwa hatua zipi?|shown=trademark_registration_steps;why=trademark_foreigners_and_companies (a foreigner goes through an agent)
 AN11|business_licence_levies|o|Mfugaji anayeuza ng'ombe wake mwenyewe mnadani anahitaji leseni ya biashara?|shown=business_licence_renewal_tax_clearance;why=business_licence_who_needs (own livestock)
 AN11|business_licence_levies|o|ninayo mining license ya dhahabu, na business license ya council nayo niwe nayo|shown=business_licence_display_inspection;why=business_licence_who_needs (minerals trade with a mining licence)
-AN11|business_licence_levies|r|nakaanga samaki jioni pale sokoni, market dues zangu ni sh ngapi kwa siku|shown=market_dues_no_national_amount;why=market_dues_exemptions (small sellers of cooked food)
+AN11|business_licence_levies|r|nakaanga samaki jioni pale sokoni, market dues zangu ni sh ngapi kwa siku|shown=council_hotel_levy_rate_current;why=market_dues_exemptions (small sellers of cooked food)
 AN11|non_citizen_rules|o|mke wangu ni raia wa Burundi, anataka kufungua salon, ndoa yetu inamruhusu|shown=gn487a_effective_date;why=gn487a_marriage_no_exemption
 AN11|non_citizen_rules|o|Mwanahisa wa kigeni asiyeendesha biashara anaguswa na agizo la wasio raia?|shown=gn487a_legal_authority;why=gn487a_shareholder_vs_operator_distinction

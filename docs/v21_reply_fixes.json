@@ -1,5 +1,5 @@
 {
- "what": "reserve answer rows whose reply is replaced and nothing else (question, facts and id stay): the reply dropped a caveat its shown fact gives. Founder with the advisor, G2 verdicts of 2026-12-30, fix 1 and its siblings. scripts/qwen17/build_v21_reserve.py applies this list and refuses a name that is no answered reserve row.",
+ "what": "reserve answer rows whose reply is replaced and nothing else (question, facts and id stay). Founder with the advisor, G2 verdicts of 2026-12-30: the service-levy caveat (first round), and the medical-services VAT reply that added words its fact does not say (final round). scripts/qwen17/build_v21_reserve.py applies this list and refuses a name that is no answered reserve row.",
  "rows": [
   {
    "row": "qwen17_v18:q18_10728",
@@ -20,6 +20,38 @@
   {
    "row": "qwen17_v20:q18_10752",
    "reply": "Sheria inagongana: kifungu cha msingi kinamtaja mtu yeyote mwenye leseni ya biashara na mauzo yanayozidi TZS 4,000,000, lakini Jedwali la Sheria ya Fedha za Serikali za Mitaa bado linaorodhesha wasio-corporate kama wasiotozwa ushuru wa huduma. Uliza halmashauri yako na omba jibu kwa maandishi."
+  },
+  {
+   "row": "qwen17:q17_06083",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17_v18:q18_07810",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17_v18:q18_07788",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17:q17_06094",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17_v18:q18_07822",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17:q17_06085",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17_v18:q18_07824",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
+  },
+  {
+   "row": "qwen17_v18:q18_07802",
+   "reply": "Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa."
   }
  ]
 }

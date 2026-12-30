@@ -1,157 +1,157 @@
 {
- "train_sha256": "d0a59ef2ce99b0fe1cafde36bc78e564816e7a655464bbe70ff96ec3d2f97d5d",
+ "train_sha256": "aa707b6df8c3ba78145eb6f2662987c849e0e61d69ddffd9e268f19e56a5d257",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "drawn_from": "train.jsonl only",
- "seed": 3500515058,
+ "seed": 2859498349,
  "n": 30,
  "picks": [
   {
-   "id": "v21_d783e4689c1b",
+   "id": "v21_493f3c72310d",
    "family": "AB",
    "verdict": null
   },
   {
-   "id": "v21_52da76443439",
+   "id": "v21_ec23c9b6a94e",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_f02b9d2fb35e",
+   "id": "v21_cdff7a84c9f9",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_696a3bbfe035",
+   "id": "v21_2d200373846e",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_255962607e4e",
+   "id": "v21_9b09a0f7fac6",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_c8d64c0b380d",
+   "id": "v21_24d9bef0f5b7",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_f9c054b5d96e",
+   "id": "v21_843ebc805d09",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_12cf5ed1a1a7",
+   "id": "v21_6f61722294f6",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_4232ba3819b5",
+   "id": "v21_1f993ec08d59",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_322a131997f4",
+   "id": "v21_372f347c93da",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_5332f7514395",
+   "id": "v21_043ebe838bad",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_48493905ddad",
+   "id": "v21_4da4a236075b",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_4548d9ba9d8f",
+   "id": "v21_0345404bd984",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_fd5ecd36672f",
+   "id": "v21_14932fbc8c3b",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_ac0ece4d49bc",
+   "id": "v21_29fc960e126b",
    "family": "AN",
    "verdict": null
   },
   {
-   "id": "v21_d968e70a8704",
+   "id": "v21_ce8bbce0ca46",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "v21_8cf8be1ffd1b",
+   "id": "v21_813ca5d9e40b",
    "family": "CV",
    "verdict": null
   },
   {
-   "id": "v21_ece4c01cc161",
+   "id": "v21_a2e11d22fa86",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "v21_751025d48f67",
+   "id": "v21_cf8e791ac7ce",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "v21_48f0e664f2cb",
+   "id": "v21_ca985be428b5",
    "family": "H",
    "verdict": null
   },
   {
-   "id": "v21_1077aefd4f3c",
+   "id": "v21_71d5e3e23ca9",
    "family": "RT",
    "verdict": null
   },
   {
-   "id": "v21_a9f36e001b63",
+   "id": "v21_e765110c84e1",
    "family": "RT",
    "verdict": null
   },
   {
-   "id": "v21_0120ac1c1991",
+   "id": "v21_05ba3f0571d9",
    "family": "SC",
    "verdict": null
   },
   {
-   "id": "v21_a3cba4c43a18",
+   "id": "v21_a30d4f832bb7",
    "family": "SC",
    "verdict": null
   },
   {
-   "id": "v21_8b767c0d09dd",
+   "id": "v21_27f9f04c41b8",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "v21_7a3a62a2ea4f",
+   "id": "v21_7125a23bcd4a",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "v21_ac55f0a5892c",
+   "id": "v21_ccdc49167b08",
    "family": "SF",
    "verdict": null
   },
   {
-   "id": "v21_be4e34539d37",
+   "id": "v21_30999c9363af",
    "family": "TN",
    "verdict": null
   },
   {
-   "id": "v21_ea180090cdf2",
+   "id": "v21_975ae110ce71",
    "family": "U",
    "verdict": null
   },
   {
-   "id": "v21_36ef77a6702b",
+   "id": "v21_475d2500b344",
    "family": "U",
    "verdict": null
   }

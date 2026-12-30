@@ -68,9 +68,11 @@ def test_the_committed_ledger_is_of_this_train_file_and_no_changed_row_keeps_a_v
     changed = set(led["changed_rows"])
     for i, xs in led["rows"].items():
         for x in xs:
-            assert (x["status"] in ("stands", "awaiting", "register changed")) == (i in by and i not in changed), i
+            assert x["status"] not in ("stands", "awaiting", "register changed") or (i in by and i not in changed), i
             assert x["status"] != "stands" or (x["verdict"] and x["content_sha256"] == C.content_sha(by[i])), i
+        assert i not in by or i in changed or any(x["status"] in ("stands", "register changed") for x in xs), i   # a sheet row that is still in the set has a standing verdict or is read again
     assert set(C.parse(C.read(C.REREAD))) == changed
+    assert not any(x["status"] == "awaiting" for xs in led["rows"].values() for x in xs)                       # every sheet of rounds 1 and 2 was read
 
 
 def test_every_flagged_row_was_changed_or_its_register_was(world):
@@ -79,10 +81,12 @@ def test_every_flagged_row_was_changed_or_its_register_was(world):
     assert flagged and set(flagged.values()) <= {"re-read", "gone", "register changed"}, flagged
 
 
-def test_the_first_sheets_keep_what_the_founder_wrote():
+def test_the_sheets_keep_what_was_written():
     n = {}
-    for b in (1, 2, 9, 10, 11, 12, 13, 14):
+    for b in range(1, 23):
         x = json.loads(C.read(os.path.join(G.OUT, "index.json")))["batches"][b - 1]
         v = [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "batch_%02d_%s.md" % (b, x["category"])))).values()]
         n[b] = (sum(y in C.GOOD for y in v), len(v))
-    assert n == {1: (30, 30), 2: (39, 40), 9: (40, 40), 10: (37, 40), 11: (39, 40), 12: (30, 30), 13: (30, 30), 14: (30, 30)}
+    assert n == {1: (30, 30), 2: (39, 40), 3: (39, 40), 4: (38, 40), **{b: (40, 40) for b in (5, 6, 7, 8, 9)}, 10: (37, 40), 11: (39, 40), 12: (30, 30), 13: (30, 30), 14: (30, 30), 15: (35, 37), 16: (35, 36), 17: (35, 36), 18: (36, 36),
+                 19: (37, 38), 20: (38, 38), 21: (37, 37), 22: (37, 37)}
+    assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_02.md"))).values()] == ["ok"] * 36

@@ -1,5 +1,5 @@
 {
- "what": "formal reserve rows swapped out for new real-user rows of the same rule and topic (founder, 2026-12-29, point C): U 26, ABSTAIN_H08 22 (19 short, 22 once address-word rows beyond 20% count as formal). Chosen by a fixed hash, one per cell for U and at most two for H08; scripts/qwen17/build_v21_reserve.py refuses a name that is no longer such a row. ANSWER_2F 1: a row that put VAT on rice, found by the VAT exempt-goods scan (founder, 2026-12-29, assembly decision 2).",
+ "what": "formal reserve rows swapped out for new real-user rows of the same rule and topic (founder, 2026-12-29, point C): U 26, ABSTAIN_H08 22 (19 short, 22 once address-word rows beyond 20% count as formal). Chosen by a fixed hash, one per cell for U and at most two for H08; scripts/qwen17/build_v21_reserve.py refuses a name that is no longer such a row. ANSWER_2F 1: a row that put VAT on rice, found by the VAT exempt-goods scan (founder, 2026-12-29, assembly decision 2). ANSWER_1F 2 and YES_NO 1 (founder with the advisor, 2026-12-30, final round): their reply had to change, and a row with a new reply may not sit beside an old question as near as theirs (B5); new rows teach the corrected answer. A real-user row is named only with \"real_user\": true.",
  "rows": [
   {
    "row": "qwen17_v18:q18_04411",
@@ -343,6 +343,28 @@
    "family": "U",
    "rule": "U08",
    "topic": "vat"
+  },
+  {
+   "row": "qwen17:q17_06082",
+   "kind": "answer",
+   "family": "ANSWER_1F",
+   "rule": "AN01",
+   "topic": "vat"
+  },
+  {
+   "row": "qwen17:q17_06091",
+   "kind": "answer",
+   "family": "ANSWER_1F",
+   "rule": "AN01",
+   "topic": "vat"
+  },
+  {
+   "row": "qwen17:q17_17435",
+   "kind": "answer",
+   "family": "YES_NO",
+   "rule": "AN08",
+   "topic": "efd",
+   "real_user": true
   }
  ]
 }

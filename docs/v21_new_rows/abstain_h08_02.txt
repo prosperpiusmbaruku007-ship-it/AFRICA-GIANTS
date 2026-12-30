@@ -14,8 +14,8 @@ H08|trademarks_ip|r|wakala wa trademark anayesimamia mgeni anachaji fee ya sh ng
 H08|business_licence_levies|t|Halmashauri huchukua siku ngapi kutoa leseni ya biashara baada ya maombi?|shown=business_licence_who_needs
 H08|business_licence_levies|h|nabadilisha aina ya bidhaa za duka, council wanataka license mpya au ile ile inatosha|shown=business_licence_display_inspection
 H08|employment_terms|t|ofisi ya CMA ya wilaya inafungwa saa ngapi, contract yangu nataka kuipeleka leo|shown=cma_what_it_is_and_does
-H08|employment_terms|h|cma form ya kumpa mtu uwakilishi wangu inaandikwaje, order ya hearing ni kesho|shown=cma_representation
-H08|employment_terms|t|notice ya retrenchment kwa staff inatolewa siku ngapi kabla ya kikao cha kwanza|shown=retrenchment_employer_steps
+H08|employment_terms|h|cma form ya kumpa mtu uwakilishi wangu inaandikwaje, order ya hearing ni kesho|shown=cma_mediation_time_limit
+H08|employment_terms|t|notice ya retrenchment kwa staff inatolewa siku ngapi kabla ya kikao cha kwanza|shown=retrenchment_severance_still_due
 H08|tax_administration|t|control number ya TRA nikitengeneza ina-expire baada ya siku ngapi|shown=tra_pay_taxes_channel
 H08|vat|d|Uamuzi wa Kamishna kuhusu ombi la kuahirisha VAT hutolewa ndani ya siku ngapi?|shown=vat_deferment_form_number
 H08|withholding_tax|h|certificate ya zuio la supplier nimeikosea jina, naibadilisha vipi kwenye portal|shown=wht_deadline

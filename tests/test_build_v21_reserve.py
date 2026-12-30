@@ -71,7 +71,7 @@ def test_a_reply_repeats_only_over_one_fact_and_at_most_six_times(rows):
 
 def test_a_carried_row_is_byte_for_byte_and_a_re_render_changes_only_the_facts(rows, pool):
     fixed = R.load_fixes()
-    assert {r["v21_from"] for r in rows if r["v21_origin"] == "reply_renewed"} == {f["row"] for f in fixed} and len(fixed) == 5               # only the replies corrected by a G2 verdict differ (founder, 2026-12-30)
+    assert {r["v21_from"] for r in rows if r["v21_origin"] == "reply_renewed"} == {f["row"] for f in fixed} and len(fixed) == 13               # only the replies corrected by a G2 verdict differ (founder, 2026-12-30)
     for r in rows:
         old = pool[r["v21_from"]]
         assert r["question"] == old["question"] and r["messages"][0] == old["messages"][0] and (r["messages"][2] == old["messages"][2]) == (r["v21_origin"] != "reply_renewed"), r["id"]
@@ -99,9 +99,10 @@ def test_do_not_carry_rows_are_absent_and_the_counts_match_the_report_and_the_fi
     assert rep["rows"] == len(rows) and rep["families"] == json.loads(json.dumps(R.counts(rows)))
     fit = json.load(open(V.OUT, encoding="utf-8"))["modes"]["strict"]["families"]
     out = collections.Counter(s["family"] for s in R.load_swaps())                                           # the formal rows that left for new real-user rows (founder, 2026-12-29, C)
-    assert out == {"U": 26, "ABSTAIN_H08": 22, "ANSWER_2F": 1}
+    assert out == {"U": 26, "ABSTAIN_H08": 22, "ANSWER_2F": 1, "ANSWER_1F": 2, "YES_NO": 1}
+    real = collections.Counter(s["family"] for s in R.load_swaps() if s.get("real_user"))                      # a real-user row that left (G2 final round, 2026-12-30)
     for f, c in rep["families"].items():
-        assert (c["carried"] + c["re_rendered"] + c["reply_renewed"] + out[f], c["real_user"], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
+        assert (c["carried"] + c["re_rendered"] + c["reply_renewed"] + out[f], c["real_user"] + real[f], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
         if not out[f]:
             assert (c["carried"], c["re_rendered"] + c["reply_renewed"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
 
@@ -120,17 +121,24 @@ def test_a_named_formal_row_leaves_and_nothing_else():
 @pytest.mark.parametrize("change", [{"row": "v17:zzz"}, {"row": "v17:b"}, {"rule": "U02"}, {"topic": "sdl"}, {"family": "RT"}, {"kind": "answer"}, "twice"])
 def test_a_swap_that_is_not_a_formal_row_of_that_cell_is_refused(change):
     s = {"row": "v17:a", "kind": "understand", "family": "U", "rule": "U01", "topic": "vat"}
-    with pytest.raises(ValueError, match="not a formal reserve row"):
+    with pytest.raises(ValueError, match="not a reserve row of that cell and register"):
         R.swap_out(_swap_rows(), [s, dict(s)] if change == "twice" else [dict(s, **change)])
 
 
+def test_a_real_user_row_leaves_only_when_the_entry_says_so():
+    s = {"row": "v17:b", "kind": "understand", "family": "U", "rule": "U01", "topic": "vat", "real_user": True}
+    assert [r["v21_from"] for r in R.swap_out(_swap_rows(), [s])] == ["v17:a", "v17:c"]
+    with pytest.raises(ValueError):
+        R.swap_out(_swap_rows(), [dict(s, row="v17:a")])
+
+
 def test_every_swapped_cell_has_its_new_real_user_rows(rows):
-    """each formal row that left is made good by a new real-user row of the same family, rule and topic."""
+    """each row that left is made good by a new real-user row of the same family, rule and topic (a corrected medical-VAT row may be formal: ANSWER_1F stays above its floor)."""
     new = [r for n in ("new_understand.jsonl", "new_writer.jsonl") for r in _rows(os.path.join("drafts", n))]
     have = collections.Counter((r["v21_family"], r["rule_id"], r["topic"]) for r in new if r["v21_real_user"])
     need = collections.Counter((s["family"], s["rule"], s["topic"]) for s in R.load_swaps())
-    assert sum(need.values()) == 49 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
-    assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08", "ANSWER_2F")}
+    assert sum(need.values()) == 52 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
+    assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08", "ANSWER_2F", "ANSWER_1F", "YES_NO")}
 
 
 # ---- reply fixes: the same row with a corrected reply (founder, 2026-12-30) ----
@@ -159,4 +167,4 @@ def test_a_reply_fix_never_touches_an_abstaining_row():
 def test_every_listed_fix_is_in_the_committed_reserve(rows):
     by = {r["v21_from"]: r for r in rows if r["kind"] != "understand"}
     fixes = R.load_fixes()
-    assert len(fixes) == 5 and all(by[f["row"]]["answer"] == f["reply"] for f in fixes)
+    assert len(fixes) == 13 and all(by[f["row"]]["answer"] == f["reply"] for f in fixes)

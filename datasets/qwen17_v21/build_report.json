@@ -2,31 +2,31 @@
  "what": "the assembled v21 set (scripts/qwen17/build_v21_dataset.py)",
  "status": "CANDIDATE, NOT FROZEN: the G2 reading, the R50 verdicts and training_gate.py are still owed",
  "rows": 15200,
- "new_rows_not_yet_read": 8430,
- "train_sha256": "d0a59ef2ce99b0fe1cafde36bc78e564816e7a655464bbe70ff96ec3d2f97d5d",
+ "new_rows_not_yet_read": 8433,
+ "train_sha256": "aa707b6df8c3ba78145eb6f2662987c849e0e61d69ddffd9e268f19e56a5d257",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "valid": "datasets/qwen17_v20/valid.jsonl byte for byte",
- "dataset_sha256": "b0fc2754a825d76a992925dc47374d39ea2c9347447ca774e8fc7fdbaf91cdea",
+ "dataset_sha256": "5272cee90914aeb17990dba8a5ea661be6bca2f372b46727c86b7b75621aa43c",
  "families": {
   "ANSWER_1F": {
-   "carried": 961,
-   "new": 682,
-   "re_rendered": 434,
-   "reply_renewed": 239,
+   "carried": 957,
+   "new": 684,
+   "re_rendered": 433,
+   "reply_renewed": 242,
    "rows": 2316
   },
   "ANSWER_2F": {
    "new": 791,
-   "carried": 500,
+   "carried": 496,
    "re_rendered": 213,
-   "reply_renewed": 49,
+   "reply_renewed": 53,
    "rows": 1553
   },
   "ANSWER_3F": {
-   "re_rendered": 122,
+   "re_rendered": 121,
    "new": 563,
    "carried": 80,
-   "reply_renewed": 11,
+   "reply_renewed": 12,
    "rows": 776
   },
   "COMPUTE": {
@@ -34,9 +34,9 @@
    "rows": 700
   },
   "YES_NO": {
-   "new": 669,
+   "new": 670,
    "reply_renewed": 87,
-   "carried": 11,
+   "carried": 10,
    "re_rendered": 17,
    "rows": 784
   },
@@ -125,12 +125,12 @@
   {
    "gate": "MAX_SEQ 2560",
    "result": "PASS",
-   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.9, total 7537643"
+   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.9, total 7537398"
   },
   {
    "gate": "counts and 15,000 floor",
    "result": "PASS",
-   "measured": "15200 rows (floor 15000, designed 15200); carried 5442, re_rendered 1323, reply_renewed 386, new 8049; every family at its target"
+   "measured": "15200 rows (floor 15000, designed 15200); carried 5433, re_rendered 1321, reply_renewed 394, new 8052; every family at its target"
   },
   {
    "gate": "abstain 20.0% per shape",
@@ -165,7 +165,7 @@
   {
    "gate": "PC8 worked figures",
    "result": "PASS",
-   "measured": "2443 proven figures in 706 replies recomputed by production's function; 0 other figures from outside question and facts"
+   "measured": "2451 proven figures in 707 replies recomputed by production's function; 0 other figures from outside question and facts"
   },
   {
    "gate": "COMPUTE is never engine-routed",

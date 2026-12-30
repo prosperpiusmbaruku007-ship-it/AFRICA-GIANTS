@@ -26120,3 +26120,6 @@ Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/
 
 ## 2026-12-30 (T3): DEV detector pinned, R50 train-only, G2 fix round done as far as the verdicts received; NOT frozen
 Branch `v21-t3`, main merged in. Record: `docs/decisions/2026-12-30_v21_g2_verdicts_and_fix_round.md`. Decisions A and B applied; 36 rows changed; all 25 gates PASS on the new candidate `d0a59ef2ce99`. REPORT ONLY: the corrected detector reads the DEV frames at 52.6% real-user. **Blocking:** (1) the advisor's verdicts for batches 03-08 and 15-22 have not reached the repo; (2) the re-read sheet `reread_02.md` (36 rows); (3) the new R50, `r50_02.md` (30 rows). A further fix means another rebuild and another R50 draw. After the freeze: the pre-push hook's job throttle.
+
+## 2026-12-30 (T3, second): the advisor's verdicts recorded, FINAL G2 fix round done; NOT frozen
+Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_g2_final_fix_round.md`. All 815 sheet rows and the 36 of `reread_02.md` are read; 16 more rows changed; all 25 gates PASS on candidate `aa707b6df8c3`. **Blocking the freeze:** `reread_03.md` (16 rows) and the new R50 `r50_03.md` (30 rows); `r50_02.md` is void. After the freeze: the pre-push hook's job throttle.

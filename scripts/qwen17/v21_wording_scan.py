@@ -75,6 +75,10 @@ def main():
         L += ["## %s: %d" % (title, n[g]), ""]
         for fam in sorted(got[g]):
             L += ["**%s** (%d): %s" % (fam, len(got[g][fam]), ", ".join("`%s`" % i for i in sorted(got[g][fam]))), ""]
+    if os.path.exists(OUT):
+        with io.open(OUT, encoding="utf-8") as f:
+            if "## Advisor's reading" in f.read():
+                raise SystemExit("REFUSED: the list holds the advisor's reading; it stands for the train file it names")
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L).rstrip() + "\n")
     print(json.dumps({"scanned": len(rows), **n}))

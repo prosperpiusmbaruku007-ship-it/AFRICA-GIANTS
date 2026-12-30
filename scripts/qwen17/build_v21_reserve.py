@@ -51,13 +51,13 @@ def counts(rows):
 
 
 def swap_out(rows, swaps):
-    """THE REAL-USER SWAP (founder, 2026-12-29, point C): the formal reserve rows named in docs/v21_swapped_out.json leave, and new real-user rows of the same rule and topic take their places. Refuses a name that is no reserve row, is real-user, or sits in another cell than the file says."""
+    """THE REAL-USER SWAP (founder, 2026-12-29, point C): the formal reserve rows named in docs/v21_swapped_out.json leave, and new real-user rows of the same rule and topic take their places. Refuses a name that is no reserve row, is real-user without the entry saying so, or sits in another cell than the file says."""
     by = {(r["v21_from"], r["kind"]): r for r in rows}
     out = set()
     for s in swaps:
         r = by.get((s["row"], s["kind"]))
-        if r is None or r["v21_real_user"] or (r["v21_family"], r["rule_id"], r["topic"]) != (s["family"], s["rule"], s["topic"]) or id(r) in out:
-            raise ValueError("not a formal reserve row of that cell: %s" % s)
+        if r is None or r["v21_real_user"] != s.get("real_user", False) or (r["v21_family"], r["rule_id"], r["topic"]) != (s["family"], s["rule"], s["topic"]) or id(r) in out:
+            raise ValueError("not a reserve row of that cell and register: %s" % s)
         out.add(id(r))
     return [r for r in rows if id(r) not in out]
 
