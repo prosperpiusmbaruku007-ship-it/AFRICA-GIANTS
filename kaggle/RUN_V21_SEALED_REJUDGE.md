@@ -1,4 +1,4 @@
-# GRADE THE SEALED REPLIES AGAIN, ONLY IF THE JUDGE API FAILED: NOT RUN. NOT READY, it refuses: the sealed v21 set is not frozen in the pinned commit, so no stage 2 has run.
+# GRADE THE SEALED REPLIES AGAIN, ONLY IF THE JUDGE API FAILED: NOT RUN. READY.
 
 **Accelerator: None. Internet: On. Secrets: `AFRICA_GIANTS` and `OPENROUTER_API_KEY`. Dataset: none. Cost: under $0.10 of judge calls (an estimate), about 10 minutes, no GPU.** One cell, no edits.
 
@@ -11,7 +11,7 @@
 **If it says REFUSED**, send me that line. If the API failed again, nothing was stored and you may run the same cell later.
 
 ```python
-PIN = "9da1a0d142a4897f77963ec44c476cf3e8814a5d"
+PIN = "0fe15722698fa553c49d2c8eb2d136e55cc62fbd"
 
 import os
 import subprocess
