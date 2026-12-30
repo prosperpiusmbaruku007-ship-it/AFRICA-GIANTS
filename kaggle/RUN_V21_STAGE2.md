@@ -16,6 +16,8 @@ It uses the v20 adapter, open practice rows and the v20 classifier. It reads not
 
 **Send me:** the `exit codes` line, every line that starts with `RELAY |`, and the block that starts `STAGE 2 v21:`. If a cell fails, send its last 20 lines.
 
+**Added after the smoke (2026-12-30):** cell 3 now installs the scikit-learn and joblib versions the classifier was trained with, before it downloads anything else. It prints `RELAY | classifier environment: ...`. If the install fails, the notebook stops there: no sealed file is read and stage 2 is not spent. The DEV-check smoke runs the same install.
+
 **Not covered by the smoke:** the 400-question judge step, because only 20 gate rows run. The live re-judge runs the same code with the same keys before stage 2.
 
 ## B. The real run, ONCE

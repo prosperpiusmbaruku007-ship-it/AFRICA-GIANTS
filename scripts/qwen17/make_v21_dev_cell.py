@@ -64,7 +64,7 @@ It belongs to the quota week after training, with stage 2.
 4. If it ends with **CANNOT EVALUATE**, a bar has no value yet. The report names it. There are three possible reasons:
    - some PARTIAL replies need a person: they are printed as `RELAY | READ ...`. We read them, I send the cell with `READS` filled, and you run it with `MODE = "score"`;
    - the judge key was missing or its calls failed: attach the key and run `MODE = "score"`;
-   - the frame missed a safety positive and the v21 classifier is not pinned yet. **Run the classifier cell before this one** and this cannot happen.
+   - the frame missed a safety positive and the classifier had no value for it. It is pinned since 2026-12-30, so this should not happen.
 
 ## What the verdict means
 | verdict | meaning |

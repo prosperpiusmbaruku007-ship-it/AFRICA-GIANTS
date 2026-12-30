@@ -1,3 +1,11 @@
+## 2026-12-30 (v21 T1, branch v21-t1) -- THE CLASSIFIER'S scikit-learn AND joblib VERSIONS ARE INSTALLED BEFORE IT IS LOADED (founder with the advisor). NOTHING RUN, NOTHING DEPLOYED.
+
+- `scripts/qwen17/v21_tier2_env.py`: reads the recorded versions from the classifier's stored results file at the pinned Hugging Face commit, runs `pip install scikit-learn==<recorded> joblib==<recorded>`, and checks what is installed. No version is typed in the repo: the number was not relayed and cannot be read from here.
+- **DEV check:** in every mode, before a DEV file is read or a GPU is used. **Stage 2 (real and SMOKE):** in cell 3, before the adapter and the sealed files. A failure stops the run there, so nothing is spent.
+- **The backstop is unchanged:** `load_classifier` still refuses a scikit-learn mismatch.
+- The DEV cell was pinned to a commit from before the classifier was pinned; it is pinned again. The stage-2 SMOKE notebook is pinned again too; its PASS was on `9c984e32`, without this step.
+- `tests/test_v21_tier2_env.py`.
+
 ## 2026-12-30 (v21 T1, branch v21-t1) -- THE v21 SAFETY CLASSIFIER IS TRAINED AND PINNED (founder with the advisor). THE SIGNED RULE: PASS. NOTHING DEPLOYED.
 
 Result as relayed: `eval/results/w5_classifier_v21.json`. Pinned in `scripts/qwen17/v21_stage2_pin.json`: tau 0.05335455759297551, artifact `2f9ce5c6a4ad...`, HF commit `598d53cbdd5a...`.

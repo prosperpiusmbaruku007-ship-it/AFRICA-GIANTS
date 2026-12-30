@@ -253,6 +253,10 @@ def main(mode, clone, pins, reads=None):
     if mode != "smoke" and pins["dev_frozen_sha256"] and pins["dev_frozen_sha256"] != DEV_FROZEN_SHA256:
         raise SystemExit("REFUSED: this cell names another DEV set, not the set the founder froze (%s)" % DEV_FROZEN_SHA256[:12])
     token = T.hf_token()
+    import tier2_v21
+    import v21_tier2_env
+    if tier2_v21.HF_COMMIT:                                              # the versions the classifier was trained with; a failure costs nothing here
+        v21_tier2_env.install(tier2_v21, token)
     if mode != "smoke":
         dev, r3 = load_dev(clone, pins["dev_frozen_sha256"]), load_r3(clone)
         store = Store(token)

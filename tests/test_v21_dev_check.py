@@ -21,7 +21,7 @@ import v21_dev_run as D  # noqa: E402
 FACT = "Kiwango cha SDL ni asilimia 3.5 ya mishahara, kila mwezi."
 OTHER = ["Ada ya leseni hulipwa kwa halmashauri.", "Cheti hutolewa na msajili."]
 PINNED = ["scripts/qwen17/v21_dev_run.py", "scripts/qwen17/dev_worker_v21.py", "scripts/qwen17/score_dev_v21.py", "scripts/qwen17/judge_v21.py", "scripts/qwen17/eval_scoring_v21.py", "scripts/qwen17/eval_scoring.py",
-          "scripts/qwen17/v21_train_run.py", "scripts/qwen17/eval_worker.py", "scripts/qwen17/vllm_env.py", "scripts/qwen17/v21_g0.py", "scripts/check_locked_facts.py", "scripts/locked_facts.json", "chike/judge.py",
+          "scripts/qwen17/v21_train_run.py", "scripts/qwen17/eval_worker.py", "scripts/qwen17/vllm_env.py", "scripts/qwen17/v21_g0.py", "scripts/qwen17/v21_tier2_env.py", "scripts/qwen17/tier2_v21.py", "scripts/check_locked_facts.py", "scripts/locked_facts.json", "chike/judge.py",
           "chike/worked_equation.py", "chike/core_v2/frame.py", "chike/core_v2/phrase.py", "docs/v21_g0_signoff.json", "eval/controls/v21_dev_judge_controls.json", "eval/dev_v21_full/FROZEN.json", "eval/dev_v21/dev_v21.jsonl", "eval/dev_v21/dev_v21_items.json"]
 
 
@@ -451,6 +451,8 @@ def run(monkeypatch, tmp_path):
     monkeypatch.setattr(D, "Store", lambda token, _S=D.Store: _S(None, api, None))
     monkeypatch.setattr(D, "judge_key", lambda: None)
     monkeypatch.setattr(D.T, "gpus", lambda: ev.append("gpus"))
+    import v21_tier2_env
+    monkeypatch.setattr(v21_tier2_env, "install", lambda *a: None)
     monkeypatch.setattr(D, "fetch_adapter", lambda pin, token, final: ev.append((pin["subdir"], final)) or "a")
     monkeypatch.setattr(D, "launch", lambda rows, *a, **k: ev.append(("launch", len(rows))) or {"covers": {}, "replies": {r["id"]: "{}" for r in rows}})
     monkeypatch.setattr(D, "score_and_report", lambda *a, **k: ev.append(("score", D.STORE in api.put)) or "scored")

@@ -30,7 +30,7 @@ VALID_SHA256 = "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf
 INDEX = {"rows": 389, "rows_digest": "d9287e2bce7397810dccc0125d6422f75b177d436cc59f8817cdd6a4bddcada0", "vectors_sha256": "cc2887c02998e511d4de3319f926fc6c9f9950d7ba1ac55ca3565b295fb0abf2"}
 Q = "scripts/qwen17/"
 NEW_PINNED = [Q + f for f in list(MS.FILES) + ["make_v21_stage2_sources.py", "make_v21_notebook.py", "v21_stage2_pin.json", "eval_scoring_v21.py", "score_dev_v21.py", "judge_v21.py", "gate_keys_v21.py", "live_rejudge_v21.py", "v21_install_index.py", "v21_targeted_rows.py", "v21_g0.py",
-                                               "decision_rules_v20.py", "tier2_w5.py"]] + [
+                                               "decision_rules_v20.py", "tier2_w5.py", "v21_tier2_env.py"]] + [
     "scripts/v21_index_final.py", "scripts/v21_index_frozen.json", "scripts/locked_facts.json", "eval/controls/v21_phase0/partial_valid_overlay.json", "eval/controls/v21_gate_keys/verdicts.json", "eval/controls/v21_phase1/replay_inputs_v21.json"]
 HEX = {"adapter_revision": 40, "adapter_weights_sha256": 64, "dataset_sha256": 64, "train_jsonl_sha256": 64, "sealed_answers_sha256": 64, "sealed_safety_sha256": 64, "tier2_artifact_sha256": 64, "tier2_hf_commit": 40}
 
@@ -97,6 +97,8 @@ TARGETED = '''if JUDGE["status"] == "ok":      # REPORT ONLY (founder, 2026-12-2
         print("RELAY |", _who); print(TG.format_block(_b))
 '''
 
+TOKEN_LINE = 'print("Hugging Face token found in the Kaggle secret named:", FOUND)\n'
+
 
 def cells(pin_commit, smoke, pin, at=None):
     """the seven cell sources. `at`: the commit the file pins are read from (None: the working tree, for tests)."""
@@ -136,7 +138,12 @@ def cells(pin_commit, smoke, pin, at=None):
     s = cut(s, "PINS = {", "\nbad = []", "PINS = " + json.dumps(pins(at), indent=1))
     c[1] = cut(s, "# ---- CELL 2, last block", None, INDEX_BLOCK)
     # ---- cell 3: the adapter, the valid split, the sealed files
-    s = cut(c[2], "VALID = next(iter(", 'print("valid rows:"', VALID_BLOCK)
+    t2 = "tier2_w5" if smoke else "tier2_v21"
+    s = swap(c[2], TOKEN_LINE, TOKEN_LINE + """# ---- CELL 3 (v21 stage 2): the scikit-learn and joblib versions the classifier was trained with (founder, 2026-12-30), read from its stored results file. Before any download or GPU work, so a failure costs nothing.
+import %s, v21_tier2_env
+v21_tier2_env.install(%s, TOKEN)
+""" % (t2, t2))
+    s = cut(s, "VALID = next(iter(", 'print("valid rows:"', VALID_BLOCK)
     s = swap(s, "v20 adapter weights pinned", "adapter weights pinned")
     if smoke:
         s = swap(s, "len(_ar) == 10 and", "len(_ar) == 12 and")
