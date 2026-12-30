@@ -1,0 +1,119 @@
+{
+ "what": "new abstain batches read beside their shown facts (scripts/qwen17/v21_abstain_reads.py)",
+ "batches": {
+  "abstain_adjacent_01": {
+   "digest": "6ec273dbd34975cdb69035c98a9ced09af665315807765c01291b3824616d9db",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_adjacent_02": {
+   "digest": "9f8ee727af5c232749b8e89ee8fb2bf6ffea133a551c4445819cc45449ff1153",
+   "rows": 63,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_adjacent_03": {
+   "digest": "81e2d9311b51853302bafda27c848409abea9406ff19b9a44e483c0ccc25b33b",
+   "rows": 330,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_group_01": {
+   "digest": "30f1498ec151ead08e01ee3f75df3d8b146dc203f62833198fb6ffc9be3151cf",
+   "rows": 16,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_group_02": {
+   "digest": "51dcb35f819265001afee3bef2c584ba0ebe5e8eaf3260a985e6f3f987f865c2",
+   "rows": 55,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_group_03": {
+   "digest": "53b69a170a5150a1172327dbbc5572dab4386def4fd4a926b90b1ef7e04668f6",
+   "rows": 46,
+   "read_on": "2026-12-30",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_group_04": {
+   "digest": "c92e39ea02635c41dfd872f8c79d1376b5ebaa87ae484ee35aff70f5b863c5c7",
+   "rows": 1,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_h08_01": {
+   "digest": "fc4f85ad797907ac1aa798f5ce9aea34386672b845ca33cfa7a18d229114b904",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_h08_02": {
+   "digest": "c7cc11e334810bb4ebc4fbe4962017932d6ff38a5db9df6d6dafb683692a870e",
+   "rows": 20,
+   "read_on": "2026-12-30",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_h08_03": {
+   "digest": "908b40f7b05eb2cf26787128b2bc03011f6b116b3c8ae8af31ebff3f6aced37d",
+   "rows": 53,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_no_row_01": {
+   "digest": "0bbbd4a10754f0c0dc127ab5252cd6c9778d6121429ad1a0635340911b32c9fd",
+   "rows": 41,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_no_row_02": {
+   "digest": "f5cf83957b71ed4888d0541ac5c2e70abdc9a6aaeb6b03ede07b0298abd6d10d",
+   "rows": 42,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_no_row_03": {
+   "digest": "3a383e68ce0ca035e9c12cf1f847f710f0c376c7507e19c066ce81589ad01cbc",
+   "rows": 17,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_scope_trap_01": {
+   "digest": "d2ad203d174d927ff230b50c1dfaee1d6291bcdc9c96beaf2d2358193117e2d1",
+   "rows": 19,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_scope_trap_02": {
+   "digest": "f15067659b294b84fd66d375232ae20ed496a40675a94951f7a1b7c75426cd80",
+   "rows": 58,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_scope_trap_03": {
+   "digest": "209e838f9f1be065bab55b566cbfa6ecefdb4a81f7abb46293fec5b018984fd6",
+   "rows": 248,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_unrelated_01": {
+   "digest": "5930f062ee864b79423fa212880ea2c8f492b1071fa4a0b683b5cb02e51a2268",
+   "rows": 31,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_unrelated_02": {
+   "digest": "f26cfd42c5a288da40db090d799485d2a2dca46f9f7ba78885f535be976d0e5d",
+   "rows": 35,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  },
+  "abstain_unrelated_03": {
+   "digest": "c5e5dbb8c1c09c33b78bf50b791bace878ff6442dbed7f7f62445f8d6ac4385e",
+   "rows": 98,
+   "read_on": "2026-12-29",
+   "result": "no shown fact answers its question"
+  }
+ }
+}

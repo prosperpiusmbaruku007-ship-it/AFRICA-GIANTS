@@ -164,3 +164,62 @@ def test_the_founder_sample_file_records_its_basis():
     s = json.load(open(FS.JSON_PATH, encoding="utf-8"))
     assert s["basis"] == "advisor's read at the founder's instruction, adopted by the founder 2026-12-22"
     assert s["recorded_by"] == "founder" and s["recorded_date"] == "2026-12-22"
+
+
+# ---- v21: the sample is drawn from the TRAIN file only (founder, 2026-12-30; the pilot's rule of 2026-12-27) ----
+def _v21(tmp_path, monkeypatch, name="qwen17_v21", valid=None, **change):
+    d = tmp_path / name
+    d.mkdir()
+    (d / "train.jsonl").write_text("\n".join(json.dumps(r) for r in _rows()), encoding="utf-8")
+    (d / "valid.jsonl").write_text(json.dumps({"id": "v", "rule_id": "U01"}) + "\n", encoding="utf-8")
+    pin = TG.file_sha256(str(d / "valid.jsonl"))
+    if valid is not None:
+        (d / "valid.jsonl").write_text(valid, encoding="utf-8")
+    (d / "audit_report.json").write_text(json.dumps({"dataset_sha256": AD.dataset_sha256(str(d)), "failures": 0}), encoding="utf-8")
+    train_sha = TG.file_sha256(str(d / "train.jsonl"))
+    picks = [{"id": i, "family": f, "verdict": "approve"} for i, f in FS.draw(_rows(), train_sha)]
+    rec = {"train_sha256": train_sha, "valid_sha256": pin, "drawn_from": "train.jsonl only", "seed": FS.seed_of(train_sha), "n": 30, "picks": picks, "recorded_by": "founder", "recorded_date": "2026-12-30"}
+    rec.update(change)
+    sp = tmp_path / "s.json"
+    sp.write_text(json.dumps(rec), encoding="utf-8")
+    monkeypatch.setattr(TG, "TRAIN_ONLY", {"qwen17_v21": {"sample": str(sp), "valid_sha256": pin}})
+    return str(d), str(sp)
+
+
+def test_v21_clears_on_a_train_only_draw_and_finds_its_own_record(tmp_path, monkeypatch):
+    d, _sp = _v21(tmp_path, monkeypatch)
+    ok, rep = TG.check(d)
+    assert ok is True and rep["problems"] == [] and rep["sample_rows"] == 30
+
+
+def test_v21_each_broken_thing_refuses(tmp_path, monkeypatch):
+    good = [{"id": i, "family": f, "verdict": "approve"} for i, f in FS.draw(_rows(), "ab" * 32)]
+    cases = [({"train_sha256": "0" * 64}, "different train file"), ({"valid_sha256": "0" * 64}, "valid"), ({"seed": 7}, "seed"), ({"picks": good}, "reproducible"), ({"recorded_by": "assistant"}, "founder's"),
+             ({"valid": json.dumps({"id": "w", "rule_id": "U01"})}, "valid")]
+    for k, (change, needle) in enumerate(cases):
+        t = tmp_path / str(k)
+        t.mkdir()
+        d, _sp = _v21(t, monkeypatch, **change)
+        ok, rep = TG.check(d)
+        assert ok is False and any(p.startswith("sample") and needle in p for p in rep["problems"]), (change.keys(), rep["problems"])
+
+
+def test_v21_pending_and_rejected_verdicts_refuse(tmp_path, monkeypatch):
+    for k, v in enumerate((None, "reject: wrong figure")):
+        t = tmp_path / str(k)
+        t.mkdir()
+        d, sp = _v21(t, monkeypatch)
+        rec = json.load(open(sp, encoding="utf-8"))
+        rec["picks"][3]["verdict"] = v
+        open(sp, "w", encoding="utf-8").write(json.dumps(rec))
+        assert TG.check(d)[0] is False
+
+
+def test_another_dataset_cannot_use_a_train_only_record(tmp_path, monkeypatch):
+    d, sp = _v21(tmp_path, monkeypatch, name="qwen17_other")
+    ok, rep = TG.check(d, sp)
+    assert ok is False and any("different dataset" in p for p in rep["problems"])
+
+
+def test_the_real_v21_entry_pins_v20s_valid_file():
+    assert TG.TRAIN_ONLY["qwen17_v21"]["valid_sha256"] == TG.file_sha256(os.path.join(REPO, "datasets", "qwen17_v20", "valid.jsonl"))

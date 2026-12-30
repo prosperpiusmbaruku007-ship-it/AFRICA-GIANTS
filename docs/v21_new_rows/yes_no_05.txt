@@ -1,0 +1,8 @@
+# YES_NO batch 05 (the founder's move of 2026-12-29 among them): rule|key|ask|question|reply|options
+AN08|unfair_termination_employer_must_prove|o|boss ndiye anatakiwa kuthibitisha kwamba kunifukuza kazi kulikuwa halali, contract yangu ilikuwa ya kudumu|Ndiyo. Mwajiri ndiye anayepaswa kuthibitisha kwamba kuachishwa kulikuwa halali: sababu ni ya kweli na ya haki (tabia, uwezo, kutoelewana kazini, au mahitaji ya mwajiri), na utaratibu wa haki ulifuatwa.|n=1
+AN08|cma_representation|o|staff anaweza kuwakilishwa CMA na kiongozi wa union yake|Ndiyo. Katika usuluhishi na uamuzi wa CMA, unaweza kuwakilishwa na mwanachama au kiongozi wa chama chako cha wafanyakazi au cha waajiri, wakili, au (kwa mfanyakazi) mwakilishi binafsi unayemchagua mwenyewe.|n=1
+AN08|sdl_no_return_if_not_required|o|mwenye staff wanne lazima atume return ya SDL|Hapana. Mwajiri asiyetakiwa kulipa SDL hatakiwi kuwasilisha ritani ya SDL.|n=1
+AN08|tra_file_return_where|o|return za miaka mitatu nyuma bado naweza kuzipeleka TRA|Ndiyo. Unaweza kuwasilisha ritani za miaka iliyopita, lakini adhabu au riba zinaweza kutozwa.|n=1
+AN08|tax_late_payment_interest|o|muda wa kulipa kodi ukiongezwa riba ya deni inafutika|Hapana. Kuongezewa muda wa kulipa kodi hakuondoi riba: inahesabiwa kana kwamba muda haukuongezwa.|n=1
+AN08|tax_interest_penalty_assessment_notice|o|kulipa penalty ya kodi kunaondoa hatari ya kushtakiwa|Hapana. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.|n=1
+AN08|deduction_wholly_and_exclusively|o|Gharama za familia hukatwa kwenye mapato ya biashara?|Hapana. Gharama za matumizi binafsi au ya familia hazikatwi, wala gharama za mtaji, yaani gharama inayokupa manufaa yanayodumu zaidi ya miezi 12.|n=1

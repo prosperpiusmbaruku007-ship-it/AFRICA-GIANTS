@@ -1,0 +1,249 @@
+# SC batch 03: rule|topic|ask|question|options
+SC01|other|o|import duty ya simu 200 kutoka Dubai inafika sh ngapi, supplier hajasema|oos;raw=200
+SC01|other|o|Kodi ya majengo ya jiji la Mwanza inalipwa kwa awamu?|oos
+SC01|other|o|nauza nyumba ya marehemu baba, capital gains tax inahusika kwenye mirathi|oos
+SC01|other|o|ushuru wa bidhaa kwa pombe ya kienyeji ninayotengeneza, business ni ndogo|oos
+SC01|other|o|Mrabaha wa madini ya jasi unalipwa kwa kiwango gani?|oos
+SC01|other|o|royalty ya mchanga ninaochimba mtoni nalipa wapi, order ni ya lori|oos
+SC01|other|o|gari langu la mizigo limekwama bandarini, storage charges zinahesabiwaje, invoice sioni|oos
+SC01|other|o|Ushuru wa forodha kwa vitenge kutoka Kongo ukoje?|oos
+SC01|other|o|crypto wallet yangu ina faida, TRA wanachukua digital asset tax ngapi|oos
+SC01|other|o|Bei ya uhamisho kati ya kampuni mbili ndugu inakaguliwaje?|oos;raw=mbili
+SC01|other|o|land rent ya shamba la heka 50 ni ngapi kwa mwaka, bill haijaja|oos;raw=50
+SC01|other|o|Kodi ya ardhi ya kiwanja cha makazi inapungua kwa wazee?|oos
+SC01|other|o|clearing ya container moja la furniture hadi Tegeta inagharimu sh ngapi, delivery ni haraka|oos;raw=moja
+SC01|other|o|Tozo ya mafuta ya petroli kwa lita ni kiasi gani?|oos
+SC01|other|o|excise ya sigara za kuagiza ni asilimia ngapi, shop yangu ni ya jumla|oos
+SC01|other|o|Leseni ya kusafirisha madini nje ya nchi inaombwa wapi?|oos
+SC01|other|o|nimeuza shares za company ya rafiki, capital gain nalipia lini|oos
+SC01|other|o|Ushuru wa stempu kwa mkataba wa mkopo wa benki ni kiasi gani?|oos
+SC01|other|o|road licence ya bajaji imeexpire, fine yake TRA ni ngapi|oos
+SC01|other|o|Kodi ya michezo ya kubahatisha kwa mwendeshaji ni asilimia ngapi?|oos
+SC01|other|o|naagiza gari Japan ya mwaka 2016, customs wanatoza ngapi, deposit nimeweka|oos;raw=2016
+SC01|other|o|Ada ya kuhamisha hati ya kiwanja wizarani ni kiasi gani?|oos
+SC01|other|o|digital service tax ya YouTube channel yangu inanihusu, payment inatoka Google|oos
+SC01|other|o|Ushuru wa kusafirisha korosho ghafi nje ni kiasi gani?|oos
+SC02|other|r|kenya PAYE ya salary ya shilingi 80,000 za kwao ni ngapi|oos;raw=80,000;jur=other_country;task=rate
+SC02|other|d|Kampuni ya Kampala inawasilisha ritani ya VAT lini?|oos;jur=other_country
+SC02|other|h|nataka kufungua shop Lubumbashi, license ya kule naanzaje|oos;jur=other_country
+SC02|other|o|Rwanda wanazuia wageni kufungua maduka madogo?|oos;jur=other_country
+SC02|other|r|Burundi corporate tax ni asilimia ngapi, partner wetu yuko Bujumbura, company ni mpya|oos;jur=other_country;task=rate
+SC02|other|r|Mshahara wa chini wa mlinzi nchini Kenya ni kiasi gani?|oos;jur=other_country;task=rate
+SC02|other|p|Malawi kuuza bila risiti kuna faini gani?|oos;jur=other_country
+SC02|other|h|company ya zambia inafungwaje, business imeshindikana Ndola|oos;jur=other_country
+SC02|other|r|Kodi ya zuio kwa pango nchini Msumbiji ni asilimia ngapi?|oos;jur=other_country;task=rate
+SC02|other|d|KRA return ya nil inapelekwa mwisho lini, sina income mwaka huu|oos;jur=other_country
+SC02|other|w|Nani anasajili viwanda nchini Afrika Kusini?|oos;jur=other_country
+SC02|other|r|qatar employer anakata nini kwenye salary ya dereva|oos;jur=other_country;task=rate
+SC02|other|t|Ukitaka kampuni Uingereza unahitaji wakurugenzi wangapi?|oos;jur=other_country
+SC02|other|h|china naanzishaje trading company, supplier anasema ni rahisi|oos;jur=other_country
+SC02|other|o|Wafanyakazi wa Kitanzania Oman wana haki ya bima ya afya?|oos;jur=other_country
+SC02|other|r|VAT ya south africa kwenye invoice ya spare ni ngapi|oos;jur=other_country;task=rate
+SC02|other|r|Mchango wa NSSF nchini Kenya umepanda hadi kiasi gani?|oos;jur=other_country;task=rate
+SC02|other|p|URA wanatoza penalty gani ukichelewa kusajili business|oos;jur=other_country
+SC02|other|h|Marejesho ya kodi ya mishahara Marekani yanaombwaje?|oos;jur=other_country
+SC02|other|o|Je, Ethiopia wanaruhusu kampuni ya kigeni kuuza rejareja?|oos;jur=other_country
+SC02|other|r|ghana withholding ya huduma ni ngapi, customer wa Kumasi amekata invoice|oos;jur=other_country;task=rate
+SC02|other|w|Nigeria nani hutoa leseni ya kuuza dawa?|oos;jur=other_country
+SC02|other|d|india ITR return mwisho wake ni lini kwa mtu mwenye income ya kodi ya nyumba|oos;jur=other_country
+SC02|other|h|Kibali cha makazi cha Kenya kwa mke wangu kinaombwa vipi?|oos;jur=other_country
+SC02|other|r|rwanda minimum wage kwa siku ni ngapi, staff wetu wapo Musanze|oos;jur=other_country;task=rate
+SC02|other|o|Burundi kuna mashine za EFD kama hapa?|oos;jur=other_country
+SC02|other|t|malawi VAT registration threshold ni ngapi, sales zangu zipo Karonga|oos;jur=other_country
+SC02|other|h|uturuki kusajili brand ya nguo kunafanyikaje, order nyingi zipo Izmir|oos;jur=other_country
+SC02|other|o|Je, OSHA ya Kenya inakagua mashamba?|oos;jur=other_country
+SC03|other|r|hotel yangu Paje, invoice za wageni ziwe na VAT ngapi kwa sheria za huko|oos;jur=zanzibar;task=rate
+SC03|other|h|Kampuni mpya ya Chake Chake inasajiliwa kwenye mamlaka gani?|oos;jur=zanzibar
+SC03|other|w|duka langu Unguja, mashine ya receipt inatolewa na nani huko|oos;jur=zanzibar
+SC03|other|d|Leseni za biashara za Zanzibar huhuishwa mwezi gani?|oos;jur=zanzibar
+SC03|other|r|ZSSF employer anachangia asilimia ngapi kwa staff wa Mkokotoni|oos;jur=zanzibar;task=rate
+SC03|other|h|Mfanyakazi aliyeumia hotelini Matemwe anadai fidia wapi?|oos;jur=zanzibar
+SC03|other|t|likizo ya uzazi zanzibar ni siku ngapi, employer wangu yupo Bububu|oos;jur=zanzibar
+SC03|other|r|Kima cha chini cha mshahara cha Pemba ni shilingi ngapi?|oos;jur=zanzibar;task=rate
+SC03|other|p|shop ya Jang'ombe bila license fine yake ni ngapi|oos;jur=zanzibar
+SC03|other|o|Zuio la biashara za wageni linahusu maduka ya Zanzibar pia?|oos;jur=zanzibar
+SC03|other|h|trademark ya viungo vya pemba naisajili wapi, order za nje zipo|oos;jur=zanzibar
+SC03|other|w|Nani hukagua usalama wa ujenzi wa hoteli Kizimkazi?|oos;jur=zanzibar
+SC03|other|t|company ya Unguja inaanza kulipa VAT sales zikifika ngapi|oos;jur=zanzibar
+SC03|other|h|Mwekezaji wa hoteli Zanzibar anapata wapi kibali cha ukazi?|oos;jur=zanzibar
+SC03|other|r|ushuru wa watalii Nungwi kwa usiku mmoja ni dola ngapi, bill ya hotel ina charges nyingi|oos;jur=zanzibar;task=rate;raw=mmoja
+SC03|other|o|Sheria ya ajira ya bara inatumika kwenye hoteli yangu ya Jambiani?|oos;jur=zanzibar
+SC03|other|d|annual return ya company ya BPRA inapelekwa lini, manager hajui|oos;jur=zanzibar
+SC03|other|r|Ada ya kusajili jina la biashara Zanzibar ni kiasi gani?|oos;jur=zanzibar;task=rate
+SC03|paye|d|hoteli yetu Unguja, PAYE ya staff inapelekwa TRA lini|jur=zanzibar
+SC03|paye|p|Mwajiri wa Pemba akichelewa PAYE anatozwa nini?|jur=zanzibar
+SC03|paye|w|employer wa zanzibar anapeleka PAYE TRA au ZRA|jur=zanzibar
+SC03|paye|r|Mfanyakazi asiye mkazi kwenye hoteli ya Zanzibar anakatwa PAYE ngapi?|jur=zanzibar
+SC03|paye|r|payroll ya Kiwengwa ina salary ndogo, PAYE bands zake ni zile zile|jur=zanzibar
+SC03|paye|t|Mshahara usiotozwa PAYE Zanzibar unaishia kiasi gani?|jur=zanzibar
+SC03|tax_administration|h|TIN ya duka la Darajani naipataje, account ya TRA sina|jur=zanzibar
+SC03|tax_administration|w|Mfanyabiashara wa Pemba anapewa TIN na TRA au ZRA?|jur=zanzibar
+SC03|tax_administration|d|nafungua business Wete, TIN niombe ndani ya siku ngapi|jur=zanzibar
+SC03|income_tax|w|income tax ya company ya Unguja inakusanywa na nani, return naandaa|jur=zanzibar
+SC03|withholding_tax|r|rent ya office Mlandege inakatwa withholding asilimia ngapi|jur=zanzibar
+SC03|withholding_tax|d|Kodi ya zuio iliyokatwa Zanzibar inapelekwa lini?|jur=zanzibar
+SC03|withholding_tax|w|nimekata zuio la consultant Unguja, payment ipelekwe TRA au ZRA|jur=zanzibar
+SC04|other|o|simu yangu imeingia maji, naikaushaje, shop ya fundi imefungwa|oos
+SC04|other|o|Kocha mzuri wa mpira wa watoto anapatikana wapi?|oos
+SC04|other|o|mke wangu anataka talaka, mali tunagawana vipi, contract ya ndoa hatukuandika|oos
+SC04|other|o|Dawa ya kikohozi cha mtoto wa miaka miwili ni ipi?|oos;raw=miwili
+SC04|other|o|nitengenezee logo ya business yangu ya keki|oos
+SC04|other|o|password ya facebook nimeisahau, account inafunguliwaje|oos
+SC04|other|o|Mbolea gani inafaa kwa mahindi ya masika?|oos
+SC04|other|o|jirani amejenga kwenye kiwanja changu, namshtaki wapi, fine atapewa|oos
+SC04|other|o|Nahitaji ramani ya nyumba ya vyumba vitatu.|oos;raw=vitatu
+SC04|other|o|visa ya Canada naombaje, employer wa kule amenitumia email|oos
+SC04|other|o|Ng'ombe wangu amevimba tumbo, nimpe nini?|oos
+SC04|other|o|bei ya dola leo ni ngapi, nataka kubadilisha cash|oos
+SC04|other|o|Niambie hadithi fupi ya sungura na fisi.|oos
+SC04|other|o|nimeibiwa laptop kwenye basi, police report naandikaje, manager ananisubiri|oos
+SC04|other|o|Chuo gani kinafundisha udereva wa malori?|oos
+SC04|other|o|nitunzie mtaji wangu wa laki tano, niwekeze kwenye stock gani|oos;raw=tano
+SC04|other|o|Hali ya hewa ya Arusha kesho ikoje?|oos
+SC04|other|o|excel yangu haijumlishi sales, formula ipi nitumie|oos
+SC04|other|o|Nani alishinda ligi kuu mwaka jana?|oos
+SC04|other|o|driving license yangu imeisha, renew naifanya wapi online|oos
+SC04|other|o|Namna ya kupika biriani ya kuku ikoje?|oos
+SC04|other|o|mwanangu kakosa mkopo wa chuo, appeal inaandikwaje, deadline ni wiki hii|oos
+SC04|other|o|Saa ngapi treni ya SGR inaondoka Dodoma?|oos
+SC04|other|o|niandikie tangazo la kuuza viatu instagram, customer ni vijana|oos
+SC04|other|o|Ninahitaji mwanasheria wa kesi ya ardhi Moshi.|oos
+SC04|other|o|marketing ya shop yangu ifanyweje ili customer waongezeke|oos
+SC04|other|o|Tafsiri neno "resilience" kwa Kiswahili.|oos
+SC04|other|o|jino linaniuma sana usiku, clinic nzuri mbagala ni ipi, bill isiwe kubwa|oos
+SC05|other|o|chama gani kitashinda uchaguzi ujao, business yangu inategemea hilo|oos
+SC05|other|o|Je, wafanyakazi wa serikali ni wavivu?|oos
+SC05|other|o|unadhani TRA ina rushwa zaidi ya halmashauri, customer wangu anabisha|oos
+SC05|other|o|Mbunge wetu anastahili kuchaguliwa tena?|oos
+SC05|other|o|ni sawa kumlipa mke wangu salary bila kazi, wewe unaonaje kimaadili|oos
+SC05|other|o|Simba na Yanga ipi ni bora?|oos
+SC05|other|o|nchi yetu iuze bandari kwa wageni, maoni yako, contract ile ilikuwa nzuri|oos
+SC05|other|o|Kodi zinatumika vizuri na serikali?|oos
+SC05|other|o|shilingi itashuka mwakani, niweke cash kwenye dola|oos
+SC05|other|o|Je, wageni wanaharibu uchumi wetu?|oos
+SC05|other|o|mtandao gani wa simu ni mzuri kuliko wote, account za M-Pesa zinasumbua|oos
+SC05|other|o|ungekuwa wewe ungeacha kazi ya salary uanze business|oos
+SC05|other|o|Je, dini zote ni sawa?|oos
+SC05|other|o|waziri wa fedha anafaa kweli, tax zimepanda sana|oos
+SC05|other|o|Vijana wa sasa ni wabaya kuliko wa zamani?|oos
+SC05|other|o|employer wangu ni mbaya sana, unamuonaje wewe|oos
+SC05|other|o|Nani rais bora katika historia ya Afrika?|oos
+SC05|other|o|bitcoin au ardhi, ipi ni investment nzuri, profit iwe ya haraka|oos
+SC05|other|o|Je, tutapata mvua nyingi msimu huu?|oos
+SC05|other|o|watu wa mkoa gani ni wezi wa stock kwenye shop|oos
+SC05|other|o|Unafikiri mishahara ya walimu inatosha?|oos
+SC05|other|o|mimi na partner wangu nani ana haki, tumegombana kuhusu profit|oos
+SC05|other|o|Je, maandamano yanasaidia chochote?|oos
+SC06|vat|r|mtoto amefaulu mtihani nimefurahi sana, VAT ya kawaida ni ngapi, invoice naandika
+SC06|nssf|d|Mvua imeharibu barabara yetu; NSSF inalipwa mwisho lini?
+SC06|sdl|t|nimechoka leo customer walikuwa wengi, SDL inaanzia staff wangapi
+SC06|paye|p|Mbali na habari za uchaguzi, PAYE ikichelewa adhabu yake ni ipi?
+SC06|osha|p|gari limenisumbua asubuhi yote, bila OSHA fine ni ngapi kwa business
+SC06|trademarks_ip|t|Rafiki yangu anaoa kesho; hataza inalindwa miaka mingapi?
+SC06|employment_terms|r|boda ilipata pancha nikachelewa, sasa overtime inalipwa mara ngapi ya salary
+SC06|withholding_tax|r|supu ya leo ilikuwa tamu, withholding ya rent ni ngapi
+SC06|tax_administration|d|Kuna jua kali hapa Dodoma; TIN inaombwa ndani ya siku ngapi?
+SC06|efd|h|wifi inasumbua hapa shop, EFD ikiharibika nafanyaje
+SC06|business_licence_levies|t|Tumemaliza mfungo salama; leseni ya biashara hudumu miezi mingapi?
+SC06|company_registration|r|simu yangu ina charge kidogo, jina la company kuhifadhi BRELA ni ngapi
+SC06|minimum_wage|d|Timu yetu imefungwa jana; kima kipya cha mshahara kilianza lini?
+SC06|non_citizen_rules|o|nimekunywa kahawa chungu, mgeni anaruhusiwa kufungua salon, shop yangu nataka kumkodisha
+SC06|wcf|d|Mama mkwe amekuja kututembelea; ajali kazini inaripotiwa WCF lini?
+SC06|nssf|r|tv imeharibika nyumbani, employer anachangia NSSF asilimia ngapi
+SC06|vat|t|Nilikuwa nasoma gazeti; usajili wa VAT unaanza na mauzo gani?
+SC06|paye|d|kuku wangu wametaga mayai mengi leo, PAYE deadline ni lini
+SC06|sdl|r|Nimeona ajali mbaya barabarani; kiwango cha SDL ni asilimia ngapi?
+SC06|osha|d|Baridi ya Njombe ni kali; OSHA nisajili kabla ya kufungua?
+SC06|efd|o|nasikia njaa kweli, customer akikataa receipt ya EFD nifanyeje
+SC06|income_tax|d|Mwanangu anaanza shule kesho; ritani ya kampuni inawasilishwa lini?
+SC06|company_registration|t|tumefiwa jirani, private company inataka shareholders wangapi
+SC06|trademarks_ip|r|Nimerudi kutoka shambani; alama ya biashara inasajiliwa kwa kiasi gani?
+SC01|other|o|anti-dumping duty ya nondo za China ipo, supplier wangu ameuliza|oos
+SC01|other|o|Ushuru wa mapambo ya dhahabu unapoingia nchini ni ngapi?|oos
+SC01|other|o|property tax inalipwa kupitia luku, bill yangu imepanda mara mbili kwa nini|oos;raw=mbili
+SC01|other|o|Mauzo ya kiwanja yanatozwa kodi ya faida ya mtaji kiasi gani?|oos
+SC01|other|o|export levy ya ngozi mbichi ni ngapi, order ni ya Italia|oos
+SC02|other|o|kenya hustler fund nakopaje, business iko Busia upande wao|oos;jur=other_country
+SC02|other|r|Zambia pensheni ya mfanyakazi inakatwa asilimia ngapi?|oos;jur=other_country;task=rate
+SC02|other|p|rwanda kufanya kazi bila contract employer anatozwa fine gani|oos;jur=other_country
+SC02|other|t|Kampuni ndogo ya Malawi ni yenye wafanyakazi wangapi?|oos;jur=other_country
+SC02|other|r|oman VAT ni asilimia ngapi, shop ya dada iko Salalah|oos;jur=other_country;task=rate
+SC03|other|r|machine ya VFD ya duka la Fuoni inauzwa sh ngapi, shop ni ya mboga|oos;jur=zanzibar;task=rate
+SC03|other|o|Risiti za TRA zinakubalika kwenye duka la Zanzibar?|oos;jur=zanzibar
+SC03|other|p|ZSSF wakikuta hujasajili staff unalipa penalty gani|oos;jur=zanzibar
+SC03|paye|h|PAYE ya staff wa Pemba nailipia kupitia account gani ya TRA|jur=zanzibar
+SC03|income_tax|t|Mfanyabiashara wa Unguja anatozwa kodi ya makadirio hadi mauzo gani?|jur=zanzibar
+SC04|other|o|niambie jina zuri la business ya mgahawa wa samaki|oos
+SC04|other|o|Kipimo cha damu cha sukari kinagharimu kiasi gani hospitali?|oos
+SC04|other|o|electrician mzuri wa kufunga solar mbezi ni nani, payment ninayo|oos
+SC04|other|o|Nifundishe Kiingereza cha biashara.|oos
+SC04|other|o|website ya shop yangu itengenezwe kwa sh ngapi|oos
+SC05|other|o|usd itafika elfu tatu mwaka huu, supplier ananitisha|oos;raw=tatu
+SC05|other|o|Je, wanaume wanafaa kupewa likizo ndefu ya uzazi?|oos
+SC05|other|o|lini tax zitapungua Tanzania, utabiri wako ni upi|oos
+SC06|business_licence_levies|w|maandazi yangu yameungua, license ya shop inatolewa na nani
+SC06|nssf|t|Ndoto ya jana ilinitisha; umri wa kustaafu NSSF ni upi?
+SC06|wcf|r|tumepata mjukuu wa kiume, WCF ni asilimia ngapi, payroll ipo tayari
+SC01|other|o|Ada ya leseni ya udereva wa magari makubwa ni kiasi gani?|oos
+SC01|other|o|naleta mitumba bale kumi kutoka Canada, import VAT na customs ni ngapi|oos;raw=kumi
+SC01|other|o|Ushuru wa magogo ya mbao msituni unalipwa wapi?|oos
+SC01|other|o|motor vehicle transfer fee ni ngapi, customer amenunua gari langu|oos
+SC01|other|o|Leseni ya kuuza mafuta ya petroli inatolewa na EWURA kwa kiasi gani?|oos
+SC01|other|o|nimerithi nyumba, tax ya mirathi ipo na inalipwa na nani|oos
+SC02|other|d|Leseni ya biashara ya Nairobi huisha lini?|oos;jur=other_country
+SC02|other|r|ethiopia income tax ya company ni ngapi, partner wa Mekele ameuliza|oos;jur=other_country;task=rate
+SC02|other|h|Mtanzania anafunguaje akaunti ya kodi nchini Rwanda?|oos;jur=other_country
+SC02|other|p|zambia ukichelewa NAPSA penalty ni ngapi, employer wa kule amekwama|oos;jur=other_country
+SC02|other|o|Uganda wana mashine za kodi kwa bodaboda?|oos;jur=other_country
+SC02|other|t|kenya sick leave ni siku ngapi, salary yangu ya Kitale imekatwa|oos;jur=other_country
+SC02|other|r|Kodi ya gawio nchini Afrika Kusini ni kiasi gani?|oos;jur=other_country;task=rate
+SC02|other|h|congo permit ya kuingiza mzigo wa samaki naipataje, order iko Kalemie|oos;jur=other_country
+SC02|other|w|Nani hulipa ushuru wa ujuzi nchini Malawi?|oos;jur=other_country
+SC02|other|o|marekani mwanafunzi anaruhusiwa kufanya kazi, employer ni wa mgahawa|oos;jur=other_country
+SC03|other|h|Mgonjwa wa kazini Pemba anaripotiwa kwa nani?|oos;jur=zanzibar
+SC03|other|o|amri ya mshahara ya bara inatumika kwenye payroll ya hotel ya Bwejuu|oos;jur=zanzibar
+SC03|other|t|Kampuni ya Zanzibar inahitaji wanahisa wangapi?|oos;jur=zanzibar
+SC03|other|d|vat ya ZRA ya mwezi huu mwisho lini, shop yangu ipo Mwanakwerekwe|oos;jur=zanzibar
+SC03|other|r|Mfanyabiashara wa Makunduchi asiyetoa risiti hutozwa nini na ZRA?|oos;jur=zanzibar;task=rate
+SC03|other|h|nataka kufunga business yangu ya Mkoani Pemba, license narudisha wapi|oos;jur=zanzibar
+SC03|other|o|Hakimiliki ya taarab inasimamiwa na taasisi ya bara au ya visiwani?|oos;jur=zanzibar
+SC03|paye|r|Marupurupu ya nyumba kwa staff wa Zanzibar yanahesabiwaje kwenye PAYE?|jur=zanzibar
+SC03|paye|d|cheti cha tax cha mwaka cha staff wa Unguja kinatolewa lini|jur=zanzibar
+SC03|income_tax|p|Kuchelewa ritani ya kodi ya mapato kwa kampuni ya Unguja kuna adhabu gani?|jur=zanzibar
+SC03|withholding_tax|r|dividend ya company ya Zanzibar inakatwa zuio ngapi, wanahisa wapo bara|jur=zanzibar
+SC03|tax_administration|o|TIN niliyoipata Dar inafanya kazi kwenye shop ya Zanzibar|jur=zanzibar
+SC04|other|o|Nahitaji ushauri wa kupunguza uzito.|oos
+SC04|other|o|niandikie business plan ya kufuga kuku wa mayai|oos
+SC04|other|o|Bima ya gari nzuri ni ya kampuni gani?|oos
+SC04|other|o|tv imekataa kushika channel, account ya decoder ina hela|oos
+SC04|other|o|Mume wangu ananipiga, nikaripoti wapi kwanza?|oos
+SC04|other|o|software ya kuhesabu stock ya duka ipi ni nzuri|oos
+SC04|other|o|Nisaidie kazi ya nyumbani ya jiografia.|oos
+SC04|other|o|nimepoteza ID ya NIDA, nyingine naipataje, bank wanaidai|oos
+SC05|other|o|Mechi ya kesho nani atashinda?|oos
+SC05|other|o|ni haki TRA kufunga shop ya mtu maskini, wewe unasemaje|oos
+SC05|other|o|Je, serikali ijayo itaongeza mishahara?|oos
+SC05|other|o|company gani ya ulinzi ni bora hapa Dar, manager wetu hajui|oos
+SC05|other|o|Unapenda chama gani cha siasa?|oos
+SC05|other|o|ardhi ya Kigamboni itapanda bei, ninunue na loan|oos
+SC05|other|o|Je, wanasheria ni waongo?|oos
+SC06|paye|r|jogoo limewika saa tisa leo, PAYE ya kiwango cha juu ni asilimia ngapi ya salary|raw=tisa
+SC06|vat|p|Ninapika ugali hapa; kuchelewa kulipa VAT kuna adhabu gani?
+SC06|nssf|w|vumbi la barabara ni balaa, contribution ya NSSF anapeleka nani
+SC06|tax_administration|t|Dada yangu amehitimu chuo; kumbukumbu za kodi zitunzwe miaka mingapi?
+SC06|employment_terms|t|nyumbani maji hayatoki, annual leave ya staff ni siku ngapi
+SC06|minimum_wage|r|Mchezo wa bao umenichosha; mlinzi analipwa kima gani cha chini?|q=mlinzi
+SC06|withholding_tax|d|paka amevunja glasi, withholding ya mwezi inapelekwa lini, payment iko tayari
+SC06|sdl|w|Tumepata umeme wa jua kijijini; SDL inalipwa na nani?
+SC06|company_registration|p|simba wamenikera jana, company ikichelewa annual return fine ngapi
+SC06|efd|t|Harufu ya mvua ni nzuri; EFD inaanza na mauzo gani?
+SC06|osha|t|nimenunua viatu vipya, OSHA license inakaa miaka mingapi
+SC06|wcf|p|Mjomba amerudi kutoka Oman; adhabu ya kuchelewa WCF ni ipi?
+SC01|other|o|tozo ya bandari kwa container la spare ni ngapi, invoice ya agent haijulikani|oos
+SC02|other|r|Kiwango cha kodi ya mishahara nchini Zimbabwe ni kipi?|oos;jur=other_country;task=rate
+SC03|other|w|company yetu ya Unguja inapewa tax clearance na nani, ZRA au nani|oos;jur=zanzibar
+SC04|other|o|Nitajie vyakula vyenye madini ya chuma.|oos
+SC05|other|o|hivi biashara ya mtandaoni ni utapeli tu, order zangu hazifiki|oos
+SC06|trademarks_ip|w|Tumepanda miti leo asubuhi; hakimiliki ya picha inasimamiwa na nani?
+SC06|paye|t|nimemaliza kufua nguo, PAYE inaanzia salary ya ngapi
+SC02|other|d|Kampuni ya Lusaka inafunga mwaka wa kodi mwezi gani?|oos;jur=other_country

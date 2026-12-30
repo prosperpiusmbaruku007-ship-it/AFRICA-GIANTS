@@ -1,0 +1,59 @@
+{
+ "what": "reserve rows whose message is reworded and nothing else (id, history, frame, facts and reply stay). Founder with the advisor, R50 verdicts of 2026-12-30: 8 CV04 rows used \"usajili wa VAT\" as a topic name while the frame inherits the previous ask, so the message now names the topic only; 1 ANSWER_1F row says \"mwezi uliopita\" for \"mwezi jana\". scripts/qwen17/build_v21_reserve.py applies this list and refuses an entry whose row or old wording is not there.",
+ "rows": [
+  {
+   "row": "qwen17_v20:q17_10973",
+   "kind": "understand",
+   "was": "na usajili wa VAT pia?",
+   "question": "na kwa VAT je?"
+  },
+  {
+   "row": "qwen17:q17_10847",
+   "kind": "understand",
+   "was": "sasa usajili wa VAT je?",
+   "question": "upande wa VAT je?"
+  },
+  {
+   "row": "qwen17:q17_10539",
+   "kind": "understand",
+   "was": "halafu usajili wa VAT?",
+   "question": "na VAT nayo?"
+  },
+  {
+   "row": "qwen17:q17_10682",
+   "kind": "understand",
+   "was": "na usajili wa VAT vipi?",
+   "question": "kwa VAT vipi?"
+  },
+  {
+   "row": "qwen17:q17_10561",
+   "kind": "understand",
+   "was": "nipe ya usajili wa VAT pia",
+   "question": "niambie na ya VAT"
+  },
+  {
+   "row": "qwen17:q17_10566",
+   "kind": "understand",
+   "was": "usajili wa VAT inakuwaje?",
+   "question": "VAT nayo inakuwaje?"
+  },
+  {
+   "row": "qwen17:q17_10990",
+   "kind": "understand",
+   "was": "ile ya usajili wa VAT?",
+   "question": "VAT nayo je?"
+  },
+  {
+   "row": "qwen17:q17_10677",
+   "kind": "understand",
+   "was": "na usajili wa VAT ni ipi?",
+   "question": "VAT nayo ikoje?"
+  },
+  {
+   "row": "qwen17_v18:q18_09202",
+   "kind": "answer",
+   "was": "nimechelewakupeleka ritani ya income tax mwezi jana, nalipa nini",
+   "question": "nimechelewakupeleka ritani ya income tax mwezi uliopita, nalipa nini"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# ABSTAIN_GROUP (0g): the question names a group that has ITS OWN rule, which the shown facts do not give; why = that rule: rule|topic|ask|question|options
+AN11|vat|r|duka langu la dawa, VAT ya panadol naweka asilimia ngapi jamani|shown=vat_standard_rate;why=medicines_vat_exempt (approved medicines are exempt)
+AN11|vat|r|Famasi yetu inauza vifaa tiba; VAT yake ni kiwango gani?|shown=vat_return_submission_deadline;why=medicines_vat_exempt (approved medical devices are exempt)
+AN11|vat|o|shule binafsi ya msingi, ada ya laki 8 naweka VAT|shown=vat_registration_threshold_annual;why=vat_education_services_exempt (teaching by an approved institution is exempt)
+AN11|vat|o|shule yangu binafsi ina sales za milioni 300, VAT natakiwa nisajili bro|shown=vat_registration_threshold_annual;why=vat_education_services_exempt (exempt fees are not counted)
+AN11|vat|t|kampuni ya serikali inayouza maji, VAT wanasajiliwa sales zikifika ngapi|shown=vat_registration_threshold_annual;why=vat_registration_who_must (a Government body doing economic activity registers whatever its turnover)
+AN11|sdl|t|kanisa lina staff 18, SDL tunalipa au|shown=sdl_threshold;why=sdl_exemption_categories (religious institutions)
+AN11|sdl|r|NGO yetu ya hisani ina staff 22, SDL inakuja asilimia ngapi|shown=sdl_rate;why=sdl_exemption_categories (charitable institutions)
+AN11|sdl|t|Ubalozi wenye wafanyakazi 30 wa Kitanzania unalipa SDL?|shown=sdl_threshold;why=sdl_exemption_categories (embassies)
+AN11|sdl|r|shule binafsi yenye walimu 26 na payroll ya milioni 15, SDL ni sh ngapi|shown=sdl_rate;why=sdl_exemption_categories (registered education institutions)
+AN11|paye|o|Taasisi ya serikali inanilipa posho ya uwajibikaji, inakatwa PAYE?|shown=paye_base_employment_income;why=paye_government_employee_allowances (the listed allowances are not counted)
+AN11|paye|o|mimi ni staff wa shirika la umma, overtime yangu ya laki 2 wanaikata PAYE|shown=paye_base_employment_income;why=paye_government_employee_allowances (extra-duty and overtime allowances are not counted)
+AN11|income_tax|o|shule binafsi yetu ni kampuni ina hasara miaka 3 mfululizo, tunalipa kodi kweli|shown=corporate_tax_rate;why=minimum_turnover_tax (education companies are outside the AMT)
+AN11|efd|t|famasi yangu ina sales za milioni 7 tu kwa mwaka, EFD ni lazima|shown=efd_receipt_per_transaction_no_minimum;why=efd_not_every_business (pharmacies are on TRA's listed sectors)
+AN11|minimum_wage|r|msaidizi wa duka la dawa kima chake cha chini ni laki ngapi|shown=gn605a_effective_date;why=GN 605A First Schedule: health sector, with its own rate for a pharmacy
+AN11|minimum_wage|r|mwalimu wa shule binafsi ya chekechea nimlipe kuanzia sh ngapi|shown=gn605a_average_increase;why=GN 605A item 11(a): private pre-primary and primary schools have their own rate
+AN11|minimum_wage|r|Mpagazi wa mizigo ya watalii hotelini analipwa kima gani cha chini, kampuni ya utalii inauliza?|shown=gn605a_effective_date;why=GN 605A names the tourist luggage porter as its own item

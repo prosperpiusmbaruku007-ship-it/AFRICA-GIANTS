@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """The v21 DEV set (track T4). Every guard is PLANTED (it fires on the defect it exists for) and shown clean; the committed files are the builder's own output, and after the freeze they are the frozen ones."""
 import copy
+import hashlib
 import importlib.util
 import io
 import json
@@ -26,15 +27,52 @@ B = _mod("build_dev_v21_full")
 I = _mod("independence")
 
 
+# The founder, 2026-12-30 (option A): the DEV set keeps the register detector it was frozen with (main at f6628aea). The builder imports `register_detector` by name and is itself a frozen file,
+# so the tests put the pinned copy under that name while the set is built. The training measure uses scripts/qwen17/register_detector.py and may change; this copy may not.
+PINNED_DETECTOR = os.path.join(REPO, "eval", "v21_pins", "register_detector_at_dev_freeze.py")
+PINNED_DETECTOR_SHA256 = "b64a748d12bfe0f3864636126c02cbd9640c0bb397da1f7acc6d19c92d33349f"
+
+
+def pinned_detector(path=PINNED_DETECTOR):
+    with open(path, "rb") as f:
+        got = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+    if got != PINNED_DETECTOR_SHA256:
+        raise ValueError("the pinned DEV register detector changed: %s" % got[:12])
+    spec = importlib.util.spec_from_file_location("register_detector", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 @pytest.fixture(scope="module")
 def built():
-    """the real build, with sys.path restored afterwards (tests leave no global state)."""
-    old = list(sys.path)
+    """the real build under the pinned detector, with sys.path and sys.modules restored afterwards (tests leave no global state)."""
+    old, had = list(sys.path), sys.modules.get("register_detector")
+    sys.modules["register_detector"] = pinned_detector()
     try:
         lib, F, chk, writer, frames, waiting = B.load()
+    finally:
+        if had is None:
+            del sys.modules["register_detector"]
+        else:
+            sys.modules["register_detector"] = had
+    try:
         yield {"L": lib, "F": F, "chk": chk, "writer": writer, "frames": frames, "waiting": waiting}
     finally:
         sys.path[:] = old
+
+
+def test_the_pinned_detector_is_the_frozen_one_and_an_edit_is_refused(tmp_path):
+    assert pinned_detector().detect("nina staff wawili na salary ni 300k")["verdict"] == "real_user"
+    p = tmp_path / "x.py"
+    p.write_bytes(open(PINNED_DETECTOR, "rb").read() + b"\n# one byte more\n")
+    with pytest.raises(ValueError, match="changed"):
+        pinned_detector(str(p))
+
+
+def test_the_build_leaves_the_training_detector_in_place(built):
+    m = sys.modules.get("register_detector")
+    assert m is None or os.path.normpath(m.__file__) == os.path.join(REPO, "scripts", "qwen17", "register_detector.py")
 
 
 def _json(n):

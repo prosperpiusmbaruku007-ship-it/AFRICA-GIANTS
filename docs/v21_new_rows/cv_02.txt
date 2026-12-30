@@ -1,0 +1,24 @@
+# CV batch 02: rule|topic|ask|question|options
+CV01|sdl|t|na tukipungua mpaka 5 inakuwaje kwenye payroll|hc=5;raw=5;fu;h=Tuko staff 13, SDL inanihusu?~@a
+CV01|nssf|r|Na mshahara ukiwa TZS 640,000 je?|sal=640000;raw=TZS 640,000;task=compute;fu;h=NSSF ya mshahara wa TZS 400,000 ni kiasi gani?~@a
+CV01|wcf|r|payroll ikipanda hadi milioni 12 WCF inakuwa sh ngapi|pay=12000000;raw=milioni 12;task=compute;fu;h=WCF ya mishahara ya milioni 9 ni kiasi gani?~@a
+CV02|sdl|t|Jumla ni wafanyakazi arobaini.|hc=40;raw=arobaini;fu;h=kampuni yetu inalipa SDL?~@sdl
+CV02|paye|r|salary yake ni laki 7 na elfu 30|sal=730000;raw=laki 7 na elfu 30;task=compute;fu;h=PAYE ya msaidizi wangu ni ngapi?~@paye
+CV03|sdl|t|Samahani, si 12; tuko 9.|hc=9;raw=12,9;fu;corr;h=Tuko 12, SDL inanihusu?~@a
+CV03|paye|r|nilikosea typing, salary ni milioni 1.3 siyo laki 3|sal=1300000;raw=milioni 1.3,laki 3;task=compute;fu;corr;h=PAYE ya mshahara wa laki 3 ni ngapi?~@a
+CV04|wcf|d|Na WCF nayo inalipwa lini?|fu;h=NSSF inalipwa lini?~@a
+CV04|efd|p|na kwa upande wa receipt za EFD penalty ni sh ngapi|fu;h=Nikichelewa return ya VAT adhabu ni ipi?~@a
+CV04|trademarks_ip|r|Na alama ya biashara inalipiwa ada gani?|fu;h=Kuhifadhi jina la kampuni ni bei gani?~@a
+CV04|employment_terms|t|na notice period nayo ni siku ngapi kwa contract hiyo hiyo|fu;h=likizo ya mwaka ni siku ngapi?~@a
+CV06|withholding_tax|r|Samahani, eleza tena hicho kiwango cha zuio.|fu;h=Zuio la mshauri mkazi ni asilimia ngapi?~@a
+CV06|osha|d|sijakupata, hiyo registration ni kabla ya opening au baada|fu;h=OSHA natakiwa kusajili lini?~@a
+CV07|vat|t|Nipe maelezo zaidi kuhusu kizingiti cha miezi sita.|fu;h=Kizingiti cha VAT ni kiasi gani?~@a
+CV07|company_registration|p|fafanua kidogo hiyo penalty ya company|fu;h=Nikichelewa annual return BRELA faini ni ipi?~@a
+CV08|other|o|Habari za asubuhi, Chike|st
+CV08|other|o|ok nice, siku njema na business zako|st
+CV09|efd|o|risiti za kielektroniki za EFD|conf=medium
+CV09|sdl|o|SDL na payroll|conf=medium
+CV10|sdl|r|1 pls, ya kwanza kwenye menu|raw=1;fu;h=na SDL je?~@menu:sdl
+CV10|wcf|d|Nachagua namba 1|raw=1;fu;h=na WCF je?~@menu:wcf
+CV11|other|o|Bado sina uhakika nataka kuuliza nini.|conf=low;fu;h=PAYE?~@topic~SDL?~@topic
+CV13|sdl|t|staff 11 tukihesabu na cashier mpya|hc=11;raw=11;fu;h=je, SDL inanihusu?~@sdl

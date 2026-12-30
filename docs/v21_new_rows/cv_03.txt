@@ -1,0 +1,24 @@
+# CV batch 03: rule|topic|ask|question|options
+CV01|paye|r|na nikimuongezea mpaka laki 7 kwenye payroll inakuwa ngapi|sal=700000;raw=laki 7;task=compute;fu;h=PAYE ya mshahara wa laki 4 ni kiasi gani?~@a
+CV01|wcf|r|Na mishahara ikiwa TZS 18,000,000 je?|pay=18000000;raw=TZS 18,000,000;task=compute;fu;h=WCF ya mishahara ya milioni 10 ni kiasi gani?~@a
+CV02|paye|r|salary yake kabla ya makato ni milioni 1 na laki 4|sal=1400000;raw=milioni 1 na laki 4;task=compute;fu;h=PAYE ya meneja wangu ni ngapi?~@paye
+CV02|sdl|t|tupo 22 kwenye company|hc=22;raw=22;fu;h=SDL inatuhusu?~@sdl
+CV03|paye|r|Nimekosea, ni TZS 950,000 si TZS 590,000.|sal=950000;raw=TZS 950,000,TZS 590,000;task=compute;fu;corr;h=PAYE ya mshahara wa TZS 590,000 ni ngapi?~@a
+CV04|osha|p|na OSHA nayo, penalty ya kukosa registration ni ipi|fu;h=WCF ikichelewa adhabu ni ipi?~@a
+CV04|vat|t|Na VAT je, kizingiti chake ni kipi?|fu;h=SDL inaanza na wafanyakazi wangapi?~@a
+CV04|company_registration|d|na company ya BRELA return yake inapelekwa lini|fu;h=ritani ya kodi ya mapato ni lini?~@a
+CV06|paye|r|rudia tena hizo rate, payroll ilinichanganya|fu;h=viwango vya PAYE ni vipi?~@a
+CV06|nssf|d|Sikuelewa vizuri; tarehe ni ipi tena?|fu;h=NSSF inalipwa lini?~@a
+CV07|efd|p|eleza zaidi hiyo fine ya receipt|fu;h=Nisipotoa risiti ya EFD nitatozwa nini?~@a
+CV07|employment_terms|t|Endelea kuhusu likizo hiyo.|fu;h=Likizo ya mwaka ni siku ngapi?~@a
+CV08|other|o|uwe na siku nzuri, order zangu zinanisubiri|st
+CV08|other|o|Shikamoo, habari za jioni|st
+CV09|nssf|o|contribution za NSSF|conf=medium
+CV10|nssf|r|chaguo la 1 kwenye menu, pls|raw=1;fu;h=na NSSF je?~@menu:nssf
+CV11|other|o|sijui niulize vipi, business imenichanganya|conf=low;fu;h=NSSF?~@topic~VAT?~@topic
+CV13|sdl|t|tuko kumi na tatu pamoja na manager|hc=13;raw=kumi na tatu;fu;h=SDL inanihusu?~@sdl
+CV01|nssf|r|na salary ikipanda hadi milioni 1.2 NSSF inakuwa ngapi|sal=1200000;raw=milioni 1.2;task=compute;fu;h=NSSF ya mshahara wa laki 9 ni kiasi gani?~@a
+CV04|minimum_wage|d|Na amri ya kima cha chini ilianza lini?|fu;h=GN 487A ilianza lini?~@a
+CV13|sdl|t|Jumla tuna wafanyakazi kumi na tisa.|hc=19;raw=kumi na tisa;fu;h=je, SDL inatuhusu?~@sdl
+CV09|vat|o|VAT na sales za shop|conf=medium
+CV10|paye|d|ya pili kwenye hiyo menu|raw=pili;fu;h=na PAYE je?~@menu:paye

@@ -1,0 +1,163 @@
+{
+ "what": "v21 NEW writer drafts (scripts/qwen17/v21_new_writer.py); not in any dataset until their gate read",
+ "rows": 5730,
+ "same_topic_abstains_to_read": 238,
+ "same_topic_cap": 240,
+ "families": {
+  "ANSWER_1F": {
+   "new_drafts": 684,
+   "real_user": 471,
+   "by_shape": {
+    "1": 684
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ANSWER_2F": {
+   "new_drafts": 791,
+   "real_user": 562,
+   "by_shape": {
+    "2": 791
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ANSWER_3F": {
+   "new_drafts": 563,
+   "real_user": 314,
+   "by_shape": {
+    "3": 563
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "COMPUTE": {
+   "new_drafts": 700,
+   "real_user": 399,
+   "by_shape": {
+    "1": 464,
+    "2": 130,
+    "3": 106
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "YES_NO": {
+   "new_drafts": 670,
+   "real_user": 368,
+   "by_shape": {
+    "1": 332,
+    "2": 233,
+    "3": 105
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "MULTI_LIMB": {
+   "new_drafts": 391,
+   "real_user": 192,
+   "by_shape": {
+    "2": 293,
+    "3": 98
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "PARTIAL": {
+   "new_drafts": 260,
+   "real_user": 133,
+   "by_shape": {
+    "1": 100,
+    "2": 104,
+    "3": 56
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "TWIN": {
+   "new_drafts": 360,
+   "real_user": 178,
+   "by_shape": {
+    "2": 276,
+    "3": 84
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "TOPIC_FLOOR_IP": {
+   "new_drafts": 76,
+   "real_user": 36,
+   "by_shape": {
+    "1": 13,
+    "2": 35,
+    "3": 28
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_H08": {
+   "new_drafts": 104,
+   "real_user": 85,
+   "by_shape": {
+    "1": 68,
+    "2": 32,
+    "3": 4
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_ADJACENT": {
+   "new_drafts": 424,
+   "real_user": 205,
+   "by_shape": {
+    "1": 207,
+    "2": 182,
+    "3": 35
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_SCOPE_TRAP": {
+   "new_drafts": 325,
+   "real_user": 187,
+   "by_shape": {
+    "1": 121,
+    "2": 156,
+    "3": 48
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_UNRELATED": {
+   "new_drafts": 164,
+   "real_user": 119,
+   "by_shape": {
+    "1": 63,
+    "2": 72,
+    "3": 29
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_GROUP": {
+   "new_drafts": 118,
+   "real_user": 60,
+   "by_shape": {
+    "1": 118
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  },
+  "ABSTAIN_NO_ROW": {
+   "new_drafts": 100,
+   "real_user": 53,
+   "by_shape": {
+    "1": 46,
+    "2": 36,
+    "3": 18
+   },
+   "still_to_write": 0,
+   "still_real_user_min": 0
+  }
+ }
+}

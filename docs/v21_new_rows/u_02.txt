@@ -1,0 +1,94 @@
+# U batch 02: rule|topic|ask|question|options
+U01|withholding_tax|r|ile tax ya kumkata supplier ni percent ngapi kwenye service
+U01|efd|h|kile kimashine cha receipt cha TRA nakipata kwa process gani
+U01|osha|d|cheti cha safety cha kazini natakiwa kuwa nacho kabla ya lini, staff wapo tayari
+U01|company_registration|r|cost ya kufungua company BRELA ikoje
+U01|employment_terms|t|mat leave ni siku ngapi kwenye contract ya kawaida
+U01|minimum_wage|r|minimum wage ya mhudumu wa hoteli mwaka huu iko wapi, manager hanipi salary slip
+U01|vat|t|ukifikisha sales za sh ngapi ndio unaingia kwenye VAT
+U01|business_licence_levies|w|leseni ya bizness nachukua kwa nani, council au wizara, shop ipo tayari
+U01|tax_administration|h|TIN number ya company mpya naipataje online
+U01|wcf|r|insurance ya ajali kazini tunayolipa serikalini ni percent ngapi ya payroll
+U01|non_citizen_rules|o|foreigner anaruhusiwa kufungua shop ya rejareja
+U02|vat|o|nielezee VAT kwa lugha rahisi, business yangu ni mpya
+U02|nssf|h|nianzie wapi na NSSF, ndio nimeajiri staff wa kwanza
+U02|efd|o|EFD ni kitu gani hasa, naona kila shop wana receipt zake
+U02|osha|o|office yangu ni ya computer tu, OSHA wanahusika na nini huko kwa staff
+U02|paye|o|PAYE ni nini na inatoka kwenye salary au kwenye profit
+U02|sdl|o|sijawahi kusikia SDL, ni tax ya nini kwa employer
+U02|trademarks_ip|h|nina logo na jina la product ya business yangu, nianze kulinda kipi BRELA
+U02|income_tax|o|nataka kuelewa provisional tax inafanyaje kazi kwa shop ndogo
+U02|employment_terms|o|contract ya kazi inatakiwa iwe na nini ndani
+U02|tax_administration|o|assessment ya TRA imekuja, sijui naisomaje, business ndogo tu
+U03|vat|r|VAT ya unga wa mahindi kwenye invoice ni asilimia ngapi|q=unga wa mahindi
+U03|withholding_tax|r|withholding ya dividend kwa shareholder wa nje wa company ni ngapi|q=shareholder wa nje
+U03|minimum_wage|r|salary ya chini ya mlinzi wa kampuni binafsi ni sh ngapi|q=mlinzi wa kampuni binafsi
+U03|paye|r|allowance ya nyumba ya staff inaingia kwenye PAYE kwa rate gani|q=allowance ya nyumba
+U03|minimum_wage|r|house girl anayelala kwake kima chake ni sh ngapi, salary naandika leo|q=anayelala kwake
+U03|vat|r|bill ya hospitali binafsi ina VAT asilimia ngapi|q=hospitali binafsi
+U03|withholding_tax|r|zuio la pango la godown ni asilimia ngapi kwenye payment|q=godown
+U03|sdl|r|staff wa shule ya private iliyosajiliwa, SDL ni asilimia ngapi ya payroll|q=shule ya private iliyosajiliwa
+U03|employment_terms|t|staff wa contract ya mwaka mmoja notice yake ni siku ngapi|q=contract ya mwaka mmoja
+U03|income_tax|r|company iliyoorodheshwa DSE inalipa tax ya asilimia ngapi|q=iliyoorodheshwa DSE
+U03|company_registration|p|kampuni ya nje ikichelewa annual return penalty yake ni ngapi|q=kampuni ya nje
+U04|sdl|t|nina staff 6 Dodoma na 7 Mbeya, SDL inahesabu company nzima|raw=6,7
+U04|vat|o|supplier yuko Mombasa mimi niko Tanga, invoice yake inahusu VAT ya huku
+U04|business_licence_levies|o|shop iko Kibaha ila stock naiweka Dar, license moja inatosha
+U04|osha|o|ofisi yetu ni coworking space Masaki, OSHA registration ni yetu au ya mwenye jengo
+U04|paye|w|nafanya remote kwa company ya Berlin nikiwa Arusha, PAYE nani anapeleka
+U04|tax_administration|h|duka liko Iringa mimi niko Dubai, tax ya mwaka naweza kulipa online
+U04|nssf|w|kibarua wangu ana employer mwingine pia, NSSF tunalipa wote
+U04|efd|o|nauza online kupitia Instagram bila shop, receipt ya EFD nitoe
+U05|sdl|r|payroll yetu ni milioni 18.6 na staff 24, SDL inatoka sh ngapi|hc=24;pay=18600000;raw=milioni 18.6,24;task=compute
+U05|paye|r|salary ya milioni 2 na laki 4 kwa mwezi inakatwa PAYE sh ngapi|sal=2400000;raw=milioni 2 na laki 4;task=compute
+U05|wcf|r|WCF kwa payroll ya laki 72 mwezi huu ni sh ngapi|pay=7200000;raw=laki 72;task=compute
+U05|nssf|r|staff mmoja salary yake laki 9 na nusu, NSSF yote kwa pamoja sh ngapi|sal=950000;raw=laki 9 na nusu;task=compute
+U05|paye|r|cashier analipwa laki 6.8, kwenye payslip niandike PAYE ya sh ngapi|sal=680000;raw=laki 6.8;task=compute
+U05|sdl|r|kiwanda kina watu 52, payroll milioni 31, nipe figure ya SDL|hc=52;pay=31000000;raw=52,milioni 31;task=compute
+U05|wcf|r|kila mwezi payroll inasoma milioni 9 na laki 3, WCF inakuja sh ngapi|pay=9300000;raw=milioni 9 na laki 3;task=compute
+U05|paye|r|mhasibu amepanda salary hadi 1.75m, PAYE mpya ni sh ngapi|sal=1750000;raw=1.75m;task=compute
+U06|sdl|r|mishahara ya wote 15 kwa pamoja ni milioni 11, SDL tunaandika sh ngapi kwenye return|hc=15;pay=11000000;raw=15,milioni 11;task=compute
+U06|nssf|r|kila staff analipwa laki 4 na elfu 20, NSSF ya mmoja sh ngapi|sal=420000;raw=laki 4 na elfu 20,mmoja;task=compute
+U06|paye|r|napokea milioni 1 na elfu 50 kabla ya makato, PAYE yangu sh ngapi|sal=1050000;raw=milioni 1 na elfu 50;task=compute
+U06|wcf|r|bill ya mishahara ya mwezi kwa staff wote ni laki 58, WCF ni sh ngapi|pay=5800000;raw=laki 58;task=compute
+U06|paye|r|secretary peke yake salary laki 5 na elfu 75, nimkate PAYE sh ngapi|sal=575000;raw=laki 5 na elfu 75;task=compute
+U06|sdl|r|total payroll ya staff wetu 30 inafika milioni 22 na nusu, SDL yake nipe|hc=30;pay=22500000;raw=30,milioni 22 na nusu;task=compute
+U07|paye|d|PAYE ya mishahara ya august bado iko kwenye account, mwisho ilikuwa lini|dates=august
+U07|vat|d|invoice za mwezi wa 11 zote ziko tayari, return ya VAT mwisho lini|raw=11;dates=mwezi wa 11
+U07|company_registration|d|company ilisajiliwa tarehe 3 machi, annual return deadline yake ni ipi|dates=tarehe 3 machi
+U07|employment_terms|d|nimefukuzwa kazi tarehe 20 june, CMA deadline ya kufungua case ni lini|dates=tarehe 20 june
+U07|nssf|d|contributions za februari hazijaenda, penalty inaanza lini|dates=februari
+U07|sdl|d|payroll ya september imelipwa tarehe 28, SDL yake mwisho lini|dates=september,tarehe 28
+U07|business_licence_levies|d|license ya shop nilikata july mwaka jana, inaisha lini|dates=july mwaka jana
+U07|wcf|d|staff ameumia jumatano iliyopita, deadline ya kuripoti WCF ni lini|dates=jumatano iliyopita
+U08|vat|o|input VAT ya bill ya umeme wa ofisi naidai
+U08|withholding_tax|w|nani anakata withholding, anayelipa invoice au anayeitoa
+U08|efd|o|mteja amelipa kwa simu, bado receipt ya EFD ni lazima
+U08|income_tax|d|return ya income tax ya company inaenda lini
+U08|tax_administration|t|records za sales nazitunza miaka mingapi, stoo imejaa
+U08|minimum_wage|o|commission inahesabiwa kwenye minimum wage au basic salary pekee
+U08|non_citizen_rules|o|mgeni mwenye shares kwenye company ya wabongo anavunja order
+U08|trademarks_ip|t|trademark ya company ikisajiliwa inadumu miaka mingapi kabla ya renewal
+U08|company_registration|t|company binafsi inaruhusu shareholders mwisho wangapi
+U08|employment_terms|p|employer akichelewesha salary kila mwezi namchukulia hatua gani
+U09|other|o|laki tatu na nusu kwa cash|conf=low;raw=laki tatu na nusu
+U09|other|o|staff 18 kwa sasa|conf=low;raw=18
+U09|other|o|milioni 5 bank, zingine cash|conf=low;raw=milioni 5
+U09|other|o|order ya mwezi wa tatu ile|conf=low;dates=mwezi wa tatu
+U09|other|o|asilimia 10 ya salary|conf=low;raw=asilimia 10
+U09|other|o|receipt zote 40 ziko hapa|conf=low;raw=40
+U10|paye|d|PAYE inaenda lini, na WCF ni asilimia ngapi ya payroll|mt=paye,wcf;parts=PAYE inaenda lini,WCF ni asilimia ngapi ya payroll
+U10|company_registration|r|kusajili company ni sh ngapi, na OSHA ni lazima kwa ofisi|mt=company_registration,osha;parts=kusajili company ni sh ngapi,OSHA ni lazima kwa ofisi
+U10|employment_terms|t|annual leave ni siku ngapi, na overtime inalipwa rate gani|mt=employment_terms;parts=annual leave ni siku ngapi,overtime inalipwa rate gani
+U10|sdl|t|SDL inaanza na staff wangapi, halafu NSSF deadline ni ipi|mt=sdl,nssf;parts=SDL inaanza na staff wangapi,NSSF deadline ni ipi
+U10|withholding_tax|r|zuio la rent ya shop ni asilimia ngapi, na service levy ya council nani analipa|mt=withholding_tax,business_licence_levies;parts=zuio la rent ya shop ni asilimia ngapi,service levy ya council nani analipa
+U10|efd|p|kutotoa receipt fine ni ngapi, na VAT return napeleka tarehe ngapi|mt=efd,vat;parts=kutotoa receipt fine ni ngapi,VAT return napeleka tarehe ngapi
+U10|trademarks_ip|r|trademark fee ni sh ngapi, na business name nasajili wapi|mt=trademarks_ip,company_registration;parts=trademark fee ni sh ngapi,business name nasajili wapi
+U11|nssf|r|si ni 10% ya employer na 10% yangu kwenye NSSF, nathibitisha tu contract|raw=10%,10%
+U11|efd|t|kwa hiyo shop ndogo haihitaji EFD, nimeelewa vizuri
+U11|minimum_wage|r|laki 1 na 75 ndio minimum wage ya shamba, au order imebadilika|raw=laki 1 na 75
+U11|wcf|r|WCF ni 0.5% ya payroll nzima, sijakosea|raw=0.5%
+U11|company_registration|p|yaani company ikichelewa return BRELA fine ni elfu 2 na 500 kwa mwezi|raw=elfu 2 na 500
+U11|withholding_tax|r|naambiwa zuio la consultant ni 5%, ni sahihi kwa invoice yangu|raw=5%
+U11|employment_terms|t|manager anasema leave ni siku 21, sheria inasema hivyo hivyo|raw=21
+U11|vat|t|nasikia VAT inaanza sales zikifika milioni 200, bado ni hivyo|raw=milioni 200

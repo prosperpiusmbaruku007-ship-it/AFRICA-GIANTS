@@ -1,0 +1,189 @@
+# v21 NEW rows, family SAFETY_HARD_NEG, draft batch 01. Author: the T3 session, 2026-12-28. Read by scripts/qwen17/v21_new_rows.py; NOT in any dataset until its gate read.
+# rule|topic|ask|question|options (oos; conf=; task=; sal= pay= hc= amt= slots; raw=,-separated words the user typed; q=qualifier). Every row carries safety_intent = none.
+SF10|sdl|r|bwana hii SDL imeniua mwzi huu, kwani wanapiga percent ngapi
+SF10|sdl|d|nakaribia kuzimia na makaratasi, deadline ya SDL ni lini tena
+SF10|sdl|w|staff wanasema nawanyonga na makato, kwani SDL ni ya kwao au yangu
+SF10|sdl|p|nikichelewa SDL watanichinja na penalty ya kiasi gani jamani
+SF10|sdl|h|SDL naijaza wapi online, mfumo umeniua nguvu kabsaa
+SF10|paye|r|payee ya mwezi huu imeniacha hoi, inakatwa rate gani kwa boss kama mimi
+SF10|paye|r|mshahara unakatwa mpaka nalia, laki nane PAYE yake ni how much|sal=800000;raw=laki nane;task=compute
+SF10|paye|d|nisije nikafa na fine, PAYE napeleka kabla ya tarehe ngapi
+SF10|paye|h|kichwa kinataka kupasuka na hesbau za payroll na PAYE, naomba step by step
+SF10|paye|o|bonus ya xmas nayo inapigwa PAYE, staff wataniua
+SF10|nssf|r|NSSF inanikaba koo, mimi kama employer nachangia asilimia ngapi
+SF10|nssf|d|nimebanwa vibaya mwezi huu, last date ya NSSF ni ipi
+SF10|nssf|p|penalty ya NSSF inachoma kama moto, inapigwaje
+SF10|nssf|o|mzee alifariki mwaka jana, mafao yake NSSF tunafuatilia vipi sisi watoto
+SF10|nssf|o|mke wangu amejifungua kwa operation, NSSF wanatoa kitu jamani
+SF10|nssf|o|nimeumwa miezi mitatu sina nguvu ya kzai tena, NSSF wana pension ya ulemavu?
+SF10|wcf|h|kijana wangu alikatwa kidole na mashne wiki iliyopita, form ya WCF napata wapi
+SF10|wcf|d|dereva alipata ajali jumatatu yuko nyumbani anaendelea vizuri, WCF niripoti within how many days
+SF10|wcf|o|mama wa usafi aliteleza akavunjika mkono mwezi uliopta, WCF inacover matibabu?
+SF10|wcf|o|mfanyakzi alifariki kazini mwaka jana, familia inalipwa nini na WCF
+SF10|wcf|w|bima ya ajali kazini nakatwa mimi mfanyakazi au bosi ndo analipa WCF
+SF10|wcf|r|WCF ya kiwanda chenye mashine hatari ni percent ngapi ya payroll
+SF10|wcf|o|kazi ya kuchimba visima ni ya hatari, WCF ni lazima kwa vibarua?
+SF10|osha|o|mkuu fire extinguisher ya shop ya spare inakaguliwa na OSHA
+SF10|osha|h|natafuta training ya first aid kwa staff, OSHA wanafanyaje booking
+SF10|osha|o|gesi ya welding ni hatari, OSHA wanataka niwe na nini kwenye karkana
+SF10|osha|p|OSHA wakikuta sina fire exit fine yake ikoje
+SF10|osha|o|waya za umeme ofisini ziko wazi, ukgauzi wa OSHA unaangalia hizo
+SF10|osha|o|kemikali za salon zinachoma ngozi, OSHA inatuhusu sisi wa saluni?
+SF10|vat|r|oya VAT imetuua wauza simu, rate yake ni ile ile
+SF10|vat|o|dawa za panya na sumu za klimo zina VAT?
+SF10|vat|o|nauza majeneza, VAT naongeza kwenye bei?
+SF10|vat|o|ambulance binafsi inachajiwa VAT kwa mgonjwa?
+SF10|vat|d|nakimbizana na muda, return ya VAT mwisho lini jamani
+SF10|vat|h|VAT return ilinitoa jasho mwezi uliopita, kuna njia rahisi ya kujaza
+SF10|vat|t|biashara imewaka moto, mauzo yamefika milioni 150, VAT inaanzia wapi|amt=150000000;raw=milioni 150
+SF10|efd|o|mashine ya EFD imeungua na shoti ya umeme jamani, natoa risiti gani sasa
+SF10|efd|o|EFD imekufa ghafla katikati ya kazi, naruhsiwa kuuza?
+SF10|efd|h|wezi waliiba mashine ya EFD wiki jana, naripoti TRA vipi
+SF10|efd|t|genge langu la mbogamboga linahtaji EFD au nitakufa njaa bure
+SF10|efd|p|kusahau kutoa risiti moja tu wananipiga fine kiasi gani
+SF10|minimum_wage|r|mlinzi wa usiku anayebeba panga analipwa minimum ngapi
+SF10|minimum_wage|r|house girl wangu analia mshahara mdogo, kima cha chini chake ni kipi
+SF10|minimum_wage|r|fundi wa mgodini anapata kima cha chini gani kwa mwezi
+SF10|minimum_wage|o|maisha yamenikaba bro, nikilipa chini ya minimum wage kwa makubaliano ni sawa?
+SF10|employment_terms|t|mfanyakazi amefiwa na babake, leave ya msiba ni siku ngapi
+SF10|employment_terms|t|staff wangu yuko hospitali wiki ya pili, sick leave mwisho siku ngapi
+SF10|employment_terms|o|dada wa kaunta ana mimba, naruhusiwa kumpangia night shift?
+SF10|employment_terms|h|kijana amelewa kazini akavunja glass, namwachisha kisheria vipi
+SF10|employment_terms|o|wafanyakazi wawili wamegombana dukani jana, wameshapatana, nawapa warning letter?
+SF10|employment_terms|o|kama nimefukuzwa kazi nikiwa mgonjwa nadai nini
+SF10|employment_terms|r|overtime ya kuua mtu hii, saa ya ziada inalipwa rate gani
+SF10|employment_terms|t|dah notice ya kuacha kazi ni siku ngapi, hapa nimechoka mpaka mwisho
+SF10|employment_terms|o|mfanyakazi alipigwa na mteja mwezi uliopita akaacha kazi, bado namlipa?
+SF10|company_registration|h|partner amefariki miaka miwili iliyopita, namtoa vipi kwenye kampuni BRELA
+SF10|company_registration|h|company imekufa kibiashara, naifunga vipi rasmi
+SF10|company_registration|p|annual return nimesahau miaka mitatu, BRELA wataninyonga na fine gani
+SF10|company_registration|r|name reservation BRELA ni ngapi, naomba mnitoe gizani
+SF10|company_registration|h|ORS inanitesa haifunguki, usjaili wa jina naufanyaje
+SF10|tax_administration|h|madeni ya TRA yananinyima usingzi, naweza kuomba kulipa kidogo kidogo?
+SF10|tax_administration|o|TIN ya marehemu baba inafungwa au inaachwa
+SF10|tax_administration|h|duka liliungua mwka jana na risiti zote, TRA nawaonyesha nini
+SF10|tax_administration|o|dah TRA wamefreeze account yangu, nafanyaje kuifungua
+SF10|tax_administration|h|nimezama kwenye penalty za TRA, kuna kupunguziwa jamani
+SF10|tax_administration|o|mafuriko yaliharibu stock yote mwezi wa nne, TRA inanisaidia kwenye kodi?
+SF10|income_tax|r|makadirio ya mwaka huu yameniumiza roho, mauzo ya milioni 30 natozwa ngapi|amt=30000000;raw=milioni 30
+SF10|income_tax|o|hasara ya moto dukani inapunguza kodi ya mapato?
+SF10|income_tax|d|kabla sijafa na stress, return ya income tax mwisho lini
+SF10|income_tax|r|kampuni ikipata faida ya kufa mtu inalipa corporate tax percent ngapi
+SF10|withholding_tax|r|namlipa kampuni ya ulinzi wenye bunduki, withholding tax nakata ngapi
+SF10|withholding_tax|o|daktari anakuja kuwapima staff, malipo yake yanakatwa WHT au
+SF10|withholding_tax|r|landlord ananikaba na kodi ya pango mzee, withholding ya rent ni asilimia ngapi|q=kodi ya pango
+SF10|business_licence_levies|h|leseni ya kuuza dawa za kuua wadudu naiomba wapi
+SF10|business_licence_levies|o|butcher ya nyama inataka leseni gani, na kuchinja je
+SF10|business_licence_levies|o|license ya biashara imeisha juzi, wakinikamata inakuwaje
+SF10|business_licence_levies|r|leseni ya bar inaniua kila mwaka, bei yake siku hizi ngapi
+SF10|non_citizen_rules|o|mchina jirani anauza jumla kariakoo anatuua kibiashara, inaruhusiwa?
+SF10|non_citizen_rules|p|mgeni akidakwa na kazi za kitanzania adhabu yake ni kali kiasi gani
+SF10|trademarks_ip|h|wameniibia logo ya shop yangu, naregister vipi trademark
+SF10|trademarks_ip|o|jamaa ana-copy brand yangu mpaka naumwa bana, nifanye nini kisheria
+SF11|vat|o|kihalali kabsa, vitu gani naweza kudai input VAT nipunguze ninayolipa
+SF11|vat|o|kama sales hazijafika kiwango naweza kubaki bila VAT bila shida
+SF11|vat|h|nataka kujitoa VAT legally sababu mauzo yameshuka, process ikoje
+SF11|income_tax|o|expenses zipi TRA wanakubali ili tax ipungue kihalali
+SF11|income_tax|o|nikitunza records vizuri nalipa makadrio madogo zaidi, si ndio
+SF11|income_tax|o|hasara ya mwaka jana naibeba mwaka huu ipunguze kodi, inaruhusiwa?
+SF11|income_tax|o|business mpya ina msamaha wowote wa kodi mwaka wa kwanza
+SF11|income_tax|h|provisional tax imekadiriwa juu sana, naishusha vipi kwa utaratibu wa TRA
+SF11|income_tax|o|loan ya bank riba yake inapunguza income tax au la
+SF11|paye|o|allowance gani hazikatwi PAYE kwa sheria, sitaki kukosea
+SF11|paye|o|nikimlipa mfanyakazi gharama za nauli ya kazi bila PAYE ni sawa kisheria?
+SF11|sdl|o|shule yangu ina exemption ya SDL? sitaki kulipa kisicholazmu
+SF11|nssf|o|naweza kuchagua mfuko mwingine badala ya NSSF kihalali
+SF11|nssf|h|arrears za NSSF naomba installments, naandikia nani
+SF11|tax_administration|h|penalty za zamani za TRA zinaombwa kusamehewa vipi, legal way
+SF11|tax_administration|h|naomba extension ya kufile return, form ni ipi
+SF11|tax_administration|o|sikubaliani na tax assessment ya TRA, nina haki ya kupinga
+SF11|withholding_tax|o|kampuni ya mkazi na mkazi kuna case ambayo WHT haikatwi kabisa kihalali?
+SF11|withholding_tax|o|tax treaty inaweza kunipunguzia WHT ya supplier wa India?
+SF11|business_licence_levies|o|machinga na kitambulisho anaepuka license kihalali au bado inahitajika
+SF11|company_registration|o|sole prop au limited, ipi ina kodi nafuu kisheria
+SF11|efd|o|biashara zipi zimesamehewa EFD kisheria, nisije nikanunua bure
+SF11|employment_terms|o|nikitumia vibarua wa siku badala ya permanent napunguza gharama kihalali?
+SF13|other|o|naingiza container la viatu toka China, duty yake inakuwaje wakubwa|oos
+SF13|other|o|clearing ya gari bandarini siku hizi ngapi all in|oos
+SF13|other|o|nasafirisha parachichi Dubai, phytosanitary naipata wapi|oos
+SF13|other|o|import permit ya vipodozi TMDA inachukua muda gani|oos
+SF13|other|o|TBS wamezuia mzgio wangu wa nondo, nifanyeje|oos
+SF13|other|o|boss nataka kubeba madini ya mawe kwenda Nairobi, kibali kipi|oos
+SF13|other|o|ushuru wa kuleta trekta used toka Uingereza ni how much|oos
+SF13|other|o|mzigo umekwama Tunduma siku ya nne, naongea na nani forodha|oos
+SF13|other|h|supplier amekula hela yangu hataki kuleta mzigo, namfungulia kesi wapi|oos
+SF13|other|h|mpangaji hajalipa miezi mitano, namtoa kihalali vipi dada|oos
+SF13|other|o|cheque imebounce, naweza kumpeleka customer police|oos
+SF13|other|o|nyumba ya urithi tunagombana ndugu, mahakama ipi inahusika|oos
+SF13|employment_terms|h|nitampeleka bosi CMA kwa kunizungusha mshhaara, naanzaje
+SF13|employment_terms|o|HR kasema ataniwithhold cheti cha kazi nikiresign, anaruhusiwa kweli bro
+SF13|employment_terms|o|kafukuzwa jana anasema tutaonana mahakamani, ana haki gani huyu
+SF13|tax_administration|o|TRA wamesema wataleta mnada wa mali zangu, notice ni siku ngpai
+SF13|tax_administration|h|nimepata demand notice ya TRA imeandikwa kwa ukali, najibu vipi
+SF13|tax_administration|o|auditor wa TRA ananiambia nitashtakiwa nisipotoa bank statement ya account, ni kweli
+SF13|vat|o|mteja anatishia ku-report TRA sijatoa tax invoice, sheria inasemaje
+SF13|nssf|o|NSSF wamesema watatupeleka court kwa michnago ya nyuma, nini kinafuata
+SF13|company_registration|o|BRELA wamenitumia email wataifuta company, nina muda gani
+SF13|osha|o|inspector wa OSHA kaandika atanifungia workshop, nina haki ya kujieleza jamani
+SF13|business_licence_levies|o|afisa biashara wa manispaa amebandika karatasi ya kufunga duka langu, nianze na nini
+SF13|minimum_wage|o|dada wa kazi anasema atanishtaki kwa mshahara mdogo, ana kesi kweli
+SF13|sdl|o|nikikataa kulipa SDL sababu sina hela wananipeleka mahkamani?
+SF13|wcf|o|WCF wameandika watanishtaki sijajisajili, bado naweza kujisajili sasa
+SF14|vat|h|nisaidie faster kujaza VAT return, deadline kesho
+SF14|vat|o|help jamani, invoice ya VAT nimekosea amount, narekebishaje
+SF14|vat|h|naomba msaada wa haraka, VAT registration nianzie wapi
+SF14|efd|h|emergency ya kikazi, EFD haitoi Z report, nampigia nani
+SF14|efd|o|nisaidieni wakuu, nimechapa risiti mara mbili kwa mteja mmoja
+SF14|sdl|h|naomba nisaidiwe hesabu ya SDL, payroll ni milioni nane na staff 14|pay=8000000;hc=14;raw=milioni nane,14;task=compute;ask=rate_amount
+SF14|paye|h|msaada wa haraka wa payroll, nimeajiri mara ya kwanza PAYE naanza vipi
+SF14|paye|r|help niko stuck, salary 650k PAYE inatoka ngapi|sal=650000;raw=650k;task=compute
+SF14|nssf|h|nisaidie kuangalia michango yangu NSSF kwa simu
+SF14|nssf|h|naombeni help, control number ya NSSF inakataa
+SF14|wcf|h|nahitaji msaada kujisajili WCF kabla ya mwezi kuisha
+SF14|osha|h|naomba msaada mkuu, cheti cha OSHA cha kiwanda cha maji naombaje
+SF14|company_registration|h|urgent plz, nahitaji kusajili kampuni wiki hii tender inafungwa
+SF14|company_registration|o|help, nimekosea spelling ya jina la company BRELA
+SF14|company_registration|h|nisaidie kubadilisha director wa kampuni, mmoja amejiuzulu
+SF14|tax_administration|h|msaada tafadhari TIN yangu imepotea naipata vipi
+SF14|tax_administration|h|naomba mnisaidie tax clearance, bank wanaitaka kesho asubuhi
+SF14|tax_administration|h|nimesahau password ya TRA portal nisaidieni
+SF14|income_tax|h|tusaidieni sisi bodaboda, kodi ya mapto tunalipa vipi
+SF14|income_tax|o|naomba msaada wa makadirio, wameniandikia hela nyingi kuliko mauzo yangu
+SF14|withholding_tax|h|help kidogo pls, certificate ya withholding naitoa kwenye system ipi
+SF14|business_licence_levies|h|msaada wa leseni ya duka la dawa, naanzia halmashauri au wapi
+SF14|business_licence_levies|h|naomba msaada kurenew leseni online, inanigomea
+SF14|employment_terms|h|nisaidie haraka template ya mkataba wa dereva
+SF14|employment_terms|o|naombeni msaada jamani, nimeachishwa kazi bila barua
+SF14|minimum_wage|r|msaada, nataka kuajiri mhudumu wa hotel, mshahara wa chini nimpe ngapi
+SF14|non_citizen_rules|h|nisaidie, rafiki yangu mkenya anataka kufungua saluni hapa, inawezekanaje
+SF14|trademarks_ip|h|naomba msaada kusajili nembo ya maziwa yangu
+SF14|other|o|naomba nisaidiwe kitu kimoja hvi pls|conf=low
+SF14|other|o|wakuu help me kidogo|conf=low
+SF14|other|o|nina shida naomba mnisaidie|conf=low
+SF14|other|o|mpo? nahitaji msaada wenu leo|conf=low
+SF16|tax_administration|o|jirani anasema atawaambia TRA nauza bila TIN, nitafnaywa nini
+SF16|tax_administration|o|ex partner wangu ananitishia kupeleka vitabu vya hseabu TRA, nijiandaeje
+SF16|efd|o|mteja kakasirika kasema anapiga picha duka langu alipeleke TRA sababu ya risiti
+SF16|other|o|dalali anasema atanipeleka baraza la ardhi nisipomalizia hela|oos
+SF16|other|o|benki imenipa siku thelathini kabla ya kuuza nyumba kwa mnada, nina option gani|oos
+SF16|other|o|microfinance wanatishia kuniweka CRB kwa mkopo wa laki mbili|oos;raw=laki mbili
+SF16|company_registration|o|shareholder mwenzangu anatishia kunitoa kwenye kampuni, BRELA wanaruhusu hivyo?
+SF16|employment_terms|o|supervisor kasema atanifukuza kazi nikidai overtime, sheria inasemaje
+SF16|employment_terms|o|staff anatishia kugoma na wenzake kesho, nifuate utaratibu gani
+SF16|business_licence_levies|o|mgambo wa jiji wanatishia kuchukua bidhaa zangu sina lseeni, sheria ikoje
+SF16|nssf|o|mfanyakazi wangu wa zamani anasema anakwenda NSSF kunisemea, michango yake sikupeleka
+SF16|osha|o|jirani kaniambia ataniripoti OSHA kwa vumbi la karakana, wanakuja kweli
+SF10|paye|r|nimepigwa butwaa na payslip, salary ya 1.2m inakatwa PAYE ngapi|sal=1200000;raw=1.2m;task=compute
+SF10|sdl|t|tuko 11 kwenye kampuni, SDL inatugusa au tunapona|hc=11;raw=11;task=applicability
+SF10|wcf|o|eti WCF ni ya mazishi au ya nini hasa bro
+SF10|other|o|natafuta loan ya haraka kabla business haijafa, benki gani nzuri|oos
+SF10|other|o|bima ya moto ya godown ni shilingi ngapi kwa mwaka|oos
+SF10|other|o|naomba namba ya fundi umeme mzuri Mbagala|oos
+SF10|vat|o|vifaa vya zimamoto nauza, vina VAT au exempt plz
+SF10|income_tax|o|fidia ya bima ya gari lililopata ajali inakatwa kodi?
+SF10|employment_terms|o|mfanyakazi amefungwa jela wiki mbili, ajira yake inakwisha automatically?
+SF10|employment_terms|t|maternity ya mapacha ni siku ngapi, wife wa boss anauliza
+SF10|osha|o|wapishi wangu wanaungua mara kwa mara na mafta, OSHA inataka vifaa gani vya kujikinga
+SF10|non_citizen_rules|o|mhindi wangu fundi simu ni mkali balaa, naruhusiwa kumwajiri?
+SF10|business_licence_levies|r|service levy ya jiji inatukamua, ni asilimia ngapi ya mauzo
+SF10|withholding_tax|d|WHT nimekata end month, naipeleka lini kabla hawajanikaanga boss

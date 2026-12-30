@@ -1,0 +1,2 @@
+# ABSTAIN_GROUP batch 04 (AN11): the row that closes the family: rule|topic|ask|question|options
+AN11|non_citizen_rules|o|mume wangu ni raia wa Rwanda anataka kusajili bodaboda za abiria, ndoa yetu inampa ruhusa, business ni yetu wote|shown=gn487a_effective_date;why=gn487a_marriage_no_exemption

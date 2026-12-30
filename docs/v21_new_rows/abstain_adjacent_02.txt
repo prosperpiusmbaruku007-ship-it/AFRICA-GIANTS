@@ -1,0 +1,64 @@
+# ABSTAIN_ADJACENT batch 02: the answering fact is not shown; most rows show a near-miss fact of the same subject: rule|topic|ask|question|options
+H01|sdl|d|payroll ya june imeshalipwa, SDL yake iingie TRA kabla ya tarehe ipi|shown=sdl_payer
+H01|sdl|o|commission za wauzaji wetu zinahesabiwa kwenye SDL au ni basic salary tu|shown=sdl_full_name
+H01|sdl|p|Kampuni iliyochelewa kupeleka SDL hutozwa adhabu gani?|shown=sdl_payer
+H01|sdl|t|sasa tuna staff 9 na wa 10 anaanza kesho, SDL inaanza kutugusa lini|shown=sdl_full_name
+H01|paye|r|bonus ya mwisho wa mwaka kwenye payroll inakatwa PAYE kwa asilimia ngapi|shown=paye_p9_deadline
+H01|paye|p|employer amechelewa kupeleka PAYE miezi 3, penalty yake ikoje|shown=paye_personal_relief
+H01|paye|r|Mfanyakazi asiye mkazi hukatwa kodi ya mshahara ya asilimia ngapi?|shown=paye_p9_deadline
+H01|paye|r|nyumba ya company ninayokaa inaongeza sh ngapi kwenye income yangu ya PAYE|shown=paye_government_employee_allowances
+H01|nssf|w|kati yangu na employer nani anabeba asilimia kubwa ya NSSF|shown=pensionable_age
+H01|nssf|h|payment ya NSSF ya staff naifanya kupitia njia gani|shown=nssf_retirement_age
+H01|nssf|t|Pensheni ya kustaafu ya NSSF inahitaji uwe umechangia muda gani?|shown=nssf_maternity_claim_and_instalments
+H01|nssf|o|nikifukuzwa kazi NSSF wananilipa kitu gani kwenye account|shown=imprisonment_term_limit
+H01|nssf|r|bill ya mazishi ya baba aliyekuwa mwanachama NSSF inarudishwa hadi sh ngapi|shown=nssf_retirement_age
+H01|wcf|h|namna ya kujisajili WCF kwa employer mpya ni ipi, online au|shown=wcf_threshold_no_minimum
+H01|wcf|r|Mfanyakazi aliyepata ulemavu wa kudumu hulipwa pensheni kiasi gani na WCF?|shown=wcf_register_where
+H01|wcf|w|mjane wa staff aliyekufa kiwandani anapata pension ya WCF ya asilimia ngapi|shown=wcf_new_employer_registration
+H01|wcf|t|matibabu ya ajali kazini WCF wanalipia bill hadi miaka mingapi|shown=wcf_contribution_base
+H01|vat|d|return ya VAT ya mwezi wa sita deadline yake ni tarehe ngapi|shown=vat_reduced_rates
+H01|vat|r|nauza korosho nje ya nchi, invoice niweke VAT ya asilimia ngapi|shown=vat_withholding_remittance_deadline
+H01|vat|d|Marejesho ya VAT yanaombwa ndani ya miaka mingapi?|shown=vat_deferment_form_number
+H01|vat|o|ada ya shule ya sekondari ina VAT au imesamehewa, receipt haionyeshi|shown=vat_withholding_services
+H01|vat|d|nikifika kizingiti cha VAT application naipeleka ndani ya siku ngapi|shown=vat_reduced_rates
+H01|vat|p|return ya VAT imechelewa wiki 3, company inapigwa penalty gani|shown=vat_change_notification_14_days
+H01|vat|r|muuzaji anabaki na asilimia ngapi ya VAT wakala akishazuia yake kwenye goods|shown=vat_withholding_certificate_needed_to_subtract
+H01|efd|p|mteja hakupewa receipt ya fiscal, fine ya duka ni milioni ngapi|shown=efd_wrong_entry_correction_20_days
+H01|efd|h|mashine ya risiti imezima leo asubuhi, sales za leo naziandikaje|shown=efd_manual_receipt_particulars
+H01|efd|o|Mashine ya EFD inaweza kuuzwa kwa mfanyabiashara mwingine?|shown=efd_wrong_entry_correction_20_days
+H01|withholding_tax|r|zuio la pango la frame ya biashara ni asilimia ngapi, landlord ananisumbua na bill|shown=wht_director_fees
+H01|withholding_tax|r|gawio la shareholder mkazi linakatwa asilimia ngapi|shown=wht_deadline
+H01|withholding_tax|r|Malipo ya mshauri mkazi yanakatwa kodi ya zuio ya kiwango gani?|shown=wht_agent_failure_to_withhold
+H01|withholding_tax|r|mrabaha wa wimbo wangu kwenye radio unakatwa zuio sh ngapi kwa kila laki|shown=wht_agent_late_interest_not_recoverable
+H01|income_tax|r|company mpya ya kawaida profit yake inatozwa tax ngapi|shown=deduction_trading_stock
+H01|income_tax|d|awamu za kodi ya mwaka wa company zinalipwa miezi gani|shown=presumptive_excluded_services
+H01|income_tax|r|Mfanyabiashara binafsi mwenye mauzo ya TZS 60,000,000 hutozwa kiwango gani cha kodi ya makadirio?|shown=presumptive_tax_ceiling
+H01|income_tax|t|company ina loss mwaka wa 5 mfululizo, tunaruhusiwa kupunguza asilimia ngapi ya income|shown=corporate_tax_rate
+H01|income_tax|r|kompyuta za ofisi zinashuka thamani asilimia ngapi kwenye hesabu ya tax|shown=depreciation_initial_allowance_50_percent
+H01|tax_administration|p|return ya income tax binafsi imechelewa tangu january, TRA wananiandikia fine kiasi gani kila mwezi|shown=tax_currency_point_value
+H01|tax_administration|t|Kumbukumbu za kodi hutunzwa kwa miaka mingapi?|shown=tra_file_return_where
+H01|tax_administration|d|assessment ya TRA siikubali, objection naiwasilisha ndani ya siku ngapi
+H01|tax_administration|h|TIN naiomba kwa njia gani, business bado changa
+H01|company_registration|p|annual return ya company imechelewa miezi 5, BRELA fine kwa mwezi ni sh ngapi
+H01|company_registration|r|business name kuisajili BRELA inatoka sh ngapi
+H01|company_registration|t|Mkurugenzi wa kampuni awe na umri usiopungua miaka mingapi?
+H01|company_registration|r|kampuni ya kigeni ikichelewa return BRELA wanaipiga sh ngapi kwa mwezi
+H01|company_registration|t|jina la biashara linaweza kumilikiwa na partners wangapi kwenye registration moja
+H01|employment_terms|t|annual leave ni siku ngapi kwa staff wa kudumu
+H01|employment_terms|r|nimefanya kazi miaka 6 naachishwa, severance yangu ni ya siku ngapi za salary kwa mwaka
+H01|employment_terms|d|nimefukuzwa wiki 2 zilizopita, kupeleka malalamiko CMA deadline ni ipi
+H01|employment_terms|t|Mfanyakazi haruhusiwi kuzidisha saa ngapi za overtime kwa wiki 4?
+H01|employment_terms|r|zamu ya usiku tunaongezewa asilimia ngapi ya salary
+H01|employment_terms|r|kufukuzwa kwa ubaguzi, CMA wanaweza kuniamuria fidia ya miezi mingapi ya salary
+H01|minimum_wage|r|waiter wa bar kima chake kwa mwezi ni sh ngapi, contract yangu haisemi
+H01|minimum_wage|r|Mfanyakazi wa kiwanda alipwe angalau shilingi ngapi kwa mwezi?
+H01|minimum_wage|d|kima kipya cha GN 605A payroll yetu ianze kukitumia tarehe ipi
+H01|non_citizen_rules|o|mgeni anaruhusiwa kufungua saluni ya nywele Mwanza kama ana license
+H01|non_citizen_rules|p|raia akitumia jina lake kwenye license ya mgeni, jela ni miezi mingapi
+H01|non_citizen_rules|o|Shughuli ngapi za biashara zimezuiwa kwa wasio raia?
+H01|osha|p|workshop haina registration ya OSHA, fine inaanzia milioni ngapi
+H01|osha|d|leseni ya utii ya OSHA ina-expire baada ya muda gani
+H01|trademarks_ip|r|kusajili logo ya company BRELA ni sh ngapi kwa alama moja
+H01|trademarks_ip|t|Hataza hudumu miaka mingapi bila nyongeza?
+H01|business_licence_levies|p|license ya duka ime-expire miezi 2, penalty ni asilimia ngapi ya ada
+H01|business_licence_levies|r|guest house ya vyumba 10, hotel levy ya council ni asilimia ngapi ya bill ya mgeni

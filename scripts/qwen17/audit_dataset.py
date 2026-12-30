@@ -62,10 +62,18 @@ def _lead_split(ans):
     return (m.group(1) + ".", ans[m.end():]) if m else ("", ans)
 
 
+def _equation_figures(r):
+    """THE EQUATION RULE (founder 2026-12-29): the figures a reply's own stated equations explain, recomputed (equation_rule.check): their results and the question's figures. Empty when the reply states none or when anything in them is wrong."""
+    import equation_rule as EQ
+    proven, _why = EQ.check(r["question"], r.get("facts") or [], r.get("answer") or "")
+    return {_norm_num(x) for x in proven | EQ.question_figures(r["question"])} if proven else set()
+
+
 def a1(r, B=None):
     if r["kind"] != "answer" or not r.get("covers") or r.get("list_entry"):
         return []          # a list-entry reply (v18_lists.rewrite) carries the value the QUESTION gave and the entry's figures; A16 recomputes the exact sentence from the question
     have = _nums(" ".join(r.get("facts") or []))
+    have |= _equation_figures(r)
     extra = sorted(n for n in _nums(r["answer"]) if n not in have)
     return ["numbers not in facts: " + ",".join(extra[:4])] if extra else []
 
@@ -485,7 +493,11 @@ def a17(r, B=None):
         return []
     import build_dataset as BD
     import v18_ground as GRD
-    bad = GRD.ungrounded(r["answer"], r.get("facts") or [], BD.sentences, BD._AUTHORED)
+    ans, facts = r["answer"], list(r.get("facts") or [])
+    if _equation_figures(r):                                          # a proven sum: its words, without the sums and figures, must still be the facts' or the question's
+        import equation_rule as EQ
+        ans, facts = "\n".join(x for x in (EQ.without_equations(c).strip(" .,:;") + "." for c in BD.sentences(ans)) if x != "."), facts + [r["question"]]
+    bad = [c for x in ans.split("\n") for c in GRD.ungrounded(x, facts, BD.sentences, BD._AUTHORED)]
     return ["a clause of the reply is supported by no shown fact: " + bad[0][:90]] if bad else []
 
 
@@ -598,7 +610,16 @@ def a22(r, B=None):
     return []
 
 
-CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19)]
+def a25(r, B=None):
+    """A25 stated_equations_recomputed (founder 2026-12-29): every equation a reply states is recomputed, and each operand is in the question, a shown fact or an earlier result; one mismatch refuses the row, even when every figure happens to be in the facts."""
+    if r["kind"] != "answer" or not r.get("covers"):
+        return []
+    import equation_rule as EQ
+    why = EQ.check(r["question"], r.get("facts") or [], r.get("answer") or "")[1]
+    return ["the stated equation does not hold: " + why] if why else []
+
+
+CHECKS = [("A1_answer_numbers_in_facts", a1), ("A2_understand_slots_grounded", a2), ("A3_banned_patterns", a3), ("A4_statement_rows_pinned", a4), ("A5_no_abbreviation_ending", a5), ("A8_no_dependent_opener", a8), ("A9_lead_consistent", a9), ("A7_multipart_uncovered_has_s1", a7), ("A10_qualifier_honoured", a10), ("A11_yes_no_polarity", a11), ("A12_multipart_keeps_sentences", a12), ("A13_mainland_fact_never_served_to_zanzibar", a13), ("A14_valid_never_from_v17_train", a14), ("A15_no_licence_closure_claim", a15), ("A16_list_fact_selected_entry_not_dump", a16), ("A17_reply_claims_grounded_in_shown_facts", a17), ("A18_yes_no_lead_supported_by_reply", a18), ("A19_where_question_gives_the_address", a19), ("A25_stated_equations_recomputed", a25)]
 def a23(r, B=None):
     """A23 every_part_answered_or_s1 (founder verdict 2026-12-16, rows q17_16052 and q18_09663; spec AN18): every part or item of a multi-part question is answered from a shown fact or the reply carries its S1 line ('Sina taarifa kuhusu kifungu cha sheria.',
     'Sina taarifa kuhusu karatasi za mtihani.'); a section ask is covered only when a shown fact states a section. Not exempted for the frozen v17 valid rows: a failing one is DROPPED by the v19 build, never edited. v19_parts.all_owed."""
@@ -725,6 +746,7 @@ def plant(B):
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za Serikali zinazofadhiliwa kikamilifu na Serikali, balozi, mashirika ya hisani, taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
         "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
+        "A25_stated_equations_recomputed": ans("SDL ni 3.5% × TZS 2,000,000 = TZS 75,000.", ["SDL ni asilimia 3.5 ya mishahara."], question="payroll ni milioni 2, SDL ngapi"),
         "A24_asked_limb_present": ans("Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili.", ["x"], question="Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?", source="ap:tra_portal_login", _stmt="Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili."),
     }
     good = {
@@ -750,6 +772,7 @@ def plant(B):
                                               _stmt="Kesi ikisikilizwa upande mmoja, aliyeathirika anaweza kuomba ndani ya siku 14. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita."),
         "A22_list_entry_lead": ans("SDL haitozwi kwa: taasisi za dini kwa wafanyakazi wa ibada, mafundisho ya dini au afya ya umma tu.", ["x"], question="kanisa letu lina wafanyakazi, SDL inatozwa?", source="ap:sdl_exemption_categories"),
         "A23_every_part_answered_or_s1": ans("Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000. Sina taarifa kuhusu kifungu cha sheria.", ["Faini ya OSHA ni TZS 1,000,000 hadi TZS 5,000,000."], question="Faini ya OSHA kwa kutosajili ni kiasi gani, na kifungu chake ni kipi?"),
+        "A25_stated_equations_recomputed": ans("SDL ni 3.5% × TZS 2,000,000 = TZS 70,000.", ["SDL ni asilimia 3.5 ya mishahara."], question="payroll ni milioni 2, SDL ngapi"),
         "A24_asked_limb_present": ans("Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako.", ["x"], question="Nimesahau password ya Taxpayer Portal ya TRA, nifanyeje?", source="ap:tra_portal_login", _stmt="Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili."),
     }
     fn = dict(ALL_CHECKS)

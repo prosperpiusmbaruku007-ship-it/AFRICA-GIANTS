@@ -64,10 +64,12 @@ def lead_q(text):
     return text[:i + 1] if 0 <= i <= 220 else None
 
 
-def setup():
-    from scripts.precompute_rag_embeddings import build_fact_texts
-    texts, keys, _ = build_fact_texts()
-    T = dict(zip(keys, texts))
+def setup(T=None):
+    """T: {key: text} of another index than the served one (the v21 builders pass the frozen v21 index)."""
+    if T is None:
+        from scripts.precompute_rag_embeddings import build_fact_texts
+        texts, keys, _ = build_fact_texts()
+        T = dict(zip(keys, texts))
     BYTEXT = {norm(t): k for k, t in T.items()}
 
     def key_of(f):

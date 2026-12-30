@@ -1,0 +1,43 @@
+{
+ "what": "room of the answer families on the frozen index, against the SIGNED targets (scripts/qwen17/v21_family_room.py)",
+ "facts": 387,
+ "plain": {
+  "ANSWER_1F": {
+   "target": 2608,
+   "rows": 1787,
+   "to_write": 821,
+   "free_cells": 536,
+   "short": 285
+  },
+  "ANSWER_2F": {
+   "target": 1674,
+   "rows": 962,
+   "to_write": 712,
+   "free_cells": 591,
+   "short": 121
+  },
+  "ANSWER_3F": {
+   "target": 838,
+   "rows": 391,
+   "to_write": 447,
+   "free_cells": 385,
+   "short": 62
+  }
+ },
+ "short_total": 468,
+ "YES_NO": {
+  "target": 400,
+  "rows": 204,
+  "to_write": 196,
+  "room_any_shape": 2118,
+  "room_at_one_fact": 1692,
+  "facts_with_room": 382
+ },
+ "COMPUTE": {
+  "target": 700,
+  "rows": 140,
+  "to_write": 560,
+  "facts_with_a_figure_and_no_engine": 113,
+  "room_at_6_a_fact": 563
+ }
+}

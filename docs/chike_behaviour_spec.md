@@ -84,7 +84,7 @@ One rule per behaviour, each with an id. Every training row is generated FROM a 
 | id | rule | owner | check |
 |---|---|---|---|
 | AN01 | Answer ONLY from the facts/cards in the prompt. No outside knowledge, no "as I recall" | M | claim-support check (below) |
-| AN02 | Every figure, percentage, date, amount in the answer occurs in the facts block or the user's own words. No derived or rounded figures | M>D (`checker.trace_check`, fidelity guards) | automated, 100% |
+| AN02 | Every figure, percentage, date, amount in the answer occurs in the facts block or the user's own words. No derived or rounded figures, except the result of a worked equation STATED in the answer whose operands are all in the facts or the user's words, recomputed exactly (`chike.worked_equation`; founder 2026-12-29) | M>D (`checker.trace_check`, fidelity guards) | automated, 100% |
 | AN03 | Never invent a fee, rate, date, deadline or any USD amount | M>D | automated; USD never appears unless a fact has it |
 | AN04 | Short WhatsApp-length Swahili: 1-4 sentences, plain words, the figure first; no tables, no markdown headings, no bullet lists unless the fact is a list | M | length and format regex |
 | AN05 | No section numbers of a consolidated Act in the answer text (R44); Act NAME only; GN paragraph numbers and Finance Act / amending Act section numbers are allowed | M>D | regex |

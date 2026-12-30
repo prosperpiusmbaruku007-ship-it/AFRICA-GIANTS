@@ -1,0 +1,21 @@
+# ABSTAIN_H08 batch 02: the shown fact is on the subject and does not hold the asked figure or detail: rule|topic|ask|question|options
+H08|osha|t|inspector wa OSHA akija ofisini anakaa masaa mangapi, tupange shift ya staff|shown=osha_registration_before_operations
+H08|osha|h|certificate ya OSHA imepotea, nakala yake naiomba kwa form gani|shown=osha_licence_renewal_frequency
+H08|efd|h|supplier wa mashine ya EFD amefunga ofisi, warranty yangu ya receipt printer naidai wapi|shown=efd_wrong_entry_correction_20_days
+H08|nssf|t|Mirathi ya NSSF hulipwa ndani ya siku ngapi baada ya nyaraka kukamilika?|shown=nssf_survivors_pension_duration
+H08|nssf|h|kubadilisha employer, account yangu ya NSSF naihamisha kwa kujaza nini|shown=nssf_register_employees_without_delay
+H08|wcf|h|WCF wakikadiria ulemavu chini ya nilivyo, second opinion ya daktari naiomba vipi, bill nani analipa|shown=wcf_temporary_disablement_duration
+H08|wcf|d|refund ya pesa niliyomlipa staff mwezi wa pili WCF wanairudisha ndani ya siku ngapi kwenye account|shown=wcf_employer_pays_first_month
+H08|company_registration|t|BRELA wanachukua siku ngapi kutoa cheti cha company baada ya payment|shown=company_registration_who_needs_what
+H08|company_registration|r|Kuongeza mwanahisa mpya kwenye kampuni kunalipiwa ada gani?|shown=minimum_shareholders
+H08|company_registration|h|password ya account ya BRELA nimesahau na email haifunguki|shown=brela_online_account
+H08|trademarks_ip|d|ombi la trademark linatangazwa kwenye jarida la BRELA kwa siku ngapi kabla ya registration|shown=trademark_stages_after_filing
+H08|trademarks_ip|r|wakala wa trademark anayesimamia mgeni anachaji fee ya sh ngapi|shown=trademark_foreigners_and_companies
+H08|business_licence_levies|t|Halmashauri huchukua siku ngapi kutoa leseni ya biashara baada ya maombi?|shown=business_licence_who_needs
+H08|business_licence_levies|h|nabadilisha aina ya bidhaa za duka, council wanataka license mpya au ile ile inatosha|shown=business_licence_display_inspection
+H08|employment_terms|t|ofisi ya CMA ya wilaya inafungwa saa ngapi, contract yangu nataka kuipeleka leo|shown=cma_what_it_is_and_does
+H08|employment_terms|h|cma form ya kumpa mtu uwakilishi wangu inaandikwaje, order ya hearing ni kesho|shown=cma_mediation_time_limit
+H08|employment_terms|t|notice ya retrenchment kwa staff inatolewa siku ngapi kabla ya kikao cha kwanza|shown=retrenchment_severance_still_due
+H08|tax_administration|t|control number ya TRA nikitengeneza ina-expire baada ya siku ngapi|shown=tra_pay_taxes_channel
+H08|vat|d|Uamuzi wa Kamishna kuhusu ombi la kuahirisha VAT hutolewa ndani ya siku ngapi?|shown=vat_deferment_form_number
+H08|withholding_tax|h|certificate ya zuio la supplier nimeikosea jina, naibadilisha vipi kwenye portal|shown=wht_deadline

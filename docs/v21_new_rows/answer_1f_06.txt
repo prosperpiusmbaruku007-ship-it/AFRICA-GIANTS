@@ -1,0 +1,10 @@
+# ANSWER_1F batch 06: rule|key|ask|question|reply
+AN01|sdl_domestic_workers_scope|o|dereva wa familia na mlinzi wa nyumbani tuwajumlishe kwenye hesabu ya kizingiti cha SDL|Haijathibitishwa kama wafanyakazi wa nyumbani wanahesabiwa kwenye kizingiti cha SDL.
+AN01|sdl_deductible_for_income_tax|o|Kampuni ina deni la SDL ambalo halijalipwa. Deni hilo linaondolewa kama gharama kwenye kodi ya mapato?|Inayoondolewa kama gharama kwenye kodi ya mapato ni SDL iliyotozwa na kulipwa.
+AN01|gn605a_average_increase|r|GN 605A imeongeza kima cha chini cha mshahara kwa wastani wa asilimia ngapi?|Ongezeko la wastani la kima cha chini cha mshahara ni asilimia 33.4, kutoka TZS 275,060 hadi TZS 358,322 kwa mwezi.
+AN01|paye_band_2_rate|r|salary ya laki 4 ipo kwenye kiwango cha pili cha PAYE, hiyo band ni percent ngapi|Kiwango cha pili cha PAYE ni asilimia 8 kwa mapato ya kila mwezi kati ya TZS 270,001 na TZS 520,000.
+AN01|sdl_threshold|t|Kiwanda chetu kina wafanyakazi kumi hasa bila hata mmoja wa ziada; tuko ndani ya SDL?|Wafanyakazi 10 hasa wanalipa SDL (wako ndani).
+AN01|annual_leave_days|t|mzunguko wa likizo umeisha na sijaenda leave, manager anatakiwa anipangie ndani ya miezi mingapi|Mwajiri apange likizo ichukuliwe ndani ya miezi 6 baada ya mzunguko, au miezi 12 kwa ridhaa ya mfanyakazi na sababu ya kiutendaji.
+AN01|paye_remittance_deadline|w|PAYE ya staff inapelekwa TRA na company au kila mmoja anajilipia|Mwajiri analipa PAYE aliyokata kwa TRA.
+AN01|medical_services_vat_exempt|o|Zahanati ya kata yenye kibali cha Serikali na tabibu aliyesajiliwa iweke VAT kwenye ada ya mgonjwa?|Huduma za afya zimesamehewa VAT zikitolewa na taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa.
+AN01|medical_services_vat_exempt|o|Mganga wa tiba asili asiye na usajili wowote anaingia kwenye msamaha wa VAT wa huduma za afya?|Msamaha wa VAT wa huduma za afya unahitaji taasisi iliyoidhinishwa na Serikali na mtaalamu aliyesajiliwa.
