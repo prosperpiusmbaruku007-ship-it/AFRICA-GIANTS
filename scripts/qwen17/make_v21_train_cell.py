@@ -67,7 +67,7 @@ Nothing here deploys anything. The recipe and the stop rules are master plan sec
 Training and stage 2 do not fit in one 30 h quota week. Check the real quota on your account before session 1.
 
 ## Steps
-1. **Smoke: done.** It trained 64 rows of the old v20 data, stopped itself at step 5 as a session limit would, then a fresh launch resumes from the mirrored checkpoint and finishes. It writes only to `%(smoke_repo)s`. Send me the RELAY lines. It must end with `SMOKE PASS`.
+1. **Smoke: done.** It trained 64 rows of the old v20 data, stopped itself at step 5 as a session limit would, then a fresh launch resumed from the mirrored checkpoint and finished. It wrote only to `%(smoke_repo)s`.
 2. **Dataset:** the FULL line above must say READY. It then carries the hash of the frozen dataset, your 30 approved rows are recorded and the DEV set is frozen.
 3. **Session 1.** Paste the new cell with `MODE = "full"`. It refuses unless the dataset has the pinned hash and `training_gate.py` exits 0. After about 11 h it saves, mirrors and stops with `NOT FINISHED`.
 4. **Sessions 2 and 3.** The same cell, unchanged. The first RELAY lines must say `this session starts from step N`, where N is the last mirrored step. **If it says step 0 in session 2, stop it and tell me.**

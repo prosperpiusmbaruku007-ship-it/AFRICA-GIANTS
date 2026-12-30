@@ -1,4 +1,4 @@
-# RETRAIN THE SAFETY CLASSIFIER FOR v21: NOT RUN. NOT READY, it refuses: the v21 dataset is not frozen in the pinned commit.
+# RETRAIN THE SAFETY CLASSIFIER FOR v21: NOT RUN. READY.
 
 **Accelerator: None. Internet: On. Secret: `AFRICA_GIANTS`. Dataset: none. Cost: none (CPU, a few minutes, no GPU).** One cell, no edits.
 
@@ -11,7 +11,7 @@
 **If it says REFUSED**, send me that line. Nothing was trained or uploaded.
 
 ```python
-PIN = "9c984e324991de6887c0a24d1665b7ed00a77c90"
+PIN = "e04b8ea4db197633d4c2befbf8a010d6b98cf41f"
 
 import os
 import subprocess
