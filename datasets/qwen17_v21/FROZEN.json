@@ -1,0 +1,22 @@
+{
+ "what": "the FROZEN v21 dataset: train.jsonl and valid.jsonl may not change. A change of either file is a new dataset and needs a new R50 draw, its own verdicts and a new freeze.",
+ "frozen_by": "founder",
+ "frozen_date": "2026-12-30",
+ "train_sha256": "13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "dataset_sha256": "308e867a5f99c293d9f5d87a9f7dfb3b08c0c33107fde039c85c19513f4f6f2d",
+ "train_rows": 15200,
+ "valid_rows": 5047,
+ "valid": "datasets/qwen17_v20/valid.jsonl byte for byte",
+ "rows_built_at_commit": "aaf340b0d21d3cfa07a10ba7d2f64fc881defd2c",
+ "training_gate": "TRAINING GATE: CLEARED (audit clean over this dataset, founder sample of 30 approved; sha256 308e867a5f99).",
+ "evidence_sha256": {
+  "docs/founder_sample_v21_30.json": "f2ecc8d35584720773e70004ee5e5ce82fe5428bcc5bebb8f682c5cf588dea84",
+  "datasets/qwen17_v21/audit_report.json": "0d76c68475a255daad99798cf7c58441e8df9bdd3159b068b46c4aa0b0314967",
+  "datasets/qwen17_v21/build_report.json": "0ab78c69b00378b1dc59c1284770d4e79b3ab4ce7ea386a5f4b2f5b718c55c30",
+  "scripts/v21_index_frozen.json": "59261babe09133ec2b642a28b8afe1faead6fecde2dc103692ba37aa2cb99b4a",
+  "docs/review/v21_g2/r50_04.md": "8f07d6011a1d9002b5ced1f385be118367db3638a1503421b2b2febbd07cd799",
+  "docs/review/v21_g2/reread_04.md": "f06b5d0f02c47c19b5e4790616bd5c7141bcd88160c73c23aaf6626493fcf2bf"
+ },
+ "note": "build_report.json was written before the verdicts, so its status line still says CANDIDATE; this file is the later record."
+}

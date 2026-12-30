@@ -91,3 +91,4 @@ def test_the_sheets_keep_what_was_written():
                  19: (37, 38), 20: (38, 38), 21: (37, 37), 22: (37, 37)}
     assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_02.md"))).values()] == ["ok"] * 36
     assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_03.md"))).values()] == ["ok"] * 16
+    assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_04.md"))).values()] == ["ok"] * 13

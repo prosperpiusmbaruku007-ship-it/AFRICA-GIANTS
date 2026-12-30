@@ -26126,3 +26126,6 @@ Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_g2_final_fix_round.md`. 
 
 ## 2026-12-30 (T3, third): R50_03 read (28 approve, 2 sent back); round done; NOT frozen
 Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_r50_03_round.md`. 13 rows changed (8 CV04 messages, 5 "mwezi jana"); all 25 gates PASS on candidate `13f59a2223d4`. **Blocking the freeze:** `reread_04.md` (13 rows), `r50_04.md` (30 rows). After the freeze: the pre-push hook's job throttle.
+
+## 2026-12-30 (T3, fourth): the v21 dataset is FROZEN
+Branch `v21-t3`. R50_04 30 of 30 approved, reread_04 13 of 13 ok, training gate CLEARED. Train `13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b`, valid `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf` (`datasets/qwen17_v21/FROZEN.json`, `docs/decisions/2026-12-30_v21_dataset_frozen.md`). Not trained. Next on T3: the pre-push hook's job throttle, test-first.

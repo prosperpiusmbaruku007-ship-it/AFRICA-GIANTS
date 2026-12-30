@@ -79,3 +79,12 @@ Charcoal is not one of the excluded sectors (agriculture, health, education), so
 v20's valid file is pinned and only feeds eval_loss; it is not trained on. Record it as a v22 note.
 ## Advisor finding for the founder's R50 (advice only; the R50 verdicts are the founder's own)
 v21_ce8bbce0ca46 (r50_03 row 16) and 7 CV04 siblings (v21_201aa7377ff7, v21_dcc2238c8f57, v21_54f353a7bd45, v21_e025fffff839, v21_74920c52ac6b, v21_3cab14509c67, v21_1eda60517b33): the message asks about VAT REGISTRATION ("usajili wa VAT"), but the frame inherits the previous ask (rate, who pays, penalty). Template artifact: CV04 treats "usajili wa VAT" as a topic name. Suggested fix: reword each message to name the topic only, or relabel it as a registration question.
+
+
+---
+# UPDATE 3 (2026-12-30, v21-t3 aaf340b0, train 13f59a2223d4)
+## reread_04 (13 changed rows): ok, all 13
+Every "mwezi jana" is now "mwezi uliopita", with the replies unchanged and right. The 8 CV04 rows now name only the topic ("na kwa VAT je?", "VAT nayo je?") and inherit the previous ask correctly.
+## The 8 "pensheni ya NSSF" CV rows: LEAVE them
+Tanzanian users commonly say "pensheni" for NSSF contributions ("makato ya pensheni"), so inheriting rate / deadline / penalty / who pays matches real usage, and the advisor already accepted such rows in batches 20 and 21. The 3 "usajili wa VAT" deadline rows and the 1 "maelezo zaidi" row are fine too. No rebuild.
+## The B5 code change (a listed reworded row may sit near its own old question, that one question only): accepted
