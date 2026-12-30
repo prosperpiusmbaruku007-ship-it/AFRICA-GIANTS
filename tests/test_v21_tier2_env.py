@@ -82,6 +82,13 @@ def test_a_results_file_that_cannot_be_downloaded_stops(tmp_path):
         go(tmp_path, download=boom)
 
 
+def test_it_needs_the_g0_signature(tmp_path, monkeypatch):
+    import v21_g0
+    monkeypatch.setattr(v21_g0, "SIGNOFF", str(tmp_path / "absent.json"))
+    with pytest.raises(SystemExit):
+        go(tmp_path)
+
+
 def test_the_backstop_still_refuses_a_mismatch_after_the_install(tmp_path, monkeypatch):
     import hashlib
     a, r = tmp_path / "a", tmp_path / "r"

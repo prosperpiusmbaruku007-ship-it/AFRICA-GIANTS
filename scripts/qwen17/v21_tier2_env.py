@@ -37,6 +37,8 @@ def wanted(results):
 
 def install(mod, token, download=None, run=subprocess.run, installed=_installed, loaded=None, log=print):
     """mod: the classifier's loader module, which carries the pins. -> {pip name: version} as installed."""
+    import v21_g0
+    v21_g0.require_g0()
     loaded = sys.modules if loaded is None else loaded
     try:
         path = (download or mod.default_downloader)(mod.HF_REPO, mod.RESULTS_PATH, mod.HF_COMMIT, token)
