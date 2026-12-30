@@ -58,7 +58,7 @@ def gate_counts(rows):
     if len(rows) < DS.FLOOR_ROWS:
         bad.append("%d rows, below the floor of %d" % (len(rows), DS.FLOOR_ROWS))
     o = collections.Counter(r["v21_origin"] for r in rows)
-    return "%d rows (floor %d, designed %d); %s; every family at its target" % (len(rows), DS.FLOOR_ROWS, DS.TOTAL, ", ".join("%s %d" % (k, o[k]) for k in ("carried", "re_rendered", "reply_renewed", "new"))), bad
+    return "%d rows (floor %d, designed %d); %s; every family at its target" % (len(rows), DS.FLOOR_ROWS, DS.TOTAL, ", ".join("%s %d" % (k, o[k]) for k in ("carried", "re_rendered", "reply_renewed", "question_reworded", "new"))), bad
 
 
 def gate_shapes(rows):
@@ -69,9 +69,9 @@ def gate_shapes(rows):
     return "answered %s, abstain %s: 20.0%% in every shape" % (dict(sorted(a.items())), dict(sorted(b.items()))), bad
 
 
-def gate_near_duplicates(rows, old_questions):
+def gate_near_duplicates(rows, old_questions, own=None):
     """B5 on the assembled set. (a)-(c): no two rows are near, except the two rows of one designed pair; a NEW question is near no v17-v20 question, any other row near none but its own. (d): a reply is shared over the same facts by at most 6 one-fact rows, else by none."""
-    old = {V.norm(q) for q in old_questions}
+    old, own = {V.norm(q) for q in old_questions}, own or {}                                  # own: {id: the normalised old question this row rewords}, the "its own" of the rule above
     at = collections.defaultdict(list)
     for r in rows:
         at[V.norm(r["question"])].append(r)
@@ -85,7 +85,7 @@ def gate_near_duplicates(rows, old_questions):
                 bad += ["%s is too close to %s" % (r["id"], x["id"]) for x in at.get(u, ()) if x["id"] > r["id"] and pair(x) != pair(r)]
             if r["v21_origin"] == "new" and t in old:
                 bad.append("%s repeats a v17-v20 question" % r["id"])
-            if r["v21_origin"] != "carried" and any(u in old for u in near):
+            if r["v21_origin"] != "carried" and any(u in old and u != own.get(r["id"]) for u in near):
                 bad.append("%s is too close to a v17-v20 question" % r["id"])
     by = collections.defaultdict(list)
     for r in answers(rows):
@@ -125,20 +125,29 @@ def gate_dev(rows, hit_hashes, guard_exit):
     return "the guard's file is current against the frozen DEV files; 0 assembled rows among its %d refused questions" % len(hit_hashes), bad
 
 
+def own_questions(rows, old_rows):
+    """{row id: normalised old question} for the reworded rows only."""
+    src = {"%s:%s" % (r["_round"], r["id"]): r["question"] for r in old_rows}
+    return {r["id"]: V.norm(src[r["v21_from"]]) for r in rows if r["v21_origin"] == "question_reworded" and r["v21_from"] in src}
+
+
 def gate_sources(rows, old_rows):
     """a carried row is its old row byte for byte; a re-rendered one keeps the old question and reply."""
     src, bad = {"%s:%s" % (r["_round"], r["id"]): r for r in old_rows}, []
     for r in rows:
-        if r["v21_origin"] not in ("carried", "re_rendered"):
+        if r["v21_origin"] not in ("carried", "re_rendered", "question_reworded"):
             continue
         s = src.get(r["v21_from"])
         if s is None:
             bad.append("%s: its source row does not exist" % r["id"])
         elif r["v21_origin"] == "carried" and (r["messages"], r["question"], r.get("history")) != (s["messages"], s["question"], s.get("history")):
             bad.append("%s: carried, but its messages are not the old ones" % r["id"])
+        elif r["v21_origin"] == "question_reworded":
+            if r["question"] == s["question"] or (r["messages"][-1], r.get("history"), r.get("answer"), r.get("covers")) != (s["messages"][-1], s.get("history"), s.get("answer"), s.get("covers")):
+                bad.append("%s: reworded, but more or less than its question changed" % r["id"])
         elif (r["question"], r.get("answer"), r.get("covers")) != (s["question"], s.get("answer"), s.get("covers")):
             bad.append("%s: re-rendered, but its question or reply changed" % r["id"])
-    return "carried rows equal their old bytes; re-rendered rows keep question and reply", bad
+    return "carried rows equal their old bytes; re-rendered rows keep question and reply; reworded rows keep history and reply", bad
 
 
 def gate_max_seq(rows, token_len):
@@ -208,7 +217,7 @@ def _row_gates(r):
         out["partial"].append("a question part that no shown fact answers")
     if (r["v21_family"] == "PARTIAL") != ("Sina taarifa" in r["answer"]):
         out["partial"].append("the missing-part line and the family disagree")
-    if r["v21_origin"] in ("new", "reply_renewed"):
+    if r["v21_origin"] in ("new", "reply_renewed", "question_reworded"):
         out["grounded"] += WW.from_nowhere(r["question"], r["facts"], r["answer"])
     if r["v21_family"] == "COMPUTE":
         e = WW.engine_route(r["question"], key[0], J.CH)
@@ -253,7 +262,7 @@ def run_gates(token_len, guard_exit):
     G = [("MAX_SEQ 2560", line, bad), ("counts and 15,000 floor", *gate_counts(rows)), ("abstain 20.0% per shape", *gate_shapes(rows))]
     m = F.require_register_floors(rows)
     G.append(("register floors 39/54/64, address cap 20%", "%d groups measured, none below its floor" % sum(x["applies"] for x in m.values()), F.problems(rows, F.load_lexicon())))
-    G.append(("B5 near-duplicates and point-3 cap", *gate_near_duplicates(rows, [r["question"] for r in old])))
+    G.append(("B5 near-duplicates and point-3 cap", *gate_near_duplicates(rows, [r["question"] for r in old], own_questions(rows, old))))
     got = row_gates(rows, J)
     same = [r["id"] for r, g in zip(rows, got) if g.get("same_topic")]
     G.append(("same-topic distractor cap", "%d abstain rows show a same-topic fact, at most %d" % (len(same), SAME_TOPIC_CAP), ["%d > %d" % (len(same), SAME_TOPIC_CAP)] if len(same) > SAME_TOPIC_CAP else []))

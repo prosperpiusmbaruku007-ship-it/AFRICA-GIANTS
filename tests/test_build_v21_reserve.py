@@ -72,13 +72,21 @@ def test_a_reply_repeats_only_over_one_fact_and_at_most_six_times(rows):
 def test_a_carried_row_is_byte_for_byte_and_a_re_render_changes_only_the_facts(rows, pool):
     fixed = R.load_fixes()
     assert {r["v21_from"] for r in rows if r["v21_origin"] == "reply_renewed"} == {f["row"] for f in fixed} and len(fixed) == 13               # only the replies corrected by a G2 verdict differ (founder, 2026-12-30)
+    worded = {(f["row"], f["kind"]): f for f in R.load_question_fixes()}                                     # the messages reworded after the R50 verdicts (founder, 2026-12-30)
+    assert len(worded) == 9
     for r in rows:
         old = pool[r["v21_from"]]
+        if r["v21_origin"] == "question_reworded":
+            q = worded.pop((r["v21_from"], r["kind"]))
+            assert r["question"] == q["question"] and old["question"] == q["was"] and [r["messages"][0], r["messages"][2]] == [old["messages"][0], old["messages"][2]] and r.get("history") == old.get("history"), r["id"]
+            assert FACTS.sub("", r["messages"][1]["content"]) == FACTS.sub("", old["messages"][1]["content"]).replace(q["was"], q["question"]), r["id"]
+            continue
         assert r["question"] == old["question"] and r["messages"][0] == old["messages"][0] and (r["messages"][2] == old["messages"][2]) == (r["v21_origin"] != "reply_renewed"), r["id"]
         if r["v21_origin"] == "carried":
             assert r["messages"] == old["messages"], r["id"]
         else:
             assert FACTS.sub("", r["messages"][1]["content"]) == FACTS.sub("", old["messages"][1]["content"]), r["id"]
+    assert not worded
 
 
 def test_every_shown_fact_is_a_current_index_row_and_is_pinned(rows):
@@ -102,9 +110,9 @@ def test_do_not_carry_rows_are_absent_and_the_counts_match_the_report_and_the_fi
     assert out == {"U": 26, "ABSTAIN_H08": 22, "ANSWER_2F": 1, "ANSWER_1F": 2, "YES_NO": 1}
     real = collections.Counter(s["family"] for s in R.load_swaps() if s.get("real_user"))                      # a real-user row that left (G2 final round, 2026-12-30)
     for f, c in rep["families"].items():
-        assert (c["carried"] + c["re_rendered"] + c["reply_renewed"] + out[f], c["real_user"] + real[f], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
-        if not out[f]:
-            assert (c["carried"], c["re_rendered"] + c["reply_renewed"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
+        assert (c["carried"] + c["re_rendered"] + c["reply_renewed"] + c["question_reworded"] + out[f], c["real_user"] + real[f], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
+        if not out[f]:                                                                                       # the 8 reworded CV rows were carried
+            assert (c["carried"] + c["question_reworded"], c["re_rendered"] + c["reply_renewed"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
 
 
 def _swap_rows():
@@ -168,3 +176,24 @@ def test_every_listed_fix_is_in_the_committed_reserve(rows):
     by = {r["v21_from"]: r for r in rows if r["kind"] != "understand"}
     fixes = R.load_fixes()
     assert len(fixes) == 13 and all(by[f["row"]]["answer"] == f["reply"] for f in fixes)
+
+
+# ---- question fixes: the same row with a reworded message (founder, R50 of 2026-12-30) ----
+def _q_row():
+    return {"id": "v21_1", "kind": "understand", "question": "na usajili wa VAT pia?", "history": [["user", "x"]], "v21_from": "v18:a", "v21_origin": "carried", "messages": [{"role": "system", "content": "s"}, {"role": "user", "content": "Ujumbe: na usajili wa VAT pia?\nToa JSON"}, {"role": "assistant", "content": "{}"}]}
+
+
+Q = {"row": "v18:a", "kind": "understand", "was": "na usajili wa VAT pia?", "question": "na kwa VAT je?"}
+
+
+def test_a_question_fix_changes_the_message_and_nothing_else():
+    old = _q_row()
+    (r,) = R.fix_questions([old], [Q])
+    assert old == _q_row() and {k for k in r if r[k] != old[k]} == {"question", "messages", "v21_origin"} and r["v21_origin"] == "question_reworded"
+    assert r["messages"] == [old["messages"][0], {"role": "user", "content": "Ujumbe: na kwa VAT je?\nToa JSON"}, old["messages"][2]]
+
+
+@pytest.mark.parametrize("fixes", [[dict(Q, row="v18:none")], [dict(Q, kind="answer")], [dict(Q, was="kitu kingine")], [dict(Q, question=" ")], [dict(Q, question=Q["was"])], [Q, Q]])
+def test_a_question_fix_that_does_not_apply_is_refused(fixes):
+    with pytest.raises(ValueError):
+        R.fix_questions([_q_row()], fixes)

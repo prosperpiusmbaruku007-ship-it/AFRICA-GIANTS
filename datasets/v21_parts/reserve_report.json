@@ -5,8 +5,9 @@
   "ANSWER_1F": {
    "target": 2316,
    "carried": 957,
-   "re_rendered": 433,
+   "re_rendered": 432,
    "reply_renewed": 7,
+   "question_reworded": 1,
    "real_user": 415,
    "still_to_write": 919
   },
@@ -15,6 +16,7 @@
    "carried": 496,
    "re_rendered": 213,
    "reply_renewed": 5,
+   "question_reworded": 0,
    "real_user": 98,
    "still_to_write": 839
   },
@@ -23,6 +25,7 @@
    "carried": 80,
    "re_rendered": 121,
    "reply_renewed": 1,
+   "question_reworded": 0,
    "real_user": 17,
    "still_to_write": 574
   },
@@ -31,6 +34,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 700
   },
@@ -39,6 +43,7 @@
    "carried": 10,
    "re_rendered": 17,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 6,
    "still_to_write": 757
   },
@@ -47,6 +52,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 391
   },
@@ -55,6 +61,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 260
   },
@@ -63,6 +70,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 360
   },
@@ -71,6 +79,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 76
   },
@@ -79,6 +88,7 @@
    "carried": 0,
    "re_rendered": 246,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 55,
    "still_to_write": 104
   },
@@ -87,6 +97,7 @@
    "carried": 0,
    "re_rendered": 185,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 34,
    "still_to_write": 424
   },
@@ -95,6 +106,7 @@
    "carried": 0,
    "re_rendered": 5,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 325
   },
@@ -103,6 +115,7 @@
    "carried": 30,
    "re_rendered": 101,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 7,
    "still_to_write": 164
   },
@@ -111,6 +124,7 @@
    "carried": 2,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 2,
    "still_to_write": 118
   },
@@ -119,6 +133,7 @@
    "carried": 0,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 0,
    "still_to_write": 100
   },
@@ -127,6 +142,7 @@
    "carried": 920,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 381,
    "still_to_write": 310
   },
@@ -135,14 +151,16 @@
    "carried": 326,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 196,
    "still_to_write": 474
   },
   "CV": {
    "target": 1260,
-   "carried": 1192,
+   "carried": 1184,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 8,
    "real_user": 751,
    "still_to_write": 68
   },
@@ -151,6 +169,7 @@
    "carried": 254,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 179,
    "still_to_write": 376
   },
@@ -159,6 +178,7 @@
    "carried": 316,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 189,
    "still_to_write": 314
   },
@@ -167,6 +187,7 @@
    "carried": 700,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 700,
    "still_to_write": 0
   },
@@ -175,6 +196,7 @@
    "carried": 150,
    "re_rendered": 0,
    "reply_renewed": 0,
+   "question_reworded": 0,
    "real_user": 150,
    "still_to_write": 780
   }

@@ -73,6 +73,12 @@ def test_near_duplicate_questions():
     assert not A.gate_near_duplicates(r[:1], [])[1]
     assert A.gate_near_duplicates(r[:1], [r[0]["question"]])[1], "a new row may not repeat an old question"
     assert A.gate_near_duplicates(r[:1], [r[1]["question"]])[1]
+    own = {"a": A.V.norm(r[1]["question"])}                                                    # a reworded row may be near the one old question it rewords, and near no other
+    x = [dict(r[0], v21_origin="question_reworded")]
+    third = "nauza viatu na nguo sokoni kariakoo kila mwezi"
+    assert A.gate_near_duplicates(x, [r[1]["question"]])[1] and not A.gate_near_duplicates(x, [r[1]["question"]], own)[1] and A.gate_near_duplicates(x, [r[1]["question"], third], own)[1]
+    old = [{"_round": "v18", "id": "1", "question": "Q!"}]
+    assert A.own_questions([dict(x[0], v21_from="v18:1"), dict(r[1], v21_from="v18:1")], old) == {"a": "q"}, "new rows get no exemption"
 
 
 def test_reply_shared_by_a_seventh_row():
@@ -120,6 +126,10 @@ def test_source_rows():
     assert not A.gate_sources([r], [s])[1]
     assert A.gate_sources([dict(r, messages=[2])], [s])[1] and A.gate_sources([dict(r, v21_from="v18:2")], [s])[1]
     assert not A.gate_sources([dict(r, v21_origin="re_rendered", messages=[2])], [s])[1] and A.gate_sources([dict(r, v21_origin="re_rendered", answer="b")], [s])[1]
+    w = dict(r, v21_origin="question_reworded", question="q2", messages=[2, 1])
+    assert not A.gate_sources([w], [s])[1]
+    for bad in ({"question": "q"}, {"messages": [1, 2]}, {"history": [1]}, {"answer": "b"}):
+        assert A.gate_sources([dict(w, **bad)], [s])[1], bad
 
 
 def test_max_seq_drops_long_rows_and_never_passes_unmeasured():

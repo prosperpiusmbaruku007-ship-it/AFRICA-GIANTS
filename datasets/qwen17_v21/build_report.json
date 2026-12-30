@@ -3,16 +3,17 @@
  "status": "CANDIDATE, NOT FROZEN: the G2 reading, the R50 verdicts and training_gate.py are still owed",
  "rows": 15200,
  "new_rows_not_yet_read": 8433,
- "train_sha256": "aa707b6df8c3ba78145eb6f2662987c849e0e61d69ddffd9e268f19e56a5d257",
+ "train_sha256": "13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "valid": "datasets/qwen17_v20/valid.jsonl byte for byte",
- "dataset_sha256": "5272cee90914aeb17990dba8a5ea661be6bca2f372b46727c86b7b75621aa43c",
+ "dataset_sha256": "308e867a5f99c293d9f5d87a9f7dfb3b08c0c33107fde039c85c19513f4f6f2d",
  "families": {
   "ANSWER_1F": {
    "carried": 957,
    "new": 684,
-   "re_rendered": 433,
+   "re_rendered": 432,
    "reply_renewed": 242,
+   "question_reworded": 1,
    "rows": 2316
   },
   "ANSWER_2F": {
@@ -97,8 +98,9 @@
    "rows": 800
   },
   "CV": {
-   "carried": 1192,
+   "carried": 1184,
    "new": 68,
+   "question_reworded": 8,
    "rows": 1260
   },
   "SC": {
@@ -125,12 +127,12 @@
   {
    "gate": "MAX_SEQ 2560",
    "result": "PASS",
-   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.9, total 7537398"
+   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.9, total 7537435"
   },
   {
    "gate": "counts and 15,000 floor",
    "result": "PASS",
-   "measured": "15200 rows (floor 15000, designed 15200); carried 5433, re_rendered 1321, reply_renewed 394, new 8052; every family at its target"
+   "measured": "15200 rows (floor 15000, designed 15200); carried 5425, re_rendered 1320, reply_renewed 394, question_reworded 9, new 8052; every family at its target"
   },
   {
    "gate": "abstain 20.0% per shape",
@@ -215,7 +217,7 @@
   {
    "gate": "source rows",
    "result": "PASS",
-   "measured": "carried rows equal their old bytes; re-rendered rows keep question and reply"
+   "measured": "carried rows equal their old bytes; re-rendered rows keep question and reply; reworded rows keep history and reply"
   },
   {
    "gate": "VAT exempt-goods scan",
@@ -717,10 +719,10 @@
   "family:CV": {
    "floor": 54,
    "rows": 1260,
-   "raw": 796,
-   "raw_share": 63.2,
-   "real_user": 796,
-   "share": 63.2,
+   "raw": 797,
+   "raw_share": 63.3,
+   "real_user": 797,
+   "share": 63.3,
    "need": 681,
    "short": 0,
    "add": 0,

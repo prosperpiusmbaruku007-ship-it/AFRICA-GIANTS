@@ -21,7 +21,7 @@ import make_v21_g2_sheets as G  # noqa: E402
 REPO, OUT = G.REPO, G.OUT
 R50 = os.path.join(REPO, "docs", "founder_sample_v21_30.json")
 R50_FIRST = os.path.join(REPO, "docs", "founder_sample_v21_30_round1.json")
-READ = ((1, "3b4b60313b65e10851f3f45008dd95aea4745e12", None), (2, "d2dcce1ae42c17ff4f980c84f03bc8020b87d647", "reread_02.md"))        # (round, commit, its re-read sheet; None = the 22 batches of index.json)
+READ = ((1, "3b4b60313b65e10851f3f45008dd95aea4745e12", None), (2, "d2dcce1ae42c17ff4f980c84f03bc8020b87d647", "reread_02.md"), (3, "5dead10fee66a108fcb626d2c9d7b2ba2e763e16", "reread_03.md"))        # (round, commit, its re-read sheet; None = the 22 batches of index.json)
 NOW = len(READ) + 1
 REREAD, R50_SHEET = os.path.join(OUT, "reread_%02d.md" % NOW), os.path.join(OUT, "r50_%02d.md" % NOW)
 GOOD = ("ok", "agree", "approve")
@@ -120,7 +120,7 @@ def main():
     G.write(os.path.join(OUT, "ledger.json"), json.dumps({"what": "which verdict of every read sheet still stands after fix round %d (scripts/qwen17/v21_g2_round.py)" % (NOW - 1), "first_train_sha256": ix["train_sha256"], "train_sha256": sha, "by_sheet": tally,
             "changed_rows": changed, "gone_rows": sorted(set(old) - set(by)), "rows": led}, ensure_ascii=False, indent=1) + "\n")
     head = "Drawn from the CANDIDATE train file `%s` (not frozen)." % sha[:12]
-    L = ["# v21 G2, round %d: every row changed by the final fix round of 2026-12-30 (%d rows)" % (NOW, len(changed)), "", "Per row: **ok** or **BAD: reason**. The verdicts of all other rows stand, because their content is unchanged.", "", head, ""]
+    L = ["# v21 G2, round %d: every row changed after the R50 verdicts of 2026-12-30 (%d rows)" % (NOW, len(changed)), "", "Per row: **ok** or **BAD: reason**. The verdicts of all other rows stand, because their content is unchanged.", "", head, ""]
     for k, i in enumerate(sorted(changed, key=lambda i: (by[i]["topic"], by[i]["v21_family"], i)), 1):
         L += G.show(k, by[i], "reread")
     G.write(REREAD, "\n".join(L))

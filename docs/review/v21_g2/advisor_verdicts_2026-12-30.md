@@ -67,3 +67,15 @@ Every penalty reply now states 2.5% or TZS 100,000 / 300,000 (the greater); ever
 - All 52 in "neither fact nor question" were read: each flagged run is the PC8 equation and the "Hivyo ..." conclusion, or a close paraphrase of the shown fact. ok, except:
   BAD v21_852af1b9c47d: "company ya samaki" with the 60%-of-year-5 loss rule. Elsewhere the set teaches that the rule does not apply to agriculture, health and education companies, and fishing sits next to agriculture. Change the business to one plainly outside those sectors (e.g. a hardware shop). SIBLING SCAN: every row that applies the 60% loss rule or AMT where the question names an agriculture, fishing, livestock, health, education or tea-processing business: change the business, or make it the group abstain.
 - 22 of the other 180 were sampled (12 "question words", 10 "Sina taarifa"): all ok. They are the PC8 conclusions echoing the question's words, and the standard missing-part sentence. Accepted without a full read.
+
+
+---
+# UPDATE 2 (2026-12-30, v21-t3 5dead10f, train aa707b6df8c3)
+## reread_03 (16 changed rows): ok, all 16
+The fixed abstains now show facts that do not answer; stamp duty works out to TZS 119,500; the "au chini ya usimamizi wake" wording is gone from all 9 health-VAT siblings; the EFD YES_NO row is now "Ndiyo"; the loss-rule row is now a hardware company.
+## Sector scan leftover: v21_6fa96920e6cf (charcoal company): ok
+Charcoal is not one of the excluded sectors (agriculture, health, education), so the 60% rule applies.
+## valid.jsonl q18_11156..q18_11160 ("au chini ya usimamizi wake"): leave as they are
+v20's valid file is pinned and only feeds eval_loss; it is not trained on. Record it as a v22 note.
+## Advisor finding for the founder's R50 (advice only; the R50 verdicts are the founder's own)
+v21_ce8bbce0ca46 (r50_03 row 16) and 7 CV04 siblings (v21_201aa7377ff7, v21_dcc2238c8f57, v21_54f353a7bd45, v21_e025fffff839, v21_74920c52ac6b, v21_3cab14509c67, v21_1eda60517b33): the message asks about VAT REGISTRATION ("usajili wa VAT"), but the frame inherits the previous ask (rate, who pays, penalty). Template artifact: CV04 treats "usajili wa VAT" as a topic name. Suggested fix: reword each message to name the topic only, or relabel it as a registration question.

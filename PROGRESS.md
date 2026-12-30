@@ -26123,3 +26123,6 @@ Branch `v21-t3`, main merged in. Record: `docs/decisions/2026-12-30_v21_g2_verdi
 
 ## 2026-12-30 (T3, second): the advisor's verdicts recorded, FINAL G2 fix round done; NOT frozen
 Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_g2_final_fix_round.md`. All 815 sheet rows and the 36 of `reread_02.md` are read; 16 more rows changed; all 25 gates PASS on candidate `aa707b6df8c3`. **Blocking the freeze:** `reread_03.md` (16 rows) and the new R50 `r50_03.md` (30 rows); `r50_02.md` is void. After the freeze: the pre-push hook's job throttle.
+
+## 2026-12-30 (T3, third): R50_03 read (28 approve, 2 sent back); round done; NOT frozen
+Branch `v21-t3`. Record: `docs/decisions/2026-12-30_v21_r50_03_round.md`. 13 rows changed (8 CV04 messages, 5 "mwezi jana"); all 25 gates PASS on candidate `13f59a2223d4`. **Blocking the freeze:** `reread_04.md` (13 rows), `r50_04.md` (30 rows). After the freeze: the pre-push hook's job throttle.

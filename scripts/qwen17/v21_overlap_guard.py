@@ -67,11 +67,13 @@ def hits(questions, items):
 
 
 def row_questions():
+    import build_v21_reserve as R
     import v21_new_rows as W
     import v21_new_writer as WW
     out = [r["question"] for r in V.load_rows()]
     with io.open(os.path.join(REPO, "docs", "v21_renewed_replies.json"), encoding="utf-8") as f:
         out += [r["question"] for r in json.load(f)["replies"]]
+    out += [f["question"] for f in R.load_question_fixes()]
     return out + [b[7] for b in W.read_batches()] + [b["question"] for b in WW.read_batches()]
 
 

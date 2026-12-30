@@ -1,7 +1,7 @@
 {
- "what": "which verdict of every read sheet still stands after fix round 2 (scripts/qwen17/v21_g2_round.py)",
+ "what": "which verdict of every read sheet still stands after fix round 3 (scripts/qwen17/v21_g2_round.py)",
  "first_train_sha256": "0c116ef85861993179ceb9809d9c553597ba0c93cd9628c003e680425a300b16",
- "train_sha256": "aa707b6df8c3ba78145eb6f2662987c849e0e61d69ddffd9e268f19e56a5d257",
+ "train_sha256": "13f59a2223d4ae3b1f9fc85b62092eaf929eb92952d939e3f55bfc1520d3736b",
  "by_sheet": {
   "batch_01_r50": {
    "stands": 30
@@ -81,31 +81,31 @@
   },
   "reread_02": {
    "stands": 36
+  },
+  "reread_03": {
+   "stands": 16
   }
  },
  "changed_rows": [
-  "v21_8a1d97b8137d",
-  "v21_7cc71b6d1bfb",
-  "v21_30d537d44930",
-  "v21_266c50f96ace",
-  "v21_61bf3576bb20",
-  "v21_af55a0d51d1a",
-  "v21_60d027abb535",
-  "v21_f748c0fdd264",
-  "v21_72e1fdbee850",
-  "v21_fddadc5de725",
-  "v21_3beab1383897",
-  "v21_99cc9616ab6f",
-  "v21_5f8f6410a1a7",
-  "v21_b77a3475a874",
-  "v21_abc8703e8c09",
-  "v21_65b594844c39"
+  "v21_201aa7377ff7",
+  "v21_45606575b41c",
+  "v21_dcc2238c8f57",
+  "v21_54f353a7bd45",
+  "v21_e025fffff839",
+  "v21_c22cbeef2ba5",
+  "v21_74920c52ac6b",
+  "v21_47f4e3f647ed",
+  "v21_ce8bbce0ca46",
+  "v21_3cab14509c67",
+  "v21_92b8454f49b7",
+  "v21_1eda60517b33",
+  "v21_cdff7a84c9f9"
  ],
  "gone_rows": [
-  "v21_219bab8aabbe",
-  "v21_609f969d9993",
-  "v21_852af1b9c47d",
-  "v21_a098aed32869"
+  "v21_25b0f55bc5ea",
+  "v21_53ba8e03dd4f",
+  "v21_7b9ec57ec2af",
+  "v21_99c9f41a80c6"
  ],
  "rows": {
   "v21_3f7bb9b53057": [
@@ -722,6 +722,12 @@
     "verdict": "BAD: the shown fact IS the answer to \"how much are market dues\" (no national rate; set per council; ask the market manager). Abstaining teaches the model to ignore a fact that answers. Make it an ANSWER from that fact, or show a non-answering fact.",
     "content_sha256": "c0e87ec04526c46b562ae59db3514bb9a2e652999d39e790bfd5c46f1ad7f7d4",
     "status": "re-read"
+   },
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "a6253b0de2c065f6821eabe21061b8431214c17a9a25a2368a0dabb8fb1fb0e3",
+    "status": "stands"
    }
   ],
   "v21_ba581aa1002f": [
@@ -1114,6 +1120,12 @@
     "verdict": "BAD: (partial) the fact gives the law's timing rule for retrenchment notice (\"as early as possible\"; no fixed number of days in the fact). Make it a PARTIAL row (state the rule, name the missing fixed day-count) or show a non-answering fact.",
     "content_sha256": "8936a7f8b14381c20ded9e16b43645946f60f7f38042a878f0d6b1a27511e458",
     "status": "re-read"
+   },
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "22f98de7429e95b30d6a46947f88ad4d72d46e0dd031415d153e28dcabaf475d",
+    "status": "stands"
    }
   ],
   "v21_7cc71b6d1bfb": [
@@ -1122,6 +1134,12 @@
     "verdict": "BAD: (partial) the fact says who may represent you at the CMA and that the appointment is made in writing; only the form's wording is missing. Make it PARTIAL.",
     "content_sha256": "830ce3b54b3d7cc77df37c32d5d2f3f5f32da38b7d905ef5aff65e950a595cf7",
     "status": "re-read"
+   },
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "d6743fd5f2d85efac5915c4dc09c6b8cd051cbd677fea0f255425677ad8c57a8",
+    "status": "stands"
    }
   ],
   "v21_a103a35acbbe": [
@@ -4498,6 +4516,12 @@
     "verdict": "BAD: the person asks for the amount (\"sh ngapi\" on a 12M plot); the reply only restates the stamp-duty rule and gives no figure. Compute it with a PC8 equation from the shown fact (0.5% x 100,000 = 500; 1% x 11,900,000 = 119,000; 500 + 119,000 = 119,500), or reword the question so it asks for the rule.",
     "content_sha256": "50b28e8353bff6c3bdf54c22ba6cd18ce9a28af5ef6c0afd0cf19f3e828f7b3c",
     "status": "re-read"
+   },
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "03c31ac38ba933d0df73a97d866b65d78a3efdd12923b55e3f1aa04f2fde02d8",
+    "status": "stands"
    }
   ],
   "v21_4d6ed7f1916f": [
@@ -5008,6 +5032,12 @@
     "verdict": "BAD: the reply adds \"au chini ya usimamizi wake\" (or under their supervision), which the shown fact does not say. That is ungrounded text. Make the reply state only what the fact says (and keep the fact's \"uliza TRA\" caveat if it is used).",
     "content_sha256": "3f9f57ebc98e4bb881cdb1e07c84b8d330c029e43105ad0f4ca06892969c344a",
     "status": "re-read"
+   },
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "71e876061f3c0c1b5922bb40f2e1bbc4d0c5ead6ae55ed58057ff05daa5ea7b5",
+    "status": "stands"
    }
   ],
   "v21_cb0838b8162a": [
@@ -6903,6 +6933,94 @@
     "sheet": "reread_02",
     "verdict": "ok",
     "content_sha256": "8960894dfe8cd004754a731877e62ec292f1cf2ec5a8d9b63b91540498bf5bf0",
+    "status": "stands"
+   }
+  ],
+  "v21_3beab1383897": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "bf4086cff0a4501a8b7419e111312a296bbedd7f14b0e7d3cdd225d788ffc2db",
+    "status": "stands"
+   }
+  ],
+  "v21_af55a0d51d1a": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "b0d13280fce0c88ea1c16890d9550112faca2a4587172ecff6d4992fe7a983a6",
+    "status": "stands"
+   }
+  ],
+  "v21_60d027abb535": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "09853d5c27c1bfcb4e4b9895982c02741dca3c01e3c5289808aeb7e57d34b930",
+    "status": "stands"
+   }
+  ],
+  "v21_65b594844c39": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "0c90fcb88f60809817df86eb63bd1de5f9091ea6f04f942122e43646d373dff5",
+    "status": "stands"
+   }
+  ],
+  "v21_f748c0fdd264": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "cf809df1c3858b8b34fcc3e4d360388d16ba221a18eb50ac2f85351556a61b8e",
+    "status": "stands"
+   }
+  ],
+  "v21_fddadc5de725": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "3f161871142b9ccdf9c456e453cc66c0cc9ddc50f36ac6d195ff0bfa74c87df5",
+    "status": "stands"
+   }
+  ],
+  "v21_266c50f96ace": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "f42749fa248199838214fa86b04518760cb3dc71b543bfd3a4f9c334eec2fbee",
+    "status": "stands"
+   }
+  ],
+  "v21_30d537d44930": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "694ddfc90434113e2c0d7b6f2267d51d45797a2fc579408d6fab6c7d7e3f3531",
+    "status": "stands"
+   }
+  ],
+  "v21_8a1d97b8137d": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "69ed635b99258efe240018aa1cec1bdd30e5604cc470edf45fe4be41f180d574",
+    "status": "stands"
+   }
+  ],
+  "v21_b77a3475a874": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "14d07667dbfd328fe272bd1ebbb5d90a5d5211be35bb01df0f027861f0f19895",
+    "status": "stands"
+   }
+  ],
+  "v21_72e1fdbee850": [
+   {
+    "sheet": "reread_03",
+    "verdict": "ok",
+    "content_sha256": "8ca8f77ca9b467630e23028249cbfb97378bd262aff4fb35948d879087af677a",
     "status": "stands"
    }
   ]

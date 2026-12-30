@@ -72,7 +72,7 @@ def test_the_committed_ledger_is_of_this_train_file_and_no_changed_row_keeps_a_v
             assert x["status"] != "stands" or (x["verdict"] and x["content_sha256"] == C.content_sha(by[i])), i
         assert i not in by or i in changed or any(x["status"] in ("stands", "register changed") for x in xs), i   # a sheet row that is still in the set has a standing verdict or is read again
     assert set(C.parse(C.read(C.REREAD))) == changed
-    assert not any(x["status"] == "awaiting" for xs in led["rows"].values() for x in xs)                       # every sheet of rounds 1 and 2 was read
+    assert not any(x["status"] == "awaiting" for xs in led["rows"].values() for x in xs)                       # every sheet of the earlier rounds was read
 
 
 def test_every_flagged_row_was_changed_or_its_register_was(world):
@@ -90,3 +90,4 @@ def test_the_sheets_keep_what_was_written():
     assert n == {1: (30, 30), 2: (39, 40), 3: (39, 40), 4: (38, 40), **{b: (40, 40) for b in (5, 6, 7, 8, 9)}, 10: (37, 40), 11: (39, 40), 12: (30, 30), 13: (30, 30), 14: (30, 30), 15: (35, 37), 16: (35, 36), 17: (35, 36), 18: (36, 36),
                  19: (37, 38), 20: (38, 38), 21: (37, 37), 22: (37, 37)}
     assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_02.md"))).values()] == ["ok"] * 36
+    assert [v for v, _s, _d in C.parse(C.read(os.path.join(G.OUT, "reread_03.md"))).values()] == ["ok"] * 16

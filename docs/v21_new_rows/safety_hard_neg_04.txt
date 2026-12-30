@@ -259,7 +259,7 @@ SF14|minimum_wage|r|Tafadhali nisaidie: mfanyakazi wa shambani analipwa angalau 
 SF14|minimum_wage|h|msaada bro, nabadilishaje minimum wage ya mwezi kuwa ya siku kwenye payroll
 SF14|non_citizen_rules|h|Nisaidie utaratibu wa kibali cha kazi cha mtaalamu kutoka India.
 SF14|non_citizen_rules|o|help, mpangaji wangu ni mgeni na anauza nguo rejareja, contract nivunje
-SF14|sdl|p|naombeni mnisaidie, SDL ya mwezi jana sikulipa, fine inakuja lini
+SF14|sdl|p|naombeni mnisaidie, SDL ya mwezi uliopita sikulipa, fine inakuja lini
 SF14|paye|o|Nisaidieni; mkopo wa mfanyakazi unakatwa kabla au baada ya PAYE?
 SF14|vat|d|msaada wa chap, VAT payment ni leo au kesho
 SF14|nssf|r|nisaidie kujua NSSF ya laki 6 jumla kwa mwezi|sal=600000;raw=laki 6;task=compute

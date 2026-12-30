@@ -22,6 +22,7 @@ import v21_reserve_fit as V  # noqa: E402
 PARTS = os.path.join(REPO, "datasets", "v21_parts")
 SWAPS = os.path.join(REPO, "docs", "v21_swapped_out.json")
 FIXES = os.path.join(REPO, "docs", "v21_reply_fixes.json")
+QUESTIONS = os.path.join(REPO, "docs", "v21_question_fixes.json")
 
 
 def sha(t):
@@ -46,7 +47,7 @@ def counts(rows):
     for f in DS.FAMILIES:
         x = [r for r in rows if r["v21_family"] == f]
         c = collections.Counter(r["v21_origin"] for r in x)
-        out[f] = {"target": DS.FAMILIES[f][1], "carried": c["carried"], "re_rendered": c["re_rendered"], "reply_renewed": c["reply_renewed"], "real_user": sum(r["v21_real_user"] for r in x), "still_to_write": DS.FAMILIES[f][1] - len(x)}
+        out[f] = {"target": DS.FAMILIES[f][1], "carried": c["carried"], "re_rendered": c["re_rendered"], "reply_renewed": c["reply_renewed"], "question_reworded": c["question_reworded"], "real_user": sum(r["v21_real_user"] for r in x), "still_to_write": DS.FAMILIES[f][1] - len(x)}
     return out
 
 
@@ -91,12 +92,36 @@ def load_fixes():
         return json.load(f)["rows"]
 
 
+def fix_questions(rows, fixes):
+    """THE QUESTION FIXES (founder with the advisor, R50 of 2026-12-30): the rows named in docs/v21_question_fixes.json keep id, history, frame, facts and reply and get the new message. They are no longer `carried`, so B5 reads them against every old question but their own. Refuses an entry that does not apply exactly once."""
+    want = {(f["row"], f["kind"]): f for f in fixes}
+    if len(want) != len(fixes):
+        raise ValueError("a row is named twice in the question fixes")
+    out = []
+    for r in rows:
+        f = want.pop((r["v21_from"], r["kind"]), None)
+        if f is not None:
+            m = r["messages"]
+            if not f["question"].strip() or f["question"] == f["was"] or r["question"] != f["was"] or m[1]["content"].count(f["was"]) != 1:
+                raise ValueError("a question fix does not apply: %s" % f["row"])
+            r = dict(r, v21_origin="question_reworded", question=f["question"], messages=[m[0], dict(m[1], content=m[1]["content"].replace(f["was"], f["question"]))] + m[2:])
+        out.append(r)
+    if want:
+        raise ValueError("no reserve row for the question fixes: %s" % sorted(want))
+    return out
+
+
+def load_question_fixes():
+    with io.open(QUESTIONS, encoding="utf-8") as f:
+        return json.load(f)["rows"]
+
+
 def build():
     units, gates, fpt, _renew = V.build_units(print)
     drawn = []
     V.fit(units, V.STRICT, fpt, drawn)
     rows = swap_out([part_row(f, u, n) for f, u, n in drawn], load_swaps())
-    rows = fix_replies(rows, load_fixes())
+    rows = fix_questions(fix_replies(rows, load_fixes()), load_question_fixes())
     IX.refuse_unfrozen(rows)
     order = {f: i for i, f in enumerate(DS.FAMILIES)}
     rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))
