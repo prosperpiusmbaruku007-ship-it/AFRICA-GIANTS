@@ -34,9 +34,23 @@ GOODS = {
     "vat_insurance_exempt_kinds": (("bima ya maisha",), r"bima|insurance"),
     "vat_exports_zero_rated": (("zinazoondolewa tanzania bara",), r"(?:ku)?export\w*|nje ya nchi|nje ya tanzania|mauzo ya nje|zanzibar|kenya|uganda|rwanda|burundi|zambia|malawi|congo|drc|duty.?free|watalii|mtalii"),
 }
+# goods the ACT lists and the index does not (founder's CHECK row, 2026-12-30): entry -> (where, the words). VAT Act Cap.148 R.E.2023, Schedule Part I, read with Finance Acts 2024 s.110, 2025 and 2026 (item numbers as printed in R.E.2023)
+ACT_GOODS = {
+    "act:farm_inputs": ("item 2 (fertilisers, pesticides, seeds)", r"mbolea|viuatilifu|fertili[sz]ers?|pesticides?|dawa ya (?:mimea|wadudu)"),
+    "act:farm_implements": ("item 1 (agricultural implements)", r"trekta|tractors?|jembe la kukokotwa|irrigation|umwagiliaji|power tiller"),
+    "act:fishing": ("item 4 (floats, nets, vessels, outboard engines, hooks)", r"nyavu\w*|wavu|fishing|uvuvi|kuvulia|boat|boti|mashua|outboard|ndoano"),
+    "act:beekeeping_and_dairy": ("items 5 and 6 (hives, milking machines, milk cans)", r"mzinga|mizinga|nyuki|milking"),
+    "act:disability_goods": ("item 8", r"miwani|spectacles?|braille|magongo|hearing aid"),
+    "act:petroleum": ("item 15 (petrol, diesel, kerosene, gas and its cylinders)", r"petroli?|dizeli|diesel|mafuta ya taa|kerosene|LPG|mtungi|mitungi|CNG"),
+    "act:water_and_transport": ("items 16 and 17 (unbottled water, passenger transport)", r"maji(?! ya (?:chupa|kunywa))|nauli|daladala|basi la abiria"),
+    "act:funeral_and_gaming": ("items 19 and 20", r"jeneza|mazishi|funeral|coffin|michezo ya kubahatisha|betting"),
+    "act:solar_and_precious_metals": ("items 21 and 25", r"solar|umeme wa jua|dhahabu|madini|vito"),
+    "act:sisal_and_edible_oil": ("items 27, 29 and 30", r"kamba za (?:mkonge|katani)|mkonge|mafuta ya kula"),
+    "act:local_cotton_garments": ("item 36 (Finance Act 2026, 1 July 2026 to 30 June 2027): made here from cotton grown here", r"sare|t-?shirts?|shati|mashati|nguo|kushona|tunashona|vitenge|kanga|uniforms?"),
+}
 # facts that use the words but list no goods: what the rate table is, what the two groups mean, and so on
 NO_GOODS = {"vat_reduced_rates", "VAT_zero_rated_vs_exempt_input_VAT", "vat_refund_when", "council_service_levy_is_a_cap_not_a_rate", "council_service_levy_rate_current", "vat_decisions_you_may_ask_about", "vat_turnover_what_counts"}
-_RX = {k: re.compile(r"\b(?:%s)\b" % w, re.I) for k, (_g, w) in GOODS.items()}
+_RX = {k: re.compile(r"\b(?:%s)\b" % w, re.I) for k, (_g, w) in list(GOODS.items()) + list(ACT_GOODS.items())}
 SPEAKS = re.compile(r"samehe|msamaha|exempt|zero.?rated|hazina VAT", re.I)
 STATES_VAT = re.compile(r"\bVAT\b|ongezeko la thamani|asilimia 18\b|\b18 ?%", re.I)
 EXEMPT = re.compile(r"samehe|msamaha|exempt|hazina VAT|hawana VAT|havina VAT", re.I)

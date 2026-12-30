@@ -15,6 +15,8 @@ import make_v21_g2_sheets as M  # noqa: E402
 import qwen_tokens as Q  # noqa: E402
 import topic_lines_v21 as TL  # noqa: E402
 
+IX_SHA = "0fad43cfe1cc36fd133939261ec6a36f545d82962fe31ef811eeecbd2f7ee599"
+
 
 @pytest.fixture(scope="module")
 def world():
@@ -24,9 +26,10 @@ def world():
 
 def test_the_sheets_are_the_reproducible_draw(world):
     rows, sha, rep, ix = world
-    assert ix["train_sha256"] == sha, "a rebuild voids the sheets: draw again"
+    assert ix["train_sha256"] == "0c116ef85861993179ceb9809d9c553597ba0c93cd9628c003e680425a300b16"      # the first draw, read by the founder and the advisor; a later train file carries its verdicts over (v21_g2_round.py)
+    assert hashlib.sha256(json.dumps([(x["batch"], x["category"], x["ids"]) for x in ix["batches"]]).encode()).hexdigest() == IX_SHA
     d = M.draws(rows, rep["same_topic_rows"], [], sha)
-    assert [(x["batch"], x["category"], x["ids"]) for x in ix["batches"]] == M.batches(d)
+    assert [(n, c, len(i)) for n, c, i in M.batches(d)] == [(x["batch"], x["category"], x["rows"]) for x in ix["batches"]]
     assert len(ix["batches"]) == 22 and all(x["rows"] <= M.SIZE for x in ix["batches"])
     assert set(d["same_topic"]) == set(rep["same_topic_rows"]) and len(d["same_topic"]) == 240
     assert {c: len(v) for c, v in d.items() if c != "same_topic"} == {c: v[0] for c, v in M.CATS.items() if c != "same_topic"}
@@ -38,7 +41,13 @@ def test_r50_is_drawn_from_train_only(world):
     rows, sha, _rep, ix = world
     rec = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_v21_30.json"), encoding="utf-8"))
     assert [(p["id"], p["family"]) for p in rec["picks"]] == FS.draw(rows, sha) and len(rec["picks"]) == 30
-    assert rec["train_sha256"] == sha and [p["id"] for p in rec["picks"]] == ix["batches"][0]["ids"]
+    first = json.load(io.open(os.path.join(REPO, "docs", "founder_sample_v21_30_round1.json"), encoding="utf-8"))
+    assert rec["train_sha256"] == sha and first["train_sha256"] == ix["train_sha256"] and [p["id"] for p in first["picks"]] == ix["batches"][0]["ids"]
+
+
+def test_sheets_that_hold_verdicts_are_never_drawn_over():
+    with pytest.raises(SystemExit, match="verdicts are written"):
+        M.main()
 
 
 def test_no_verdict_is_filled_in_by_the_script(world):

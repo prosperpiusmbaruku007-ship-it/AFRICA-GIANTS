@@ -26070,3 +26070,53 @@ Record: `docs/decisions/2026-12-29_v21_t3_first_batches.md` (counts per family, 
 OPEN: COMPUTE replies hold a worked-out figure, which spec AN02, the production figure checker and audits A1 / A17 refuse. `audit_dataset.py` and production are unchanged.
 The DEV overlap guard now also checks the questions of the new writer batches. T4's DEV files are not frozen: re-run the guard when they change and before the final assembly.
 A push from a linked git worktree ran the hook with GIT_DIR set, so `tests/test_prepush_logdir.py` acted on this repo (`core.bare true`, a stray local branch). Repaired; nothing reached GitHub. Push from a full clone, never from a linked worktree.
+
+## 2026-12-28 (T4, branch v21-t4): the NEW v21 DEV set authored as a DRAFT; NOT FROZEN (no training, no GPU, no model, no sealed read)
+704 items / 1,572 prompts in `eval/dev_v21_full/` per section D: 252 answerable (152 single, 30 yes/no, 30 multi-limb, 40 compute), 100 ABSTAIN, 41 PARTIAL + 41 twins, 130 frames, 80 safety, 60 conversation. Every writer item in all three fact shapes. Overlap guards: 0 external and 0 internal hits over 19,541 reference wordings. Register floors met by the detector: answer/abstain 49.4% (39), frames 56.8% (54), safety look-alikes 72.5% (64). 26 items for T1's 13 draft facts are WAITING and in no prompt. **Blocking the freeze: verdicts on `docs/review/v21_dev_full_review.md` (171 items, 5 batches) and T1's index freeze.** Record: `docs/decisions/2026-12-28_v21_dev_full_draft.md`.
+
+
+## 2026-12-28 (T4, later): DEV draft rebalanced and checked for independence beyond wording; still NOT FROZEN
+Own-fact position gap is now at most 2 in every block and shape (PARTIAL and twins 21/20 with 2 facts; order changed only, 134 prompts), enforced by the builder and a planted test. Character 3-5-gram TF-IDF cosine against 20,200 burned wordings (no model): median 0.393, p95 0.625, max 0.882, 19 of 730 at 0.7 or above; the 30 highest pairs are in the review sheet for a verdict. Freeze needs 171 + 30 verdicts and T1's index freeze.
+- **FOUND, not fixed here (T1's file):** with the source documents present, `tests/test_v21_g1_facts.py::test_real_draft_passes_and_has_the_planned_shape` fails on Linux. poppler's `pdftotext` keeps the one-character "fi" ligature (U+FB01) and `_norm` in `scripts/v21_g1_facts.py` drops it, so two correct quotes read as QUOTE NOT FOUND. NFKC normalisation inside `_norm` makes verify pass (tried in memory only).
+
+## 2026-12-28 (T4, third): dv21f_y012 rewritten as dv21f_y012r1; v21-t4 pushed; still NOT FROZEN
+Score 0.872 -> 0.229 against its nearest burned row; old and new ids in `eval/dev_v21_full/bank/replaced.txt`. A first rewrite passed every guard at 0.475 but repeated v20 `q20_01330` in meaning, found only by reading: the character score is a lower bound. The pairs section of the review sheet is marked as not to be read by anyone authoring v21 data.
+
+## 2026-12-28 (T4, fourth): the founder's DEV verdicts recorded, 50 items rewritten, two closeness checks added; still NOT FROZEN
+169 of 171 items OK, 2 BAD (fixed); 24 items TOO CLOSE (rewritten), 8 INDEPENDENT. New blocking check: a DEV item may not contain a whole earlier question (`eval/dev_v21_full/closeness.py`); it found 23 more, all rewritten. New section on the review sheet: 95 items with their nearest train/valid questions on the same fact. Record: `docs/decisions/2026-12-28_v21_dev_review_verdicts.md`. Waiting on: 127 empty verdict fields (9 changed items, 23 new pairs, 95 same-fact) and T1's index freeze for the 26 WAITING items.
+
+## 2026-12-29 (T4, fifth): second round of DEV verdicts recorded, 133 items rewritten as real situations; still NOT FROZEN
+The founder's closeness rule is recorded and enforced (`docs/decisions/2026-12-29_v21_dev_review_verdicts_round2.md`): 72 items rewritten on verdicts, 60 more by applying the rule to the 0.35-0.45 band, 1 on containment. Same-fact items at 0.45 or above: 95 -> 29, all but 2 already ruled INDEPENDENT. Waiting on 43 verdict fields, the advisor's 20 self-applied decisions, and T1's index freeze.
+
+## 2026-12-29 (T4, sixth): third round of DEV verdicts recorded; freeze prepared, NOT done
+Branch `v21-t4`. 5 items rewritten (p018r2 with its twin t018r2, e011r1, e012r1, e023r1). Freeze command and draft hash manifest: `eval/dev_v21_full/freeze_dev_v21_full.py`, `freeze_manifest_draft.json`. Still blocking: 1 empty verdict field (p018r2), T1's index freeze, the 26 WAITING items. T1's "may change" list was not published at `8114ae8e`. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round3.md`.
+
+## 2026-12-29 (T4, seventh): the five rewrites judged; e011 rewritten again; NOT frozen
+Branch `v21-t4`. Four OK, `e011r2` awaits a verdict. New: `eval/dev_v21_full/key_noun_search.py` (a score missed a near-identical snake-bite row) and `verdicts.json` `required`, which the freeze check reads. Still blocking: `e011r2`, T1's index freeze (no arm cleared the replay at `09dab8af`), the 26 WAITING items. Record: `docs/decisions/2026-12-29_v21_dev_review_verdicts_round4.md`.
+
+## 2026-12-29 (T4, eighth): 34 of 37 safety positives repeated an earlier situation and are rewritten; 151 items WAITING; NOT frozen
+Branch `v21-t4`. Founder's rule for safety positives recorded. T1's 54 may-change keys applied (125 built + 26 drafted WAITING). The freeze check also catches verdicts given on an older fact text. Blocking: 34 verdicts, T1's index freeze, the 151. Record: `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, ninth): 32 safety rewrites OK, 2 rewritten again; class mix within 1; NOT frozen
+Branch `v21-t4`. Blocking: verdicts on `e022r2` and `e039r3`, T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, tenth): six emergencies moved to business settings (12 of 22, enforced); NOT frozen
+Branch `v21-t4`. Blocking: six verdicts (e002r2 e007r2 e008r3 e010r2 e019r2 e021r2), T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, eleventh): 13 of 22 emergencies in a business setting; NOT frozen
+Branch `v21-t4`. Blocking: verdicts on `e009r2` and `e013r2`, T1's index freeze, the 151 WAITING items. Record: the last part of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, twelfth): safety positives settled; every verdict given; waiting for T1. NOT frozen
+Branch `v21-t4`. No verdict field is empty. Blocking: T1's index freeze and the 151 WAITING items. **Next step, when `docs/v21_index_final_changes.json` appears on `origin/v21-t1`:** the three-part instruction at the end of `docs/decisions/2026-12-29_v21_dev_safety_positives_and_waiting.md`.
+
+## 2026-12-29 (T4, thirteenth): T1's final index applied to the DEV set; 47 items to read; NOT frozen
+Branch `v21-t4`. T1's index is FROZEN (`bb22d8c5`) and is the one this set is built on. 1,650 prompts, no WAITING item left. Blocking: 47 verdicts in the section "Items to read because of the final index" of `docs/review/v21_dev_full_review.md` (21 re-rendered, 26 new). Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Record: `docs/decisions/2026-12-29_v21_dev_final_index.md`.
+
+## 2026-12-29 (T4, fourteenth): 45 of 47 verdicts recorded; 2 rewrites; 11 expected answers changed; NOT frozen
+Branch `v21-t4`, rebased onto `origin/main` with T1 merged; built from `scripts/v21_index_frozen.json` via `load_frozen()`. Only blocker: 13 verdicts in "Items to read now" of `docs/review/v21_dev_full_review.md`. Then: record them in `verdicts.json` `index_items`, rebuild, `--prepare`, `--check`, `--freeze` on the founder's word. Any scorer of this set must read `expected_required.json` semantics (required vs optional). Record: `docs/decisions/2026-12-29_v21_dev_required_answers.md`.
+
+## 2026-12-29 (T4, fifteenth): THE v21 DEV SET IS FROZEN
+`eval/dev_v21_full/FROZEN.json` sha256 `0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323` (730 items, 1,650 prompts, 39 files). Branch `v21-t4` contains `origin/main` and can merge. OPEN for T1: its DEV scorer must read `expected_answer` and pass `optional_values` to the judge. Record: `docs/decisions/2026-12-29_v21_dev_frozen.md`.
+
+## 2026-12-30 (T3): DEV detector pinned, R50 train-only, G2 fix round done as far as the verdicts received; NOT frozen
+Branch `v21-t3`, main merged in. Record: `docs/decisions/2026-12-30_v21_g2_verdicts_and_fix_round.md`. Decisions A and B applied; 36 rows changed; all 25 gates PASS on the new candidate `d0a59ef2ce99`. REPORT ONLY: the corrected detector reads the DEV frames at 52.6% real-user. **Blocking:** (1) the advisor's verdicts for batches 03-08 and 15-22 have not reached the repo; (2) the re-read sheet `reread_02.md` (36 rows); (3) the new R50, `r50_02.md` (30 rows). A further fix means another rebuild and another R50 draw. After the freeze: the pre-push hook's job throttle.

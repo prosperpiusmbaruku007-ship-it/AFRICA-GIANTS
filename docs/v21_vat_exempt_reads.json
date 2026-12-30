@@ -1,6 +1,6 @@
 {
  "what": "Each candidate of the VAT exempt-goods scan (scripts/qwen17/v21_vat_exempt_scan.py) as read by the row author, pinned to the text read; and the rows the scan changed. The founder ordered the scan (2026-12-29, assembly decision 2); these readings are the assistant's, not the founder's verdicts.",
- "read_by": "assistant (row author), 2026-12-29",
+ "read_by": "assistant (row author), 2026-12-29; the three rows of the Act list (v21_30b0fb9662f4, v21_6e5c7e94ef6e, v21_823f19642d4b) 2026-12-30",
  "changed": [
   {
    "family": "ANSWER_2F",
@@ -57,6 +57,34 @@
    "new_id": "v21_f2fee0e74309",
    "old_from": "pairs_03:137",
    "new_from": "pairs_03:137"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_c4209611ffd1",
+   "new_id": "v21_8b939e1045ab",
+   "old_from": "compute_07:6",
+   "new_from": "compute_07:6"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_775a3d3787d2",
+   "new_id": "v21_4cfdaf2b758d",
+   "old_from": "compute_07:9",
+   "new_from": "compute_07:9"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_57f51351913f",
+   "new_id": "v21_8f9ab3acb1f5",
+   "old_from": "compute_08:92",
+   "new_from": "compute_08:92"
+  },
+  {
+   "family": "COMPUTE",
+   "old_id": "v21_c26c5368ed69",
+   "new_id": "v21_56de3dbd0a88",
+   "old_from": "compute_08:272",
+   "new_from": "compute_08:272"
   }
  ],
  "reads": {
@@ -93,6 +121,11 @@
   "v21_2bd4af896321": {
    "family": "COMPUTE",
    "sha256": "37bd7728f3c4fbcfa0314cfd85ae496b3c2e81db94f0e82485d4d504a436ac92",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_30b0fb9662f4": {
+   "family": "COMPUTE",
+   "sha256": "902781d40453f4e51c18f01937b2ab86c60f1c143aabaa1178f71a2ec17b3b47",
    "verdict": "ok_no_vat_on_the_goods"
   },
   "v21_3b11ac12cf22": {
@@ -135,6 +168,11 @@
    "sha256": "724bf94bd743b1673378e0c6752a8f245f5e52a28429813c92ff23b894e23176",
    "verdict": "ok_export_zero_rated"
   },
+  "v21_6e5c7e94ef6e": {
+   "family": "COMPUTE",
+   "sha256": "5526781d3104d3bf6e470274b13b78c964d6852a62ddf6d3a34257ecce8ab10f",
+   "verdict": "ok_no_vat_on_the_goods"
+  },
   "v21_7afec2731f83": {
    "family": "PARTIAL",
    "sha256": "7e07b63bb68b55c0f459d55705ec2d5d91b74ca3b6207cf8d2d0e3dca59ed012",
@@ -149,6 +187,11 @@
    "family": "ANSWER_1F",
    "sha256": "797de61f1154ce55ec645837bb17313c2d09fea72d74acc2ec5a2db8abf131e9",
    "verdict": "ok_no_vat_on_the_goods"
+  },
+  "v21_823f19642d4b": {
+   "family": "COMPUTE",
+   "sha256": "272be91b0886da1e98c0c137fcdd8cbb4aaf0af770931ba7736b24a9c936c3b6",
+   "verdict": "ok_standard_rated"
   },
   "v21_83a85a6651db": {
    "family": "COMPUTE",

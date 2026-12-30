@@ -1,0 +1,164 @@
+{
+ "_what": "key nouns of the replacement items (key_noun_search.py patterns: a&b both words, ^stem exact start)",
+ "nouns": {
+  "dv21f_w001r1": {
+   "form for a deferment": [
+    "ahirisho&fomu",
+    "ahirisha&fomu"
+   ],
+   "tractor": [
+    "trekta&vat"
+   ]
+  },
+  "dv21f_w002r1": {
+   "air conditioner": [
+    "^ac"
+   ],
+   "parts and labour on one invoice": [
+    "vipuri&^kazi&vat",
+    "vipuri&zuio"
+   ]
+  },
+  "dv21f_w004r1": {
+   "bottle factory": [
+    "^chupa&vat",
+    "kiwanda&^chupa"
+   ],
+   "share of taxable sales": [
+    "ahirisha&asilimia",
+    "ahirisho&asilimia"
+   ]
+  },
+  "dv21f_w007r1": {
+   "sugar cane": [
+    "^miwa"
+   ],
+   "sugar factory": [
+    "^sukari&vat"
+   ]
+  },
+  "dv21f_w008r1": {
+   "who carries it to TRA, council": [
+    "halmashauri&peleka"
+   ],
+   "council and VAT withheld": [
+    "halmashauri&zuio",
+    "halmashauri&vat"
+   ]
+  },
+  "dv21f_w011r1": {
+   "drawer": [
+    "^droo"
+   ],
+   "hidden machine": [
+    "ficha&mashine",
+    "ficha&efd"
+   ]
+  },
+  "dv21f_w012r1": {
+   "cement": [
+    "saruji",
+    "^cement"
+   ],
+   "stopped with the receipt": [
+    "simamisha&risiti",
+    "njiani&risiti"
+   ]
+  },
+  "dv21f_w014r1": {
+   "name searched at BRELA": [
+    "tafuta&brela&jina",
+    "tokea&brela"
+   ],
+   "salon name": [
+    "jina&saluni"
+   ]
+  },
+  "dv21f_w015r1": {
+   "Kenyan at BRELA": [
+    "mkenya&brela",
+    "pasipoti&brela"
+   ],
+   "no NIDA": [
+    "hana&nida",
+    "bila&nida"
+   ]
+  },
+  "dv21f_w016r1": {
+   "caterer": [
+    "catering",
+    "caterers"
+   ],
+   "share of likeness": [
+    "fanana&asilimia"
+   ]
+  },
+  "dv21f_w017r1": {
+   "guard retiring": [
+    "mlinzi&staafu",
+    "mlinzi&^60"
+   ],
+   "letter to NSSF": [
+    "barua&nssf"
+   ]
+  },
+  "dv21f_w018r1": {
+   "widow and pension": [
+    "mjane&pensheni"
+   ],
+   "widow of fifty": [
+    "mjane&^50"
+   ]
+  },
+  "dv21f_w021r1": {
+   "grandmother died": [
+    "fiwa&bibi"
+   ],
+   "bereaved, days": [
+    "fiwa&siku"
+   ]
+  },
+  "dv21f_w022r1": {
+   "fare home": [
+    "mwanza&nauli",
+    "mtwara&nauli",
+    "nauli&mkataba"
+   ],
+   "luggage at the end": [
+    "mizigo&mkataba"
+   ]
+  },
+  "dv21f_w026r1": {
+   "wholesale only": [
+    "jumla&acha",
+    "jumla&epuka",
+    "jumla&kwepa"
+   ],
+   "wholesale and GN 487A": [
+    "jumla&487a",
+    "epuka&487a",
+    "kwepa&487a"
+   ]
+  },
+  "dv21f_w003r2": {
+   "architect": [
+    "msanifu",
+    "architect"
+   ],
+   "service bought abroad and the threshold": [
+    "^nje&kizingiti",
+    "^nje&vat&huduma"
+   ]
+  },
+  "dv21f_w006r1": {
+   "oven": [
+    "oveni",
+    "oven"
+   ],
+   "capital asset sold and the threshold": [
+    "mtaji&kizingiti",
+    "uza&zamani&vat"
+   ]
+  }
+ }
+}

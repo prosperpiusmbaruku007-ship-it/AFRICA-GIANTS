@@ -96,8 +96,16 @@ def _bases(lexicon):
     return b
 
 
+def _habitual(token, lexicon):
+    """hu + a stem the lexicon holds as ku-... (`hufika`, `hukusanya`). The infinitive must not itself be a recurring slip of a far commoner word (`kuilpa` for kuilipa). Founder with the advisor, 2026-12-30."""
+    inf = "ku" + token[2:]
+    return token.startswith("hu") and len(token) >= 5 and inf in lexicon and not typos([inf], lexicon)
+
+
 def is_verb_form(token, lexicon):
     """True when `token` parses as Swahili verb morphology over a stem the lexicon holds. A base of 1-2 letters (`to-a`, `ju-a`) takes only the plain endings, and the -i ending needs a negative subject, so `imetoeka` and `kunaitaji` stay slips."""
+    if _habitual(token, lexicon):
+        return True
     bases = _bases(lexicon)
     for s in _SUBJECT:
         if not token.startswith(s):

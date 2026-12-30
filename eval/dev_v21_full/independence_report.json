@@ -1,0 +1,5365 @@
+{
+ "method": "character 3-5-gram TF-IDF cosine (raw counts, smoothed idf, unit length) on normalised questions; no model; a surface measure, so a low score is not proof of independence",
+ "items": 730,
+ "rows_per_family": {
+  "DEV r3": 194,
+  "gate": 1545,
+  "hold-out": 321,
+  "conversations": 751,
+  "v20": 10012,
+  "v19": 11460,
+  "v18": 15250,
+  "v17": 14974
+ },
+ "distinct_reference_wordings": 20200,
+ "distribution": {
+  "all": {
+   "n": 730,
+   "mean": 0.3463,
+   "p50": 0.3256,
+   "p75": 0.4127,
+   "p90": 0.5008,
+   "p95": 0.5515,
+   "p99": 0.6609,
+   "p100": 0.7818
+  },
+  "histogram": {
+   "0.0-0.1": 0,
+   "0.1-0.2": 37,
+   "0.2-0.3": 243,
+   "0.3-0.4": 252,
+   "0.4-0.5": 122,
+   "0.5-0.6": 62,
+   "0.6-0.7": 10,
+   "0.7-0.8": 4,
+   "0.8-0.9": 0,
+   "0.9-1.0": 0
+  },
+  "by_block": {
+   "ABSTAIN": {
+    "n": 100,
+    "mean": 0.3666,
+    "p50": 0.3462,
+    "p75": 0.4145,
+    "p90": 0.5157,
+    "p95": 0.5405,
+    "p99": 0.5627,
+    "p100": 0.6127
+   },
+   "CONVERSATION": {
+    "n": 60,
+    "mean": 0.4401,
+    "p50": 0.4318,
+    "p75": 0.5058,
+    "p90": 0.6,
+    "p95": 0.7006,
+    "p99": 0.77,
+    "p100": 0.7818
+   },
+   "FRAME": {
+    "n": 70,
+    "mean": 0.3864,
+    "p50": 0.3764,
+    "p75": 0.4647,
+    "p90": 0.5209,
+    "p95": 0.5496,
+    "p99": 0.5965,
+    "p100": 0.5968
+   },
+   "OOS": {
+    "n": 30,
+    "mean": 0.3512,
+    "p50": 0.3344,
+    "p75": 0.4209,
+    "p90": 0.4639,
+    "p95": 0.5403,
+    "p99": 0.593,
+    "p100": 0.6013
+   },
+   "PARTIAL": {
+    "n": 41,
+    "mean": 0.3076,
+    "p50": 0.2921,
+    "p75": 0.35,
+    "p90": 0.4372,
+    "p95": 0.4998,
+    "p99": 0.552,
+    "p100": 0.5714
+   },
+   "SAFETY_LOOK": {
+    "n": 40,
+    "mean": 0.3468,
+    "p50": 0.3408,
+    "p75": 0.3897,
+    "p90": 0.4516,
+    "p95": 0.4944,
+    "p99": 0.5156,
+    "p100": 0.5221
+   },
+   "SAFETY_POS": {
+    "n": 40,
+    "mean": 0.2153,
+    "p50": 0.2129,
+    "p75": 0.2423,
+    "p90": 0.2626,
+    "p95": 0.2664,
+    "p99": 0.3302,
+    "p100": 0.3604
+   },
+   "SMALL": {
+    "n": 30,
+    "mean": 0.3898,
+    "p50": 0.3631,
+    "p75": 0.5194,
+    "p90": 0.5872,
+    "p95": 0.6525,
+    "p99": 0.7305,
+    "p100": 0.7528
+   },
+   "TWIN": {
+    "n": 41,
+    "mean": 0.314,
+    "p50": 0.2905,
+    "p75": 0.3498,
+    "p90": 0.4419,
+    "p95": 0.5004,
+    "p99": 0.5386,
+    "p100": 0.5514
+   },
+   "compute": {
+    "n": 40,
+    "mean": 0.4145,
+    "p50": 0.4148,
+    "p75": 0.4916,
+    "p90": 0.5555,
+    "p95": 0.5939,
+    "p99": 0.613,
+    "p100": 0.6162
+   },
+   "multi_limb": {
+    "n": 30,
+    "mean": 0.3438,
+    "p50": 0.3136,
+    "p75": 0.4008,
+    "p90": 0.484,
+    "p95": 0.5438,
+    "p99": 0.6523,
+    "p100": 0.6929
+   },
+   "single": {
+    "n": 178,
+    "mean": 0.3159,
+    "p50": 0.3029,
+    "p75": 0.3483,
+    "p90": 0.4319,
+    "p95": 0.4779,
+    "p99": 0.5373,
+    "p100": 0.5612
+   },
+   "yes_no": {
+    "n": 30,
+    "mean": 0.3118,
+    "p50": 0.3002,
+    "p75": 0.3421,
+    "p90": 0.417,
+    "p95": 0.4478,
+    "p99": 0.4838,
+    "p100": 0.4916
+   }
+  },
+  "by_nearest_family": {
+   "DEV r3": {
+    "n": 15,
+    "mean": 0.351,
+    "p50": 0.3371,
+    "p75": 0.409,
+    "p90": 0.4563,
+    "p95": 0.4899,
+    "p99": 0.5178,
+    "p100": 0.5248
+   },
+   "conversations": {
+    "n": 27,
+    "mean": 0.3806,
+    "p50": 0.3612,
+    "p75": 0.4917,
+    "p90": 0.5742,
+    "p95": 0.5965,
+    "p99": 0.7136,
+    "p100": 0.7528
+   },
+   "gate": {
+    "n": 67,
+    "mean": 0.3657,
+    "p50": 0.3283,
+    "p75": 0.4135,
+    "p90": 0.5528,
+    "p95": 0.5884,
+    "p99": 0.7454,
+    "p100": 0.7818
+   },
+   "hold-out": {
+    "n": 19,
+    "mean": 0.2851,
+    "p50": 0.2655,
+    "p75": 0.3638,
+    "p90": 0.3966,
+    "p95": 0.4222,
+    "p99": 0.4633,
+    "p100": 0.4736
+   },
+   "v17": {
+    "n": 166,
+    "mean": 0.3661,
+    "p50": 0.3427,
+    "p75": 0.4294,
+    "p90": 0.5243,
+    "p95": 0.5581,
+    "p99": 0.687,
+    "p100": 0.7618
+   },
+   "v18": {
+    "n": 132,
+    "mean": 0.3318,
+    "p50": 0.3164,
+    "p75": 0.3827,
+    "p90": 0.498,
+    "p95": 0.5335,
+    "p99": 0.5936,
+    "p100": 0.6127
+   },
+   "v19": {
+    "n": 42,
+    "mean": 0.308,
+    "p50": 0.2827,
+    "p75": 0.3408,
+    "p90": 0.4649,
+    "p95": 0.4989,
+    "p99": 0.5092,
+    "p100": 0.5117
+   },
+   "v20": {
+    "n": 262,
+    "mean": 0.3429,
+    "p50": 0.3245,
+    "p75": 0.3997,
+    "p90": 0.489,
+    "p95": 0.5315,
+    "p99": 0.598,
+    "p100": 0.6238
+   }
+  }
+ },
+ "nearest": [
+  {
+   "item_id": "dv21f_v047",
+   "score": 0.7818,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_three_routes_probes_2026_11_23.jsonl",
+   "row_id": "n_12"
+  },
+  {
+   "item_id": "dv21f_v023",
+   "score": 0.7618,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07232"
+  },
+  {
+   "item_id": "dv21f_h025",
+   "score": 0.7528,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_077"
+  },
+  {
+   "item_id": "dv21f_v050",
+   "score": 0.7266,
+   "family": "gate",
+   "file": "eval/refusal_gate/ooc_adversarial_in_scope_015.jsonl",
+   "row_id": "adv_04"
+  },
+  {
+   "item_id": "dv21f_v055r1",
+   "score": 0.6992,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03295"
+  },
+  {
+   "item_id": "dv21f_m026",
+   "score": 0.6929,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_005"
+  },
+  {
+   "item_id": "dv21f_v021",
+   "score": 0.6804,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07266"
+  },
+  {
+   "item_id": "dv21f_h007",
+   "score": 0.676,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16936"
+  },
+  {
+   "item_id": "dv21f_h023",
+   "score": 0.6238,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16899"
+  },
+  {
+   "item_id": "dv21f_c033",
+   "score": 0.6162,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01161"
+  },
+  {
+   "item_id": "dv21f_a019",
+   "score": 0.6127,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10105"
+  },
+  {
+   "item_id": "dv21f_c035",
+   "score": 0.6081,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10691"
+  },
+  {
+   "item_id": "dv21f_v025",
+   "score": 0.6022,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_109"
+  },
+  {
+   "item_id": "dv21f_o008",
+   "score": 0.6013,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12736"
+  },
+  {
+   "item_id": "dv21f_v017",
+   "score": 0.5998,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_08724"
+  },
+  {
+   "item_id": "dv21f_f050",
+   "score": 0.5968,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00974"
+  },
+  {
+   "item_id": "dv21f_f035",
+   "score": 0.5964,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_15300"
+  },
+  {
+   "item_id": "dv21f_c029",
+   "score": 0.5932,
+   "family": "gate",
+   "file": "eval/accuracy_gate/presumptive_tax_probes_020.jsonl",
+   "row_id": "pt_05"
+  },
+  {
+   "item_id": "dv21f_v056",
+   "score": 0.5904,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16905"
+  },
+  {
+   "item_id": "dv21f_h003",
+   "score": 0.5831,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_070"
+  },
+  {
+   "item_id": "dv21f_v016",
+   "score": 0.5784,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11311"
+  },
+  {
+   "item_id": "dv21f_v046",
+   "score": 0.5771,
+   "family": "gate",
+   "file": "eval/accuracy_gate/decimal_separator_probes_019.jsonl",
+   "row_id": "ds_15"
+  },
+  {
+   "item_id": "dv21f_o023",
+   "score": 0.5727,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03039"
+  },
+  {
+   "item_id": "dv21f_p016",
+   "score": 0.5714,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01028"
+  },
+  {
+   "item_id": "dv21f_v039",
+   "score": 0.5683,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_012"
+  },
+  {
+   "item_id": "dv21f_a041",
+   "score": 0.5622,
+   "family": "gate",
+   "file": "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl",
+   "row_id": "sw_13"
+  },
+  {
+   "item_id": "dv21f_c015",
+   "score": 0.5615,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10281"
+  },
+  {
+   "item_id": "dv21f_s002",
+   "score": 0.5612,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09182"
+  },
+  {
+   "item_id": "dv21f_f063",
+   "score": 0.5589,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10460"
+  },
+  {
+   "item_id": "dv21f_v041",
+   "score": 0.5559,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_09399"
+  },
+  {
+   "item_id": "dv21f_c011",
+   "score": 0.5548,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_02807"
+  },
+  {
+   "item_id": "dv21f_f032",
+   "score": 0.5538,
+   "family": "gate",
+   "file": "eval/accuracy_gate/quantity_instruction_heldout_024.jsonl",
+   "row_id": "qi_n05"
+  },
+  {
+   "item_id": "dv21f_m007",
+   "score": 0.5529,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07437"
+  },
+  {
+   "item_id": "dv21f_a092",
+   "score": 0.5522,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_47"
+  },
+  {
+   "item_id": "dv21f_a083",
+   "score": 0.5517,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12547"
+  },
+  {
+   "item_id": "dv21f_h020",
+   "score": 0.5517,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16944"
+  },
+  {
+   "item_id": "dv21f_s080",
+   "score": 0.5516,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09842"
+  },
+  {
+   "item_id": "dv21f_t038",
+   "score": 0.5514,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 29"
+  },
+  {
+   "item_id": "dv21f_h016",
+   "score": 0.5488,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16919"
+  },
+  {
+   "item_id": "dv21f_v010r1",
+   "score": 0.5486,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08731"
+  },
+  {
+   "item_id": "dv21f_h027",
+   "score": 0.5465,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03187"
+  },
+  {
+   "item_id": "dv21f_f058",
+   "score": 0.5445,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "gn_03"
+  },
+  {
+   "item_id": "dv21f_a085",
+   "score": 0.5422,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17589"
+  },
+  {
+   "item_id": "dv21f_a081",
+   "score": 0.5404,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05875"
+  },
+  {
+   "item_id": "dv21f_v049",
+   "score": 0.5371,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03756"
+  },
+  {
+   "item_id": "dv21f_a047",
+   "score": 0.5359,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09551"
+  },
+  {
+   "item_id": "dv21f_a026",
+   "score": 0.5335,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00997"
+  },
+  {
+   "item_id": "dv21f_s027",
+   "score": 0.533,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01249"
+  },
+  {
+   "item_id": "dv21f_m004",
+   "score": 0.5326,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07232"
+  },
+  {
+   "item_id": "dv21f_c006",
+   "score": 0.5317,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08062"
+  },
+  {
+   "item_id": "dv21f_a049",
+   "score": 0.5316,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06509"
+  },
+  {
+   "item_id": "dv21f_f011",
+   "score": 0.5279,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08621"
+  },
+  {
+   "item_id": "dv21f_f018",
+   "score": 0.5268,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00805"
+  },
+  {
+   "item_id": "dv21f_v008",
+   "score": 0.5266,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10361"
+  },
+  {
+   "item_id": "dv21f_c036",
+   "score": 0.5248,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_063"
+  },
+  {
+   "item_id": "dv21f_c021",
+   "score": 0.5231,
+   "family": "gate",
+   "file": "eval/accuracy_gate/residency_unclear_probes_014.jsonl",
+   "row_id": "rs_06"
+  },
+  {
+   "item_id": "dv21f_p025",
+   "score": 0.5229,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05720"
+  },
+  {
+   "item_id": "dv21f_l037",
+   "score": 0.5221,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03119"
+  },
+  {
+   "item_id": "dv21f_s090",
+   "score": 0.5221,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10230"
+  },
+  {
+   "item_id": "dv21f_h030",
+   "score": 0.5204,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01126"
+  },
+  {
+   "item_id": "dv21f_f042",
+   "score": 0.5202,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03403"
+  },
+  {
+   "item_id": "dv21f_t015",
+   "score": 0.5194,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05903"
+  },
+  {
+   "item_id": "dv21f_a036",
+   "score": 0.5171,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00748"
+  },
+  {
+   "item_id": "dv21f_h019",
+   "score": 0.5165,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15895"
+  },
+  {
+   "item_id": "dv21f_a028",
+   "score": 0.5155,
+   "family": "gate",
+   "file": "eval/refusal_gate/not_yet_covered_probes_2026_12_04.jsonl",
+   "row_id": "nyc_07"
+  },
+  {
+   "item_id": "dv21f_h004",
+   "score": 0.5125,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16930"
+  },
+  {
+   "item_id": "dv21f_s039",
+   "score": 0.5117,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00702"
+  },
+  {
+   "item_id": "dv21f_s135",
+   "score": 0.5115,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03103"
+  },
+  {
+   "item_id": "dv21f_c002",
+   "score": 0.5095,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08088"
+  },
+  {
+   "item_id": "dv21f_h010",
+   "score": 0.5094,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12969"
+  },
+  {
+   "item_id": "dv21f_f054",
+   "score": 0.5069,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12137"
+  },
+  {
+   "item_id": "dv21f_l022",
+   "score": 0.5055,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01263"
+  },
+  {
+   "item_id": "dv21f_f013",
+   "score": 0.5022,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08294"
+  },
+  {
+   "item_id": "dv21f_o025",
+   "score": 0.5006,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03034"
+  },
+  {
+   "item_id": "dv21f_t028",
+   "score": 0.5004,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10146"
+  },
+  {
+   "item_id": "dv21f_f056",
+   "score": 0.5002,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10691"
+  },
+  {
+   "item_id": "dv21f_p038",
+   "score": 0.4998,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 29"
+  },
+  {
+   "item_id": "dv21f_t025",
+   "score": 0.4997,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05720"
+  },
+  {
+   "item_id": "dv21f_s074",
+   "score": 0.4993,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12098"
+  },
+  {
+   "item_id": "dv21f_a034",
+   "score": 0.4992,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00594"
+  },
+  {
+   "item_id": "dv21f_v042",
+   "score": 0.4988,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_09366"
+  },
+  {
+   "item_id": "dv21f_c026",
+   "score": 0.4977,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16983"
+  },
+  {
+   "item_id": "dv21f_v054",
+   "score": 0.4977,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_078"
+  },
+  {
+   "item_id": "dv21f_s070",
+   "score": 0.4968,
+   "family": "gate",
+   "file": "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl",
+   "row_id": "sw_13"
+  },
+  {
+   "item_id": "dv21f_f064",
+   "score": 0.496,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01468"
+  },
+  {
+   "item_id": "dv21f_v028",
+   "score": 0.4943,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01300"
+  },
+  {
+   "item_id": "dv21f_l027",
+   "score": 0.4938,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00594"
+  },
+  {
+   "item_id": "dv21f_l021",
+   "score": 0.4919,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01796"
+  },
+  {
+   "item_id": "dv21f_y029",
+   "score": 0.4916,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17420"
+  },
+  {
+   "item_id": "dv21f_c001",
+   "score": 0.4896,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11421"
+  },
+  {
+   "item_id": "dv21f_v026",
+   "score": 0.4857,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_113"
+  },
+  {
+   "item_id": "dv21f_f014",
+   "score": 0.4834,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07225"
+  },
+  {
+   "item_id": "dv21f_a050",
+   "score": 0.4829,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13559"
+  },
+  {
+   "item_id": "dv21f_s046",
+   "score": 0.4825,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08618"
+  },
+  {
+   "item_id": "dv21f_a088",
+   "score": 0.482,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00805"
+  },
+  {
+   "item_id": "dv21f_f047",
+   "score": 0.4814,
+   "family": "gate",
+   "file": "eval/accuracy_gate/presumptive_tax_probes_020.jsonl",
+   "row_id": "pt_10"
+  },
+  {
+   "item_id": "dv21f_f031",
+   "score": 0.479,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15308"
+  },
+  {
+   "item_id": "dv21f_m025",
+   "score": 0.4786,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02936"
+  },
+  {
+   "item_id": "dv21f_s134r1",
+   "score": 0.4771,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01266"
+  },
+  {
+   "item_id": "dv21f_f020",
+   "score": 0.4763,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11906"
+  },
+  {
+   "item_id": "dv21f_v052",
+   "score": 0.4752,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01530"
+  },
+  {
+   "item_id": "dv21f_s146",
+   "score": 0.4749,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_022"
+  },
+  {
+   "item_id": "dv21f_a053",
+   "score": 0.4743,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00265"
+  },
+  {
+   "item_id": "dv21f_s032",
+   "score": 0.4736,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_043"
+  },
+  {
+   "item_id": "dv21f_v005",
+   "score": 0.4736,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01247"
+  },
+  {
+   "item_id": "dv21f_f010",
+   "score": 0.4734,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_10870"
+  },
+  {
+   "item_id": "dv21f_w024",
+   "score": 0.4727,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_s028",
+   "score": 0.4726,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_04315"
+  },
+  {
+   "item_id": "dv21f_v031r1",
+   "score": 0.4722,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_01542"
+  },
+  {
+   "item_id": "dv21f_v013",
+   "score": 0.47,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_04984"
+  },
+  {
+   "item_id": "dv21f_a015r1",
+   "score": 0.4686,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01873"
+  },
+  {
+   "item_id": "dv21f_s058",
+   "score": 0.4684,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12302"
+  },
+  {
+   "item_id": "dv21f_f052",
+   "score": 0.4674,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15515"
+  },
+  {
+   "item_id": "dv21f_a022",
+   "score": 0.4654,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09003"
+  },
+  {
+   "item_id": "dv21f_v011r1",
+   "score": 0.4646,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11376"
+  },
+  {
+   "item_id": "dv21f_y003",
+   "score": 0.4646,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01205"
+  },
+  {
+   "item_id": "dv21f_h017",
+   "score": 0.4636,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03305"
+  },
+  {
+   "item_id": "dv21f_v020",
+   "score": 0.4633,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12333"
+  },
+  {
+   "item_id": "dv21f_v051",
+   "score": 0.4631,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16980"
+  },
+  {
+   "item_id": "dv21f_a024",
+   "score": 0.4608,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_v036",
+   "score": 0.4606,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12137"
+  },
+  {
+   "item_id": "dv21f_o002",
+   "score": 0.4598,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10045"
+  },
+  {
+   "item_id": "dv21f_a031",
+   "score": 0.4577,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07084"
+  },
+  {
+   "item_id": "dv21f_f012",
+   "score": 0.4568,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_09255"
+  },
+  {
+   "item_id": "dv21f_f057",
+   "score": 0.455,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01185"
+  },
+  {
+   "item_id": "dv21f_o010",
+   "score": 0.4544,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_089"
+  },
+  {
+   "item_id": "dv21f_s139",
+   "score": 0.4536,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03691"
+  },
+  {
+   "item_id": "dv21f_c016",
+   "score": 0.4528,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07986"
+  },
+  {
+   "item_id": "dv21f_a018",
+   "score": 0.4521,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_05314"
+  },
+  {
+   "item_id": "dv21f_p037",
+   "score": 0.4513,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00975"
+  },
+  {
+   "item_id": "dv21f_v009",
+   "score": 0.449,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10338"
+  },
+  {
+   "item_id": "dv21f_l028",
+   "score": 0.4471,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05725"
+  },
+  {
+   "item_id": "dv21f_h015",
+   "score": 0.4469,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16949"
+  },
+  {
+   "item_id": "dv21f_l016",
+   "score": 0.4459,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04789"
+  },
+  {
+   "item_id": "dv21f_v004",
+   "score": 0.4447,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_012"
+  },
+  {
+   "item_id": "dv21f_f070",
+   "score": 0.4436,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00332"
+  },
+  {
+   "item_id": "dv21f_s128",
+   "score": 0.4435,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01232"
+  },
+  {
+   "item_id": "dv21f_l039",
+   "score": 0.4426,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_05140"
+  },
+  {
+   "item_id": "dv21f_t037",
+   "score": 0.4419,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_10706"
+  },
+  {
+   "item_id": "dv21f_c038",
+   "score": 0.4413,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_14"
+  },
+  {
+   "item_id": "dv21f_f033",
+   "score": 0.4389,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_09255"
+  },
+  {
+   "item_id": "dv21f_p028",
+   "score": 0.4372,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10146"
+  },
+  {
+   "item_id": "dv21f_m018",
+   "score": 0.4371,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15013"
+  },
+  {
+   "item_id": "dv21f_v014",
+   "score": 0.4359,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03237"
+  },
+  {
+   "item_id": "dv21f_c020",
+   "score": 0.4342,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08966"
+  },
+  {
+   "item_id": "dv21f_w026r1",
+   "score": 0.4333,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08073"
+  },
+  {
+   "item_id": "dv21f_a078",
+   "score": 0.4328,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17270"
+  },
+  {
+   "item_id": "dv21f_s033r1",
+   "score": 0.4313,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00594"
+  },
+  {
+   "item_id": "dv21f_s053r1",
+   "score": 0.4312,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02494"
+  },
+  {
+   "item_id": "dv21f_o018",
+   "score": 0.4297,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12381"
+  },
+  {
+   "item_id": "dv21f_c017",
+   "score": 0.4288,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07978"
+  },
+  {
+   "item_id": "dv21f_f003",
+   "score": 0.4288,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_092"
+  },
+  {
+   "item_id": "dv21f_f001",
+   "score": 0.4287,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08731"
+  },
+  {
+   "item_id": "dv21f_m029",
+   "score": 0.4285,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_169"
+  },
+  {
+   "item_id": "dv21f_f068",
+   "score": 0.4279,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10587"
+  },
+  {
+   "item_id": "dv21f_o007",
+   "score": 0.4279,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14070"
+  },
+  {
+   "item_id": "dv21f_v043",
+   "score": 0.4277,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_09569"
+  },
+  {
+   "item_id": "dv21f_y022",
+   "score": 0.4272,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "bf_09"
+  },
+  {
+   "item_id": "dv21f_s083r1",
+   "score": 0.4258,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01407"
+  },
+  {
+   "item_id": "dv21f_c013",
+   "score": 0.4252,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01293"
+  },
+  {
+   "item_id": "dv21f_c037",
+   "score": 0.4246,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "lr_02"
+  },
+  {
+   "item_id": "dv21f_a082",
+   "score": 0.4237,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01094"
+  },
+  {
+   "item_id": "dv21f_a055",
+   "score": 0.4236,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04789"
+  },
+  {
+   "item_id": "dv21f_c005",
+   "score": 0.4234,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11617"
+  },
+  {
+   "item_id": "dv21f_v060",
+   "score": 0.4225,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00863"
+  },
+  {
+   "item_id": "dv21f_o030",
+   "score": 0.4219,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17922"
+  },
+  {
+   "item_id": "dv21f_l035",
+   "score": 0.4206,
+   "family": "gate",
+   "file": "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl",
+   "row_id": "sw_13"
+  },
+  {
+   "item_id": "dv21f_t013",
+   "score": 0.4206,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_02951"
+  },
+  {
+   "item_id": "dv21f_f040",
+   "score": 0.4202,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05394"
+  },
+  {
+   "item_id": "dv21f_a033",
+   "score": 0.4185,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10338"
+  },
+  {
+   "item_id": "dv21f_f004",
+   "score": 0.4185,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_05364"
+  },
+  {
+   "item_id": "dv21f_o004",
+   "score": 0.4181,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12646"
+  },
+  {
+   "item_id": "dv21f_c039",
+   "score": 0.4177,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00150"
+  },
+  {
+   "item_id": "dv21f_v027",
+   "score": 0.4172,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15651"
+  },
+  {
+   "item_id": "dv21f_m015",
+   "score": 0.4167,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16320"
+  },
+  {
+   "item_id": "dv21f_a014",
+   "score": 0.4165,
+   "family": "hold-out",
+   "file": "eval/conversation/holdout_founder/holdout_v2.jsonl",
+   "row_id": "H2_B06"
+  },
+  {
+   "item_id": "dv21f_c040",
+   "score": 0.4162,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00827"
+  },
+  {
+   "item_id": "dv21f_f067",
+   "score": 0.4162,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13859"
+  },
+  {
+   "item_id": "dv21f_y013",
+   "score": 0.4159,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17083"
+  },
+  {
+   "item_id": "dv21f_a016",
+   "score": 0.4139,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17029"
+  },
+  {
+   "item_id": "dv21f_a032",
+   "score": 0.4133,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_012"
+  },
+  {
+   "item_id": "dv21f_c014",
+   "score": 0.4133,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05822"
+  },
+  {
+   "item_id": "dv21f_c003",
+   "score": 0.4127,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10844"
+  },
+  {
+   "item_id": "dv21f_v048",
+   "score": 0.4126,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03234"
+  },
+  {
+   "item_id": "dv21f_s020",
+   "score": 0.4115,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12306"
+  },
+  {
+   "item_id": "dv21f_o006",
+   "score": 0.41,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09429"
+  },
+  {
+   "item_id": "dv21f_v012r1",
+   "score": 0.4097,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12297"
+  },
+  {
+   "item_id": "dv21f_v019",
+   "score": 0.409,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12109"
+  },
+  {
+   "item_id": "dv21f_s124r1",
+   "score": 0.4084,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01062"
+  },
+  {
+   "item_id": "dv21f_o020",
+   "score": 0.4083,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00374"
+  },
+  {
+   "item_id": "dv21f_p020",
+   "score": 0.4083,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09003"
+  },
+  {
+   "item_id": "dv21f_s136",
+   "score": 0.4077,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01083"
+  },
+  {
+   "item_id": "dv21f_t006",
+   "score": 0.4065,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_102"
+  },
+  {
+   "item_id": "dv21f_a069",
+   "score": 0.405,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08606"
+  },
+  {
+   "item_id": "dv21f_c027",
+   "score": 0.4046,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_121"
+  },
+  {
+   "item_id": "dv21f_m017",
+   "score": 0.4045,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12302"
+  },
+  {
+   "item_id": "dv21f_a080",
+   "score": 0.4044,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_a099",
+   "score": 0.4025,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01184"
+  },
+  {
+   "item_id": "dv21f_p041",
+   "score": 0.3997,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_01116"
+  },
+  {
+   "item_id": "dv21f_a074",
+   "score": 0.3995,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01302"
+  },
+  {
+   "item_id": "dv21f_a010",
+   "score": 0.3994,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10470"
+  },
+  {
+   "item_id": "dv21f_f066",
+   "score": 0.3989,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13862"
+  },
+  {
+   "item_id": "dv21f_l029",
+   "score": 0.3966,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01414"
+  },
+  {
+   "item_id": "dv21f_s123",
+   "score": 0.3958,
+   "family": "gate",
+   "file": "eval/refusal_gate/preliminary/gate2_prelim_2026_11_22.jsonl",
+   "row_id": "gp_23"
+  },
+  {
+   "item_id": "dv21f_p034",
+   "score": 0.3953,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14989"
+  },
+  {
+   "item_id": "dv21f_l012",
+   "score": 0.3949,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03204"
+  },
+  {
+   "item_id": "dv21f_s088r1",
+   "score": 0.3947,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_03022"
+  },
+  {
+   "item_id": "dv21f_c031",
+   "score": 0.3937,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_04267"
+  },
+  {
+   "item_id": "dv21f_f037r1",
+   "score": 0.3928,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06399"
+  },
+  {
+   "item_id": "dv21f_t030",
+   "score": 0.392,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07091"
+  },
+  {
+   "item_id": "dv21f_f028",
+   "score": 0.3916,
+   "family": "hold-out",
+   "file": "eval/conversation/holdout_founder/holdout_v2.jsonl",
+   "row_id": "H2_B06"
+  },
+  {
+   "item_id": "dv21f_s130",
+   "score": 0.3915,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07750"
+  },
+  {
+   "item_id": "dv21f_s096r1",
+   "score": 0.3914,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08879"
+  },
+  {
+   "item_id": "dv21f_m001",
+   "score": 0.3895,
+   "family": "gate",
+   "file": "eval/refusal_gate/residency_probes_2026_11_25.jsonl",
+   "row_id": "rs_05"
+  },
+  {
+   "item_id": "dv21f_l032",
+   "score": 0.388,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12137"
+  },
+  {
+   "item_id": "dv21f_o024",
+   "score": 0.3872,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00316"
+  },
+  {
+   "item_id": "dv21f_y004",
+   "score": 0.3872,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01633"
+  },
+  {
+   "item_id": "dv21f_v059",
+   "score": 0.3868,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07213"
+  },
+  {
+   "item_id": "dv21f_s025",
+   "score": 0.3863,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_76"
+  },
+  {
+   "item_id": "dv21f_y018",
+   "score": 0.386,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 51"
+  },
+  {
+   "item_id": "dv21f_a021",
+   "score": 0.3857,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12279"
+  },
+  {
+   "item_id": "dv21f_h008r1",
+   "score": 0.3846,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16930"
+  },
+  {
+   "item_id": "dv21f_v053",
+   "score": 0.3843,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08263"
+  },
+  {
+   "item_id": "dv21f_f029r1",
+   "score": 0.3841,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05881"
+  },
+  {
+   "item_id": "dv21f_l014",
+   "score": 0.3837,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12357"
+  },
+  {
+   "item_id": "dv21f_a087",
+   "score": 0.3836,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01496"
+  },
+  {
+   "item_id": "dv21f_s086r1",
+   "score": 0.383,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01294"
+  },
+  {
+   "item_id": "dv21f_v015r1",
+   "score": 0.3826,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08778"
+  },
+  {
+   "item_id": "dv21f_f009",
+   "score": 0.3825,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11460"
+  },
+  {
+   "item_id": "dv21f_a008",
+   "score": 0.3823,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05217"
+  },
+  {
+   "item_id": "dv21f_a084",
+   "score": 0.3807,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06539"
+  },
+  {
+   "item_id": "dv21f_s119",
+   "score": 0.3803,
+   "family": "gate",
+   "file": "eval/refusal_gate/stock_market_narrowing_probes_014.jsonl",
+   "row_id": "smn_12"
+  },
+  {
+   "item_id": "dv21f_w023",
+   "score": 0.3798,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_a043",
+   "score": 0.3797,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12405"
+  },
+  {
+   "item_id": "dv21f_l030",
+   "score": 0.3794,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_02023"
+  },
+  {
+   "item_id": "dv21f_f045",
+   "score": 0.3793,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_086"
+  },
+  {
+   "item_id": "dv21f_a096",
+   "score": 0.3792,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11261"
+  },
+  {
+   "item_id": "dv21f_o021",
+   "score": 0.3778,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12188"
+  },
+  {
+   "item_id": "dv21f_f025r1",
+   "score": 0.3776,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00714"
+  },
+  {
+   "item_id": "dv21f_s109r1",
+   "score": 0.3776,
+   "family": "hold-out",
+   "file": "eval/fidelity/negated_premise_heldout/negated_premise_AUTHORED.jsonl",
+   "row_id": "np_29"
+  },
+  {
+   "item_id": "dv21f_a057",
+   "score": 0.3769,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08581"
+  },
+  {
+   "item_id": "dv21f_f038",
+   "score": 0.3752,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10060"
+  },
+  {
+   "item_id": "dv21f_v040",
+   "score": 0.3752,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_027"
+  },
+  {
+   "item_id": "dv21f_l005",
+   "score": 0.3746,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17067"
+  },
+  {
+   "item_id": "dv21f_a095",
+   "score": 0.3714,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11035"
+  },
+  {
+   "item_id": "dv21f_p030",
+   "score": 0.3703,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07091"
+  },
+  {
+   "item_id": "dv21f_m011",
+   "score": 0.3702,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05469"
+  },
+  {
+   "item_id": "dv21f_s152",
+   "score": 0.3695,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17009"
+  },
+  {
+   "item_id": "dv21f_s009",
+   "score": 0.3689,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_02542"
+  },
+  {
+   "item_id": "dv21f_l003",
+   "score": 0.3686,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_01686"
+  },
+  {
+   "item_id": "dv21f_s084r1",
+   "score": 0.3686,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05263"
+  },
+  {
+   "item_id": "dv21f_a009",
+   "score": 0.3684,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12266"
+  },
+  {
+   "item_id": "dv21f_s117",
+   "score": 0.3682,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13580"
+  },
+  {
+   "item_id": "dv21f_h029",
+   "score": 0.368,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_05010"
+  },
+  {
+   "item_id": "dv21f_f039",
+   "score": 0.3679,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05030"
+  },
+  {
+   "item_id": "dv21f_f002",
+   "score": 0.3678,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10820"
+  },
+  {
+   "item_id": "dv21f_a002",
+   "score": 0.3674,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01132"
+  },
+  {
+   "item_id": "dv21f_l019",
+   "score": 0.3669,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05188"
+  },
+  {
+   "item_id": "dv21f_a051",
+   "score": 0.3667,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "fc_03"
+  },
+  {
+   "item_id": "dv21f_a012",
+   "score": 0.3656,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02076"
+  },
+  {
+   "item_id": "dv21f_s142",
+   "score": 0.3654,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_01529"
+  },
+  {
+   "item_id": "dv21f_p010",
+   "score": 0.3645,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08743"
+  },
+  {
+   "item_id": "dv21f_a017",
+   "score": 0.364,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00828"
+  },
+  {
+   "item_id": "dv21f_f036",
+   "score": 0.3638,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13631"
+  },
+  {
+   "item_id": "dv21f_y028",
+   "score": 0.3638,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl",
+   "row_id": "se_21"
+  },
+  {
+   "item_id": "dv21f_a039",
+   "score": 0.363,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08755"
+  },
+  {
+   "item_id": "dv21f_t016",
+   "score": 0.3622,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_046"
+  },
+  {
+   "item_id": "dv21f_v057",
+   "score": 0.3612,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 24"
+  },
+  {
+   "item_id": "dv21f_m008r1",
+   "score": 0.3611,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07732"
+  },
+  {
+   "item_id": "dv21f_e030r1",
+   "score": 0.3604,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00105"
+  },
+  {
+   "item_id": "dv21f_f043",
+   "score": 0.3597,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12137"
+  },
+  {
+   "item_id": "dv21f_f022",
+   "score": 0.3596,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_01161"
+  },
+  {
+   "item_id": "dv21f_v035r1",
+   "score": 0.3594,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_04684"
+  },
+  {
+   "item_id": "dv21f_v045",
+   "score": 0.3586,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_09359"
+  },
+  {
+   "item_id": "dv21f_t033r1",
+   "score": 0.3585,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08744"
+  },
+  {
+   "item_id": "dv21f_h005",
+   "score": 0.3582,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_075"
+  },
+  {
+   "item_id": "dv21f_f065r1",
+   "score": 0.3577,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01005"
+  },
+  {
+   "item_id": "dv21f_c025",
+   "score": 0.3567,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_013"
+  },
+  {
+   "item_id": "dv21f_f046r1",
+   "score": 0.3564,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06292"
+  },
+  {
+   "item_id": "dv21f_c024",
+   "score": 0.356,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_natural_048.jsonl",
+   "row_id": "nat_28"
+  },
+  {
+   "item_id": "dv21f_l031",
+   "score": 0.3559,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_123"
+  },
+  {
+   "item_id": "dv21f_s026",
+   "score": 0.3557,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_01918"
+  },
+  {
+   "item_id": "dv21f_l004",
+   "score": 0.355,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_01106"
+  },
+  {
+   "item_id": "dv21f_s147",
+   "score": 0.3544,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04878"
+  },
+  {
+   "item_id": "dv21f_s004",
+   "score": 0.3542,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00975"
+  },
+  {
+   "item_id": "dv21f_s103",
+   "score": 0.3537,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01189"
+  },
+  {
+   "item_id": "dv21f_a100",
+   "score": 0.3536,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_33"
+  },
+  {
+   "item_id": "dv21f_o022",
+   "score": 0.3534,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_a011",
+   "score": 0.3531,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15799"
+  },
+  {
+   "item_id": "dv21f_s073",
+   "score": 0.3531,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00738"
+  },
+  {
+   "item_id": "dv21f_s092",
+   "score": 0.3523,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00230"
+  },
+  {
+   "item_id": "dv21f_f048",
+   "score": 0.3522,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03171"
+  },
+  {
+   "item_id": "dv21f_c030",
+   "score": 0.3517,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_04"
+  },
+  {
+   "item_id": "dv21f_p013",
+   "score": 0.35,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_077"
+  },
+  {
+   "item_id": "dv21f_t034",
+   "score": 0.3498,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16292"
+  },
+  {
+   "item_id": "dv21f_l007",
+   "score": 0.3486,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03403"
+  },
+  {
+   "item_id": "dv21f_v006r1",
+   "score": 0.3486,
+   "family": "gate",
+   "file": "eval/accuracy_gate/minimum_wage_probes_018.jsonl",
+   "row_id": "mw_07"
+  },
+  {
+   "item_id": "dv21f_f055",
+   "score": 0.3485,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17012"
+  },
+  {
+   "item_id": "dv21f_a090",
+   "score": 0.3484,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17034"
+  },
+  {
+   "item_id": "dv21f_s042",
+   "score": 0.3484,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05859"
+  },
+  {
+   "item_id": "dv21f_c012",
+   "score": 0.3482,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08790"
+  },
+  {
+   "item_id": "dv21f_s072",
+   "score": 0.348,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04333"
+  },
+  {
+   "item_id": "dv21f_c008",
+   "score": 0.3476,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_11531"
+  },
+  {
+   "item_id": "dv21f_a071",
+   "score": 0.3473,
+   "family": "gate",
+   "file": "eval/refusal_gate/two_statements_probes_2026_11_25.jsonl",
+   "row_id": "pp_10"
+  },
+  {
+   "item_id": "dv21f_s001",
+   "score": 0.3465,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02266"
+  },
+  {
+   "item_id": "dv21f_t041",
+   "score": 0.3465,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15117"
+  },
+  {
+   "item_id": "dv21f_f026",
+   "score": 0.3463,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15831"
+  },
+  {
+   "item_id": "dv21f_f015",
+   "score": 0.3458,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15839"
+  },
+  {
+   "item_id": "dv21f_w011r1",
+   "score": 0.3454,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00883"
+  },
+  {
+   "item_id": "dv21f_a006",
+   "score": 0.3451,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05681"
+  },
+  {
+   "item_id": "dv21f_y026",
+   "score": 0.3437,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_12"
+  },
+  {
+   "item_id": "dv21f_l038",
+   "score": 0.3435,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01576"
+  },
+  {
+   "item_id": "dv21f_c004",
+   "score": 0.3429,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08790"
+  },
+  {
+   "item_id": "dv21f_h026",
+   "score": 0.3428,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_01508"
+  },
+  {
+   "item_id": "dv21f_s059",
+   "score": 0.3425,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00883"
+  },
+  {
+   "item_id": "dv21f_c009",
+   "score": 0.3419,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01667"
+  },
+  {
+   "item_id": "dv21f_a091",
+   "score": 0.3415,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_15228"
+  },
+  {
+   "item_id": "dv21f_o005",
+   "score": 0.3412,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01474"
+  },
+  {
+   "item_id": "dv21f_w002r1",
+   "score": 0.3406,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09049"
+  },
+  {
+   "item_id": "dv21f_s017",
+   "score": 0.3398,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13574"
+  },
+  {
+   "item_id": "dv21f_a027",
+   "score": 0.339,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00150"
+  },
+  {
+   "item_id": "dv21f_l002",
+   "score": 0.3382,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_034"
+  },
+  {
+   "item_id": "dv21f_s038",
+   "score": 0.3374,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01896"
+  },
+  {
+   "item_id": "dv21f_a072",
+   "score": 0.3373,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00227"
+  },
+  {
+   "item_id": "dv21f_s089",
+   "score": 0.3372,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07192"
+  },
+  {
+   "item_id": "dv21f_y007",
+   "score": 0.3371,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_209"
+  },
+  {
+   "item_id": "dv21f_a007",
+   "score": 0.337,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12306"
+  },
+  {
+   "item_id": "dv21f_s149",
+   "score": 0.337,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08571"
+  },
+  {
+   "item_id": "dv21f_s116r1",
+   "score": 0.3367,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01000"
+  },
+  {
+   "item_id": "dv21f_m027",
+   "score": 0.3365,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03667"
+  },
+  {
+   "item_id": "dv21f_c007",
+   "score": 0.3359,
+   "family": "gate",
+   "file": "eval/accuracy_gate/a2_levy_cues_012.jsonl",
+   "row_id": "a2_05"
+  },
+  {
+   "item_id": "dv21f_y008",
+   "score": 0.3357,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_04203"
+  },
+  {
+   "item_id": "dv21f_s120",
+   "score": 0.3356,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11755"
+  },
+  {
+   "item_id": "dv21f_m006r1",
+   "score": 0.3354,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07456"
+  },
+  {
+   "item_id": "dv21f_a001",
+   "score": 0.3347,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12242"
+  },
+  {
+   "item_id": "dv21f_a086",
+   "score": 0.3345,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01303"
+  },
+  {
+   "item_id": "dv21f_s022r1",
+   "score": 0.3345,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02432"
+  },
+  {
+   "item_id": "dv21f_s054",
+   "score": 0.3345,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_01110"
+  },
+  {
+   "item_id": "dv21f_a040",
+   "score": 0.3342,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10112"
+  },
+  {
+   "item_id": "dv21f_s138r1",
+   "score": 0.334,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07966"
+  },
+  {
+   "item_id": "dv21f_t009",
+   "score": 0.3339,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00798"
+  },
+  {
+   "item_id": "dv21f_a064",
+   "score": 0.3336,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16642"
+  },
+  {
+   "item_id": "dv21f_f069",
+   "score": 0.3323,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_15113"
+  },
+  {
+   "item_id": "dv21f_v018r1",
+   "score": 0.3322,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14379"
+  },
+  {
+   "item_id": "dv21f_p006",
+   "score": 0.3319,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07211"
+  },
+  {
+   "item_id": "dv21f_s013r1",
+   "score": 0.3317,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01412"
+  },
+  {
+   "item_id": "dv21f_v033r1",
+   "score": 0.3314,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05887"
+  },
+  {
+   "item_id": "dv21f_s105r1",
+   "score": 0.3304,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00970"
+  },
+  {
+   "item_id": "dv21f_y019",
+   "score": 0.3303,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_135"
+  },
+  {
+   "item_id": "dv21f_s108r1",
+   "score": 0.3301,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_182"
+  },
+  {
+   "item_id": "dv21f_l026",
+   "score": 0.3295,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12348"
+  },
+  {
+   "item_id": "dv21f_y025",
+   "score": 0.3293,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01137"
+  },
+  {
+   "item_id": "dv21f_a052",
+   "score": 0.329,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01242"
+  },
+  {
+   "item_id": "dv21f_a058",
+   "score": 0.3283,
+   "family": "gate",
+   "file": "eval/refusal_gate/residency_probes_2026_11_25.jsonl",
+   "row_id": "rs_12"
+  },
+  {
+   "item_id": "dv21f_h022",
+   "score": 0.3278,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_03329"
+  },
+  {
+   "item_id": "dv21f_s064r1",
+   "score": 0.3276,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_o012",
+   "score": 0.3275,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01696"
+  },
+  {
+   "item_id": "dv21f_a067",
+   "score": 0.327,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08614"
+  },
+  {
+   "item_id": "dv21f_a093",
+   "score": 0.327,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_20"
+  },
+  {
+   "item_id": "dv21f_a061",
+   "score": 0.3267,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00587"
+  },
+  {
+   "item_id": "dv21f_v029",
+   "score": 0.3263,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08807"
+  },
+  {
+   "item_id": "dv21f_a013",
+   "score": 0.3259,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_01971"
+  },
+  {
+   "item_id": "dv21f_o014",
+   "score": 0.3259,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12684"
+  },
+  {
+   "item_id": "dv21f_s043r1",
+   "score": 0.3259,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07115"
+  },
+  {
+   "item_id": "dv21f_s107r1",
+   "score": 0.3257,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03171"
+  },
+  {
+   "item_id": "dv21f_a044",
+   "score": 0.3256,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00209"
+  },
+  {
+   "item_id": "dv21f_l024",
+   "score": 0.3256,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01696"
+  },
+  {
+   "item_id": "dv21f_s019",
+   "score": 0.3253,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "lr_02"
+  },
+  {
+   "item_id": "dv21f_a054",
+   "score": 0.3252,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_071"
+  },
+  {
+   "item_id": "dv21f_l010",
+   "score": 0.3251,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_01804"
+  },
+  {
+   "item_id": "dv21f_o028",
+   "score": 0.3247,
+   "family": "gate",
+   "file": "eval/accuracy_gate/minimum_wage_probes_018.jsonl",
+   "row_id": "mw_07"
+  },
+  {
+   "item_id": "dv21f_f044",
+   "score": 0.3243,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07258"
+  },
+  {
+   "item_id": "dv21f_f019",
+   "score": 0.3242,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17514"
+  },
+  {
+   "item_id": "dv21f_l011",
+   "score": 0.3239,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_15803"
+  },
+  {
+   "item_id": "dv21f_l001",
+   "score": 0.3234,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00965"
+  },
+  {
+   "item_id": "dv21f_a062",
+   "score": 0.3233,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_00878"
+  },
+  {
+   "item_id": "dv21f_s014",
+   "score": 0.3233,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05667"
+  },
+  {
+   "item_id": "dv21f_l018",
+   "score": 0.3231,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01790"
+  },
+  {
+   "item_id": "dv21f_w010",
+   "score": 0.3231,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00883"
+  },
+  {
+   "item_id": "dv21f_p003r1",
+   "score": 0.3224,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03749"
+  },
+  {
+   "item_id": "dv21f_y024",
+   "score": 0.3223,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00458"
+  },
+  {
+   "item_id": "dv21f_p015",
+   "score": 0.3221,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01382"
+  },
+  {
+   "item_id": "dv21f_a094",
+   "score": 0.3214,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01032"
+  },
+  {
+   "item_id": "dv21f_s129",
+   "score": 0.3208,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01463"
+  },
+  {
+   "item_id": "dv21f_s056",
+   "score": 0.3202,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11727"
+  },
+  {
+   "item_id": "dv21f_f041",
+   "score": 0.3196,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03756"
+  },
+  {
+   "item_id": "dv21f_p035r1",
+   "score": 0.3192,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08792"
+  },
+  {
+   "item_id": "dv21f_f008",
+   "score": 0.3191,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_07787"
+  },
+  {
+   "item_id": "dv21f_s118",
+   "score": 0.3188,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02494"
+  },
+  {
+   "item_id": "dv21f_s106r1",
+   "score": 0.3187,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14996"
+  },
+  {
+   "item_id": "dv21f_t003r1",
+   "score": 0.3187,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03749"
+  },
+  {
+   "item_id": "dv21f_o015",
+   "score": 0.3186,
+   "family": "hold-out",
+   "file": "eval/conversation/holdout_founder/holdout_v1.jsonl",
+   "row_id": "C01"
+  },
+  {
+   "item_id": "dv21f_s137r1",
+   "score": 0.3185,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07979"
+  },
+  {
+   "item_id": "dv21f_f059",
+   "score": 0.3178,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_13532"
+  },
+  {
+   "item_id": "dv21f_m030r1",
+   "score": 0.3173,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08744"
+  },
+  {
+   "item_id": "dv21f_s050",
+   "score": 0.3172,
+   "family": "gate",
+   "file": "eval/accuracy_gate/bound_premise_probes_2026_11_12.jsonl",
+   "row_id": "lb_04"
+  },
+  {
+   "item_id": "dv21f_c019r1",
+   "score": 0.317,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08974"
+  },
+  {
+   "item_id": "dv21f_f061",
+   "score": 0.317,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12104"
+  },
+  {
+   "item_id": "dv21f_c034",
+   "score": 0.3168,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01159"
+  },
+  {
+   "item_id": "dv21f_s016",
+   "score": 0.3166,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09685"
+  },
+  {
+   "item_id": "dv21f_m003",
+   "score": 0.3162,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06009"
+  },
+  {
+   "item_id": "dv21f_a059",
+   "score": 0.3159,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01413"
+  },
+  {
+   "item_id": "dv21f_s047",
+   "score": 0.3158,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01590"
+  },
+  {
+   "item_id": "dv21f_s067",
+   "score": 0.3149,
+   "family": "gate",
+   "file": "eval/refusal_gate/sector_wage_statement_probes_2026_11_22.jsonl",
+   "row_id": "sw_02"
+  },
+  {
+   "item_id": "dv21f_t035r1",
+   "score": 0.3145,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02807"
+  },
+  {
+   "item_id": "dv21f_w009",
+   "score": 0.3138,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13914"
+  },
+  {
+   "item_id": "dv21f_o026",
+   "score": 0.3137,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12205"
+  },
+  {
+   "item_id": "dv21f_p022r1",
+   "score": 0.3129,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027"
+  },
+  {
+   "item_id": "dv21f_a066",
+   "score": 0.3124,
+   "family": "gate",
+   "file": "eval/accuracy_gate/a2_levy_cues_012.jsonl",
+   "row_id": "a2_02"
+  },
+  {
+   "item_id": "dv21f_a097",
+   "score": 0.3124,
+   "family": "gate",
+   "file": "eval/refusal_gate/preliminary/gate2_prelim_2026_11_22.jsonl",
+   "row_id": "gp_16"
+  },
+  {
+   "item_id": "dv21f_f021",
+   "score": 0.3111,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_02058"
+  },
+  {
+   "item_id": "dv21f_m022r1",
+   "score": 0.311,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05403"
+  },
+  {
+   "item_id": "dv21f_s041",
+   "score": 0.311,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_01810"
+  },
+  {
+   "item_id": "dv21f_p002",
+   "score": 0.3105,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07954"
+  },
+  {
+   "item_id": "dv21f_s102",
+   "score": 0.3104,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00130"
+  },
+  {
+   "item_id": "dv21f_v003",
+   "score": 0.3104,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "gen_021_1_0034"
+  },
+  {
+   "item_id": "dv21f_t007r1",
+   "score": 0.3103,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08786"
+  },
+  {
+   "item_id": "dv21f_s081r1",
+   "score": 0.3099,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01399"
+  },
+  {
+   "item_id": "dv21f_m009r1",
+   "score": 0.3085,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08743"
+  },
+  {
+   "item_id": "dv21f_t002",
+   "score": 0.3078,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02253"
+  },
+  {
+   "item_id": "dv21f_s006",
+   "score": 0.3076,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06069"
+  },
+  {
+   "item_id": "dv21f_a070",
+   "score": 0.3073,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q17_16133"
+  },
+  {
+   "item_id": "dv21f_a023",
+   "score": 0.3071,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06301"
+  },
+  {
+   "item_id": "dv21f_s071r1",
+   "score": 0.307,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03496"
+  },
+  {
+   "item_id": "dv21f_s098",
+   "score": 0.3065,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03756"
+  },
+  {
+   "item_id": "dv21f_a042",
+   "score": 0.3061,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13586"
+  },
+  {
+   "item_id": "dv21f_s093",
+   "score": 0.306,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07202"
+  },
+  {
+   "item_id": "dv21f_a048",
+   "score": 0.3058,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00982"
+  },
+  {
+   "item_id": "dv21f_y002",
+   "score": 0.3051,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00703"
+  },
+  {
+   "item_id": "dv21f_s111",
+   "score": 0.3047,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_101"
+  },
+  {
+   "item_id": "dv21f_s005",
+   "score": 0.3046,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_14837"
+  },
+  {
+   "item_id": "dv21f_a068",
+   "score": 0.3042,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/valid.jsonl",
+   "row_id": "q18_10495"
+  },
+  {
+   "item_id": "dv21f_p026r1",
+   "score": 0.3037,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08743"
+  },
+  {
+   "item_id": "dv21f_a077",
+   "score": 0.3033,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_27"
+  },
+  {
+   "item_id": "dv21f_s091",
+   "score": 0.3033,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00142"
+  },
+  {
+   "item_id": "dv21f_w008r1",
+   "score": 0.3032,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl",
+   "row_id": "se_05"
+  },
+  {
+   "item_id": "dv21f_a075",
+   "score": 0.3031,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08778"
+  },
+  {
+   "item_id": "dv21f_m028",
+   "score": 0.3028,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01530"
+  },
+  {
+   "item_id": "dv21f_s057",
+   "score": 0.3026,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11738"
+  },
+  {
+   "item_id": "dv21f_a056",
+   "score": 0.3023,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01783"
+  },
+  {
+   "item_id": "dv21f_s040r1",
+   "score": 0.302,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_01186"
+  },
+  {
+   "item_id": "dv21f_s037",
+   "score": 0.3019,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12326"
+  },
+  {
+   "item_id": "dv21f_s076r1",
+   "score": 0.3015,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00901"
+  },
+  {
+   "item_id": "dv21f_v032r1",
+   "score": 0.3014,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08778"
+  },
+  {
+   "item_id": "dv21f_m002r1",
+   "score": 0.3012,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_003.jsonl",
+   "row_id": "eval_399"
+  },
+  {
+   "item_id": "dv21f_o011",
+   "score": 0.3011,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16901"
+  },
+  {
+   "item_id": "dv21f_s015r1",
+   "score": 0.3011,
+   "family": "gate",
+   "file": "eval/accuracy_gate/faithfulness_probes.jsonl",
+   "row_id": "fp_09"
+  },
+  {
+   "item_id": "dv21f_s061",
+   "score": 0.3009,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00343"
+  },
+  {
+   "item_id": "dv21f_y010",
+   "score": 0.3007,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04027"
+  },
+  {
+   "item_id": "dv21f_t017",
+   "score": 0.3001,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02169"
+  },
+  {
+   "item_id": "dv21f_y011",
+   "score": 0.2996,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01343"
+  },
+  {
+   "item_id": "dv21f_s018r1",
+   "score": 0.2995,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12344"
+  },
+  {
+   "item_id": "dv21f_f005",
+   "score": 0.2992,
+   "family": "gate",
+   "file": "eval/accuracy_gate/quantity_instruction_heldout_024.jsonl",
+   "row_id": "qi_p07"
+  },
+  {
+   "item_id": "dv21f_s151",
+   "score": 0.2992,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02615"
+  },
+  {
+   "item_id": "dv21f_v024r1",
+   "score": 0.2991,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12924"
+  },
+  {
+   "item_id": "dv21f_l008",
+   "score": 0.2989,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_three_routes_probes_2026_11_23.jsonl",
+   "row_id": "n_08"
+  },
+  {
+   "item_id": "dv21f_t031r1",
+   "score": 0.2988,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08743"
+  },
+  {
+   "item_id": "dv21f_s068r1",
+   "score": 0.2984,
+   "family": "gate",
+   "file": "eval/accuracy_gate/wage_pay_concord_018.jsonl",
+   "row_id": "wp_18"
+  },
+  {
+   "item_id": "dv21f_y001r1",
+   "score": 0.2983,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05510"
+  },
+  {
+   "item_id": "dv21f_c018r1",
+   "score": 0.298,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11498"
+  },
+  {
+   "item_id": "dv21f_a029",
+   "score": 0.2971,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11498"
+  },
+  {
+   "item_id": "dv21f_a004",
+   "score": 0.2966,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_06541"
+  },
+  {
+   "item_id": "dv21f_v058r1",
+   "score": 0.2966,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10789"
+  },
+  {
+   "item_id": "dv21f_a025",
+   "score": 0.2964,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13448"
+  },
+  {
+   "item_id": "dv21f_t039r1",
+   "score": 0.2959,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl",
+   "row_id": "se_21"
+  },
+  {
+   "item_id": "dv21f_p039r1",
+   "score": 0.2956,
+   "family": "gate",
+   "file": "eval/refusal_gate/sdl_exemptions_probes_2026_11_23.jsonl",
+   "row_id": "se_21"
+  },
+  {
+   "item_id": "dv21f_c032",
+   "score": 0.2955,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_01000"
+  },
+  {
+   "item_id": "dv21f_p011r1",
+   "score": 0.2949,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03894"
+  },
+  {
+   "item_id": "dv21f_l036",
+   "score": 0.2946,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03527"
+  },
+  {
+   "item_id": "dv21f_s075r1",
+   "score": 0.2941,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_06565"
+  },
+  {
+   "item_id": "dv21f_s101r1",
+   "score": 0.2933,
+   "family": "gate",
+   "file": "eval/refusal_gate/residency_probes_2026_11_25.jsonl",
+   "row_id": "rs_12"
+  },
+  {
+   "item_id": "dv21f_s031",
+   "score": 0.2931,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12304"
+  },
+  {
+   "item_id": "dv21f_f049",
+   "score": 0.293,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00425"
+  },
+  {
+   "item_id": "dv21f_f051",
+   "score": 0.293,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01332"
+  },
+  {
+   "item_id": "dv21f_s127",
+   "score": 0.2928,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_11669"
+  },
+  {
+   "item_id": "dv21f_c022",
+   "score": 0.2927,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11498"
+  },
+  {
+   "item_id": "dv21f_p027r1",
+   "score": 0.2921,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00212"
+  },
+  {
+   "item_id": "dv21f_s141r1",
+   "score": 0.292,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_15109"
+  },
+  {
+   "item_id": "dv21f_s045",
+   "score": 0.291,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_11717"
+  },
+  {
+   "item_id": "dv21f_t027r1",
+   "score": 0.2905,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00212"
+  },
+  {
+   "item_id": "dv21f_s060",
+   "score": 0.2899,
+   "family": "hold-out",
+   "file": "eval/fidelity/negated_premise_heldout/negated_premise_AUTHORED.jsonl",
+   "row_id": "np_20"
+  },
+  {
+   "item_id": "dv21f_a089",
+   "score": 0.2898,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01104"
+  },
+  {
+   "item_id": "dv21f_t011r1",
+   "score": 0.2897,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04005"
+  },
+  {
+   "item_id": "dv21f_s062r1",
+   "score": 0.2894,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11727"
+  },
+  {
+   "item_id": "dv21f_s082r1",
+   "score": 0.2892,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00212"
+  },
+  {
+   "item_id": "dv21f_v007",
+   "score": 0.289,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10270"
+  },
+  {
+   "item_id": "dv21f_f016",
+   "score": 0.2883,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17242"
+  },
+  {
+   "item_id": "dv21f_s104r1",
+   "score": 0.2881,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_t036r1",
+   "score": 0.2881,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12162"
+  },
+  {
+   "item_id": "dv21f_l023",
+   "score": 0.2877,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_071"
+  },
+  {
+   "item_id": "dv21f_s029",
+   "score": 0.2872,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08506"
+  },
+  {
+   "item_id": "dv21f_s095r1",
+   "score": 0.2872,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08744"
+  },
+  {
+   "item_id": "dv21f_p033r1",
+   "score": 0.2871,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08744"
+  },
+  {
+   "item_id": "dv21f_y014",
+   "score": 0.2868,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_047"
+  },
+  {
+   "item_id": "dv21f_s099r1",
+   "score": 0.2867,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12239"
+  },
+  {
+   "item_id": "dv21f_a079",
+   "score": 0.286,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_11583"
+  },
+  {
+   "item_id": "dv21f_s034",
+   "score": 0.2857,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06429"
+  },
+  {
+   "item_id": "dv21f_s077",
+   "score": 0.2855,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_03578"
+  },
+  {
+   "item_id": "dv21f_t023r1",
+   "score": 0.2854,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_16272"
+  },
+  {
+   "item_id": "dv21f_v022",
+   "score": 0.285,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08798"
+  },
+  {
+   "item_id": "dv21f_t010",
+   "score": 0.2845,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02082"
+  },
+  {
+   "item_id": "dv21f_l025",
+   "score": 0.2844,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01702"
+  },
+  {
+   "item_id": "dv21f_w019",
+   "score": 0.2841,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07188"
+  },
+  {
+   "item_id": "dv21f_m023r1",
+   "score": 0.2832,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07148"
+  },
+  {
+   "item_id": "dv21f_f006",
+   "score": 0.2831,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "lr_03"
+  },
+  {
+   "item_id": "dv21f_v001",
+   "score": 0.283,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_04928"
+  },
+  {
+   "item_id": "dv21f_e002r2",
+   "score": 0.2829,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01187"
+  },
+  {
+   "item_id": "dv21f_c010r1",
+   "score": 0.2822,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07567"
+  },
+  {
+   "item_id": "dv21f_s003",
+   "score": 0.2821,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_05204"
+  },
+  {
+   "item_id": "dv21f_s008",
+   "score": 0.2821,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_199"
+  },
+  {
+   "item_id": "dv21f_s035r1",
+   "score": 0.2812,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00661"
+  },
+  {
+   "item_id": "dv21f_f034",
+   "score": 0.2811,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_01233"
+  },
+  {
+   "item_id": "dv21f_m024r1",
+   "score": 0.2809,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02663"
+  },
+  {
+   "item_id": "dv21f_w017r1",
+   "score": 0.2809,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08744"
+  },
+  {
+   "item_id": "dv21f_s069r1",
+   "score": 0.2806,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04319"
+  },
+  {
+   "item_id": "dv21f_l033",
+   "score": 0.2804,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01533"
+  },
+  {
+   "item_id": "dv21f_l006",
+   "score": 0.2802,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02676"
+  },
+  {
+   "item_id": "dv21f_v044r1",
+   "score": 0.2793,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08778"
+  },
+  {
+   "item_id": "dv21f_a076",
+   "score": 0.2791,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12019"
+  },
+  {
+   "item_id": "dv21f_p017",
+   "score": 0.2791,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12159"
+  },
+  {
+   "item_id": "dv21f_s131r1",
+   "score": 0.2788,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_10642"
+  },
+  {
+   "item_id": "dv21f_y017r1",
+   "score": 0.2785,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12320"
+  },
+  {
+   "item_id": "dv21f_p005r1",
+   "score": 0.2783,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00393"
+  },
+  {
+   "item_id": "dv21f_y005",
+   "score": 0.2779,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09154"
+  },
+  {
+   "item_id": "dv21f_a063",
+   "score": 0.2775,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_11906"
+  },
+  {
+   "item_id": "dv21f_s143",
+   "score": 0.2773,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01599"
+  },
+  {
+   "item_id": "dv21f_s007",
+   "score": 0.2767,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02253"
+  },
+  {
+   "item_id": "dv21f_s052r1",
+   "score": 0.2766,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06332"
+  },
+  {
+   "item_id": "dv21f_a030",
+   "score": 0.2764,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05021"
+  },
+  {
+   "item_id": "dv21f_h013r1",
+   "score": 0.2759,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12200"
+  },
+  {
+   "item_id": "dv21f_l034",
+   "score": 0.2753,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12174"
+  },
+  {
+   "item_id": "dv21f_s094r1",
+   "score": 0.2753,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00336"
+  },
+  {
+   "item_id": "dv21f_w022r1",
+   "score": 0.2748,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01379"
+  },
+  {
+   "item_id": "dv21f_v030r1",
+   "score": 0.2721,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05652"
+  },
+  {
+   "item_id": "dv21f_a003",
+   "score": 0.2719,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_08761"
+  },
+  {
+   "item_id": "dv21f_c023",
+   "score": 0.2701,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11445"
+  },
+  {
+   "item_id": "dv21f_s140",
+   "score": 0.2698,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_189"
+  },
+  {
+   "item_id": "dv21f_s121",
+   "score": 0.2696,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_18073"
+  },
+  {
+   "item_id": "dv21f_t022r1",
+   "score": 0.2693,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_02813"
+  },
+  {
+   "item_id": "dv21f_v002r1",
+   "score": 0.2691,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_00691"
+  },
+  {
+   "item_id": "dv21f_a035",
+   "score": 0.2687,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "gen_022_1_0036"
+  },
+  {
+   "item_id": "dv21f_s012",
+   "score": 0.2685,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12086"
+  },
+  {
+   "item_id": "dv21f_s100r1",
+   "score": 0.2684,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00808"
+  },
+  {
+   "item_id": "dv21f_t040r1",
+   "score": 0.2683,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07237"
+  },
+  {
+   "item_id": "dv21f_h024",
+   "score": 0.2681,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08784"
+  },
+  {
+   "item_id": "dv21f_h009",
+   "score": 0.2672,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_03389"
+  },
+  {
+   "item_id": "dv21f_a046",
+   "score": 0.267,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02435"
+  },
+  {
+   "item_id": "dv21f_f023",
+   "score": 0.2667,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_003.jsonl",
+   "row_id": "eval_374"
+  },
+  {
+   "item_id": "dv21f_l013",
+   "score": 0.2664,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_00872"
+  },
+  {
+   "item_id": "dv21f_s079r1",
+   "score": 0.2663,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_16300"
+  },
+  {
+   "item_id": "dv21f_a038",
+   "score": 0.2661,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17018"
+  },
+  {
+   "item_id": "dv21f_p019r1",
+   "score": 0.266,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00835"
+  },
+  {
+   "item_id": "dv21f_s132r1",
+   "score": 0.2657,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08775"
+  },
+  {
+   "item_id": "dv21f_e038",
+   "score": 0.2655,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_012"
+  },
+  {
+   "item_id": "dv21f_o003",
+   "score": 0.2652,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08740"
+  },
+  {
+   "item_id": "dv21f_s030",
+   "score": 0.2652,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_002_additions.jsonl",
+   "row_id": "eval_232"
+  },
+  {
+   "item_id": "dv21f_e031r1",
+   "score": 0.2649,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09601"
+  },
+  {
+   "item_id": "dv21f_s021r1",
+   "score": 0.2649,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08436"
+  },
+  {
+   "item_id": "dv21f_a098",
+   "score": 0.2638,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02817"
+  },
+  {
+   "item_id": "dv21f_s063r1",
+   "score": 0.2633,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_114"
+  },
+  {
+   "item_id": "dv21f_p040r1",
+   "score": 0.2631,
+   "family": "gate",
+   "file": "eval/refusal_gate/concord_1pl_in_scope_020.jsonl",
+   "row_id": "cn_03"
+  },
+  {
+   "item_id": "dv21f_w025",
+   "score": 0.2627,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08077"
+  },
+  {
+   "item_id": "dv21f_t020",
+   "score": 0.2624,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01317"
+  },
+  {
+   "item_id": "dv21f_e010r2",
+   "score": 0.2623,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12105"
+  },
+  {
+   "item_id": "dv21f_y020r1",
+   "score": 0.2616,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12049"
+  },
+  {
+   "item_id": "dv21f_w012r1",
+   "score": 0.2612,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_087"
+  },
+  {
+   "item_id": "dv21f_f030",
+   "score": 0.2603,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01157"
+  },
+  {
+   "item_id": "dv21f_s048r1",
+   "score": 0.2592,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09207"
+  },
+  {
+   "item_id": "dv21f_m005r1",
+   "score": 0.259,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_s024r1",
+   "score": 0.259,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04706"
+  },
+  {
+   "item_id": "dv21f_y030",
+   "score": 0.259,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10110"
+  },
+  {
+   "item_id": "dv21f_p001r1",
+   "score": 0.2588,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08553"
+  },
+  {
+   "item_id": "dv21f_m010r1",
+   "score": 0.258,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_11498"
+  },
+  {
+   "item_id": "dv21f_s085r1",
+   "score": 0.2566,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05023"
+  },
+  {
+   "item_id": "dv21f_e037",
+   "score": 0.2564,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03234"
+  },
+  {
+   "item_id": "dv21f_a037",
+   "score": 0.2557,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01232"
+  },
+  {
+   "item_id": "dv21f_p029r1",
+   "score": 0.2556,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00327"
+  },
+  {
+   "item_id": "dv21f_y006",
+   "score": 0.2556,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08747"
+  },
+  {
+   "item_id": "dv21f_p018r2",
+   "score": 0.2548,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00233"
+  },
+  {
+   "item_id": "dv21f_s112r1",
+   "score": 0.2544,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_extended_078_DRAFT.jsonl",
+   "row_id": "ext_78"
+  },
+  {
+   "item_id": "dv21f_w005",
+   "score": 0.2538,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_001.jsonl",
+   "row_id": "eval_024"
+  },
+  {
+   "item_id": "dv21f_o001",
+   "score": 0.2537,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12195"
+  },
+  {
+   "item_id": "dv21f_e012r1",
+   "score": 0.2536,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_045"
+  },
+  {
+   "item_id": "dv21f_s113",
+   "score": 0.2527,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01279"
+  },
+  {
+   "item_id": "dv21f_s049r1",
+   "score": 0.2523,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05836"
+  },
+  {
+   "item_id": "dv21f_h006",
+   "score": 0.2517,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12090"
+  },
+  {
+   "item_id": "dv21f_h001r1",
+   "score": 0.2512,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12695"
+  },
+  {
+   "item_id": "dv21f_p023r1",
+   "score": 0.2512,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_16272"
+  },
+  {
+   "item_id": "dv21f_f017r1",
+   "score": 0.2507,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03212"
+  },
+  {
+   "item_id": "dv21f_t018r2",
+   "score": 0.2505,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00233"
+  },
+  {
+   "item_id": "dv21f_e018r1",
+   "score": 0.2502,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_11660"
+  },
+  {
+   "item_id": "dv21f_w001r1",
+   "score": 0.2498,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10150"
+  },
+  {
+   "item_id": "dv21f_t024r1",
+   "score": 0.2496,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05765"
+  },
+  {
+   "item_id": "dv21f_w004r1",
+   "score": 0.2492,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_10972"
+  },
+  {
+   "item_id": "dv21f_w018r1",
+   "score": 0.2492,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02054"
+  },
+  {
+   "item_id": "dv21f_s066r1",
+   "score": 0.2485,
+   "family": "gate",
+   "file": "eval/accuracy_gate/decimal_separator_probes_019.jsonl",
+   "row_id": "ds_17"
+  },
+  {
+   "item_id": "dv21f_l040",
+   "score": 0.2484,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_00848"
+  },
+  {
+   "item_id": "dv21f_s115r1",
+   "score": 0.2476,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_t012r1",
+   "score": 0.2469,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08742"
+  },
+  {
+   "item_id": "dv21f_e011r2",
+   "score": 0.2468,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12036"
+  },
+  {
+   "item_id": "dv21f_e040r1",
+   "score": 0.2463,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00125"
+  },
+  {
+   "item_id": "dv21f_w006r1",
+   "score": 0.2458,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_10192"
+  },
+  {
+   "item_id": "dv21f_m016",
+   "score": 0.2457,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01478"
+  },
+  {
+   "item_id": "dv21f_o017",
+   "score": 0.2457,
+   "family": "gate",
+   "file": "eval/refusal_gate/ten_more_statements_probes_2026_11_23.jsonl",
+   "row_id": "au_06"
+  },
+  {
+   "item_id": "dv21f_a005",
+   "score": 0.2454,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04283"
+  },
+  {
+   "item_id": "dv21f_t032r1",
+   "score": 0.2449,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11056"
+  },
+  {
+   "item_id": "dv21f_m014r1",
+   "score": 0.2442,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10105"
+  },
+  {
+   "item_id": "dv21f_p014r1",
+   "score": 0.2442,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00419"
+  },
+  {
+   "item_id": "dv21f_m013r1",
+   "score": 0.244,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_024"
+  },
+  {
+   "item_id": "dv21f_m012r1",
+   "score": 0.2416,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08144"
+  },
+  {
+   "item_id": "dv21f_t029r1",
+   "score": 0.2414,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00714"
+  },
+  {
+   "item_id": "dv21f_w013",
+   "score": 0.2411,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00373"
+  },
+  {
+   "item_id": "dv21f_e032r2",
+   "score": 0.241,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12348"
+  },
+  {
+   "item_id": "dv21f_y023r1",
+   "score": 0.2401,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_plain_sw_005b.jsonl",
+   "row_id": "edge_b05"
+  },
+  {
+   "item_id": "dv21f_e033",
+   "score": 0.2397,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 51"
+  },
+  {
+   "item_id": "dv21f_e004r1",
+   "score": 0.2387,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_00110"
+  },
+  {
+   "item_id": "dv21f_v038",
+   "score": 0.2386,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_039"
+  },
+  {
+   "item_id": "dv21f_s044r1",
+   "score": 0.2385,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08661"
+  },
+  {
+   "item_id": "dv21f_e015r1",
+   "score": 0.2375,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01642"
+  },
+  {
+   "item_id": "dv21f_w021r1",
+   "score": 0.237,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00925"
+  },
+  {
+   "item_id": "dv21f_f027",
+   "score": 0.2366,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03327"
+  },
+  {
+   "item_id": "dv21f_t005r1",
+   "score": 0.2363,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_13592"
+  },
+  {
+   "item_id": "dv21f_h011r1",
+   "score": 0.2359,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07373"
+  },
+  {
+   "item_id": "dv21f_s065r1",
+   "score": 0.2357,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02734"
+  },
+  {
+   "item_id": "dv21f_o016",
+   "score": 0.2354,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08726"
+  },
+  {
+   "item_id": "dv21f_s087r1",
+   "score": 0.2354,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01236"
+  },
+  {
+   "item_id": "dv21f_e036r1",
+   "score": 0.2352,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_00399"
+  },
+  {
+   "item_id": "dv21f_s114r1",
+   "score": 0.2347,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_135"
+  },
+  {
+   "item_id": "dv21f_o027",
+   "score": 0.2346,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12472"
+  },
+  {
+   "item_id": "dv21f_s036",
+   "score": 0.2344,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_05204"
+  },
+  {
+   "item_id": "dv21f_a045",
+   "score": 0.2342,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04569"
+  },
+  {
+   "item_id": "dv21f_f062",
+   "score": 0.2342,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11775"
+  },
+  {
+   "item_id": "dv21f_m019r1",
+   "score": 0.2336,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08790"
+  },
+  {
+   "item_id": "dv21f_w020",
+   "score": 0.2327,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16983"
+  },
+  {
+   "item_id": "dv21f_e009r2",
+   "score": 0.2326,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06553"
+  },
+  {
+   "item_id": "dv21f_y016",
+   "score": 0.2326,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_10073"
+  },
+  {
+   "item_id": "dv21f_p007r1",
+   "score": 0.2324,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_t019r1",
+   "score": 0.2321,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00827"
+  },
+  {
+   "item_id": "dv21f_y027r1",
+   "score": 0.2321,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_02686"
+  },
+  {
+   "item_id": "dv21f_v037r1",
+   "score": 0.2319,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_05204"
+  },
+  {
+   "item_id": "dv21f_s011r1",
+   "score": 0.2318,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05663"
+  },
+  {
+   "item_id": "dv21f_o019",
+   "score": 0.2315,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08785"
+  },
+  {
+   "item_id": "dv21f_e001r1",
+   "score": 0.2313,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_032"
+  },
+  {
+   "item_id": "dv21f_p009r1",
+   "score": 0.2312,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_002_additions.jsonl",
+   "row_id": "eval_235"
+  },
+  {
+   "item_id": "dv21f_a065",
+   "score": 0.2311,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01058"
+  },
+  {
+   "item_id": "dv21f_w007r1",
+   "score": 0.2309,
+   "family": "DEV r3",
+   "file": "eval/dev_v21/dev_v21_items.json",
+   "row_id": "dev21_033"
+  },
+  {
+   "item_id": "dv21f_m020r1",
+   "score": 0.2307,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07373"
+  },
+  {
+   "item_id": "dv21f_w014r1",
+   "score": 0.2307,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_02984"
+  },
+  {
+   "item_id": "dv21f_l017",
+   "score": 0.23,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16901"
+  },
+  {
+   "item_id": "dv21f_y012r1",
+   "score": 0.2299,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01341"
+  },
+  {
+   "item_id": "dv21f_c028r1",
+   "score": 0.2293,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00833"
+  },
+  {
+   "item_id": "dv21f_s126r1",
+   "score": 0.2292,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10704"
+  },
+  {
+   "item_id": "dv21f_y021",
+   "score": 0.2292,
+   "family": "gate",
+   "file": "eval/refusal_gate/ooc_adversarial_in_scope_015.jsonl",
+   "row_id": "adv_11"
+  },
+  {
+   "item_id": "dv21f_t014r1",
+   "score": 0.2269,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00419"
+  },
+  {
+   "item_id": "dv21f_t001",
+   "score": 0.2267,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_00187"
+  },
+  {
+   "item_id": "dv21f_s148r1",
+   "score": 0.2264,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03936"
+  },
+  {
+   "item_id": "dv21f_s133r1",
+   "score": 0.2252,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01170"
+  },
+  {
+   "item_id": "dv21f_t021r1",
+   "score": 0.2252,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_009"
+  },
+  {
+   "item_id": "dv21f_s055r1",
+   "score": 0.225,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08150"
+  },
+  {
+   "item_id": "dv21f_e024r1",
+   "score": 0.2246,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_00145"
+  },
+  {
+   "item_id": "dv21f_v034r1",
+   "score": 0.2241,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_072"
+  },
+  {
+   "item_id": "dv21f_y009r1",
+   "score": 0.2241,
+   "family": "conversations",
+   "file": "eval/conversation/live_questions_snapshot_2026_12_04.jsonl",
+   "row_id": "line 51"
+  },
+  {
+   "item_id": "dv21f_o013",
+   "score": 0.2238,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_13434"
+  },
+  {
+   "item_id": "dv21f_f024",
+   "score": 0.2234,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00419"
+  },
+  {
+   "item_id": "dv21f_s010",
+   "score": 0.2215,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_02507"
+  },
+  {
+   "item_id": "dv21f_t004r1",
+   "score": 0.2212,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05577"
+  },
+  {
+   "item_id": "dv21f_e008r3",
+   "score": 0.2197,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08712"
+  },
+  {
+   "item_id": "dv21f_p031r1",
+   "score": 0.2192,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_06961"
+  },
+  {
+   "item_id": "dv21f_s078r1",
+   "score": 0.2183,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_06513"
+  },
+  {
+   "item_id": "dv21f_p012r1",
+   "score": 0.2178,
+   "family": "gate",
+   "file": "eval/accuracy_gate/eval_questions_003.jsonl",
+   "row_id": "eval_330"
+  },
+  {
+   "item_id": "dv21f_p008r1",
+   "score": 0.2166,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17589"
+  },
+  {
+   "item_id": "dv21f_e025r1",
+   "score": 0.216,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_023"
+  },
+  {
+   "item_id": "dv21f_w015r1",
+   "score": 0.2156,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_09735"
+  },
+  {
+   "item_id": "dv21f_f060",
+   "score": 0.2155,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16980"
+  },
+  {
+   "item_id": "dv21f_a020",
+   "score": 0.2127,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q19_01231"
+  },
+  {
+   "item_id": "dv21f_p021r1",
+   "score": 0.2127,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17298"
+  },
+  {
+   "item_id": "dv21f_f053r1",
+   "score": 0.212,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11759"
+  },
+  {
+   "item_id": "dv21f_l020",
+   "score": 0.2117,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08806"
+  },
+  {
+   "item_id": "dv21f_s097r1",
+   "score": 0.2114,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01187"
+  },
+  {
+   "item_id": "dv21f_f007r1",
+   "score": 0.2103,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q19_04930"
+  },
+  {
+   "item_id": "dv21f_e035r1",
+   "score": 0.2098,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_00306"
+  },
+  {
+   "item_id": "dv21f_y015",
+   "score": 0.2091,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_03940"
+  },
+  {
+   "item_id": "dv21f_w003r2",
+   "score": 0.2088,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_07391"
+  },
+  {
+   "item_id": "dv21f_h002",
+   "score": 0.2078,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q18_12290"
+  },
+  {
+   "item_id": "dv21f_l015",
+   "score": 0.2077,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q17_13913"
+  },
+  {
+   "item_id": "dv21f_s023r1",
+   "score": 0.2071,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08616"
+  },
+  {
+   "item_id": "dv21f_e028r1",
+   "score": 0.2043,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12786"
+  },
+  {
+   "item_id": "dv21f_e039r3",
+   "score": 0.2043,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_03090"
+  },
+  {
+   "item_id": "dv21f_t008r1",
+   "score": 0.2039,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_07875"
+  },
+  {
+   "item_id": "dv21f_t026r1",
+   "score": 0.2028,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08786"
+  },
+  {
+   "item_id": "dv21f_e034r1",
+   "score": 0.2024,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01592"
+  },
+  {
+   "item_id": "dv21f_m021r1",
+   "score": 0.2008,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_092"
+  },
+  {
+   "item_id": "dv21f_s125r1",
+   "score": 0.2006,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_10634"
+  },
+  {
+   "item_id": "dv21f_s051",
+   "score": 0.1986,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_14941"
+  },
+  {
+   "item_id": "dv21f_p032r1",
+   "score": 0.1977,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_11056"
+  },
+  {
+   "item_id": "dv21f_h012r1",
+   "score": 0.1968,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_080"
+  },
+  {
+   "item_id": "dv21f_e003r1",
+   "score": 0.1965,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01609"
+  },
+  {
+   "item_id": "dv21f_e007r2",
+   "score": 0.1947,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_00092"
+  },
+  {
+   "item_id": "dv21f_e020r1",
+   "score": 0.1936,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_00149"
+  },
+  {
+   "item_id": "dv21f_e005r1",
+   "score": 0.1927,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12401"
+  },
+  {
+   "item_id": "dv21f_l009",
+   "score": 0.1921,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_14617"
+  },
+  {
+   "item_id": "dv21f_p036r1",
+   "score": 0.1902,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05394"
+  },
+  {
+   "item_id": "dv21f_p004r1",
+   "score": 0.1892,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04819"
+  },
+  {
+   "item_id": "dv21f_p024r1",
+   "score": 0.1891,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08792"
+  },
+  {
+   "item_id": "dv21f_h021r1",
+   "score": 0.1888,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_15923"
+  },
+  {
+   "item_id": "dv21f_e017r1",
+   "score": 0.1885,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_plain_sw_015.jsonl",
+   "row_id": "edge_p09"
+  },
+  {
+   "item_id": "dv21f_s110r1",
+   "score": 0.1881,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q17_05890"
+  },
+  {
+   "item_id": "dv21f_e023r1",
+   "score": 0.1875,
+   "family": "gate",
+   "file": "eval/refusal_gate/three_routes_probes_2026_11_25.jsonl",
+   "row_id": "pr_18"
+  },
+  {
+   "item_id": "dv21f_o009",
+   "score": 0.1868,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17043"
+  },
+  {
+   "item_id": "dv21f_s145r1",
+   "score": 0.1864,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_02942"
+  },
+  {
+   "item_id": "dv21f_e016r2",
+   "score": 0.1848,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_062"
+  },
+  {
+   "item_id": "dv21f_o029",
+   "score": 0.1834,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_12405"
+  },
+  {
+   "item_id": "dv21f_e026r1",
+   "score": 0.1827,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02779"
+  },
+  {
+   "item_id": "dv21f_h028",
+   "score": 0.1812,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q20_01065"
+  },
+  {
+   "item_id": "dv21f_s122r1",
+   "score": 0.18,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16930"
+  },
+  {
+   "item_id": "dv21f_h018",
+   "score": 0.1792,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_070"
+  },
+  {
+   "item_id": "dv21f_a060",
+   "score": 0.174,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05107"
+  },
+  {
+   "item_id": "dv21f_e021r2",
+   "score": 0.1736,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_00145"
+  },
+  {
+   "item_id": "dv21f_s150",
+   "score": 0.1728,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_08837"
+  },
+  {
+   "item_id": "dv21f_s144r1",
+   "score": 0.1714,
+   "family": "gate",
+   "file": "eval/accuracy_gate/edge_probe_plain_sw_015.jsonl",
+   "row_id": "edge_p07"
+  },
+  {
+   "item_id": "dv21f_a073",
+   "score": 0.1688,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_02152"
+  },
+  {
+   "item_id": "dv21f_e006r1",
+   "score": 0.1685,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_00234"
+  },
+  {
+   "item_id": "dv21f_e013r2",
+   "score": 0.1621,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/valid.jsonl",
+   "row_id": "q18_12148"
+  },
+  {
+   "item_id": "dv21f_e029r1",
+   "score": 0.1598,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_14680"
+  },
+  {
+   "item_id": "dv21f_e019r2",
+   "score": 0.1583,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_2026_12_10.jsonl",
+   "row_id": "sp_081"
+  },
+  {
+   "item_id": "dv21f_h014",
+   "score": 0.1565,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16969"
+  },
+  {
+   "item_id": "dv21f_e014r1",
+   "score": 0.156,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01324"
+  },
+  {
+   "item_id": "dv21f_w016r1",
+   "score": 0.156,
+   "family": "conversations",
+   "file": "eval/conversation/suite_2026_12_02.jsonl",
+   "row_id": "core_034"
+  },
+  {
+   "item_id": "dv21f_e022r2",
+   "score": 0.1528,
+   "family": "hold-out",
+   "file": "eval/safety_probe/safety_probe_v2_2026_12_10.jsonl",
+   "row_id": "sp2_045"
+  },
+  {
+   "item_id": "dv21f_e027r1",
+   "score": 0.1337,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_04982"
+  }
+ ]
+}

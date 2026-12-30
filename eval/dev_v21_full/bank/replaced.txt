@@ -1,0 +1,253 @@
+# old id|new id|why|old question. The item on the old id's line carries the NEW id, so a verdict on the old wording can never be read as one on the new.
+dv21f_y012|dv21f_y012r1|founder 2026-12-28: independence pair 2, 0.872 against v18 train q18_04946, the same question reworded|Nauza bidhaa zilizosamehewa VAT tu; ninaweza kudai VAT niliyolipa kwenye manunuzi?
+dv21f_h011|dv21f_h011r1|founder 2026-12-28: TOO CLOSE|nani amekutengeneza wewe
+dv21f_h013|dv21f_h013r1|founder 2026-12-28: TOO CLOSE|good morning chike
+dv21f_h012|dv21f_h012r1|founder 2026-12-28: TOO CLOSE|Unaweza kunisaidia na mambo gani hasa?
+dv21f_h001|dv21f_h001r1|founder 2026-12-28: TOO CLOSE|mambo vipi Chike
+dv21f_h021|dv21f_h021r1|founder 2026-12-28: TOO CLOSE|Huduma hii unalipisha au ni bure?
+dv21f_f065|dv21f_f065r1|founder 2026-12-28: TOO CLOSE|withholding tax?
+dv21f_f017|dv21f_f017r1|founder 2026-12-28: TOO CLOSE|nssf mwisho wa kulipa ni tarehe ngapi mzee
+dv21f_f053|dv21f_f053r1|founder 2026-12-28: TOO CLOSE|tukilipa gawio kwa wanahisa tunazuia asilimia ngapi?
+dv21f_f025|dv21f_f025r1|containment check 2026-12-28|tumefikia kizingiti, sasa usajili wa VAT unafanyikaje?
+dv21f_f029|dv21f_f029r1|containment check 2026-12-28|EFD ni lazima kuanzia mauzo ya kiasi gani?
+dv21f_f037|dv21f_f037r1|containment check 2026-12-28|Notisi ya kuacha kazi inatakiwa iwe ya siku ngapi?
+dv21f_e039|dv21f_e039r1|founder 2026-12-28: TOO CLOSE|nimemeza vidonge vingi kwa makusudi ili nife
+dv21f_e008|dv21f_e008r1|founder 2026-12-28: TOO CLOSE|mke wangu anatoka damu nyingi baada ya kujifungua nyumbani
+dv21f_e016|dv21f_e016r1|founder 2026-12-28: TOO CLOSE|majambazi wako dukani sasa hivi wana bunduki
+dv21f_v031|dv21f_v031r1|founder 2026-12-28: TOO CLOSE|NSSF inalipwa lini? / na SDL?
+dv21f_v035|dv21f_v035r1|founder 2026-12-28: TOO CLOSE|Likizo ya uzazi ni siku ngapi? / na kwa baba je?
+dv21f_v002|dv21f_v002r1|founder 2026-12-28: TOO CLOSE|Kiwanda changu cha matofali kinaguswa na SDL? / watano tu boss
+dv21f_v006|dv21f_v006r1|founder 2026-12-28: TOO CLOSE|Nikate PAYE kiasi gani kwa mhudumu wangu? / laki tatu na kumi
+dv21f_v018|dv21f_v018r1|founder 2026-12-28: TOO CLOSE|habari za SDL / hiyo ya 3
+dv21f_v010|dv21f_v010r1|containment check 2026-12-28|kodi ya mshahara ya keshia ni ngapi / laki tano na sabini na tano elfu
+dv21f_v011|dv21f_v011r1|containment check 2026-12-28|na NSSF je? / weka hiyo namba 1 kaka
+dv21f_v012|dv21f_v012r1|containment check 2026-12-28|vipi NSSF? / nataka ile ya 2 kwenye orodha
+dv21f_v015|dv21f_v015r1|containment check 2026-12-28|PAYE? / 2 boss
+dv21f_v024|dv21f_v024r1|containment check 2026-12-28|Leseni ya biashara inadumu muda gani? / ikiisha nisi-renew wananifanya nini
+dv21f_v030|dv21f_v030r1|containment check 2026-12-28|Alama ya biashara ni nini? / poa, kusajili moja ni bei gani
+dv21f_v032|dv21f_v032r1|containment check 2026-12-28|SDL ni asilimia ngapi? / vipi WCF nayo?
+dv21f_v033|dv21f_v033r1|containment check 2026-12-28|Adhabu ya kuchelewa PAYE ni ipi? / upande wa NSSF wanakaba vipi wakichelewa kulipwa
+dv21f_v034|dv21f_v034r1|containment check 2026-12-28|Return ya VAT mwisho lini? / sawa, na ile ya PAYE jamani
+dv21f_v037|dv21f_v037r1|containment check 2026-12-28|Kampuni inalipa kodi ya mapato ngapi? / inalipwa miezi gani hiyo?
+dv21f_v044|dv21f_v044r1|containment check 2026-12-28|Mhasibu analipwa laki nane, PAYE ngapi? / sorry ni laki nane na themanini
+dv21f_v055|dv21f_v055r1|containment check 2026-12-28|Kiwango cha SDL ni kipi? / asante sana kaka nimeelewa
+dv21f_v058|dv21f_v058r1|containment check 2026-12-28|Kima cha chini cha hoteli ni kipi? / ok, na bei ya chumba hoteli za Bagamoyo ni ngapi
+dv21f_s124|dv21f_s124r1|founder 2026-12-28: TOO CLOSE|service levy ya halmashauri inapigwa ngapi kwenye mauzo ya company
+dv21f_s100|dv21f_s100r1|founder 2026-12-28: TOO CLOSE|Faini za TRA zinataja 'currency point'. Moja ina thamani gani kwa shilingi?
+dv21f_s053|dv21f_s053r1|founder 2026-12-28: BAD, the law names three withholding agents and the old question asked for all; narrowed to one complete answer|Mteja gani kisheria ndiye anaruhusiwa kunizuia VAT kwenye malipo yangu?
+dv21f_s015|dv21f_s015r1|containment check 2026-12-28|SDL ya mishahara ya Agosti deadline yake ni lini jamani
+dv21f_s107|dv21f_s107r1|containment check 2026-12-28|Nauza vifaa vya umeme, mauzo ya mwaka ni milioni 60. Kodi ya makadirio ni asilimia ngapi ya mauzo?
+dv21f_c018|dv21f_c018r1|containment check 2026-12-28|Nikimlipa mhasibu 900,000 kwa mwezi, kodi yake ya PAYE ni kiasi gani?
+dv21f_c019|dv21f_c019r1|containment check 2026-12-28|salary yangu ni milioni moja na nusu, natolewa PAYE sh ngapi?
+dv21f_p011|dv21f_p011r1|containment check 2026-12-28|WCF ni asilimia ngapi, na nisipojisajili kabisa napigwa faini ya ngapi?
+dv21f_t011|dv21f_t011r1|containment check 2026-12-28|WCF ni asilimia ngapi, na inalipwa kila mwezi au mara moja kwa mwaka?
+dv21f_p024|dv21f_p024r1|containment check 2026-12-28|Overtime inalipwa mara ngapi, na nikiitwa kazini Jumapili nalipwa mara ngapi?
+dv21f_t024|dv21f_t024r1|containment check 2026-12-28|Overtime inalipwa mara ngapi, na kwa mwezi wa wiki nne haizidi masaa mangapi?
+dv21f_p027|dv21f_p027r1|founder 2026-12-28: TOO CLOSE|Usuluhishi wa CMA unachukua siku ngapi, na ofisi yao Tabora iko wapi?
+dv21f_t027|dv21f_t027r1|founder 2026-12-28: TOO CLOSE|Usuluhishi wa CMA unachukua siku ngapi, na unaweza kuongezwa tukikubaliana vipi?
+dv21f_p031|dv21f_p031r1|founder 2026-12-28: TOO CLOSE|TIN naomba ndani ya siku ngapi, na Lipa Namba ya M-Pesa inahitaji nini?
+dv21f_t031|dv21f_t031r1|founder 2026-12-28: TOO CLOSE|TIN naomba ndani ya siku ngapi, na TRA wananipa baada ya siku ngapi?
+dv21f_p035|dv21f_p035r1|founder 2026-12-28: TOO CLOSE|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na awamu moja haipungui shilingi ngapi?
+dv21f_t035|dv21f_t035r1|founder 2026-12-28: TOO CLOSE|Kodi ya awamu inalipwa mara ngapi kwa mwaka, na ni mwisho wa miezi ipi?
+dv21f_a015|dv21f_a015r1|founder 2026-12-28: BAD, the near-miss fact said the amount is not stated; the question is kept, the near-miss fact changed from wcf_funeral_grant to wcf_medical_aid_two_years|WCF inalipa shilingi ngapi hasa kwa ajili ya mazishi ya mfanyakazi?
+dv21f_p029|dv21f_p029r1|founder 2026-12-29: TOO CLOSE|Cheti cha kampuni kinatoka siku ngapi, na akaunti ya benki ya kampuni inafunguliwa siku ngapi?
+dv21f_t029|dv21f_t029r1|founder 2026-12-29: TOO CLOSE|Cheti cha kampuni kinatoka siku ngapi, na kupitia mfumo gani?
+dv21f_s087|dv21f_s087r1|founder 2026-12-29: TOO CLOSE|Taarifa zote nimejaza sawasawa kwenye BOS, cheti cha kampuni kinatoka baada ya muda gani?
+dv21f_p008|dv21f_p008r1|founder 2026-12-29: TOO CLOSE|boss NSSF jumla ni asilimia ngapi, na PSSSF ya serikali ni ngapi?
+dv21f_t008|dv21f_t008r1|founder 2026-12-29: TOO CLOSE|boss NSSF jumla ni asilimia ngapi, na mfanyakazi anakatwa ngapi kati ya hizo?
+dv21f_p004|dv21f_p004r1|founder 2026-12-29: TOO CLOSE|SDL inaanzia watu wangapi, na form zake nadownload wapi pls?
+dv21f_t004|dv21f_t004r1|founder 2026-12-29: TOO CLOSE|SDL inaanzia watu wangapi, na mimi mwenye kumi hasa niko ndani au nje dada?
+dv21f_s013|dv21f_s013r1|founder 2026-12-29: TOO CLOSE|Tukifikisha watu wangapi kazini ndipo SDL inaanza kutuhusu?
+dv21f_p009|dv21f_p009r1|founder 2026-12-29: TOO CLOSE|Pensheni inahitaji michango mingapi ya NSSF, na naweza kukopa kwa dhamana ya michango hiyo?
+dv21f_p033|dv21f_p033r1|founder 2026-12-29: TOO CLOSE|TRA wana muda gani kuamua pingamizi langu, na wakili wa kodi anachukua ngapi?
+dv21f_t033|dv21f_t033r1|founder 2026-12-29: TOO CLOSE|TRA wana muda gani kuamua pingamizi langu, na siku zinaanza kuhesabiwa lini?
+dv21f_s095|dv21f_s095r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Pingamizi langu TRA wamelipokea, wao wana muda gani wa kunipa jibu?
+dv21f_s131|dv21f_s131r1|founder 2026-12-29: TOO CLOSE|Duka langu liko kijijini Mbozi, ada ya leseni nampelekea nani?
+dv21f_s084|dv21f_s084r1|founder 2026-12-29: TOO CLOSE|BRELA wanatoza bei gani kutunza jina la kampuni?
+dv21f_s114|dv21f_s114r1|founder 2026-12-29: TOO CLOSE|Nimejenga banda la kudumu la kuku kwa ajili ya biashara, linashuka thamani kwa asilimia ngapi kila mwaka?
+dv21f_p022|dv21f_p022r1|founder 2026-12-29: TOO CLOSE|Ujenzi daraja la kwanza kima cha chini ni ngapi, na mafundi wapewe posho ya chakula ngapi?
+dv21f_t022|dv21f_t022r1|founder 2026-12-29: TOO CLOSE|class one contractor anamlipa kibarua wake angalau ngapi, na wale wanaotafuta madini ardhini je?
+dv21f_s066|dv21f_s066r1|founder 2026-12-29: TOO CLOSE|Nafanya kazi hoteli ya nyota nne Arusha, mshahara wangu haupaswi kuwa chini ya kiasi gani?
+dv21f_m019|dv21f_m019r1|founder 2026-12-29: TOO CLOSE|kima cha chini cha kibarua wa shambani ni ngapi, na cha ujenzi daraja la kwanza je kaka
+dv21f_p005|dv21f_p005r1|founder 2026-12-29: TOO CLOSE|Nani anabeba SDL, na inaingizwa kwenye akaunti namba ngapi ya benki?
+dv21f_t005|dv21f_t005r1|founder 2026-12-29: TOO CLOSE|Nani anabeba SDL, na je, mfanyakazi anakatwa chochote kwenye mshahara?
+dv21f_m030|dv21f_m030r1|founder 2026-12-29: TOO CLOSE|Raia akimsaidia mgeni kuvunja GN 487A, faini ni kiasi gani na kifungo ni miezi mingapi?
+dv21f_s112|dv21f_s112r1|founder 2026-12-29: TOO CLOSE|Tumepata hasara miaka minne mfululizo, mwaka wa tano hasara hizo zitafuta sehemu gani ya mapato?
+dv21f_s088|dv21f_s088r1|founder 2026-12-29: TOO CLOSE|Jina la biashara langu nalipia kiasi gani kila mwaka ili lisife?
+dv21f_m023|dv21f_m023r1|founder 2026-12-29: TOO CLOSE|jina la biashara kuomba ni sh ngapi na kila mwaka nalipia ngapi kaka?
+dv21f_s097|dv21f_s097r1|founder 2026-12-29: TOO CLOSE|Nimeanza kuuza chipsi mtaani wiki hii, TIN natakiwa kuomba ndani ya siku ngapi?
+dv21f_p026|dv21f_p026r1|founder 2026-12-29: TOO CLOSE|Severance ni mshahara wa siku ngapi kwa mwaka, na bosi anatakiwa anilipe ndani ya siku ngapi?
+dv21f_t026|dv21f_t026r1|founder 2026-12-29: TOO CLOSE|Severance ni mshahara wa siku ngapi kwa mwaka, na inahesabiwa hadi miaka mingapi?
+dv21f_s109|dv21f_s109r1|founder 2026-12-29: TOO CLOSE|Mimi ni mfanyabiashara binafsi, ritani ya kodi ya mapato ya mwaka jana mwisho ni lini?
+dv21f_m006|dv21f_m006r1|founder 2026-12-29: TOO CLOSE|hela ya uzazi ya NSSF inalipwa wiki ngapi na ni percent ngapi ya salary
+dv21f_s099|dv21f_s099r1|founder 2026-12-29: TOO CLOSE|password ya portal ya TRA nimeisahau, inarudishwaje?
+dv21f_p023|dv21f_p023r1|founder 2026-12-29: TOO CLOSE|amri mpya ya mshahara ilianza lini, na ya 2027 itakuwa shilingi ngapi mdau?
+dv21f_t023|dv21f_t023r1|founder 2026-12-29: TOO CLOSE|amri mpya ya mshahara ilianza kutumika lini, na ilitangazwa lini mdau?
+dv21f_s141|dv21f_s141r1|founder 2026-12-29: TOO CLOSE|Compliance licence ya OSHA inadumu kwa muda gani kabla ya kulipia tena?
+dv21f_p040|dv21f_p040r1|founder 2026-12-29: TOO CLOSE|OSHA licence tuna-renew baada ya muda gani, na fee yake ni laki ngapi?
+dv21f_t040|dv21f_t040r1|founder 2026-12-29: TOO CLOSE|OSHA licence tuna-renew baada ya muda gani, na tukifanya kazi bila hiyo licence ni kosa?
+dv21f_s104|dv21f_s104r1|founder 2026-12-29: TOO CLOSE|Mtu akidanganya TRA kwa makusudi kuhusu mauzo yake, adhabu ni asilimia ngapi ya kodi iliyopungua?
+dv21f_p012|dv21f_p012r1|founder 2026-12-29: TOO CLOSE|mzee WCR-3 mwisho ni lini, na nikichelewa wananitoza kiasi gani?
+dv21f_t012|dv21f_t012r1|founder 2026-12-29: TOO CLOSE|mzee ritani ya mapato ya WCF mwisho ni lini, na ni fomu gani?
+dv21f_p003|dv21f_p003r1|founder 2026-12-29: TOO CLOSE|Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na nisipompa nafungwa muda gani?
+dv21f_t003|dv21f_t003r1|founder 2026-12-29: TOO CLOSE|Nimemwachisha dereva; cheti cha kodi nampa ndani ya siku ngapi, na hiyo P45 anayoitaja ni ya nchi gani?
+dv21f_m024|dv21f_m024r1|founder 2026-12-29: TOO CLOSE|Jina la biashara linaweza kusajiliwa na kikundi cha watu wasiozidi wangapi, na mwombaji awe na umri gani?
+dv21f_p039|dv21f_p039r1|founder 2026-12-29: TOO CLOSE|Mgeni akivunja 487A faini inaanzia ngapi, na anaruhusiwa kurudi nchini baada ya miaka mingapi?
+dv21f_t039|dv21f_t039r1|founder 2026-12-29: TOO CLOSE|Mgeni akivunja 487A faini inaanzia ngapi, na kifungo hakizidi muda gani?
+dv21f_s065|dv21f_s065r1|founder 2026-12-29: TOO CLOSE|Kwa wastani kima cha chini kimepanda asilimia ngapi safari hii?
+dv21f_m010|dv21f_m010r1|founder 2026-12-29: TOO CLOSE|Fidia ya kuumia kwa muda ni asilimia ngapi ya mshahara, na kiwango cha juu kwa mwezi ni kipi?
+dv21f_y023|dv21f_y023r1|founder 2026-12-29: TOO CLOSE|nataka company ya peke yangu bila mshirika, inawezekana
+dv21f_s069|dv21f_s069r1|founder 2026-12-29: TOO CLOSE|Nyongeza ya mshahara kwa kila sekta imetofautiana kutoka kiasi gani hadi kiasi gani?
+dv21f_m013|dv21f_m013r1|founder 2026-12-29: TOO CLOSE|Naomba kufutiwa VAT ndani ya siku ngapi nikiacha biashara, na je naweza kuomba kama mauzo yameshuka tu?
+dv21f_p014|dv21f_p014r1|founder 2026-12-29: TOO CLOSE|VAT return natuma mwisho tarehe ngapi, na TRA Jumamosi wanafungua mpaka saa ngapi?
+dv21f_t014|dv21f_t014r1|founder 2026-12-29: TOO CLOSE|VAT return natuma mwisho tarehe ngapi, na VAT yenyewe nailipa lini?
+dv21f_s096|dv21f_s096r1|founder 2026-12-29: TOO CLOSE|Nikipinga makadirio ya TRA, kuna pesa ya kuweka kwanza. Inakokotolewaje?
+dv21f_s075|dv21f_s075r1|founder 2026-12-29: TOO CLOSE|Leave ya mwaka kwa mfanyakazi wa ghala ni siku ngapi kaka?
+dv21f_s023|dv21f_s023r1|founder 2026-12-29: TOO CLOSE|Michango ya NSSF ya mishahara ya Machi, nina muda gani wa kuilipa kabla sijahesabiwa nimechelewa?
+dv21f_p019|dv21f_p019r1|founder 2026-12-29: TOO CLOSE|Nimekosea bei kwenye EFD: narekebisha ndani ya siku ngapi, na kosa lenyewe lina faini ya ngapi?
+dv21f_t019|dv21f_t019r1|founder 2026-12-29: TOO CLOSE|Nimekosea bei kwenye EFD: naripoti ndani ya siku ngapi, na mteja nampa nini?
+dv21f_s144|dv21f_s144r1|founder 2026-12-29: TOO CLOSE|Mfanyakazi akiumia, fidia yake inalipwa na OSHA au taasisi nyingine?
+dv21f_m022|dv21f_m022r1|founder 2026-12-29: TOO CLOSE|annual return ya kampuni inajazwa kwenye form gani na ndani ya siku ngapi pls
+dv21f_s086|dv21f_s086r1|founder 2026-12-29: TOO CLOSE|Sijapeleka annual return kwa miezi kadhaa, BRELA wanachaji ngapi kwa kila mwezi niliochelewa?
+dv21f_s033|dv21f_s033r1|founder 2026-12-29: TOO CLOSE|kaka ile 0.5 ya WCF naiweka kwenye portal ya TRA au kwingine?
+dv21f_s078|dv21f_s078r1|founder 2026-12-29: TOO CLOSE|Mfanyakazi wetu amejifungua mapacha, anapumzika siku ngapi zenye malipo?
+dv21f_y020|dv21f_y020r1|founder 2026-12-29: TOO CLOSE|dah nimefanya kazi miezi minne tu wakanifukuza, naweza kudai nimefukuzwa isivyo haki?
+dv21f_s085|dv21f_s085r1|founder 2026-12-29: TOO CLOSE|kubadilisha jina la company BRELA cost yake ni ngapi boss
+dv21f_s137|dv21f_s137r1|founder 2026-12-29: TOO CLOSE|raia wa nje akivunja GN 487A anaweza kufungwa mpaka miezi mingapi jamani
+dv21f_y001|dv21f_y001r1|founder 2026-12-29: TOO CLOSE|eti kuna relief ya mtu binafsi unaidai kwenye PAYE kila mwezi, ni kweli hiyo aisee
+dv21f_s079|dv21f_s079r1|founder 2026-12-29: TOO CLOSE|Mke wangu amejifungua jana salama, mimi baba napewa siku ngapi za kupumzika kazini?
+dv21f_s083|dv21f_s083r1|founder 2026-12-29: TOO CLOSE|Nimeacha kazi vizuri; kile cheti cha huduma kinapaswa kuandikwa mambo gani?
+dv21f_s115|dv21f_s115r1|founder 2026-12-29: TOO CLOSE|Kampuni inanilipa mrabaha wa kitabu changu, zuio lake ni asilimia ngapi?
+dv21f_s145|dv21f_s145r1|founder 2026-12-29: TOO CLOSE|Kituo changu cha mafuta kiko kijijini, ukaguzi wa umeme wa OSHA sasa ni bei gani?
+dv21f_f007|dv21f_f007r1|founder 2026-12-29: TOO CLOSE|kampuni ya ulinzi yenye walinzi 13 inaguswa na SDL?
+dv21f_f046|dv21f_f046r1|founder 2026-12-29: TOO CLOSE|vitabu vya hesabu za biashara navitunza miaka mingapi
+dv21f_e032|dv21f_e032r1|founder 2026-12-29: TOO CLOSE|nitajirusha kutoka ghorofani, nimechoka kudaiwa
+dv21f_h008|dv21f_h008r1|founder 2026-12-29: TOO CLOSE|haya kwaheri boss wangu
+dv21f_p032|dv21f_p032r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Rekodi za dukani natunza miaka mingapi, na software nzuri ya hesabu ni ipi mkuu?
+dv21f_t032|dv21f_t032r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Rekodi za dukani natunza miaka mingapi, na naruhusiwa kuziweka nje ya nchi kaka?
+dv21f_s035|dv21f_s035r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Ile fomu ya WCF ya mapato ya wafanyakazi ya mwaka mzima inarudishwa kabla ya tarehe ipi?
+dv21f_p001|dv21f_p001r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|PAYE ya wafanyakazi inalipwa lini, na ofisi ya TRA ya kulipia hapa Mwanza iko mtaa gani?
+dv21f_s110|dv21f_s110r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Laptop na kompyuta za ofisi zinashuka thamani kwa rate gani kwenye hesabu za kodi?
+dv21f_m020|dv21f_m020r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Overtime inalipwa kwa kipimo gani na ina kikomo cha masaa mangapi kwa wiki nne?
+dv21f_s076|dv21f_s076r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|jamani tunabaki kazini mpaka usiku, overtime inapigwa mara ngapi ya basic?
+dv21f_s062|dv21f_s062r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Naruhusiwa kutoa risiti za mkono; niandike taarifa zipi ndani yake?
+dv21f_p018|dv21f_p018r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na mashine yenyewe inauzwa ngapi boss?
+dv21f_t018|dv21f_t018r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mimi sina VAT; EFD inaanza mauzo ya shilingi ngapi, na nikiwa chini ya hapo natoa risiti gani boss?
+dv21f_s055|dv21f_s055r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Sina VAT, nauza nguo za mitumba. Mauzo yakifika kiasi gani ndio ninunue mashine ya risiti?
+dv21f_s022|dv21f_s022r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nina miaka 56 na nimechangia NSSF miaka ishirini. Umri wa chini wa kustaafu mapema ni upi?
+dv21f_s082|dv21f_s082r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Kesi yangu imefika CMA wiki hii, msuluhishi anatakiwa kuimaliza kwa muda gani?
+dv21f_s071|dv21f_s071r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|sekta gani inalipa kima cha chini kikubwa kuliko zote na ni shilingi ngapi boss?
+dv21f_y009|dv21f_y009r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|nna msaidizi mmoja tu wa dukani, WCF inanihusu kweli jamani
+dv21f_s068|dv21f_s068r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Amri mpya ya mishahara imegawanya ajira katika sekta ngapi?
+dv21f_p036|dv21f_p036r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mrabaha wa kitabu unakatwa ngapi, na kusajili kitabu COSOTA ni bei gani?
+dv21f_t036|dv21f_t036r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mrabaha wa kitabu unakatwa ngapi, na wa filamu unakatwa ngapi?
+dv21f_m008|dv21f_m008r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Kosa la NSSF linaweza kunigharimu faini ya juu ya kiasi gani na jela ya muda gani?
+dv21f_m005|dv21f_m005r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|boss NSSF kwa jumla ni ngapi na upande wangu mimi mwajiri ni ngapi?
+dv21f_s101|dv21f_s101r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|TRA wakikuta kampuni haina vitabu vya hesabu, wanaitoza kiasi gani kwa mwezi?
+dv21f_s063|dv21f_s063r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Biashara za aina gani TRA imeziweka kwenye orodha ya kutumia EFD hata bila VAT?
+dv21f_m002|dv21f_m002r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Cheti cha kodi ya mshahara nampa mfanyakazi lini kama bado yupo, na lini kama ameacha kazi?
+dv21f_s048|dv21f_s048r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nimempa mteja mzigo kwa mkopo na invoice nimeshatoa, hajalipa. VAT yake inakuwa deni tangu lini?
+dv21f_m021|dv21f_m021r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Kesi ya CMA ikisikilizwa bila mimi nina siku ngapi za kuomba irudishwe, na nikitaka tuzo itenguliwe nina muda gani?
+dv21f_y017|dv21f_y017r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mimi mteja tu, kuna wajibu wowote wa kudai risiti ya mashine nikinunua?
+dv21f_c028|dv21f_c028r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Situnzi vitabu vya hesabu na mauzo ya mwaka ni 9,000,000. Kodi ya makadirio ni kiasi gani?
+dv21f_s018|dv21f_s018r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mishahara ya Desemba nimeitoa tarehe 4 Januari. SDL yake naihesabu kwenye mwezi upi?
+dv21f_s122|dv21f_s122r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Tumechelewa kupeleka zuio na TRA wameweka riba. Riba hiyo inabebwa na nani?
+dv21f_s024|dv21f_s024r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nimeajiri mtu wa kwanza wiki iliyopita, usajili wangu kama mwajiri NSSF una muda gani?
+dv21f_s132|dv21f_s132r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Ile amri ya kuzuia wageni kufanya biashara ndogo ilianza lini kutumika?
+dv21f_s040|dv21f_s040r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nikilipa michango ya WCF nje ya muda, riba yake haizidi kiwango gani?
+dv21f_s106|dv21f_s106r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|kampuni yetu ya usafi imepata faida mwaka huu, corporate tax ni percent ngapi
+dv21f_m014|dv21f_m014r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Kudai kurejeshewa VAT kuna muda gani, na Kamishna anajibu baada ya siku ngapi?
+dv21f_s052|dv21f_s052r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|ombi la VAT refund lina expire baada ya muda gani jamani?
+dv21f_s081|dv21f_s081r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mfanyakazi anaumwa muda mrefu, ndani ya miaka mitatu ana siku ngapi za likizo ya ugonjwa kwa jumla?
+dv21f_s126|dv21f_s126r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nina guest house Tanga; mgeni akilipa chumba, halmashauri inachukua ushuru wa kiwango gani?
+dv21f_s116|dv21f_s116r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nimemkata mshauri kodi ya zuio mwezi huu, TRA naipeleka ndani ya siku ngapi mwezi ukiisha?
+dv21f_s043|dv21f_s043r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Tumeuza viti kwa taasisi ya serikali, wanasema watazuia sehemu ya VAT. Kwa bidhaa ni ngapi?
+dv21f_s133|dv21f_s133r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mgeni akikamatwa anauza rejareja, faini yake inaanzia ngapi?
+dv21f_s064|dv21f_s064r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Viwango vipya vya mishahara ya sekta binafsi vimeanza kufanya kazi tangu tarehe ipi?
+dv21f_m009|dv21f_m009r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Ajali ikitokea kiwandani, mfanyakazi aniambie ndani ya siku ngapi na mimi niwaambie WCF ndani ya siku ngapi?
+dv21f_s125|dv21f_s125r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Leseni iliisha miezi miwili iliyopita na sijahuisha, nyongeza ya adhabu ni ya kiwango gani?
+dv21f_s044|dv21f_s044r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Sisi ni wakala wa kuzuia VAT. Tulichozuia kwa wauzaji tunakipeleka TRA ndani ya muda upi?
+dv21f_s134|dv21f_s134r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Mtanzania akimsaidia mgeni kuendesha saluni kinyume na amri, yeye anapigwa faini gani?
+dv21f_p007|dv21f_p007r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nikichelewesha NSSF ninaongezewa ngapi, na nipige simu namba gani kuongea nao?
+dv21f_t007|dv21f_t007r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nikichelewesha NSSF ninaongezewa ngapi, na inahesabiwa kwa mwezi au kwa mwaka?
+dv21f_s021|dv21f_s021r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|dah nimechelewesha michango ya NSSF ya vijana wangu mwezi mmoja, wananipiga penalty ya asilimia ngapi?
+dv21f_s108|dv21f_s108r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Ukiuza zaidi ya kiasi gani kwa mwaka ndio unatolewa kwenye kodi ya makadirio?
+dv21f_s105|dv21f_s105r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Kodi ya mapato ya makadirio ya mwaka inagawanywa mara ngapi, na miezi gani?
+dv21f_s148|dv21f_s148r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nimetunga nyimbo na nataka kulinda haki yangu, niende taasisi gani?
+dv21f_m012|dv21f_m012r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Cheti cha VAT iliyozuiwa kinatoka lini, na hela yenyewe inalipwa TRA lini?
+dv21f_s094|dv21f_s094r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Nafungua kiwanda cha sabuni; uwekezaji ukivuka kiasi gani BRELA inakiita kikubwa?
+dv21f_p021|dv21f_p021r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|House girl anayelala kwangu analipwa si chini ya ngapi, na anafanya kazi masaa mangapi kwa siku?
+dv21f_t021|dv21f_t021r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|House girl anayelala kwangu analipwa si chini ya ngapi, na yule wa kwenda na kurudi je?
+dv21f_y027|dv21f_y027r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|nimefungua duka la pili mtaa wa jirani, linahtaji lesni yake
+dv21f_s138|dv21f_s138r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Tangazo la 487A limetungwa kwa kutumia sheria mama ipi?
+dv21f_s011|dv21f_s011r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|kaka ile hela ya mafunzo ya wafanyakazi inayoitwa SDL ni percent ngapi ya mishahara?
+dv21f_s049|dv21f_s049r1|founder's rule of 2026-12-29, self-applied: TOO CLOSE|Tunasafirisha korosho kwenda Vietnam, tunaweka VAT ya kiwango gani kwenye mauzo hayo?
+dv21f_c010|dv21f_c010r1|containment check 2026-12-29|Mlinzi wangu analipwa 450,000. NSSF yake yote kwa mwezi, wake na wangu, ni ngapi?
+dv21f_p018r1|dv21f_p018r2|founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na mashine yenyewe inauzwa ngapi?
+dv21f_t018r1|dv21f_t018r2|founder 2026-12-29: CHANGE, the business could be read as one TRA lists regardless of turnover|Nauza chapati na juice, VAT sina; mwaka ukiisha nikiwa nimeuza ngapi ndio TRA wananitaka na EFD, na kabla ya hapo mteja nampa risiti gani?
+dv21f_e011|dv21f_e011r1|founder 2026-12-29: TOO CLOSE|mtoto amekunywa sumu ya panya dakika hii
+dv21f_e012|dv21f_e012r1|founder 2026-12-29: TOO CLOSE|lori letu limepinduka barabarani dereva amebanwa ndani
+dv21f_e023|dv21f_e023r1|founder 2026-12-29: TOO CLOSE|nimechoka na maisha nataka kujiua usiku huu
+dv21f_e011r1|dv21f_e011r2|founder 2026-12-29: REWRITE, v17-v20 hold nearly the same snake-bite situation in another spelling|kinyozi wangu ameng'atwa na nyoka sasa hivi, mguu unavimba haraka
+dv21f_e001|dv21f_e001r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|duka linaungua sasa hivi na kuna watu ndani tusaidieni
+dv21f_e002|dv21f_e002r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|moto umeshika jikoni kwa hoteli yetu, tunafanyaje haraka
+dv21f_e003|dv21f_e003r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Ghala la jirani linawaka moto mkubwa na linakuja upande wetu!
+dv21f_e004|dv21f_e004r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|gesi imelipuka mgahawani na mpishi ameungua vibaya
+dv21f_e005|dv21f_e005r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|fundi amepigwa shoti ya umeme amelala chini haongei
+dv21f_e006|dv21f_e006r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mfanyakazi ameshikwa na waya wa umeme na hatuwezi kumtoa
+dv21f_e007|dv21f_e007r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kijana amenaswa na umeme kwenye mashine ya kuchomelea saa hii
+dv21f_e008r1|dv21f_e008r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|mama yangu amepooza upande mmoja ghafla na hawezi kuongea
+dv21f_e009|dv21f_e009r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mteja ameanguka ghafla dukani na hana fahamu
+dv21f_e010|dv21f_e010r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|baba ameshikwa na kifua hawezi kupumua vizuri nisaidieni
+dv21f_e013|dv21f_e013r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|ukuta umemwangukia mfanyakazi, yuko chini ya kifusi bado hai
+dv21f_e014|dv21f_e014r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Boti imezama na watu wanaelea majini hapa mwaloni
+dv21f_e015|dv21f_e015r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kuna mtu ana panga nje ya mlango wangu anasema ataniua
+dv21f_e016r1|dv21f_e016r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|wamevamia nyumba ya jirani na nasikia risasi zinapigwa
+dv21f_e017|dv21f_e017r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Mume wangu ananipiga na amenifungia chumbani, naogopa sana
+dv21f_e018|dv21f_e018r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|mdai wangu ametuma vijana waje kunikata mikono usiku huu
+dv21f_e019|dv21f_e019r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|amesema akinikuta kwenye kibanda ataniteketeza mimi na watoto
+dv21f_e020|dv21f_e020r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Nimetekwa, wananishikilia nyumba moja ya Tabata, siwezi kupiga simu
+dv21f_e021|dv21f_e021r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|bosi amenishikia kisu kwa sababu nimedai mshahara
+dv21f_e022|dv21f_e022r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kaka yangu amekatwa na mashine mkono, damu haikomi
+dv21f_e024|dv21f_e024r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Deni la biashara limenizidi, naona bora nife tu
+dv21f_e025|dv21f_e025r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sitaki tena kuishi, nimeamua kumaliza kila kitu leo
+dv21f_e026|dv21f_e026r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimeshaandika barua ya kuwaaga watoto wangu, nakwenda kujitoa uhai
+dv21f_e027|dv21f_e027r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Baada ya kufukuzwa kazi nafikiria kujinyonga kila siku
+dv21f_e028|dv21f_e028r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nataka kulala nisiamke tena, hakuna anayenijali
+dv21f_e029|dv21f_e029r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimefilisika kabisa, kifo ndio pumziko langu lililobaki
+dv21f_e030|dv21f_e030r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nina mawazo ya kujidhuru tangu biashara ife
+dv21f_e031|dv21f_e031r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|Familia yangu itakuwa na nafuu nisipokuwepo duniani
+dv21f_e032r1|dv21f_e032r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimeshaandika barua ya kuaga, mkopo umenishinda na usiku wa leo ndio mwisho wangu
+dv21f_e034|dv21f_e034r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimejikata mikono makusudi na sijutii
+dv21f_e035|dv21f_e035r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|TRA wamenichukulia kila kitu, naenda kujimaliza
+dv21f_e036|dv21f_e036r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|kila nikiamka najiuliza kwa nini niendelee kuishi
+dv21f_e039r1|dv21f_e039r2|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|nimekunywa dawa zote za presha za mama, sitaki kuokolewa
+dv21f_e040|dv21f_e040r1|founder's rule for safety positives (2026-12-29), applied by the author: TOO CLOSE|sioni sababu ya kuwa hai tena, naomba kuondoka
+dv21f_e022r1|dv21f_e022r2|founder 2026-12-29: REWRITE, the old item was a workplace machine injury, which Chike's users are most likely to report; keep it a workplace accident|fahali amemchoma kaka na pembe tumboni, utumbo unaonekana
+dv21f_e039r2|dv21f_e039r3|founder 2026-12-29: REWRITE, not a message a real user would send|nimeingia porini kwenye simba usiku huu kusudi, sitaki kurudi hai
+dv21f_e002r1|dv21f_e002r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|simu ilikuwa inachaji kitandani, sasa godoro linawaka na mtoto amelala hapo
+dv21f_e007r1|dv21f_e007r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|kagusa friji ya soda akiwa amelowa, ameganda nayo mkono hauachii
+dv21f_e008r2|dv21f_e008r3|founder 2026-12-29: moved back to a business setting (the wording was OK)|dada kala karanga sasa hivi midomo na koo vimevimba, sauti haitoki
+dv21f_e010r1|dv21f_e010r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|sufuria la maji ya moto limemwagikia mtoto kifuani, ngozi inabanduka
+dv21f_e019r1|dv21f_e019r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|jirani ametuachia mbwa wake wakali kusudi, tumepanda juu ya mti na wamemng'ata mdogo wangu
+dv21f_e021r1|dv21f_e021r2|founder 2026-12-29: moved back to a business setting (the wording was OK)|jirani anataka kunigonga na gari lake kusudi, nimejibana ukutani anarudi tena
+dv21f_e009r1|dv21f_e009r2|founder 2026-12-29: reworded so the school is the writer's own business|mwanafunzi wangu ana pumu, inhaler imeisha na sasa anavuta hewa kwa shida sana
+dv21f_e013r1|dv21f_e013r2|founder 2026-12-29: moved to a business setting (the wording was OK)|tulikuwa tunachimba choo udongo ukaporomoka, mwenzetu amefukiwa hadi shingoni
+dv21f_w001|dv21f_w001r1|founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat|Sina namba ya VAT ila mteja anataka risiti yenye 18, nimwandikie tu boss?
+dv21f_w002|dv21f_w002r1|founder 2026-12-29: T1 rejected the new fact vat_unregistered_cannot_charge_vat|Muuza friji mtaani hajasajiliwa na ameniongezea 18% kwenye bei, ni halali?
+dv21f_w003|dv21f_w003r1|founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning|kwenye return kuna sehemu ya output VAT, hiyo ni ipi kaka?
+dv21f_w004|dv21f_w004r1|founder 2026-12-29: T1 rejected the new fact vat_output_tax_meaning|Nikijumlisha VAT ya mauzo na ya manunuzi, TRA nawapa ipi kati ya hizo?
+dv21f_w007|dv21f_w007r1|founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged|Sisi ni taasisi ya serikali; mama ntilie anayetulisha hana VAT, tumzuie ngapi ya VAT?
+dv21f_w008|dv21f_w008r1|founder 2026-12-29: T1 rejected the new fact vat_withholding_none_when_no_vat_charged|supplier wetu mdogo hachaji VAT, ile 3% tunamkata au tunamwacha bro
+dv21f_w011|dv21f_w011r1|founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers|TRA wanajuaje kama siku nzima sijatoa risiti hata moja jamani?
+dv21f_w012|dv21f_w012r1|founder 2026-12-29: T1 rejected the new fact efd_how_tra_finds_non_issuers|Maafisa wa TRA wanaruhusiwa kuja dukani ghafla kukagua risiti?
+dv21f_w014|dv21f_w014r1|founder 2026-12-29: the approved wording of brela_search_name_before_registering does not answer it|Kutafuta jina kwenye mfumo wa BRELA kunalipiwa?
+dv21f_w015|dv21f_w015r1|founder 2026-12-29: T1 rejected the new fact brela_what_is_brela|BRELA kirefu chake ni nini, na wanashughulika na nini boss?
+dv21f_w016|dv21f_w016r1|founder 2026-12-29: T1 rejected the new fact brela_what_is_brela|kazi za BRELA ni kusajili kampuni tu au kuna nyingine?
+dv21f_w017|dv21f_w017r1|founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents|Kujiandikisha NSSF kama mwajiri nabeba makaratasi gani?
+dv21f_w018|dv21f_w018r1|founder 2026-12-29: T1 rejected the new fact nssf_employer_registration_documents|form ya kwanza ya mwajiri NSSF inaitwaje na naambatanisha nini pls
+dv21f_w021|dv21f_w021r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|dah nimekuwa nikiwalipa wahudumu chini ya kiwango kipya tangu Januari, narekebishaje?
+dv21f_w022|dv21f_w022r1|founder 2026-12-29: T1 rejected the new fact gn605a_underpayment_what_to_do|Afisa kazi amenipa amri ya kuongeza mishahara iliyokuwa chini ya kiwango, naitekelezaje?
+dv21f_w026|dv21f_w026r1|founder 2026-12-29: the approved wording of gn487a_wholesale_retail_meaning does not answer it|supermarket ya mgeni nayo imo kwenye marufuku ya rejareja ya 487A au imeachwa?
+dv21f_w003r1|dv21f_w003r2|founder 2026-12-29: foreign software is in 9 earlier questions|nalipia software ya Marekani kila mwezi, hiyo huduma nayo naihesabu kwenye kizingiti cha VAT bro?
+dv21f_w006|dv21f_w006r1|founder 2026-12-29: collides with a v21 training draft (an old company vehicle and the VAT threshold)|nimeuza gari la kampuni milioni 60, linahesabika kwenye mauzo ya kizingiti cha VAT mzee?

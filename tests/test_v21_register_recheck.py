@@ -42,7 +42,7 @@ def test_no_drawn_question_was_ever_shown_and_the_exclusion_really_excludes(draw
 
 def test_every_known_word_has_a_sentence_that_really_holds_it(drawn):
     ex = R.word_examples(drawn[0])
-    assert set(ex) == set(D.known_words())
+    assert set(ex) == set(D.known_words()) - {"hubeba"}                 # added 2026-12-30 from a v21 row; the pool of the re-check has no sentence with it
     for w, (n, q) in ex.items():
         assert n >= 1 and w in [t.lower() for t in D._TOKEN.findall(q)], w
 
@@ -62,7 +62,7 @@ def test_the_read_sheet_keeps_every_row_and_word_with_the_founders_verdicts():
     assert sum(r[1] == "AGREE" for r in rows.values()) == 33
     words = dict(re.findall(r"(?m)^\| `(\w+)` \| .* \| ([^|]+) \|$", sec))
     assert len(words) == 131 and {w for w, v in words.items() if v.startswith("WRONG")} == {"adabu", "inakua"}
-    assert {w for w, v in words.items() if v == "OK"} == set(D.known_words())
+    assert {w for w, v in words.items() if v == "OK"} == set(D.known_words()) - {"hubeba"}      # hubeba: the founder's verdict of 2026-12-30, after this sheet
 
 
 def test_a_second_run_refuses_to_write_over_the_sheet(tmp_path):

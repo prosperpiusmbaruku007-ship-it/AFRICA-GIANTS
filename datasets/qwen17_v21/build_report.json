@@ -3,23 +3,23 @@
  "status": "CANDIDATE, NOT FROZEN: the G2 reading, the R50 verdicts and training_gate.py are still owed",
  "rows": 15200,
  "new_rows_not_yet_read": 8430,
- "train_sha256": "0c116ef85861993179ceb9809d9c553597ba0c93cd9628c003e680425a300b16",
+ "train_sha256": "d0a59ef2ce99b0fe1cafde36bc78e564816e7a655464bbe70ff96ec3d2f97d5d",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "valid": "datasets/qwen17_v20/valid.jsonl byte for byte",
- "dataset_sha256": "1bf526a2cc83df392ea298b375ac755b1d5b93debb35b683bdff3e722c6619cc",
+ "dataset_sha256": "b0fc2754a825d76a992925dc47374d39ea2c9347447ca774e8fc7fdbaf91cdea",
  "families": {
   "ANSWER_1F": {
    "carried": 961,
    "new": 682,
-   "re_rendered": 438,
-   "reply_renewed": 235,
+   "re_rendered": 434,
+   "reply_renewed": 239,
    "rows": 2316
   },
   "ANSWER_2F": {
    "new": 791,
    "carried": 500,
-   "re_rendered": 214,
-   "reply_renewed": 48,
+   "re_rendered": 213,
+   "reply_renewed": 49,
    "rows": 1553
   },
   "ANSWER_3F": {
@@ -125,12 +125,12 @@
   {
    "gate": "MAX_SEQ 2560",
    "result": "PASS",
-   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.8, total 7535498"
+   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 495.9, total 7537643"
   },
   {
    "gate": "counts and 15,000 floor",
    "result": "PASS",
-   "measured": "15200 rows (floor 15000, designed 15200); carried 5442, re_rendered 1328, reply_renewed 381, new 8049; every family at its target"
+   "measured": "15200 rows (floor 15000, designed 15200); carried 5442, re_rendered 1323, reply_renewed 386, new 8049; every family at its target"
   },
   {
    "gate": "abstain 20.0% per shape",
@@ -220,7 +220,7 @@
   {
    "gate": "VAT exempt-goods scan",
    "result": "PASS",
-   "measured": "15200 rows scanned, 30 candidates, all read, 0 left"
+   "measured": "15200 rows scanned, 33 candidates, all read, 0 left"
   },
   {
    "gate": "training defects",
@@ -561,10 +561,10 @@
   "all:answer": {
    "floor": 39,
    "rows": 7216,
-   "raw": 3247,
-   "raw_share": 45.0,
-   "real_user": 3247,
-   "share": 45.0,
+   "raw": 3242,
+   "raw_share": 44.9,
+   "real_user": 3242,
+   "share": 44.9,
    "need": 2815,
    "short": 0,
    "add": 0,
@@ -678,10 +678,10 @@
   "family:ANSWER_2F": {
    "floor": 39,
    "rows": 1553,
-   "raw": 663,
-   "raw_share": 42.7,
-   "real_user": 663,
-   "share": 42.7,
+   "raw": 661,
+   "raw_share": 42.6,
+   "real_user": 661,
+   "share": 42.6,
    "need": 606,
    "short": 0,
    "add": 0,
@@ -704,10 +704,10 @@
   "family:COMPUTE": {
    "floor": 39,
    "rows": 700,
-   "raw": 400,
-   "raw_share": 57.1,
-   "real_user": 400,
-   "share": 57.1,
+   "raw": 399,
+   "raw_share": 57.0,
+   "real_user": 399,
+   "share": 57.0,
    "need": 273,
    "short": 0,
    "add": 0,
@@ -730,10 +730,10 @@
   "family:MULTI_LIMB": {
    "floor": 39,
    "rows": 391,
-   "raw": 194,
-   "raw_share": 49.6,
-   "real_user": 194,
-   "share": 49.6,
+   "raw": 192,
+   "raw_share": 49.1,
+   "real_user": 192,
+   "share": 49.1,
    "need": 153,
    "short": 0,
    "add": 0,
@@ -860,10 +860,10 @@
   "topic:business_licence_levies": {
    "floor": 39,
    "rows": 546,
-   "raw": 263,
-   "raw_share": 48.2,
-   "real_user": 263,
-   "share": 48.2,
+   "raw": 262,
+   "raw_share": 48.0,
+   "real_user": 262,
+   "share": 48.0,
    "need": 213,
    "short": 0,
    "add": 0,
@@ -886,10 +886,10 @@
   "topic:efd": {
    "floor": 39,
    "rows": 287,
-   "raw": 153,
-   "raw_share": 53.3,
-   "real_user": 153,
-   "share": 53.3,
+   "raw": 152,
+   "raw_share": 53.0,
+   "real_user": 152,
+   "share": 53.0,
    "need": 112,
    "short": 0,
    "add": 0,
@@ -899,10 +899,10 @@
   "topic:employment_terms": {
    "floor": 39,
    "rows": 907,
-   "raw": 413,
-   "raw_share": 45.5,
-   "real_user": 413,
-   "share": 45.5,
+   "raw": 412,
+   "raw_share": 45.4,
+   "real_user": 412,
+   "share": 45.4,
    "need": 354,
    "short": 0,
    "add": 0,
@@ -990,10 +990,10 @@
   "topic:sdl": {
    "floor": 39,
    "rows": 358,
-   "raw": 177,
-   "raw_share": 49.4,
-   "real_user": 177,
-   "share": 49.4,
+   "raw": 176,
+   "raw_share": 49.2,
+   "real_user": 176,
+   "share": 49.2,
    "need": 140,
    "short": 0,
    "add": 0,
@@ -1029,10 +1029,10 @@
   "topic:vat": {
    "floor": 39,
    "rows": 1101,
-   "raw": 468,
-   "raw_share": 42.5,
-   "real_user": 468,
-   "share": 42.5,
+   "raw": 467,
+   "raw_share": 42.4,
+   "real_user": 467,
+   "share": 42.4,
    "need": 430,
    "short": 0,
    "add": 0,
@@ -1071,7 +1071,7 @@
    "ANSWER_1F": 7,
    "ANSWER_2F": 4,
    "ANSWER_3F": 4,
-   "COMPUTE": 6,
+   "COMPUTE": 9,
    "MULTI_LIMB": 2,
    "PARTIAL": 2,
    "TWIN": 4,

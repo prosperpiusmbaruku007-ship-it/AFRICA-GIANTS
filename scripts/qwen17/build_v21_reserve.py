@@ -21,6 +21,7 @@ import v21_reserve_fit as V  # noqa: E402
 
 PARTS = os.path.join(REPO, "datasets", "v21_parts")
 SWAPS = os.path.join(REPO, "docs", "v21_swapped_out.json")
+FIXES = os.path.join(REPO, "docs", "v21_reply_fixes.json")
 
 
 def sha(t):
@@ -45,7 +46,7 @@ def counts(rows):
     for f in DS.FAMILIES:
         x = [r for r in rows if r["v21_family"] == f]
         c = collections.Counter(r["v21_origin"] for r in x)
-        out[f] = {"target": DS.FAMILIES[f][1], "carried": c["carried"], "re_rendered": c["re_rendered"], "real_user": sum(r["v21_real_user"] for r in x), "still_to_write": DS.FAMILIES[f][1] - len(x)}
+        out[f] = {"target": DS.FAMILIES[f][1], "carried": c["carried"], "re_rendered": c["re_rendered"], "reply_renewed": c["reply_renewed"], "real_user": sum(r["v21_real_user"] for r in x), "still_to_write": DS.FAMILIES[f][1] - len(x)}
     return out
 
 
@@ -66,11 +67,36 @@ def load_swaps():
         return json.load(f)["rows"]
 
 
+def fix_replies(rows, fixes):
+    """THE REPLY FIXES (founder with the advisor, 2026-12-30): the answered rows named in docs/v21_reply_fixes.json keep question, facts and id, get the corrected reply, and are counted and gated as reply_renewed. Refuses a name that is no answered row, a name twice, an empty reply, and a fix that changes nothing."""
+    want = {f["row"]: f["reply"] for f in fixes}
+    if len(want) != len(fixes):
+        raise ValueError("a row is named twice in the reply fixes")
+    out = []
+    for r in rows:
+        new = want.pop(r["v21_from"], None) if r["kind"] == "answer" and r.get("covers") is not False else None
+        if new is not None:
+            if not new.strip() or new == r["answer"]:
+                raise ValueError("a reply fix changes nothing: %s" % r["v21_from"])
+            said = dict(json.loads(r["messages"][-1]["content"]), answer=new)
+            r = dict(r, v21_origin="reply_renewed", source="v21r:" + r["v21_answering_key"], answer=new, messages=r["messages"][:-1] + [dict(r["messages"][-1], content=json.dumps(said, ensure_ascii=False))])
+        out.append(r)
+    if want:
+        raise ValueError("no answered reserve row for the reply fixes: %s" % sorted(want))
+    return out
+
+
+def load_fixes():
+    with io.open(FIXES, encoding="utf-8") as f:
+        return json.load(f)["rows"]
+
+
 def build():
     units, gates, fpt, _renew = V.build_units(print)
     drawn = []
     V.fit(units, V.STRICT, fpt, drawn)
     rows = swap_out([part_row(f, u, n) for f, u, n in drawn], load_swaps())
+    rows = fix_replies(rows, load_fixes())
     IX.refuse_unfrozen(rows)
     order = {f: i for i, f in enumerate(DS.FAMILIES)}
     rows.sort(key=lambda r: (order[r["v21_family"]], r["id"]))

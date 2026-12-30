@@ -1,0 +1,41 @@
+# topic|index key|expression (user figures x the shown rate)|expected result|question
+sdl|sdl_rate|6200000*3.5%|217,000|Tuko 14 kazini na mishahara ya mwezi ikijumlishwa ni 6,200,000. SDL inatoka shilingi ngapi?
+sdl|sdl_rate|9000000*3.5%|315,000|boss payroll yetu ya watu 18 ni milioni tisa, SDL ya mwezi ni ngapi?
+sdl|sdl_calculation_example|15*400000*3.5%|210,000|Nina wapishi 15 kila mmoja analipwa laki nne, nipigie hesabu ya SDL ya mwezi mmoja
+sdl|SDL_source_law|11*550000*3.5%|211,750|Wafanyakazi 11, kila mmoja 550,000 kwa mwezi pamoja na posho; SDL jumla ni kiasi gani?
+sdl|sdl_no_return_if_not_required|0|0|Niko na mafundi 7 na jumla ya mishahara milioni 3, SDL natakiwa kulipa ngapi?
+wcf|wcf_rate_0_5_percent_confirmed|4800000*0.5%|24,000|Mishahara yote ya mwezi kiwandani ni 4,800,000. Mchango wa WCF ni shilingi ngapi?
+wcf|wcf_contribution_base|3*350000*0.5%|5,250|nina vijana watatu wa carwash kila mmoja laki tatu na nusu, WCF ya mwezi inakuwa ngapi kaka?
+wcf|wcf_threshold_no_minimum|1*280000*0.5%|1,400|Msaidizi wangu mmoja analipwa 280,000 kwa mwezi, WCF yake ni kiasi gani?
+wcf|wcf_temporary_disablement_pay|900000*70%|630,000|Fundi wangu alikuwa analipwa 900,000 kabla ya ajali; akiwa hawezi kufanya kazi kwa muda atapata kiasi gani kwa mwezi?
+nssf|nssf_total_rate|450000*20%|90,000|Natuma NSSF ya mlinzi mmoja mwenye 450,000 kwenye payslip; sehemu yake na yangu nikizijumlisha ni ngapi?
+nssf|nssf_employer_rate|520000*10%|52,000|Sehemu yangu ya mwajiri NSSF kwa mfanyakazi wa mshahara wa 520,000 ni shilingi ngapi?
+nssf|nssf_calculation_example|6*300000*20%|360,000|nina wahudumu sita, kila mmoja laki tatu, nipeleke NSSF kiasi gani kwa jumla?
+nssf|nssf_penalty|800000*5%|40,000|Nadaiwa michango ya NSSF 800,000 ya mwezi mmoja uliopita, adhabu ya mwezi huo ni shilingi ngapi?
+nssf|nssf_payment_deadline|1200000*5%*2|120,000|Michango ya 1,200,000 imechelewa miezi miwili kamili, faini ya NSSF imefika ngapi?
+nssf|nssf_total_rate|10*250000*20%|500,000|mzee watu kumi wa laki mbili na nusu kila mmoja, NSSF ya mwezi kwa wote ni ngapi?
+paye|paye_bands_monthly_2025_26|(420000-270000)*8%|12,000|Mshahara wa 420,000 kwa mwezi unakatwa PAYE shilingi ngapi?
+paye|paye_bands_monthly_2025_26|20000+(700000-520000)*20%|56,000|kijana wangu nampa laki saba, PAYE yake inakuwa ngapi boss?
+paye|paye_bands_monthly_2025_26|68000+(900000-760000)*25%|103,000|Daktari wa mifugo niliyemwajiri anapokea 900,000. TRA nawapelekea shilingi ngapi za PAYE yake?
+paye|paye_bands_monthly_2025_26|128000+(1500000-1000000)*30%|278,000|tumepandishwa mshahara hadi 1,500,000, sasa PAYE itakula ngapi hapo kaka
+paye|paye_bands_monthly_2025_26|0|0|dada wa mapokezi nampa laki mbili na nusu, PAYE inatoka shilingi ngapi hapo?
+paye|paye_nonresident_flat_rate|2000000*15%|300,000|Mtaalamu asiye mkazi analipwa milioni mbili kwa mwezi, PAYE yake ni shilingi ngapi?
+vat|vat_standard_rate|650000*18%|117,000|Meza ya 650,000 bila VAT, VAT yake inakuwa shilingi ngapi?
+vat|vat_withholding_goods|8000000*3%|240,000|Tumeiuzia wizara mbao za 8,000,000 bila VAT. Kiasi cha VAT watakachozuia ni kipi?
+vat|vat_withholding_services|2500000*6%|150,000|Nimefanya usafi kwenye taasisi ya serikali kwa milioni mbili na nusu bila VAT, watazuia VAT ngapi?
+vat|vat_withholding_formula_correct|10000000*18%-10000000*3%|1,500,000|Ankara ya bidhaa ni 10,000,000 bila VAT na mnunuzi ni wakala wa kuzuia. Mimi muuzaji nitapokea VAT kiasi gani mkononi?
+income_tax|corporate_tax_rate|12000000*30%|3,600,000|Kampuni yetu ya kawaida ina faida inayotozwa kodi ya milioni 12, tutalipa kodi ya kampuni ngapi?
+income_tax|presumptive_tax_bands|45000000*4%|1,800,000|nauza hardware mauzo ya mwaka milioni 45, kodi ya makadirio itakuwa ngapi mdau?
+income_tax|presumptive_tax_bands|250000|250,000|Kinyozi changu kiliingiza 9,400,000 mwaka mzima na daftari sina. TRA wakinikadiria nalipa ngapi?
+income_tax|presumptive_tax_bands|(6000000-4000000)*3%|60,000|Natunza kumbukumbu zote, mauzo ya mwaka ni 6,000,000. Kodi ya makadirio nalipa shilingi ngapi?
+income_tax|minimum_turnover_tax|300000000*1%|3,000,000|Kampuni ya usafirishaji ina hasara mwaka wa tatu mfululizo na mauzo ya mwaka huo ni 300,000,000. AMT ni ngapi?
+withholding_tax|rent_wht_rate|1200000*10%|120,000|Pango la ofisi ni 1,200,000 na sisi ni wakala wa kuzuia. Tumkate mwenye nyumba shilingi ngapi?
+withholding_tax|professional_service_fee_wht|3000000*5%|150,000|tumemlipa consultant wa hapa Dar milioni tatu, withholding tunakata ngapi?
+withholding_tax|wht_director_fees|800000*15%|120,000|Ada ya mkurugenzi asiye wa muda wote ni 800,000, kodi ya zuio inakuwa kiasi gani?
+withholding_tax|royalties_wht_rate|2000000*10%|200,000|Nimepewa mrabaha wa filamu 2,000,000. Zuio litakatwa shilingi ngapi?
+business_licence_levies|council_service_levy_rate_current|40000000*0.25%|100,000|Mauzo ya kampuni bila VAT ni 40,000,000, service levy ya halmashauri inakuwa ngapi?
+business_licence_levies|council_hotel_levy_rate_current|60000*2%|1,200|Chumba cha lodge yangu ni elfu 60 kwa usiku, ushuru wa hoteli wa halmashauri ni ngapi hapo?
+company_registration|late_filing_penalty_monthly_fee|7*2500|17,500|Kampuni imechelewesha annual return miezi saba, penalty ya BRELA jumla ni ngapi?
+company_registration|brela_foreign_late_filing_penalty|4*70000|280,000|Tawi la kampuni ya nje limechelewa kupeleka ritani miezi minne. Faini yote ni shilingi ngapi?
+employment_terms|overtime_pay_rate|4000*1.5|6,000|saa moja ya kawaida nalipwa elfu 4, saa ya overtime inatakiwa iwe ngapi?
+tax_administration|tax_no_records_penalty|3*20000|60,000|Mimi ni mtu binafsi, sikutunza kumbukumbu za kodi kwa miezi mitatu. Adhabu yangu imefika ngapi?

@@ -2,9 +2,9 @@
 """THE v21 READING: R50's random 30 and the G2 batches (master plan H2; founder, 2026-12-29). Writes docs/review/v21_g2/batch_01..22 (.md, empty verdict lines), docs/review/v21_g2/index.json (every id, its batch, the seed) and
 docs/founder_sample_v21_30.json (the R50 record, all verdicts empty; batch 01 is its sheet).
     python scripts/qwen17/make_v21_g2_sheets.py
-Every draw is reproducible: seed = the first 8 hex digits of the sha256 of train.jsonl plus the category name; ids are taken from the id-sorted list. A rebuild changes the seed and voids every sheet.
+Every draw is reproducible: seed = the first 8 hex digits of the sha256 of train.jsonl plus the category name; ids are taken from the id-sorted list. A rebuild changes the seed; v21_g2_round.py then says which verdicts stand (founder's carry-over rule, 2026-12-30).
 The R50 30 is `founder_sample.draw` over the TRAIN file only, as the advisor ruled for the pilot on 2026-12-27: valid.jsonl is v20's file byte for byte, already read, and a quarter of the 30 would fall on it.
-`training_gate.py` still recomputes the draw over train + valid; whether it gets the pilot's train-only limb is the founder's decision, so it is not changed here.
+`training_gate.py` recomputes the same train-only draw for v21 (founder, 2026-12-30).
 NO VERDICT IS WRITTEN HERE. The detector verdict beside a register row is the detector's, and says so."""
 import collections
 import hashlib
@@ -12,6 +12,7 @@ import io
 import json
 import os
 import random
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,6 +126,9 @@ def main():
     by, lex = {r["id"]: r for r in rows}, F.load_lexicon()
     drawn = draws(rows, rep["same_topic_rows"], [], sha)                                      # the topic-vs-reply gate is at 0 or the report above would say REFUSED
     os.makedirs(OUT, exist_ok=True)
+    held = [n for n in sorted(os.listdir(OUT)) if n.endswith(".md") and re.search(r"(?m)^VERDICT:[ \t]*\S", io.open(os.path.join(OUT, n), encoding="utf-8").read())]
+    if held:
+        raise SystemExit("REFUSED: verdicts are written on %s; after a fix round run v21_g2_round.py" % ", ".join(held))
     B, seen = batches(drawn), []
     for n, c, ids in B:
         planned, who, ask = CATS[c]

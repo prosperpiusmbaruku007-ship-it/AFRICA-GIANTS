@@ -57,3 +57,15 @@ def test_every_row_of_the_parts_is_scanned_and_read():
     s = X.scan(rows, X.load_reads())
     assert s["scanned"] == len(rows) >= 15000
     assert sum(s["candidates"].values()) > 0 and s["waiting"] == []
+
+
+def test_goods_the_act_lists_and_the_index_does_not_are_caught():
+    """founder's CHECK row, 2026-12-30: the index has no fact for these, the Schedule of the VAT Act does (outboard engine: Part I item 4)."""
+    for q in ("boat engine naiuza milioni 12 bila VAT, VAT ngapi", "nauza nyavu za kuvulia, VAT ni ngapi", "mzinga wa nyuki una VAT ngapi", "tunashona sare 60, VAT ni ngapi", "solar panel zangu zina VAT gani", "jeneza VAT ni ngapi", "nauza mbolea, VAT je"):
+        assert X.scan([_row(q, "VAT ni asilimia 18.")], {})["waiting"] == ["x"], q
+    for q in ("nauza jiko la gesi, VAT ni ngapi", "photocopy machine VAT ni ngapi", "vikombe 120 VAT ni ngapi", "engine ya gari VAT ngapi"):
+        assert not X.candidate(_row(q, "VAT ni asilimia 18.")), q
+
+
+def test_every_act_entry_says_where_the_act_lists_it():
+    assert X.ACT_GOODS and all("item" in where for where, _w in X.ACT_GOODS.values()) and not set(X.ACT_GOODS) & set(X.GOODS)

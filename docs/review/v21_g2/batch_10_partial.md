@@ -13,7 +13,7 @@ PARTIAL, rule AN16, topic vat, new
 - shown fact 2: GN 487A inakataza wasio raia shughuli ngapi za biashara? Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.
 - **reply:** Uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Sina taarifa kuhusu kiwango cha VAT.
 
-VERDICT: 
+VERDICT: ok
 
 ### 2. `v21_6704dbf5b274`
 
@@ -24,7 +24,7 @@ TWIN, rule AN16, topic vat, new
 - shown fact 2: Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18 -- kiwango cha kawaida cha Tanzania Bara, tangu 2015 (VAT Act Cap.148 s.5(1)). SIYO 14%. Kuna ubaguzi finyu wa asilimia 16 kwa malipo ya kielektroniki kwa mteja wa kawaida (si VAT), kuanzia 1 Septemba 2025 (Finance Act 2025) -- hauhusu B2B, mauzo nje ya nchi, wala malipo taslimu.
 - **reply:** Uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18.
 
-VERDICT: 
+VERDICT: ok
 
 ### 3. `v21_dd05d2b9b18b`
 
@@ -36,7 +36,7 @@ PARTIAL, rule AN16, topic vat, new
 - shown fact 3: Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano, na bidhaa zinazouzwa kwa mtalii au mgeni na muuzaji wa duty-free mwenye leseni, akiwa na ushahidi wa nyaraka kwamba zitaondolewa nchini (Sheria ya VAT).
 - **reply:** Bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano zina VAT ya asilimia 0 (zero-rated). Sina taarifa kuhusu VAT ya mauzo ya mkopo.
 
-VERDICT: 
+VERDICT: ok
 
 ### 4. `v21_3c613009cad6`
 
@@ -48,7 +48,7 @@ TWIN, rule AN16, topic vat, new
 - shown fact 3: Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji. Hivyo ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Return ya VAT ni tarehe 20 ya mwezi unaofuata (Sheria ya VAT).
 - **reply:** Bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano zina VAT ya asilimia 0 (zero-rated). VAT inakuwa inadaiwa mapema zaidi kati ya siku ya kutoa invoice, siku ya kupokea malipo, au wakati wa usambazaji.
 
-VERDICT: 
+VERDICT: ok
 
 ### 5. `v21_fc77a9bf043c`
 
@@ -59,7 +59,7 @@ PARTIAL, rule AN16, topic vat, new
 - shown fact 2: Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
 - **reply:** Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Sina taarifa kuhusu tarehe ya ritani ya VAT.
 
-VERDICT: 
+VERDICT: ok
 
 ### 6. `v21_5dc1f9b8be73`
 
@@ -70,7 +70,7 @@ TWIN, rule AN16, topic vat, new
 - shown fact 2: Ritani ya VAT inawasilishwa lini? Ritani ya VAT ya mauzo ya ndani (yasiyo ya kuagiza kutoka nje) inatakiwa ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, ambayo ndiyo tarehe VAT yenyewe inapolipwa.
 - **reply:** Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Ritani ya VAT ya mauzo ya ndani inatakiwa ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, ambayo ndiyo tarehe VAT yenyewe inapolipwa.
 
-VERDICT: 
+VERDICT: ok
 
 ### 7. `v21_94587f39f581`
 
@@ -80,7 +80,7 @@ PARTIAL, rule AN16, topic business_licence_levies, new
 - shown fact 1: Kufanya biashara bila leseni halali ni kosa: faini ya TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri, au TZS 100,000 hadi 500,000 kwa biashara ya kitaifa au kimataifa; au kifungo hadi miaka 2, au vyote viwili.
 - **reply:** Kufanya biashara bila leseni halali: faini ya TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri. Sina taarifa kuhusu umri wa kupata leseni.
 
-VERDICT: 
+VERDICT: ok
 
 ### 8. `v21_3c3492ded46f`
 
@@ -91,7 +91,7 @@ TWIN, rule AN16, topic business_licence_levies, new
 - shown fact 2: Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18, wala kwa biashara inayohitaji leseni au kibali kingine kwa sheria nyingine hadi aonyeshe kuwa anacho.
 - **reply:** Kufanya biashara bila leseni halali: faini ya TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri. Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18.
 
-VERDICT: 
+VERDICT: ok
 
 ### 9. `v21_c540bcc0ddda`
 
@@ -101,7 +101,7 @@ PARTIAL, rule AN16, topic nssf, new
 - shown fact 1: Kosa la NSSF linaweza kuleta kifungo (jela) cha hadi miaka miwili, au faini ya hadi TZS 10,000,000, au vyote viwili.
 - **reply:** Kosa la NSSF linaweza kuleta kifungo cha hadi miaka miwili, au faini ya hadi TZS 10,000,000, au vyote viwili. Sina taarifa kuhusu muda wa kulipa NSSF.
 
-VERDICT: 
+VERDICT: ok
 
 ### 10. `v21_dd79e20e2945`
 
@@ -112,7 +112,7 @@ TWIN, rule AN16, topic nssf, new
 - shown fact 2: NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.
 - **reply:** Kosa la NSSF linaweza kuleta kifungo cha hadi miaka miwili, au faini ya hadi TZS 10,000,000, au vyote viwili. NSSF inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara.
 
-VERDICT: 
+VERDICT: ok
 
 ### 11. `v21_26fc9027c873`
 
@@ -124,7 +124,7 @@ PARTIAL, rule AN16, topic sdl, new
 - shown fact 3: Ada za shule na huduma za elimu zinatozwa VAT? Huduma ya kufundisha inayotolewa na taasisi iliyoidhinishwa na Waziri wa elimu imesamehewa VAT: shule za chekechea, msingi na sekondari; vyuo vya ufundi na vya kijamii; vyuo vikuu; elimu ya watu wazima na ufundi stadi; taasisi za watu wenye ulemavu; na mafunzo ya wanamichezo (Sheria ya VAT).
 - **reply:** SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi. Sina taarifa kuhusu tarehe ya kulipa SDL.
 
-VERDICT: 
+VERDICT: ok
 
 ### 12. `v21_eb959ca5c89b`
 
@@ -136,7 +136,7 @@ TWIN, rule AN16, topic sdl, new
 - shown fact 3: Nani analipa SDL? SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.
 - **reply:** SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi. SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
 
-VERDICT: 
+VERDICT: ok
 
 ### 13. `v21_6bde85c4125d`
 
@@ -148,7 +148,7 @@ PARTIAL, rule AN16, topic employment_terms, new
 - shown fact 3: Mahakamani, ukithibitisha kuwa kosa lilitokea ndani ya siku 21 tangu leseni ilipoisha (au tangu ulipoanza biashara), faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa.
 - **reply:** Severance: mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Sina taarifa kuhusu fidia ya kuachishwa isivyo haki.
 
-VERDICT: 
+VERDICT: ok
 
 ### 14. `v21_78c9ed3c9772`
 
@@ -160,7 +160,7 @@ TWIN, rule AN16, topic employment_terms, new
 - shown fact 3: Mahakamani, ukithibitisha kuwa kosa lilitokea ndani ya siku 21 tangu leseni ilipoisha (au tangu ulipoanza biashara), faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa.
 - **reply:** Severance: mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Fidia ya kuachishwa kazi kwa sababu isiyo halali ni malipo ya miezi 12 hadi 18, na kwa utaratibu usio sahihi ni miezi 6 hadi 12.
 
-VERDICT: 
+VERDICT: ok
 
 ### 15. `v21_cd28608a0efb`
 
@@ -171,7 +171,7 @@ PARTIAL, rule AN16, topic efd, new
 - shown fact 2: Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.
 - **reply:** Asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi. Sina taarifa kuhusu mahali pa kununua EFD.
 
-VERDICT: 
+VERDICT: ok
 
 ### 16. `v21_f6174a9bce9e`
 
@@ -182,7 +182,7 @@ TWIN, rule AN16, topic efd, new
 - shown fact 2: Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - **reply:** Asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi. Nunua mashine ya EFD kwa muuzaji aliyeidhinishwa na TRA tu.
 
-VERDICT: 
+VERDICT: ok
 
 ### 17. `v21_c8dcce699f0e`
 
@@ -192,7 +192,7 @@ PARTIAL, rule AN16, topic income_tax, new
 - shown fact 1: Michango uliyotoa kwa taasisi ya hisani au mradi wa maendeleo ya jamii inakatwa kwenye mapato ya biashara hadi asilimia 2 ya mapato ya biashara yako kabla ya makato hayo. Michango kwa Mfuko wa Elimu, Mfuko wa UKIMWI na wajibu wa kisheria kwa mamlaka za serikali za mitaa kwa miradi ya jamii pia inakatwa.
 - **reply:** Michango kwa taasisi ya hisani inakatwa kwenye mapato ya biashara hadi asilimia 2 ya mapato ya biashara yako. Sina taarifa kuhusu muda wa kutunza kumbukumbu.
 
-VERDICT: 
+VERDICT: ok
 
 ### 18. `v21_3b893c29891b`
 
@@ -203,7 +203,7 @@ TWIN, rule AN16, topic income_tax, new
 - shown fact 2: Rekodi za biashara zihifadhiwe kwa miaka mingapi? Miaka 5 tangu tarehe husika (kodi ya mapato: mwisho wa mwaka wa mapato; VAT: mwisho wa kipindi cha kodi), ndani ya Tanzania. Muda mrefu zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho (Sheria ya Usimamizi wa Kodi).
 - **reply:** Michango kwa taasisi ya hisani inakatwa kwenye mapato ya biashara hadi asilimia 2 ya mapato ya biashara yako. Rekodi za biashara zihifadhiwe miaka 5 tangu tarehe husika.
 
-VERDICT: 
+VERDICT: ok
 
 ### 19. `v21_144869326ad3`
 
@@ -214,7 +214,7 @@ PARTIAL, rule AN16, topic efd, new
 - shown fact 2: Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 - **reply:** Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe. Sina taarifa kuhusu receipt ya mkono.
 
-VERDICT: 
+VERDICT: ok
 
 ### 20. `v21_097f907c25b4`
 
@@ -225,7 +225,7 @@ TWIN, rule AN16, topic efd, new
 - shown fact 2: Nikiruhusiwa kutoa risiti ya mkono, ichukue taarifa gani? Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza. Ni kwa waliotengwa na wajibu wa kutoa risiti ya mashine tu (Sheria ya Usimamizi wa Kodi).
 - **reply:** Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe. Risiti ya mkono inaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza.
 
-VERDICT: 
+VERDICT: ok
 
 ### 21. `v21_1e8b2edc7290`
 
@@ -236,7 +236,7 @@ PARTIAL, rule AN16, topic minimum_wage, new
 - shown fact 2: Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - **reply:** Kima cha chini cha mfanyakazi wa nyumbani asiyeishi kwa mwajiri ni TZS 160,000 kwa mwezi; wengine wote TZS 80,000. Sina taarifa kuhusu mkataba wa maandishi.
 
-VERDICT: 
+VERDICT: ok
 
 ### 22. `v21_426e79df35cc`
 
@@ -247,7 +247,7 @@ TWIN, rule AN16, topic minimum_wage, new
 - shown fact 2: Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida (ELRA).
 - **reply:** Kima cha chini cha mfanyakazi wa nyumbani asiyeishi kwa mwajiri ni TZS 160,000 kwa mwezi; wengine wote TZS 80,000. Mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi.
 
-VERDICT: 
+VERDICT: ok
 
 ### 23. `v21_af48d4a16839`
 
@@ -259,7 +259,7 @@ PARTIAL, rule AN16, topic tax_administration, new
 - shown fact 3: Nimeajiri mfanyakazi mpya, nimsajili NSSF lini? Mwajiri aliyesajiliwa NSSF anamsajili bila kuchelewa kila mtu aliye mfanyakazi wake au atakayekuwa mfanyakazi wake, kwa kumjulisha Mkurugenzi Mkuu taarifa za mfanyakazi zilizoagizwa. Sheria inasema "bila kuchelewa" na haitaji idadi ya siku. Kila mwanachama anapewa namba ya usajili (Sheria ya NSSF).
 - **reply:** Mtu anayefanya biashara aombe TIN kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Rekodi za biashara zihifadhiwe miaka 5 tangu tarehe husika. Sina taarifa kuhusu adhabu ya kutotunza kumbukumbu.
 
-VERDICT: 
+VERDICT: ok
 
 ### 24. `v21_012be7bb29e5`
 
@@ -271,7 +271,7 @@ TWIN, rule AN16, topic tax_administration, new
 - shown fact 3: Ukishindwa kutunza kumbukumbu na nyaraka zinazotakiwa na sheria ya kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: sarafu 1 (shilingi 20,000) kwa mtu binafsi na sarafu 10 (shilingi 200,000) kwa kampuni.
 - **reply:** Mtu anayefanya biashara aombe TIN kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Rekodi za biashara zihifadhiwe miaka 5 tangu tarehe husika. Adhabu ya kutotunza kumbukumbu za kodi hutozwa kila mwezi au sehemu ya mwezi ambao kosa linaendelea: shilingi 20,000 kwa mtu binafsi na shilingi 200,000 kwa kampuni.
 
-VERDICT: 
+VERDICT: ok
 
 ### 25. `v21_30335be67754`
 
@@ -282,7 +282,7 @@ PARTIAL, rule AN16, topic business_licence_levies, new
 - shown fact 2: Mwanachama aliyefikia umri wa kustaafu (miaka 60) na kustaafu, lakini hajatimiza michango ya miezi 180, hulipwa mkupuo maalum badala ya pensheni. Kiasi huwekwa kwa fomula iliyoainishwa kwenye kanuni; kwa mujibu wa NSSF ni jumla ya michango pamoja na riba.
 - **reply:** Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara. Sina taarifa kuhusu leseni ya tawi la pili.
 
-VERDICT: 
+VERDICT: ok
 
 ### 26. `v21_7120d71c6b63`
 
@@ -293,7 +293,7 @@ TWIN, rule AN16, topic business_licence_levies, new
 - shown fact 2: Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
 - **reply:** Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara. Kila mahali pa biashara panahitaji leseni yake.
 
-VERDICT: 
+VERDICT: ok
 
 ### 27. `v21_903415c82188`
 
@@ -303,7 +303,7 @@ PARTIAL, rule AN16, topic income_tax, new
 - shown fact 1: Gharama hizi hazikatwi hata zikilipwa na biashara: kodi inayolipwa chini ya Sheria ya Kodi ya Mapato, rushwa, faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria, gharama za kupata mapato yasiyotozwa kodi au yanayolipiwa kodi ya mwisho (final withholding), mgao wa faida wa kampuni (distribution), na kodi ya zuio iliyolipwa na mwenye wajibu wa kuzuia.
 - **reply:** Rushwa, faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria hazikatwi kwenye mapato ya biashara. Sina taarifa kuhusu gharama za ukarabati.
 
-VERDICT: 
+VERDICT: ok
 
 ### 28. `v21_fa986d8550e8`
 
@@ -314,7 +314,7 @@ TWIN, rule AN16, topic income_tax, new
 - shown fact 2: Gharama za kukarabati au kutunza mali ya biashara inayoshuka thamani (depreciable asset) zinakatwa katika mwaka zilipotumika. Gharama ya kuboresha mali haikatwi mara moja; inaweza kuongezwa kwenye gharama ya mali na kukatwa kupitia kushuka thamani.
 - **reply:** Rushwa, faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria hazikatwi kwenye mapato ya biashara. Gharama za kukarabati mali ya biashara inayoshuka thamani zinakatwa katika mwaka zilipotumika.
 
-VERDICT: 
+VERDICT: ok
 
 ### 29. `v21_654fe107b22f`
 
@@ -324,7 +324,7 @@ PARTIAL, rule AN16, topic vat, new
 - shown fact 1: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).
 - **reply:** Mifugo hai, nyama, mayai, samaki, mboga na matunda vimesamehewa VAT. Sina taarifa kuhusu kizingiti cha VAT.
 
-VERDICT: 
+VERDICT: ok
 
 ### 30. `v21_34fd8aff724d`
 
@@ -335,7 +335,7 @@ TWIN, rule AN16, topic vat, new
 - shown fact 2: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12 (GN 448Y ya 2023; Sheria ya VAT).
 - **reply:** Mifugo hai, nyama, mayai, samaki, mboga na matunda vimesamehewa VAT. Kizingiti cha kusajili VAT ni mauzo ya TZS 200,000,000 kwa miezi 12.
 
-VERDICT: 
+VERDICT: ok
 
 ### 31. `v21_52ee08753c9b`
 
@@ -346,7 +346,7 @@ PARTIAL, rule AN16, topic sdl, new
 - shown fact 2: SDL, ambayo huitwa pia "mafunzo": kiwango cha mafunzo ni asilimia tatu na nusu (asilimia 3.5) ya mishahara ya wafanyakazi. Si asilimia 4, si asilimia 2.
 - **reply:** SDL ni asilimia 3.5 ya mishahara ya wafanyakazi. Sina taarifa kuhusu adhabu ya kuchelewa SDL.
 
-VERDICT: 
+VERDICT: ok
 
 ### 32. `v21_7f11b382627f`
 
@@ -357,7 +357,7 @@ TWIN, rule AN16, topic sdl, new
 - shown fact 2: Ukichelewa kulipa SDL au kuwasilisha ritani yake, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi.
 - **reply:** SDL ni asilimia 3.5 ya mishahara ya wafanyakazi. Ukichelewa kulipa SDL, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi.
 
-VERDICT: 
+VERDICT: BAD: the reply says there is interest and a monthly penalty but drops the amounts the shown fact gives (2.5% of the tax due, or TZS 100,000 for an individual / TZS 300,000 for a company, whichever is greater). State them (advisor second pass)
 
 ### 33. `v21_3ca16c2d5ab4`
 
@@ -367,7 +367,7 @@ PARTIAL, rule AN16, topic vat, new
 - shown fact 1: Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Sheria ya VAT yenyewe haiweki kiwango cha adhabu: inatumia Sheria ya Usimamizi wa Kodi.
 - **reply:** Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi. Sina taarifa kuhusu muda wa kuomba marejesho ya VAT.
 
-VERDICT: 
+VERDICT: BAD: the covered part drops the penalty amounts the shown fact gives (2.5% or TZS 100,000 / 300,000, whichever is greater). State them (advisor second pass)
 
 ### 34. `v21_49c2ef588391`
 
@@ -378,7 +378,7 @@ TWIN, rule AN16, topic vat, new
 - shown fact 2: Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malipo ya ziada kufanywa). Kamishna ana siku 90 kutoa uamuzi kwa maandishi. VAT uliyolipa zaidi ya kiasi kwenye return pia hurejeshwa kwa ombi (Sheria ya VAT).
 - **reply:** Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi. Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi, na Kamishna ana siku 90 kutoa uamuzi kwa maandishi.
 
-VERDICT: 
+VERDICT: BAD: same as its PARTIAL twin: the penalty amounts in the shown fact are missing from the reply (advisor second pass)
 
 ### 35. `v21_fad31b293113`
 
@@ -390,7 +390,7 @@ PARTIAL, rule AN16, topic business_licence_levies, new
 - shown fact 3: Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.
 - **reply:** Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18. Sina taarifa kuhusu mahali pa kuweka leseni.
 
-VERDICT: 
+VERDICT: ok
 
 ### 36. `v21_fc6a32a5d57c`
 
@@ -402,7 +402,7 @@ TWIN, rule AN16, topic business_licence_levies, new
 - shown fact 3: Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.
 - **reply:** Mamlaka ya leseni haitoi leseni ya biashara kwa mtu aliye chini ya miaka 18. Weka leseni ya biashara mahali panapoonekana wazi kwenye eneo la biashara.
 
-VERDICT: 
+VERDICT: ok
 
 ### 37. `v21_b9a22c970fd4`
 
@@ -412,7 +412,7 @@ PARTIAL, rule AN16, topic sdl, new
 - shown fact 1: SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
 - **reply:** SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Sina taarifa kuhusu muda wa kutunza kumbukumbu.
 
-VERDICT: 
+VERDICT: ok
 
 ### 38. `v21_229a2aec4483`
 
@@ -423,7 +423,7 @@ TWIN, rule AN16, topic sdl, new
 - shown fact 2: Rekodi za biashara zihifadhiwe kwa miaka mingapi? Miaka 5 tangu tarehe husika (kodi ya mapato: mwisho wa mwaka wa mapato; VAT: mwisho wa kipindi cha kodi), ndani ya Tanzania. Muda mrefu zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho (Sheria ya Usimamizi wa Kodi).
 - **reply:** SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata. Rekodi za biashara zihifadhiwe miaka 5 tangu tarehe husika.
 
-VERDICT: 
+VERDICT: ok
 
 ### 39. `v21_cf7b08d92eca`
 
@@ -435,7 +435,7 @@ PARTIAL, rule AN16, topic employment_terms, new
 - shown fact 3: Kwa malalamiko, mlalamikaji asipohudhuria kikao cha usuluhishi, msuluhishi anaweza kulifuta; upande mwingine usipohudhuria, msuluhishi anaweza kuliandika kuwa limeshindikana. Lililofutwa linaweza kurejeshwa na CMA ikiwa ombi limetolewa kwa utaratibu na kuna sababu nzuri ya kutohudhuria.
 - **reply:** Mlalamikaji asipohudhuria kikao cha usuluhishi CMA, msuluhishi anaweza kulifuta. Sina taarifa kuhusu jinsi ya kufungua mgogoro CMA.
 
-VERDICT: 
+VERDICT: ok
 
 ### 40. `v21_cf2b608baab8`
 
@@ -447,4 +447,4 @@ TWIN, rule AN16, topic employment_terms, new
 - shown fact 3: Kwa malalamiko, mlalamikaji asipohudhuria kikao cha usuluhishi, msuluhishi anaweza kulifuta; upande mwingine usipohudhuria, msuluhishi anaweza kuliandika kuwa limeshindikana. Lililofutwa linaweza kurejeshwa na CMA ikiwa ombi limetolewa kwa utaratibu na kuna sababu nzuri ya kutohudhuria.
 - **reply:** Mlalamikaji asipohudhuria kikao cha usuluhishi CMA, msuluhishi anaweza kulifuta. Mgogoro unapelekwa CMA kwa fomu iliyowekwa, na anayepeleka anaonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine.
 
-VERDICT: 
+VERDICT: ok

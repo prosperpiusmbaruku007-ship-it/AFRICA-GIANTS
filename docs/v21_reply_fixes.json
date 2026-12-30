@@ -1,0 +1,25 @@
+{
+ "what": "reserve answer rows whose reply is replaced and nothing else (question, facts and id stay): the reply dropped a caveat its shown fact gives. Founder with the advisor, G2 verdicts of 2026-12-30, fix 1 and its siblings. scripts/qwen17/build_v21_reserve.py applies this list and refuses a name that is no answered reserve row.",
+ "rows": [
+  {
+   "row": "qwen17_v18:q18_10728",
+   "reply": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi."
+  },
+  {
+   "row": "qwen17_v18:q18_10716",
+   "reply": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi."
+  },
+  {
+   "row": "qwen17_v18:q18_10724",
+   "reply": "Ushuru wa huduma unalipwa na kampuni (corporate entities) na mtu yeyote mwenye leseni ya biashara ambaye mauzo yake ya mwaka yanazidi TZS 4,000,000. Kwa mfanyabiashara mmoja mmoja (non-corporate) sheria inagongana: Jedwali bado linawaorodhesha kama wasiotozwa, hivyo uliza halmashauri yako kwa maandishi."
+  },
+  {
+   "row": "qwen17_v18:q18_10722",
+   "reply": "Tawi la kampuni hulipa ushuru wa huduma kwa halmashauri ambako tawi lipo, hivyo tawi la Arusha hulipa Arusha."
+  },
+  {
+   "row": "qwen17_v20:q18_10752",
+   "reply": "Sheria inagongana: kifungu cha msingi kinamtaja mtu yeyote mwenye leseni ya biashara na mauzo yanayozidi TZS 4,000,000, lakini Jedwali la Sheria ya Fedha za Serikali za Mitaa bado linaorodhesha wasio-corporate kama wasiotozwa ushuru wa huduma. Uliza halmashauri yako na omba jibu kwa maandishi."
+  }
+ ]
+}

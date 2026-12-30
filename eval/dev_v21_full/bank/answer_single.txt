@@ -1,0 +1,153 @@
+# topic|index key|expected value(s), each must occur in the fact|question
+paye|paye_band_2_rate|asilimia 8|Jirani yangu analipwa laki nne, ile sehemu inayozidi 270,000 inakatwa kwa kiwango gani?
+paye|paye_penalty_rate|2.5%;300,000|kampuni yetu imesahau PAYE ya miezi miwili, penalty yake inahesabiwaje pls
+paye|paye_personal_relief|270,000|Sehemu gani ya mshahara wa mwezi haiguswi na PAYE hata kidogo?
+paye|paye_p9_deadline|30 Januari|Mfanyakazi ananidai cheti kinachoonyesha kodi niliyomkata mwaka mzima. Mwisho wa kumpa ni tarehe ngapi?
+paye|paye_nonresident_flat_rate|asilimia 15|Tumemleta fundi mitambo kutoka India kwa miezi mitatu, si mkazi wa hapa. Mshahara wake unakatwa asilimia ngapi?
+paye|paye_remittance_deadline|tarehe 7|boss mishahara ya Juni nimelipa tayari, ile kodi niliyowakata vijana naipeleka mwisho lini?
+paye|paye_base_employment_income|bonasi;kamisheni|Kwenye payslip kuna basic, bonus na commission; ni vipi kati ya hivyo vinaingia kwenye hesabu ya PAYE
+paye|paye_car_benefit_value|500,000|Ofisi imenipa gari la miaka miwili lenye cc 1,800. Kwa mwaka PAYE inalihesabu kuwa na thamani gani?
+paye|paye_employer_loan_benefit|miezi 12;miezi mitatu|Mwajiri akinikopesha pesa bila riba, ni wakati gani mkopo huo hauhesabiwi kama faida ya kukatwa kodi?
+paye|zanzibar_individual_income_tax_same_bands|vilevile|Nimehamishiwa tawi la Pemba kutoka Morogoro, ngazi za PAYE kwenye mshahara wangu zitakuwa tofauti kule?
+sdl|sdl_rate|asilimia 3.5|Mhasibu mpya ameweka 5% ya payroll kama hela ya mafunzo; SDL sahihi ni ngapi?
+sdl|sdl_full_name|Skills Development Levy|Mhasibu kaandika herufi SDL kwenye ripoti. Kirefu chake ni kipi?
+sdl|sdl_threshold|10|Mgahawa una wahudumu saba na mwezi huu naongeza mmoja mmoja. Ni mtu wa ngapi atakayeniingiza kwenye SDL?
+sdl|sdl_payer|mwajiri peke yake|Hela ya SDL inatoka mfukoni mwa nani, mimi mwenye kampuni au vijana wangu?
+sdl|sdl_payment_deadline|siku ya 7|Nimelipa vijana tarehe 28 Julai. Hadi lini Agosti niwe nimetuma SDL yao?
+sdl|sdl_exemption_categories|taasisi za dini;balozi|Taasisi za aina gani zimeondolewa kwenye SDL hata kama zina wafanyakazi wengi?
+sdl|sdl_base_includes_allowances|bonasi;kamisheni|Nikikokotoa SDL natumia basic salary tu au naweka na zile posho za safari?
+sdl|sdl_deemed_month_of_payment|Januari|Nilikuwa nadaiwa mishahara ya Oktoba na Novemba, nimewalipa wote kwa mkupuo tarehe 10 Januari. SDL ya hizo pesa ni ya mwezi upi?
+sdl|sdl_late_payment_consequence|asilimia 2.5;300,000|ltd yangu imechelewa kufile SDL return, fine yake kwa mwezi ikoje
+sdl|SDL_source_law|Ufundi Stadi|Ni sheria ipi iliyoanzisha tozo ya kuendeleza ujuzi kwa waajiri?
+nssf|nssf_penalty|asilimia 5|dah duka liliungua, NSSF ya vijana ya mwezi uliopita nikaikosa. Hiyo pesa sasa inaongezeka kwa percent ngapi?
+nssf|nssf_retirement_age|miaka 55|Mjomba ana miaka 52, amechangia NSSF miaka ishirini na amechoka kazi. Asubiri mpaka awe na miaka mingapi ndio aombe pensheni ya mapema?
+nssf|nssf_payment_deadline|MWEZI MMOJA|Mishahara ya Juni tumelipa tarehe 30. NSSF yake tukiipeleka mwishoni mwa Julai bado tuko salama, au muda ni upi?
+nssf|nssf_employer_registration_deadline|mwezi mmoja|Saluni ilikuwa ya mimi tu, kuanzia leo nina msusi wa mshahara. NSSF waniandikishe kabla ya muda gani kupita?
+nssf|minimum_monthly_contributions_maternity_benefit|36;12|Mke wangu anachangia NSSF, anatakiwa awe na michango mingapi ili apewe hela ya uzazi?
+nssf|nssf_pay_contributions_channel|GePG|Contribution za NSSF za kila mwezi nazilipa kupitia mfumo gani boss
+nssf|nssf_funeral_grant|siku 60|Baba yetu alikuwa mwanachama wa NSSF na amefariki. Tuna siku ngapi za kudai msaada wa mazishi?
+nssf|nssf_unemployment_benefit|18|nimepunguzwa kazi, ili NSSF wanipe fao la kukosa ajira natakiwa niwe nimechangia miezi mingapi?
+nssf|nssf_deduct_employee_share_timing|miezi 6|Nilisahau kumkata dereva wangu NSSF ya Februari, naruhusiwa kuirudisha ndani ya kipindi gani?
+nssf|nssf_register_employees_without_delay|bila kuchelewa|Kijana mpya ameanza kazi leo. Kumwandikisha NSSF kunatakiwa kufanyika haraka kiasi gani?
+wcf|wcf_new_employer_registration|siku 30|Nimefungua gereji na kuajiri mafundi wawili, nina siku ngapi za kujiandikisha WCF?
+wcf|wcf_accident_reporting_deadline|siku 7|Fundi wangu amekatwa kidole na msumeno, mimi kama mwajiri naijulisha WCF ndani ya siku ngapi?
+wcf|wcf_paid_to_fund_not_tra|portal.wcf.go.tz|Bookkeeper ameweka WCF kwenye control number ya TRA pamoja na SDL; ilitakiwa aingie website gani?
+wcf|wcf_contribution_base|mshahara wa msingi;posho zisizobadilika|WCF inapigwa kwenye basic peke yake au na posho za kila mwezi zinazofanana?
+wcf|wcf_annual_return_of_earnings|31 Machi|Ni Februari na mhasibu ameanza likizo; zile taarifa za mishahara ya mwaka mzima za WCF zisipite tarehe gani?
+wcf|wcf_temporary_disablement_pay|asilimia 70|Niliteguka mgongo nikibeba mzigo kazini, niko nyumbani. Sehemu gani ya mshahara wangu nitaendelea kupewa?
+wcf|wcf_employer_pays_first_month|mwajiri;mwezi wa kwanza|Kijana kaumia kazini, hizi wiki nne za mwanzo nani anamlipa, mimi au mfuko wa fidia?
+wcf|wcf_medical_aid_two_years|miaka miwili|Matibabu ya mfanyakazi aliyeungua kiwandani yatagharamiwa na WCF kwa kipindi gani?
+wcf|wcf_report_accident_channel|WCN-1|naomba kuuliza form ya kuripoti ajali WCF inaitwaje
+wcf|wcf_late_contribution_interest|asilimia 2|Barua ya WCF inataka riba ya 5% kwa mchango wa Aprili; sheria inawaruhusu mpaka ngapi?
+wcf|wcf_death_benefit_children|asilimia 20|Mfanyakazi mwenzetu amefariki kwa ajali kazini na ameacha mtoto wa miaka 9. Mtoto atapata sehemu gani ya pensheni?
+vat|vat_standard_rate|asilimia 18|nikiandika invoice kwa mteja wa kawaida wa dukani VAT naongeza asilimia ngapi
+vat|vat_withholding_goods|asilimia 3|Shule ya serikali imenunua madawati yetu na malipo yamepungua, wanasema ni VAT withholding. Kwa mali kama hizo ni percent ngapi?
+vat|vat_withholding_remittance_deadline|siku 10|Wizara yetu inabaki na VAT ya wauzaji; ya Agosti ifike TRA ndani ya siku ngapi za Septemba?
+vat|vat_registration_threshold_annual|200,000,000|bro mpaka nifikishe mauzo ya bei gani kwa mwaka ndio nalazimika kuwa na VAT?
+vat|vat_return_submission_deadline|tarehe 20|mzee VAT return ya mwezi uliopita mwisho kuituma ni lini
+vat|vat_deferment_minimum_value|10,000,000|Kwa kila mashine iliyotengenezwa hapa nchini, VAT inapaswa kufika kiasi gani ndipo nikubaliwe kuiahirisha?
+vat|vat_credit_sale_timing|siku ya kutoa invoice|Hoteli nimeipelekea samani na invoice tarehe 10, watalipa baada ya miezi mitatu. TRA wanahesabu VAT kuanzia tukio gani?
+vat|vat_exports_zero_rated|Asilimia 0|Invoice ya tani 20 za korosho kwa mnunuzi wa Vietnam: kwenye mstari wa VAT niandike percent ngapi?
+vat|vat_apply_within_30_days|siku 30|Mauzo yamegusa milioni 200, sasa nina siku ngapi za kuomba kusajiliwa VAT?
+vat|vat_change_notification_14_days|siku 14|Tumehamisha ofisi kutoka Iringa kwenda Njombe na tuna VAT. TRA waambiwe ndani ya siku ngapi?
+vat|vat_refund_deadline|miaka 3|Nimekuta VAT niliyolipa zaidi kwenye return ya zamani; haki ya kuidai inakufa baada ya miaka mingapi jamani?
+vat|vat_withholding_agent_who|Kamishna Mkuu|Kampuni binafsi niliyoiuzia mzigo inasema nayo ni wakala wa kuzuia VAT. Nani alipaswa kuiteua?
+vat|vat_amend_return|miaka mitatu|nimegundua kosa kwenye VAT return ya mwaka juzi, bado nina nafasi ya kuomba marekebisho hadi lini
+efd|efd_threshold_tzs_11m|11,000,000|Nina kibanda cha viatu vya mitumba, mwaka jana niliuza milioni 8 bila VAT. Nikivuka wapi ndio EFD inakuwa lazima?
+efd|efd_receipt_per_transaction_no_minimum|hakuna kiwango cha chini|Mteja kanunua kiberiti cha buku moja, natakiwa kumtolea risiti ya mashine kuanzia kiasi gani?
+efd|efd_approved_supplier_verification|efd-vfd-suppliers|Kuna jamaa anauza mashine za EFD bei poa Kariakoo. Nitajuaje kama TRA inamtambua?
+efd|efd_tra_closure_authority|asilimia 20;2,000,000|Duka likikamatwa halijatoa risiti ya EFD, faini inakuwa kiasi gani?
+efd|efd_device_failure_steps|saa 24|mashine ya risiti imezima ghafla leo asubuhi, natakiwa kutoa taarifa ndani ya masaa mangapi?
+efd|efd_wrong_entry_correction_20_days|siku 20|Nimeandika 500,000 badala ya 50,000 kwenye EFD, kumbukumbu ya kosa naiwasilisha ndani ya muda gani?
+efd|efd_customer_must_demand_receipt|TZS 40,000|Kama mnunuzi nikiondoka dukani bila kudai risiti ya mashine, naweza kupigwa faini ya kiasi gani?
+efd|efd_manual_receipt_particulars|tarehe ya malipo;TIN|TRA wameniondoa kwenye EFD, sasa nanunua kitabu cha risiti; mteja akinunua nijaze mambo gani?
+efd|efd_not_every_business|vituo vya mafuta;baa na migahawa|Sina VAT na nauza kidogo, lakini nimeambiwa aina ya biashara pekee inaweza kunilazimisha EFD. Nitajie hizo biashara
+minimum_wage|gn605a_effective_date|1 Januari 2026|Februari 2026 bosi alinilipa kima cha chini cha zamani; alitakiwa abadilishe kuanzia tarehe gani?
+minimum_wage|gn605a_average_increase|33.4|Bosi anagoma kutupandishia, anasema GN 605A iliongeza 10% tu. Namwonyesha takwimu gani ya wastani wa nchi?
+minimum_wage|GN605A_key_sector_rates|375,000|Nimeitwa kazi ya mapokezi kwenye hoteli ya five star Dar na offer ni 300,000; GN 605A inasema wasishuke chini ya ngapi?
+minimum_wage|domestic_worker_minimum_wage|160,000|Dada anayenisaidia kazi za nyumbani anakuja asubuhi na kurudi kwake jioni, nimlipe si chini ya ngapi?
+minimum_wage|GN605A_sector_count|16|Natengeneza jedwali la GN 605A kwa ajili ya ofisi, niweke safu za sekta ngapi?
+minimum_wage|gn605a_increment_range|20,000;195,000|Tunaandaa bajeti ya matawi ya biashara tofauti; GN 605A imemwongezea mfanyakazi angalau shilingi ngapi na si zaidi ya ngapi kwa mwezi?
+minimum_wage|gn605a_issuer|Waziri|Nani hasa alisaini ile amri ya kima cha chini cha mshahara ya 2025?
+minimum_wage|GN605A_rate_range|765,900;nishati|Nachagua kozi ya chuo: kati ya sekta zote za GN 605A, ipi ina minimum wage ya juu kabisa na ni pesa ngapi?
+minimum_wage|GN605A_key_sector_rates|195,000|Nina bar ndogo na wahudumu watatu, salary ya chini kwa kila mmoja ni ngapi kwa mwezi pls
+employment_terms|termination_notice_period|siku 28|Nataka kuacha kazi, nalipwa kwa mwezi na nina mwaka wa pili hapa. Nimpe bosi taarifa ya siku ngapi?
+employment_terms|severance_pay|siku 7|Kwa kila mwaka niliotumikia, kiinua mgongo cha chini kinahesabiwa kwa mshahara wa siku ngapi?
+employment_terms|annual_leave_days|siku 28|Dereva wetu amemaliza mwaka bila kupumzika hata siku moja; tumpe annual leave isiyopungua siku ngapi?
+employment_terms|overtime_pay_rate|1.5|Kwenye payslip saa zangu za ziada zimelipwa 3,000 kila moja, sawa na saa ya mchana. Walitakiwa wazidishe kwa ngapi?
+employment_terms|working_hours_limits|saa 45|Wiki moja mwajiri anaweza kunipangia masaa mangapi ya kawaida bila kuhesabu ya ziada?
+employment_terms|maternity_leave_days|siku 100|Mhasibu wetu amepata mapacha jana na HR imemwandikia siku 84; anastahili ngapi hasa?
+employment_terms|paternity_leave_days|siku 3|Mtoto wetu alizaliwa Jumamosi kwa wakati wake na bosi anataka nirudi Jumatatu. Sheria inanipa siku ngapi zenye malipo kama baba?
+employment_terms|elra_night_work|asilimia 5|Mimi ni mlinzi wa zamu ya usiku. Nyongeza ya malipo ya usiku haipungui kiwango gani?
+employment_terms|elra_sick_leave|126|Mpishi wetu ana kisukari, analazwa mara kwa mara. Kwenye mzunguko wa miezi 36 anaruhusiwa kuugua siku ngapi kwa jumla?
+employment_terms|cma_mediation_time_limit|siku 30|Bosi anakwepa vikao vya CMA makusudi; msuluhishi anaweza kuvuta hili mpaka siku ya ngapi?
+employment_terms|certificate_of_service_right|nafasi uliyofanyia kazi|Mwajiri wa zamani ameniandikia cheti cha huduma chenye jina langu tu; kimekosa nini?
+company_registration|company_name_maintenance_fee|50,000|Mhasibu wa kampuni yetu ya usafi anasema BRELA wanadai hela ya kulitunza jina letu; asitume zaidi ya shilingi ngapi?
+company_registration|company_name_change_fee|22,000|Tumenunua kampuni ya mtu na hatutaki jina lake la zamani; BRELA watatudai ngapi kuliandika jipya?
+company_registration|late_filing_penalty_monthly_fee|2,500|Kampuni yetu ya utalii ilisahau annual return tangu Januari; mita ya BRELA inasoma shilingi ngapi kila mwezi?
+company_registration|registration_certificate_processing_time|siku tatu|Tenda inafungwa wiki ijayo na wanataka certificate of incorporation; nikituma maombi leo bila kosa BRELA watatumia siku ngapi?
+company_registration|business_name_maintenance_fee|5,000|Fundi cherehani amesajili jina la biashara BRELA na kulipia usajili; mwaka unaofuata atadaiwa ngapi ili liendelee?
+company_registration|company_director_minimum_age|miaka 18|Nataka kumweka mwanangu kwenye bodi ya kampuni ya familia. Awe ametimiza umri gani?
+company_registration|company_registration_ladder|290,000|Kampuni yenye mtaji wa hisa wa milioni 35, ada ya kuisajili BRELA ni shilingi ngapi?
+company_registration|company_name_reservation_period|siku 30|Nimehifadhi jina BRELA lakini hela ya usajili bado sijapata, litanisubiri kwa muda gani?
+company_registration|brela_share_transfer_legal_effect|siku 28|Mwenzangu ameniuzia hisa zake zote. Msajili wa kampuni tumjulishe ndani ya siku ngapi?
+company_registration|company_registration_who_needs_what|NIDA;TIN|Mkurugenzi mtarajiwa anapaswa kuwa na namba zipi mkononi tunapofungua kampuni?
+company_registration|industrial_licence_small_or_large|100,000,000|Nina milioni 80 za kuanzisha kiwanda cha maji ya chupa; nikiongeza mpaka ngapi BRELA watanihamisha kwenye viwanda vikubwa?
+tax_administration|commissioner_objection_deadline|miezi 6|Mhasibu anasema TRA wanaweza kukaa na objection yetu hata mwaka mzima; sheria inawapa miezi mingapi?
+tax_administration|objection_deposit_requirement|theluthi moja|TRA wanadai milioni 30, sisi tunakubali milioni 3 tu. Ili objection ipokelewe tunatanguliza sehemu gani ya deni?
+tax_administration|tin_apply_deadline|siku 15|Dada alianza kusuka nywele kwa pesa jana. Akipitisha siku ngapi bila TIN ndio amevunja sheria?
+tax_administration|record_keeping_period|Miaka 5|Makaratasi ya mauzo na manunuzi ya dukani niyatunze mpaka lini kabla sijayachoma?
+tax_administration|tra_portal_login|OTP|Nimenunua simu mpya na sikumbuki neno la siri la TRA portal; nikiweka jingine watajuaje ni mimi, wanatuma nini?
+tax_administration|tax_currency_point_value|20,000|Kwenye barua ya faini ya kodi wameweka sarafu moja tu. Elfu 15 niliyo nayo inatosha?
+tax_administration|tax_no_records_penalty|200,000|Mkurugenzi alichoma ledger za kampuni na TRA wamegundua; adhabu ya kila mwezi ni shilingi ngapi?
+tax_administration|tax_refund_timing_interest|siku 90|Nimelipa kodi kupita kiasi na nimeomba nirudishiwe, uamuzi unatoka ndani ya siku ngapi?
+tax_administration|tra_pay_instalments_extension|kwa maandishi|mzee deni la TRA limenizidi nguvu, naombaje kulipa kidogo kidogo?
+tax_administration|tax_false_statement_penalty|asilimia 75|Mfanyabiashara mwenzangu aliandika nusu tu ya mauzo akijua kabisa na TRA wamemshika. Penalty ni percent ngapi ya kodi aliyoficha?
+income_tax|provisional_tax_instalments|awamu 4;3, 6, 9 na 12|Karakana yangu ni ya msimu na cash ni ngumu; provisional tax ya mwaka imekatwa vipande vingapi, na kila kimoja kinaangukia mwezi upi?
+income_tax|corporate_tax_rate|asilimia 30|Tumefunga mahesabu ya kampuni ya usafi, faida ni milioni 8. Kati ya hiyo nitenge percent ngapi ya kodi ya mapato?
+income_tax|presumptive_tax_bands|asilimia 4.0|mimi mtu binafsi, saluni yangu imeingiza milioni 75 mwaka huu; TRA wanachukua asilimia ngapi ya mauzo hayo?
+income_tax|presumptive_tax_ceiling|200,000,000|Supermarket yangu ndogo inakua haraka; mauzo yakipita wapi ndio TRA wananiondoa kwenye makadirio?
+income_tax|individual_income_tax_return|30 Juni|Nina duka la dawa, si kampuni. Hesabu za 2025 nimefunga Desemba; return ya income tax nina hadi tarehe ngapi?
+income_tax|depreciation_classes_rates|37.5|Tumenunua laptop kumi za call centre; kwenye hesabu za TRA mwaka wa kwanza tunazipunguzia thamani percent ngapi?
+income_tax|deduction_charitable_gifts_limit|asilimia 2|Tulichangia kituo cha yatima, tunaruhusiwa kukata mchango huo hadi kikomo gani cha mapato?
+income_tax|loss_carryforward_finance_act_2024|asilimia 60|Kiwanda chetu kilipoteza pesa 2021 hadi 2024 na 2025 tumepata milioni 100. Tunaweza kufuta hadi asilimia ngapi ya hiyo faida kwa hasara za nyuma?
+income_tax|minimum_turnover_tax|asilimia 1|kampuni ina loss ya mwaka wa tatu sasa, hiyo AMT inachukua ngapi ya mauzo?
+income_tax|depreciation_buildings_intangibles|asilimia 20|Nimejenga mabwawa ya zege ya kufugia samaki; mhasibu amepunguza thamani kwa asilimia 5 kama ofisi. Kiwango sahihi ni kipi?
+withholding_tax|royalties_wht_rate|asilimia 15|Publisher wangu wa Dar anataka kunilipa royalty ya riwaya; atanikata percent ngapi kwa ajili ya TRA?
+withholding_tax|wht_deadline|siku 7|Novemba tulimkata fundi wa AC withholding tax; ikifika Desemba tuna siku ngapi za kuiwasilisha?
+withholding_tax|wht_director_fees|asilimia 15|Mjumbe wa bodi asiye wa kudumu akilipwa sitting allowance ya ukurugenzi, withholding ni ngapi?
+withholding_tax|rent_wht_rate|ASILIMIA 10|Kampuni yetu ni wakala wa kuzuia na tunakodi ofisi. Kwenye pango tunamkata landlord kiasi gani?
+withholding_tax|dividend_withholding_rate|10%|kampuni yetu ndogo haipo soko la hisa, tukigawana dividend wenye hisa watu binafsi tunakatwa ngapi boss?
+withholding_tax|professional_service_fee_wht|5%|Nimempa wakili wa Dodoma laki sita kwa kazi ya mkataba, zuio la malipo yake ni asilimia ngapi?
+withholding_tax|wht_agent_failure_to_withhold|bado analazimika kuilipa|Tulimlipa mkandarasi bila kumkata zuio kwa bahati mbaya. Hiyo kodi sasa inakuwa mzigo wa nani mbele ya TRA?
+withholding_tax|wht_agent_late_interest_not_recoverable|mzigo wake mwenyewe|Tulipeleka WHT ya mshauri wiki tatu baadaye na TRA wakaongeza interest; tunaweza kumkata yeye au ni yetu?
+business_licence_levies|business_licence_expiry_30_june|miezi 12|Leseni yangu ya duka nimeipata tarehe 9 Septemba, itaisha baada ya muda gani?
+business_licence_levies|council_service_levy_rate_current|asilimia 0.25|Halmashauri wameniletea bili ya ushuru wa huduma. Nakaguaje kama wamepiga kwa rate sahihi ya mauzo yangu?
+business_licence_levies|business_licence_late_penalty|asilimia 25|Leseni ya duka la vipodozi ilikwisha Juni na leo ni Septemba. Juu ya ada yenyewe naanza kupigwa percent ngapi?
+business_licence_levies|council_hotel_levy_rate_current|asilimia 2|Nimefungua lodge ya vyumba sita Bagamoyo; kwenye kila bill ya chumba niweke pembeni percent ngapi ya halmashauri?
+business_licence_levies|market_dues_no_national_amount|meneja wa soko|Nimepata kizimba sokoni, ushuru wa kila siku naulizia kwa nani maana kila mtu anataja bei yake?
+business_licence_levies|business_licence_authority|kundi A|nataka kufanya biashara ya kuingiza magari toka Japan, licence yake naomba halmashauri au BRELA
+business_licence_levies|business_licence_renewal_tax_clearance|tax clearance|Ku-renew leseni ya biashara wananiambia niambatanishe karatasi za TRA, ni zipi hizo?
+business_licence_levies|business_licence_penalty_trading_without|50,000 hadi 300,000|Nimefungua kibanda cha dawa za mifugo bila leseni ya halmashauri, faini yake ikoje?
+business_licence_levies|business_licence_fee_paid_where|Baraza la Kijiji|Mama ana genge kijijini Rufiji; diwani anasema pesa ya leseni ipelekwe wilayani. Ofisi sahihi ni ipi?
+non_citizen_rules|gn487a_effective_date|28 Julai 2025|Mgeni anadai alifungua duka kabla marufuku ya GN 487A haijaanza kubana, yaani Juni 2025. Ni kweli, au ilikuwa siku gani?
+non_citizen_rules|gn487a_penalty_noncitizen|10,000,000|Muuza simu kutoka Rwanda anashtakiwa kwa GN 487A na anaomba faini ya milioni mbili; hakimu hawezi kushuka chini ya ngapi?
+non_citizen_rules|gn487a_penalty_citizen_facilitator|5,000,000|Dada yangu anamsimamia Mganda kibanda cha kutengeneza simu; yeye kama raia faini yake ni shilingi ngapi?
+non_citizen_rules|permit_class_a_investor|wawekezaji|Residence permit ya Class A inapewa mtu wa aina gani?
+non_citizen_rules|gn487a_total_prohibited_activities|15|Kuna biashara ngapi kwa jumla ambazo wasio raia wamepigwa marufuku?
+non_citizen_rules|penalty_imprisonment_non_citizen|miezi 6|Fundi simu Mrundi ametishiwa jela mwaka mzima kwa GN 487A; sheria inaishia miezi mingapi jamani?
+non_citizen_rules|gn487a_legal_authority|Sheria ya Leseni za Biashara|Mwanafunzi wa sheria hapa: waziri alipotoa GN 487A alitumia mamlaka ya Act gani?
+non_citizen_rules|gn487a_licensing_authority_no_issue_renew|hadi leseni hiyo itakapoisha|Mchina mwenye leseni ya duka tangu kabla ya marufuku, anaruhusiwa kuendelea mpaka lini?
+osha|OSHA_penalties|1,000,000|OSHA wakikuta karakana haijasajiliwa, faini inaanzia kiasi gani?
+osha|osha_licence_renewal_frequency|miezi 12|Mkaguzi wa OSHA ametupa leseni ya utii leo; tunamwona tena kwa ajili ya karatasi hiyo baada ya miezi mingapi?
+osha|OSHA_safety_officer_threshold|zaidi ya 20|Tukiwa na wafanyakazi kuanzia wangapi ndio tunateua mwakilishi wa usalama kati yao?
+osha|osha_registration_before_operations|KABLA|Nafungua workshop ya kuchomelea mwezi ujao, OSHA nasajili kabla ya kufungua au nikishaanza?
+osha|osha_vs_wcf_roles|WCF|Kidole cha fundi wetu kimekatwa na mashine; ameenda ofisi ya OSHA kudai pesa wakamrudisha. Aende wapi?
+osha|electrical_test_fee_reduction|150,000|Nafungua petrol station Sikonge kijijini; fundi anasema vipimo vinne vya umeme vya OSHA ni 650,000. Bei ya sasa ni ipi?
+trademarks_ip|trademark_fees|60,000|kusajili nembo moja ya biashara yangu ya mkate BRELA ni sh ngapi boss?
+trademarks_ip|patent_term|miaka 10|Nimebuni mashine ya kukoboa mpunga; hataza yake inalindwa kwa miaka mingapi ya mwanzo?
+trademarks_ip|BRELA_COSOTA_split|COSOTA|Redio inapiga wimbo wangu bila ruhusa na nataka kuusajili; mlango wa kwanza ni ofisi gani?
+trademarks_ip|application_fee_patent|12,000|Ombi la patent linalipiwa kiasi gani mwanzoni?
+trademarks_ip|trademark_foreigners_and_companies|wakala wa alama za biashara|Mshirika wetu ni raia wa Uturuki na anataka kusajili brand yake hapa, apitie kwa nani?
+trademarks_ip|trademark_registration_criteria_documents|picha au mchoro wa alama|Nikituma maombi ya kusajili logo naambatisha vitu gani?
+trademarks_ip|trademark_fees|30,000|Alama ya biashara yangu inakaribia kuisha muda, renewal wanachaji bei gani

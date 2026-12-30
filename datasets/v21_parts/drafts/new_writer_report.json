@@ -15,7 +15,7 @@
   },
   "ANSWER_2F": {
    "new_drafts": 791,
-   "real_user": 564,
+   "real_user": 562,
    "by_shape": {
     "2": 791
    },
@@ -33,7 +33,7 @@
   },
   "COMPUTE": {
    "new_drafts": 700,
-   "real_user": 400,
+   "real_user": 399,
    "by_shape": {
     "1": 464,
     "2": 130,
@@ -55,7 +55,7 @@
   },
   "MULTI_LIMB": {
    "new_drafts": 391,
-   "real_user": 194,
+   "real_user": 192,
    "by_shape": {
     "2": 293,
     "3": 98

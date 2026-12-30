@@ -45,3 +45,10 @@ datasets/v21_parts/drafts/*.json text eol=lf
 datasets/qwen17_v21/*.jsonl text eol=lf
 datasets/qwen17_v21/*.json text eol=lf
 docs/founder_sample_v21_30.json text eol=lf
+# v21 DEV set (track T4): the builder writes LF and the committed files are compared with its output
+eval/dev_v21_full/*.jsonl text eol=lf
+eval/dev_v21_full/*.json text eol=lf
+eval/dev_v21_full/bank/*.txt text eol=lf
+docs/review/v21_dev_full_review.md text eol=lf
+# the detector the DEV set was frozen with (founder, 2026-12-30, option A): pinned by sha256
+eval/v21_pins/*.py text eol=lf

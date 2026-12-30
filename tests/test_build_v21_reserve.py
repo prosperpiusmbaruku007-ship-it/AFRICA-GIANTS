@@ -70,9 +70,11 @@ def test_a_reply_repeats_only_over_one_fact_and_at_most_six_times(rows):
 
 
 def test_a_carried_row_is_byte_for_byte_and_a_re_render_changes_only_the_facts(rows, pool):
+    fixed = R.load_fixes()
+    assert {r["v21_from"] for r in rows if r["v21_origin"] == "reply_renewed"} == {f["row"] for f in fixed} and len(fixed) == 5               # only the replies corrected by a G2 verdict differ (founder, 2026-12-30)
     for r in rows:
         old = pool[r["v21_from"]]
-        assert r["question"] == old["question"] and r["messages"][0] == old["messages"][0] and r["messages"][2] == old["messages"][2], r["id"]
+        assert r["question"] == old["question"] and r["messages"][0] == old["messages"][0] and (r["messages"][2] == old["messages"][2]) == (r["v21_origin"] != "reply_renewed"), r["id"]
         if r["v21_origin"] == "carried":
             assert r["messages"] == old["messages"], r["id"]
         else:
@@ -99,9 +101,9 @@ def test_do_not_carry_rows_are_absent_and_the_counts_match_the_report_and_the_fi
     out = collections.Counter(s["family"] for s in R.load_swaps())                                           # the formal rows that left for new real-user rows (founder, 2026-12-29, C)
     assert out == {"U": 26, "ABSTAIN_H08": 22, "ANSWER_2F": 1}
     for f, c in rep["families"].items():
-        assert (c["carried"] + c["re_rendered"] + out[f], c["real_user"], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
+        assert (c["carried"] + c["re_rendered"] + c["reply_renewed"] + out[f], c["real_user"], c["still_to_write"] - out[f]) == (fit[f]["carried_byte_for_byte"] + fit[f]["re_rendered"], fit[f]["real_user_filled"], fit[f]["new"]), f
         if not out[f]:
-            assert (c["carried"], c["re_rendered"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
+            assert (c["carried"], c["re_rendered"] + c["reply_renewed"]) == (fit[f]["carried_byte_for_byte"], fit[f]["re_rendered"]), f
 
 
 def _swap_rows():
@@ -129,3 +131,32 @@ def test_every_swapped_cell_has_its_new_real_user_rows(rows):
     need = collections.Counter((s["family"], s["rule"], s["topic"]) for s in R.load_swaps())
     assert sum(need.values()) == 49 and {k: (n, have[k]) for k, n in need.items() if have[k] < n} == {}
     assert not {s["row"] for s in R.load_swaps()} & {r["v21_from"] for r in rows if r["v21_family"] in ("U", "ABSTAIN_H08", "ANSWER_2F")}
+
+
+# ---- reply fixes: the same row with a corrected reply (founder, 2026-12-30) ----
+def _fix_row():
+    return {"id": "v21_1", "kind": "answer", "covers": True, "question": "q", "answer": "zamani", "facts": ["f"], "v21_from": "v18:a", "v21_origin": "re_rendered", "v21_answering_key": "k", "source": "ap:k", "messages": [{"role": "system", "content": "s"}, {"role": "user", "content": "u"}, {"role": "assistant", "content": '{"covers": true, "answer": "zamani"}'}]}
+
+
+def test_a_reply_fix_changes_the_reply_everywhere_and_nothing_else():
+    old = _fix_row()
+    (r,) = R.fix_replies([old], [{"row": "v18:a", "reply": "mpya"}])
+    assert r["answer"] == "mpya" and json.loads(r["messages"][-1]["content"]) == {"covers": True, "answer": "mpya"}
+    assert old == _fix_row() and {k for k in r if r[k] != old.get(k)} == {"answer", "messages", "v21_origin", "source"} and r["v21_origin"] == "reply_renewed"
+
+
+@pytest.mark.parametrize("fixes", [[{"row": "v18:none", "reply": "x"}], [{"row": "v18:a", "reply": "zamani"}], [{"row": "v18:a", "reply": " "}], [{"row": "v18:a", "reply": "x"}, {"row": "v18:a", "reply": "y"}]])
+def test_a_reply_fix_that_does_not_apply_is_refused(fixes):
+    with pytest.raises(ValueError):
+        R.fix_replies([_fix_row()], fixes)
+
+
+def test_a_reply_fix_never_touches_an_abstaining_row():
+    with pytest.raises(ValueError):
+        R.fix_replies([dict(_fix_row(), covers=False, answer="")], [{"row": "v18:a", "reply": "x"}])
+
+
+def test_every_listed_fix_is_in_the_committed_reserve(rows):
+    by = {r["v21_from"]: r for r in rows if r["kind"] != "understand"}
+    fixes = R.load_fixes()
+    assert len(fixes) == 5 and all(by[f["row"]]["answer"] == f["reply"] for f in fixes)

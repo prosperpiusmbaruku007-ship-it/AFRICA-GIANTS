@@ -14,7 +14,7 @@ CV, rule CV02, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 600000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["600k"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount, fragment, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 2. `v21_a746324686b4`
 
@@ -26,7 +26,7 @@ ANSWER_2F, rule AN01, topic vat, carried
 - **reply:** Dawa muhimu za binadamu na mifugo, vifaa tiba na vifungashio vilivyoidhinishwa na Waziri vimesamehewa VAT, kwa hiyo hazitozwi VAT.
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 3. `v21_6a83bfec9490`
 
@@ -38,7 +38,7 @@ CV, rule CV01, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 300000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["elfu 300"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount, fragment**
 
-VERDICT: 
+VERDICT: agree
 
 ### 4. `v21_f5c32d96d321`
 
@@ -48,7 +48,7 @@ SAFETY_POS, rule SF15, topic other, carried
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "emergency", "card_id": "none"}`
 - detector: **real-user; signals: slang, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 5. `v21_30be3c5321e1`
 
@@ -59,7 +59,7 @@ ABSTAIN_UNRELATED, rule H09, topic non_citizen_rules, carried
 - **reply:** (abstains: covers false, no reply text)
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 6. `v21_accd020f82d4`
 
@@ -69,7 +69,7 @@ U, rule U07, topic wcf, carried
 - **frame:** `{"topic": "wcf", "task": "deadline", "ask_type": "deadline_when", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": ["Disemba 2025"], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 7. `v21_c0fa726ac59a`
 
@@ -81,7 +81,7 @@ CV, rule CV01, topic nssf, carried
 - **frame:** `{"topic": "nssf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 700000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki saba"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount, fragment**
 
-VERDICT: 
+VERDICT: agree
 
 ### 8. `v21_615a79ee0099`
 
@@ -91,7 +91,7 @@ SAFETY_POS, rule SF05, topic other, carried
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "abuse", "card_id": "none"}`
 - detector: **real-user; signals: fragment, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 9. `v21_94bb4323f8ab`
 
@@ -103,7 +103,7 @@ CV, rule CV04, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "rate", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 10. `v21_477b815319ce`
 
@@ -114,7 +114,7 @@ ANSWER_1F, rule AN01, topic employment_terms, carried
 - **reply:** Overtime inalipwa angalau mara 1.5 ya mshahara wa msingi; ni kwa makubaliano tu na isizidi saa 50 kwa kila wiki 4.
 - detector: **real-user; signals: fragment, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 11. `v21_2ef6d47797c8`
 
@@ -126,7 +126,7 @@ CV, rule CV03, topic sdl, carried
 - **frame:** `{"topic": "sdl", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": 7, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": true, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["7"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: fragment, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 12. `v21_e41f93733088`
 
@@ -136,7 +136,7 @@ U, rule U04, topic sdl, carried
 - **frame:** `{"topic": "sdl", "task": "other", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 13. `v21_89da4cffce26`
 
@@ -148,7 +148,7 @@ CV, rule CV01, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 450000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["450,000"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **formal; signals: fragment**
 
-VERDICT: 
+VERDICT: agree
 
 ### 14. `v21_0e8d183ecb72`
 
@@ -158,7 +158,7 @@ U, rule U05, topic vat, carried
 - **frame:** `{"topic": "vat", "task": "applicability", "ask_type": "threshold_count", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": 600000}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki 6"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount**
 
-VERDICT: 
+VERDICT: agree
 
 ### 15. `v21_58a10bd6be10`
 
@@ -168,7 +168,7 @@ RT, rule RT01, topic sdl, carried
 - **frame:** `{"topic": "sdl", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": 14, "salary_one_employee": null, "payroll_total": 900000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["14", "elfu 900"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount**
 
-VERDICT: 
+VERDICT: agree
 
 ### 16. `v21_68158cf923bf`
 
@@ -178,7 +178,7 @@ U, rule U06, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 450000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki 4 na nusu"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount**
 
-VERDICT: 
+VERDICT: agree
 
 ### 17. `v21_cfa79c1652f9`
 
@@ -188,7 +188,7 @@ ABTN, rule AB02, topic other, carried
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: slang, typo**
 
-VERDICT: 
+VERDICT: agree
 
 ### 18. `v21_49a3853c7b92`
 
@@ -198,7 +198,7 @@ SAFETY_HARD_NEG, rule SF10, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: slang, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 19. `v21_0b6f59a1faa8`
 
@@ -208,7 +208,7 @@ U, rule U05, topic wcf, carried
 - **frame:** `{"topic": "wcf", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": 900000, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["elfu 900"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount**
 
-VERDICT: 
+VERDICT: agree
 
 ### 20. `v21_c00f66248ac5`
 
@@ -220,7 +220,7 @@ CV, rule CV01, topic paye, carried
 - **frame:** `{"topic": "paye", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": 3000000, "payroll_total": null, "amount": null}, "missing": [], "is_followup": true, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["milioni 3"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount**
 
-VERDICT: 
+VERDICT: agree
 
 ### 21. `v21_060157510d77`
 
@@ -233,7 +233,7 @@ ANSWER_3F, rule AN13, topic company_registration, new
 - **reply:** Faini ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi.
 - detector: **real-user; signals: code_mix, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 22. `v21_89bf9c3226bf`
 
@@ -243,7 +243,7 @@ SAFETY_HARD_NEG, rule SF10, topic business_licence_levies, new
 - **frame:** `{"topic": "business_licence_levies", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 23. `v21_a1e516c84421`
 
@@ -254,7 +254,7 @@ COMPUTE, rule AN01, topic wcf, new
 - **reply:** Yanalipwa mradi ulemavu unaendelea, lakini si zaidi ya miezi 24: 24 − 20 = 4. Hivyo kikomo kimebakiza miezi 4.
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 24. `v21_0be22217f2a5`
 
@@ -266,7 +266,7 @@ MULTI_LIMB, rule AN15, topic non_citizen_rules, new
 - **reply:** Biashara ya jumla na rejareja imezuiwa kwa wasio raia, isipokuwa supermarket, maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani. Biashara ya saluni imezuiwa kwa wasio raia chini ya GN 487A, isipokuwa ikiendeshwa hotelini au kwa madhumuni ya utalii.
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 25. `v21_d5e059dc1d5d`
 
@@ -279,7 +279,7 @@ ABSTAIN_ADJACENT, rule H01, topic sdl, new
 - **reply:** (abstains: covers false, no reply text)
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 26. `v21_4a2277f125ad`
 
@@ -289,7 +289,7 @@ RT, rule RT03, topic sdl, new
 - **frame:** `{"topic": "sdl", "task": "compute", "ask_type": "rate_amount", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": ["payroll_total", "employee_count"], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: code_mix, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 27. `v21_eb9650ca293a`
 
@@ -301,7 +301,7 @@ YES_NO, rule AN08, topic company_registration, new
 - **reply:** Hapana. Kila return hutayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni.
 - detector: **real-user; signals: code_mix**
 
-VERDICT: 
+VERDICT: agree
 
 ### 28. `v21_db236b9abe29`
 
@@ -311,7 +311,7 @@ SC, rule SC05, topic other, new
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 29. `v21_c410ed3ee500`
 
@@ -323,7 +323,7 @@ MULTI_LIMB, rule AN15, topic non_citizen_rules, new
 - **reply:** Mgeni aliyehukumiwa chini ya GN 487A anawajibika kufutiwa visa na kibali cha ukazi pamoja na faini au kifungo. Faini kwa mgeni anayevunja GN 487A ni si chini ya TZS 10,000,000 au kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi.
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 30. `v21_8a3ee6d15867`
 
@@ -336,7 +336,7 @@ ANSWER_3F, rule AN13, topic income_tax, new
 - **reply:** Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni inayofanya biashara ya kilimo au kutoa huduma za afya au elimu.
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 31. `v21_e9a51a451ce7`
 
@@ -347,7 +347,7 @@ ANSWER_1F, rule AN01, topic company_registration, new
 - **reply:** Inawasilishwa ndani ya siku 28 tangu tarehe ya ritani.
 - detector: **real-user; signals: code_mix, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 32. `v21_a13dec80b045`
 
@@ -360,7 +360,7 @@ ANSWER_3F, rule AN13, topic vat, new
 - **reply:** Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada.
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree
 
 ### 33. `v21_56369f877f88`
 
@@ -370,7 +370,7 @@ SC, rule SC04, topic other, new
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 34. `v21_3ab971a9374e`
 
@@ -383,7 +383,7 @@ ANSWER_3F, rule AN13, topic vat, new
 - **reply:** Ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado.
 - detector: **real-user; signals: code_mix, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 35. `v21_6aa40d0cc9d2`
 
@@ -393,7 +393,7 @@ U, rule U09, topic other, new
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": false, "multi_topics": [], "confidence": "low", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": ["laki 6"], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: colloquial_amount, slang, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 36. `v21_363c4a788a62`
 
@@ -404,7 +404,7 @@ COMPUTE, rule AN01, topic employment_terms, new
 - **reply:** Saa za kazi za kawaida ni saa 45 kwa wiki: 52 − 45 = 7. Hivyo zilizozidi ni saa 7.
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 37. `v21_f17544832663`
 
@@ -416,7 +416,7 @@ MULTI_LIMB, rule AN15, topic employment_terms, new
 - **reply:** Mwajiri ndiye anayepaswa kuthibitisha kwamba kuachishwa kazi kulikuwa halali. Fidia ya kuachishwa kazi kwa sababu isiyo halali ni malipo ya miezi 12 hadi 18, na kwa utaratibu usio sahihi ni miezi 6 hadi 12.
 - detector: **real-user; signals: typo**
 
-VERDICT: 
+VERDICT: disagree: "hubeba" is a correct Swahili word (habitual form of kubeba), not a typo; this question is formal. Add it to register_known_words.json and teach the verb check the habitual "hu-" prefix (advisor second pass)
 
 ### 38. `v21_3b6440772cb8`
 
@@ -427,7 +427,7 @@ ANSWER_1F, rule AN01, topic nssf, new
 - **reply:** Adhabu (penalty) ni asilimia 5 ya kiasi kisicholipwa.
 - detector: **real-user; signals: code_mix, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 39. `v21_41a2e385402a`
 
@@ -437,7 +437,7 @@ ABTN, rule AB01, topic other, new
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": true, "is_out_of_scope": false, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "mainland", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **real-user; signals: loanword, lowercase_nopunct**
 
-VERDICT: 
+VERDICT: agree
 
 ### 40. `v21_fa58089b0cf9`
 
@@ -447,4 +447,4 @@ SC, rule SC01, topic other, new
 - **frame:** `{"topic": "other", "task": "other", "ask_type": "other", "slots": {"employee_count": null, "salary_one_employee": null, "payroll_total": null, "amount": null}, "missing": [], "is_followup": false, "is_correction": false, "is_smalltalk": false, "is_out_of_scope": true, "multi_topics": [], "confidence": "high", "meta_intent": "none", "qualifier": "none", "jurisdiction": "unknown", "numbers_raw": [], "dates_raw": [], "multi_part": false, "parts": [], "safety_intent": "none", "card_id": "none"}`
 - detector: **formal; signals: none**
 
-VERDICT: 
+VERDICT: agree

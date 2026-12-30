@@ -268,10 +268,22 @@ def test_verdict_58_pure_english_is_not_code_mixing_and_a_mixed_message_still_is
 
 
 def test_verdict_the_two_wrong_known_words_count_as_slips():
-    assert not {"adabu", "inakua"} & D.known_words() and len(D.known_words()) == 129
+    assert not {"adabu", "inakua"} & D.known_words() and len(D.known_words()) == 130
     assert _typos("adabu ya kuchelewa PAYE ni ipi") == ["adabu"] and _typos("If I pay NSSF late kwa miezi mingi, penalty inaongezeka tu au inakua flat?") == ["inakua"]
 
 
 def test_verdicts_42_54_60_65_stay_acceptable_misses():
     for q in ("kodi ya mafunzo ya ufundi ya kumi inakuwaje?", "kampuni ikiingia dse kodi ndogo inaisha lini baada ya kuorodheshwa", "WHT mwisho wa kulipa", "rafiki yangu anasema paye ya mabano ya pili ni asilimia 9, kiwango halisi cha sasa ni kipi"):
         assert D.detect(q, lexicon=_real())["verdict"] == "formal", q
+
+
+def test_verdict_2026_12_30_hubeba_and_the_habitual_hu_are_correct_swahili():
+    """founder with the advisor, G2 batch 02 row 37: `hubeba` (habitual of kubeba) was called a slip. hu + a stem the lexicon holds as ku-... is a verb form; hu + anything else is not."""
+    lex = _real()
+    assert "hubeba" in D.known_words() and _typos("mizigo hubeba kodi gani") == []
+    for w in ("hukusanya", "hufika"):
+        assert "ku" + w[2:] in lex and D.is_verb_form(w, lex) and _typos("mamlaka %s kodi" % w) == [], w
+    for w in ("hudma", "huuma", "hudmua"):                                             # slips of huduma, hudumu
+        assert not D.is_verb_form(w, lex) and _typos("naomba %s hii" % w) == [w], w
+    assert "kuilpa" in lex and not D.is_verb_form("huilpa", lex)                       # the lexicon also holds slips that recur; a hu- form of one is still a slip
+    assert not D.is_verb_form("hukusanya", {w: c for w, c in lex.items() if w != "kukusanya"})

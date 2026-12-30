@@ -1,0 +1,16 @@
+{
+ "frozen": true,
+ "why": "every condition of freeze_dev_v21_full.py held",
+ "review_items": 171,
+ "review_batches": 5,
+ "waiting_items": 0,
+ "independence_pairs": 26,
+ "same_fact_items": 29,
+ "safety_rewrites": 34,
+ "index_items": 47,
+ "to_read_now": 12,
+ "read_elsewhere": 3,
+ "to_read_again": 13,
+ "verdict_fields_empty": 0,
+ "draft_sha256": "57950a2c7a07e4c430004f3a7dd6466f52bbdb40652726206518607f1d0a4af7"
+}

@@ -1,0 +1,348 @@
+{
+ "rule": "founder 2026-12-28: contains a whole earlier question of 3+ words, or equals one plus only a name, filler or tag; 2026-12-29: a bare topic name (no verb or question word, up to 4 words) is not a question",
+ "items_checked": 730,
+ "blocking": [
+  "EQUAL",
+  "QUESTION",
+  "KEYWORDS"
+ ],
+ "by_class": {
+  "TOPIC": 35,
+  "QUESTION": 2
+ },
+ "hits": [
+  {
+   "item_id": "dv21f_s064r1",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s070",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s072",
+   "class": "TOPIC",
+   "share": 0.19,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08790",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s083r1",
+   "class": "TOPIC",
+   "share": 0.25,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01407",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s096r1",
+   "class": "TOPIC",
+   "share": 0.19,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08879",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s106r1",
+   "class": "TOPIC",
+   "share": 0.15,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17018",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s129",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17012",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_s152",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17009",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_y018",
+   "class": "TOPIC",
+   "share": 0.2,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16986",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_m004",
+   "class": "TOPIC",
+   "share": 0.33,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07232",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_m018",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c013",
+   "class": "TOPIC",
+   "share": 0.18,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12280",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c014",
+   "class": "TOPIC",
+   "share": 0.21,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08764",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c015",
+   "class": "TOPIC",
+   "share": 0.25,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08898",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c019r1",
+   "class": "TOPIC",
+   "share": 0.3,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_08974",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c020",
+   "class": "TOPIC",
+   "share": 0.33,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08898",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c026",
+   "class": "TOPIC",
+   "share": 0.19,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_16983",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_c031",
+   "class": "TOPIC",
+   "share": 0.17,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_08764",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a002",
+   "class": "TOPIC",
+   "share": 0.21,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_12296",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a024",
+   "class": "TOPIC",
+   "share": 0.38,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a026",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v19",
+   "file": "datasets/qwen17_v19/train.jsonl",
+   "row_id": "q19_01407",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a035",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17018",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a041",
+   "class": "TOPIC",
+   "share": 0.18,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a047",
+   "class": "TOPIC",
+   "share": 0.21,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17018",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_a080",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_t015",
+   "class": "TOPIC",
+   "share": 0.17,
+   "family": "v18",
+   "file": "datasets/qwen17_v18/train.jsonl",
+   "row_id": "q18_05903",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_w023",
+   "class": "TOPIC",
+   "share": 0.23,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_w024",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_f031",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16986",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_f032",
+   "class": "TOPIC",
+   "share": 0.33,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_o023",
+   "class": "TOPIC",
+   "share": 0.38,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_16986",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_l014",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_17018",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_l035",
+   "class": "TOPIC",
+   "share": 0.27,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_v021",
+   "class": "QUESTION",
+   "share": 1.0,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07266",
+   "ruled_independent": true
+  },
+  {
+   "item_id": "dv21f_v023",
+   "class": "TOPIC",
+   "share": 0.6,
+   "family": "v17",
+   "file": "datasets/qwen17/train.jsonl",
+   "row_id": "q17_07232",
+   "ruled_independent": false
+  },
+  {
+   "item_id": "dv21f_v047",
+   "class": "QUESTION",
+   "share": 0.8,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_11198",
+   "ruled_independent": true
+  },
+  {
+   "item_id": "dv21f_v050",
+   "class": "TOPIC",
+   "share": 0.33,
+   "family": "v20",
+   "file": "datasets/qwen17_v20/train.jsonl",
+   "row_id": "q17_17027",
+   "ruled_independent": false
+  }
+ ]
+}
