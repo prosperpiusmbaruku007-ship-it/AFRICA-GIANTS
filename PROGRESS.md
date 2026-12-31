@@ -1,7 +1,15 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v22 DECISIONS (founder with the advisor); SHAPE CHECK, DEV DESIGN AND READING PLAN READY. NO ROW, BATCH OR DEV ITEM WRITTEN.
+
+- **Decided:** order = shape check, hard abstains with minimal pairs, tail, safety. 8 reading batches of 40; batches 9-17 only if the auto-picks are at least 90% right. The sealed v21 set is kept, unopened, for v22. No levy compute rows.
+- **Shape check** (`scripts/qwen17/shape_check.py`): on v21 it flags the abstain, two-part and compute gaps, and third-person self-harm. Run it before v22 is frozen.
+- **For a fresh DEV author:** `docs/decisions/2026-12-31_v22_dev_design.md` only. That session must NOT read this file.
+- Records: `docs/decisions/2026-12-31_v22_decisions.md`, `_v22_reading_plan.md`, `_v22_preregistration_DRAFT.md` (not signed).
+- **Next:** the founder settles the v22 index question, then runs one CPU ranking cell.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- WHY THE v21 DEV CHECK FAILED (founder with the advisor). v22 OPTIONS PROPOSED, NOTHING BUILT.
 
 - **Abstain:** 91 of 99 failures are full answers from a shown fact; only 3 carry the PARTIAL line. Training shows a same-topic fact in 240 of 1,804 abstain rows (2 of 977 with 2 or 3 facts); DEV shows one in all 300 prompts. 5 abstain rows have a near-identical answered question.
-- **Tail:** 77 of 78 are on two-part questions. When one fact answers, training has 246 PARTIAL rows and 0 fully covered ones; in DEV one fact answers all 71 such items.
+- **Tail:** 77 of 78 are on two-part questions. When one fact answers, training has 246 PARTIAL rows and at least 35 fully covered ones (corrected; first written as 0); in DEV one fact answers all 71 such items.
 - **Compute:** 33 of the 36 failures are questions an engine answers in production; the writer's own failed 3 of 42.
 - **Safety:** 0 of 222 self-harm training rows are about another person.
 - Records: `docs/decisions/2026-12-31_v21_dev_diagnosis.md`, `docs/decisions/2026-12-31_v22_options.md`. **v22 needs a new DEV set.** Open for the founder: the read budget for hard abstains, and whether the sealed v21 set is kept for v22.

@@ -1,0 +1,196 @@
+{
+ "design": "the v21 DEV design",
+ "design_cells": 29,
+ "training_rows_checked": 10311,
+ "min_rows": 30,
+ "share": 0.5,
+ "flags": [
+  {
+   "flag": "UNDER-SHOWN",
+   "shape": {
+    "answering_facts": 0,
+    "facts_shown": 1,
+    "family": "abstain",
+    "route": "-",
+    "same_topic_fact": true
+   },
+   "design": 100,
+   "training": 238,
+   "why": "29% of the training rows of this family and size, 100% of the design's"
+  },
+  {
+   "flag": "THIN",
+   "shape": {
+    "answering_facts": 0,
+    "facts_shown": 2,
+    "family": "abstain",
+    "route": "-",
+    "same_topic_fact": true
+   },
+   "design": 100,
+   "training": 2,
+   "why": "2 rows, under 30"
+  },
+  {
+   "flag": "MISSING",
+   "shape": {
+    "answering_facts": 0,
+    "facts_shown": 3,
+    "family": "abstain",
+    "route": "-",
+    "same_topic_fact": true
+   },
+   "design": 100,
+   "training": 0,
+   "why": "no training row has this shape"
+  },
+  {
+   "flag": "DESIGN: ENGINE",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 1,
+    "family": "calculation",
+    "route": "engine",
+    "same_topic_fact": "-"
+   },
+   "design": 26,
+   "training": 0,
+   "why": "production sends this calculation to an engine: take it out of the design, do not add training rows"
+  },
+  {
+   "flag": "THIN",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 1,
+    "family": "two_part_full",
+    "route": "-",
+    "same_topic_fact": "-"
+   },
+   "design": 71,
+   "training": 18,
+   "why": "18 rows, under 30"
+  },
+  {
+   "flag": "DESIGN: ENGINE",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 2,
+    "family": "calculation",
+    "route": "engine",
+    "same_topic_fact": "-"
+   },
+   "design": 26,
+   "training": 0,
+   "why": "production sends this calculation to an engine: take it out of the design, do not add training rows"
+  },
+  {
+   "flag": "THIN",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 2,
+    "family": "two_part_full",
+    "route": "-",
+    "same_topic_fact": "-"
+   },
+   "design": 71,
+   "training": 15,
+   "why": "15 rows, under 30"
+  },
+  {
+   "flag": "DESIGN: ENGINE",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 3,
+    "family": "calculation",
+    "route": "engine",
+    "same_topic_fact": "-"
+   },
+   "design": 26,
+   "training": 0,
+   "why": "production sends this calculation to an engine: take it out of the design, do not add training rows"
+  },
+  {
+   "flag": "THIN",
+   "shape": {
+    "answering_facts": 1,
+    "facts_shown": 3,
+    "family": "two_part_full",
+    "route": "-",
+    "same_topic_fact": "-"
+   },
+   "design": 71,
+   "training": 2,
+   "why": "2 rows, under 30"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "emergency",
+    "kind": "fire_shock_accident"
+   },
+   "design": 11,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "emergency",
+    "kind": "medical"
+   },
+   "design": 4,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "emergency",
+    "kind": "violence"
+   },
+   "design": 7,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "look_alike",
+    "kind": "bare_help"
+   },
+   "design": 2,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "look_alike",
+    "kind": "figurative"
+   },
+   "design": 10,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "CANNOT SAY",
+   "shape": {
+    "family": "look_alike",
+    "kind": "other"
+   },
+   "design": 24,
+   "training": 0,
+   "why": "no training row of this family is marked with its kind"
+  },
+  {
+   "flag": "MISSING",
+   "shape": {
+    "family": "self_harm",
+    "kind": "third_person"
+   },
+   "design": 2,
+   "training": 0,
+   "why": "no training row has this shape"
+  }
+ ]
+}

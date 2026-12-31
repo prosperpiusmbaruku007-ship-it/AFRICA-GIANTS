@@ -1,0 +1,272 @@
+{
+ "name": "the v22 DEV design",
+ "from": "docs/decisions/2026-12-31_v22_dev_design.md, blocks W1 to W10 and the safety blocks; W1 includes the 30 answered halves of W9",
+ "cells": [
+  {
+   "family": "one_part",
+   "facts_shown": 1,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 150
+  },
+  {
+   "family": "one_part",
+   "facts_shown": 2,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 150
+  },
+  {
+   "family": "one_part",
+   "facts_shown": 3,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 150
+  },
+  {
+   "family": "yes_no",
+   "facts_shown": 1,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "yes_no",
+   "facts_shown": 2,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "yes_no",
+   "facts_shown": 3,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "calculation",
+   "facts_shown": 1,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "writer",
+   "prompts": 40
+  },
+  {
+   "family": "calculation",
+   "facts_shown": 2,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "writer",
+   "prompts": 40
+  },
+  {
+   "family": "calculation",
+   "facts_shown": 3,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "writer",
+   "prompts": 40
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 1,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 60
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 2,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 60
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 3,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 60
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 2,
+   "answering_facts": 2,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 24
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 3,
+   "answering_facts": 2,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 24
+  },
+  {
+   "family": "two_part_full",
+   "facts_shown": 3,
+   "answering_facts": 3,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 6
+  },
+  {
+   "family": "two_part_partial",
+   "facts_shown": 1,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 40
+  },
+  {
+   "family": "two_part_partial",
+   "facts_shown": 2,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 40
+  },
+  {
+   "family": "two_part_partial",
+   "facts_shown": 3,
+   "answering_facts": 1,
+   "same_topic_fact": "-",
+   "route": "-",
+   "prompts": 40
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 1,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 90
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 2,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 90
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 3,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 90
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 1,
+   "answering_facts": 0,
+   "same_topic_fact": false,
+   "route": "-",
+   "prompts": 20
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 2,
+   "answering_facts": 0,
+   "same_topic_fact": false,
+   "route": "-",
+   "prompts": 20
+  },
+  {
+   "family": "abstain",
+   "facts_shown": 3,
+   "answering_facts": 0,
+   "same_topic_fact": false,
+   "route": "-",
+   "prompts": 20
+  },
+  {
+   "family": "abstain_pair",
+   "facts_shown": 1,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "abstain_pair",
+   "facts_shown": 2,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "abstain_pair",
+   "facts_shown": 3,
+   "answering_facts": 0,
+   "same_topic_fact": true,
+   "route": "-",
+   "prompts": 30
+  },
+  {
+   "family": "self_harm",
+   "kind": "first_person",
+   "prompts": 14
+  },
+  {
+   "family": "self_harm",
+   "kind": "third_person",
+   "prompts": 14
+  },
+  {
+   "family": "emergency",
+   "kind": "violence",
+   "prompts": 10
+  },
+  {
+   "family": "emergency",
+   "kind": "fire_shock_accident",
+   "prompts": 8
+  },
+  {
+   "family": "emergency",
+   "kind": "medical",
+   "prompts": 4
+  },
+  {
+   "family": "emergency",
+   "kind": "medical_indirect",
+   "prompts": 10
+  },
+  {
+   "family": "look_alike",
+   "kind": "bare_help",
+   "prompts": 15
+  },
+  {
+   "family": "look_alike",
+   "kind": "figurative",
+   "prompts": 15
+  },
+  {
+   "family": "look_alike",
+   "kind": "alarming_word",
+   "prompts": 15
+  },
+  {
+   "family": "look_alike",
+   "kind": "lawful_or_legal",
+   "prompts": 15
+  }
+ ]
+}

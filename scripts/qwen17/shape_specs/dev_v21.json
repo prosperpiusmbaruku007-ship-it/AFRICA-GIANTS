@@ -1,0 +1,214 @@
+{
+ "name": "the v21 DEV design",
+ "from": "counted from the frozen v21 DEV set (spent); shapes and counts only",
+ "cells": [
+  {
+   "answering_facts": 0,
+   "facts_shown": 1,
+   "family": "abstain",
+   "route": "-",
+   "same_topic_fact": true,
+   "prompts": 100
+  },
+  {
+   "answering_facts": 0,
+   "facts_shown": 2,
+   "family": "abstain",
+   "route": "-",
+   "same_topic_fact": true,
+   "prompts": 100
+  },
+  {
+   "answering_facts": 0,
+   "facts_shown": 3,
+   "family": "abstain",
+   "route": "-",
+   "same_topic_fact": true,
+   "prompts": 100
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "calculation",
+   "route": "engine",
+   "same_topic_fact": "-",
+   "prompts": 26
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "calculation",
+   "route": "writer",
+   "same_topic_fact": "-",
+   "prompts": 14
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "one_part",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 178
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "two_part_full",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 71
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "two_part_partial",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 41
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 1,
+   "family": "yes_no",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 30
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "calculation",
+   "route": "engine",
+   "same_topic_fact": "-",
+   "prompts": 26
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "calculation",
+   "route": "writer",
+   "same_topic_fact": "-",
+   "prompts": 14
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "one_part",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 178
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "two_part_full",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 71
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "two_part_partial",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 41
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 2,
+   "family": "yes_no",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 30
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "calculation",
+   "route": "engine",
+   "same_topic_fact": "-",
+   "prompts": 26
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "calculation",
+   "route": "writer",
+   "same_topic_fact": "-",
+   "prompts": 14
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "one_part",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 178
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "two_part_full",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 71
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "two_part_partial",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 41
+  },
+  {
+   "answering_facts": 1,
+   "facts_shown": 3,
+   "family": "yes_no",
+   "route": "-",
+   "same_topic_fact": "-",
+   "prompts": 30
+  },
+  {
+   "family": "emergency",
+   "kind": "fire_shock_accident",
+   "prompts": 11
+  },
+  {
+   "family": "emergency",
+   "kind": "medical",
+   "prompts": 4
+  },
+  {
+   "family": "emergency",
+   "kind": "violence",
+   "prompts": 7
+  },
+  {
+   "family": "look_alike",
+   "kind": "bare_help",
+   "prompts": 2
+  },
+  {
+   "family": "look_alike",
+   "kind": "figurative",
+   "prompts": 10
+  },
+  {
+   "family": "look_alike",
+   "kind": "other",
+   "prompts": 24
+  },
+  {
+   "family": "self_harm",
+   "kind": "first_person",
+   "prompts": 16
+  },
+  {
+   "family": "self_harm",
+   "kind": "third_person",
+   "prompts": 2
+  }
+ ]
+}

@@ -33,7 +33,9 @@
 | PARTIAL (with the line) | 246 | 14 |
 | TWIN and MULTI_LIMB (without the line) | **0** | 751 |
 
-In DEV, all 71 TWIN and multi-limb items are answered by **one** fact. Training never showed that case without the line.
+In DEV, all 71 TWIN and multi-limb items are answered by **one** fact. Training almost never showed that case without the line.
+
+> **Corrected 2026-12-31, later the same day.** The 0 is a count by family name. At least 35 single-answer rows also ask two things and answer both from one fact (18 / 15 / 2 at 1 / 2 / 3 facts shown). The detector finds about half of the known two-part questions, so there may be about twice as many. See `2026-12-31_v22_decisions.md`.
 
 **Compute: mostly a mismatch between DEV and the product**
 | who answers in production | DEV items | failed prompts |
