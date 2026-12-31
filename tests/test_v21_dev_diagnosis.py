@@ -113,7 +113,9 @@ def test_main_reads_the_store_writes_no_text_and_uploads_nothing(run, tmp_path, 
     with pytest.raises(SystemExit, match="not the relayed run"):
         G.main(REPO, pins, store, str(tmp_path))
     monkeypatch.setattr(G, "RELAYED", {"R": 1.0})
+    monkeypatch.chdir(tmp_path)                                                           # Kaggle does not start in the clone
     G.main(REPO, pins, store, str(tmp_path))
+    assert os.path.realpath(os.getcwd()) == os.path.realpath(tmp_path)
     s = capsys.readouterr().out
     assert "the same 1 numbers" in s and FACT not in s and json.load(io.open(tmp_path / "v21_dev_diagnosis.json", encoding="utf-8"))["A"]["n"] == 300
     with pytest.raises(SystemExit, match="another adapter"):

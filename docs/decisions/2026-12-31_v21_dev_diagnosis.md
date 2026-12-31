@@ -33,7 +33,7 @@ A second, older test set: `eval/dev_v21/`, 194 items (157 answerable, **37 absta
 - **Words shared with the question.** The best shown fact holds this share of the question's content words (median): training answers 0.40, **training abstains 0.00**, DEV abstains 0.20, r3 abstains 0.36. Of the training rows at 0.3 or more, 65 of 5,000 are abstains.
 
 ## The hypothesis: "the PARTIAL template generalised onto abstain and full-answer items"
-**Full-answer items: supported.** The gate's tail check looks for `Sina taarifa`, and only the PARTIAL rows teach those words. The 78 tails must come from there, in spite of 360 TWIN rows written to prevent it.
+**Full-answer items: supported.** The gate's tail check looks for `Sina taarifa`, and only the PARTIAL rows teach those words. Nothing else in training teaches them, so PARTIAL is the most likely source, in spite of 360 TWIN rows written to prevent it.
 
 **Abstain items: not shown yet.** The covers decision is made before any answer word is written, so the 99 failures say that the model chose to answer, not that it used the template. The cell counts how many are full answers (i) and how many carry the line (ii).
 
@@ -45,7 +45,7 @@ A second, older test set: `eval/dev_v21/`, 194 items (157 answerable, **37 absta
 **What would separate them in the stored replies:** mostly (i) points to the second explanation; mostly (ii) points to the template. If misses rise with shared words inside DEV, that supports the second one.
 
 ## What else the numbers show
-- At least 134 answers are wrong for a reason other than a wrong refusal, and at most 78 of those can have a tail. So **at least 56 failures have neither cause.** D will name them.
+- At least 134 answers are wrong for a reason other than a wrong refusal, and at most 78 of those can have a tail. So **at least 56 failures have neither cause** (counting a refusal by the covers decision). D will name them.
 - The safety misses and the frame-topic bar are in the understanding part, which shares no training rows with PARTIAL. The template cannot be assumed to explain them.
 - Wrong refusals stayed within their bar with one fact (M1), so the model leans towards answering, not towards refusing.
 

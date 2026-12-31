@@ -203,8 +203,13 @@ def main(clone, pins, store=None, out_dir="/kaggle/working"):
     if diff:
         raise SystemExit("STOPPED: not the relayed run, so nothing is classified")
     import non_answering as NA
-    checker = NA.Checker()
-    out = diagnose(dev, r3, meas, judged["verdicts"], report, lambda k: NA._key_topics(checker).get(k))
+    here = os.getcwd()
+    os.chdir(clone)                                                    # the index builder opens scripts/locked_facts.json by a relative path
+    try:
+        topics = NA._key_topics(NA.Checker())
+    finally:
+        os.chdir(here)
+    out = diagnose(dev, r3, meas, judged["verdicts"], report, topics.get)
     for l in lines(out):
         D.say("DIAG " + l)
     p = os.path.join(out_dir, "v21_dev_diagnosis.json")
