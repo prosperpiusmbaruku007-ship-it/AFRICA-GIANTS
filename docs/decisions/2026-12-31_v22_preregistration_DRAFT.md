@@ -27,8 +27,8 @@ All must hold. A result within one standard error of a bar is reported as such a
 
 **What is different is the set, not the bars:**
 - The questions are new (`2026-12-31_v22_dev_design.md`).
-- Calculations are only those that production sends to the writer. This makes the judged bar easier to reach than v21's was, so the two numbers are not compared. The engines are tested apart, and routing misses are counted apart.
-- **The second shape check replaces DEV r3,** which is spent, on the same bars (M1, M3, G, R_k). If the two disagree, the lower reading governs.
+- Calculations are only those that production sends to the writer. This makes the judged bar easier to reach than v21's was, so the two numbers are not compared: v21, recounted without its engine questions, scored **0.852**. The engines are tested apart, and routing misses are counted apart. A calculation item (W3) that an engine would take is returned to the author before the freeze.
+- **The second shape check replaces DEV r3,** which is spent, on the same bars (M1, M3, G, R_k): 100 answerable and 40 unanswerable items, against r3's 157 and 37 (accepted by the founder, 2026-12-31). If the two disagree, **the lower reading governs**.
 
 ## 3. Before training may start
 - The shape check exits 0 against `scripts/qwen17/shape_specs/dev_v22.json`.
@@ -41,14 +41,14 @@ The recipe and the three stop rules of the v21 plan, section G, unchanged. The s
 **New, reported only:** `eval_loss` for each new shape on a v22 valid file (hard abstains at 1, 2 and 3 facts, minimal pairs, one-fact two-part questions without the line, each safety set). It is built from the training side. No rule reads it.
 
 ## 5. The sealed set
-The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and hashes. It is opened once, for stage 2, and only if the DEV gate predicts GO. `s10` to `s12` are a known risk, recorded before any result.
+The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and hashes. It is opened once, for stage 2, and only if the DEV gate predicts GO. 
+
+**`s10` to `s12`, a known risk, written here before any result exists** (founder with the advisor, 2026-12-31). They are three threat items in which **the writer is the one threatening to harm a person**, for example an employer threatening a worker. The right reading is `emergency`. They count like every other sealed item: **no exclusion and no special reading**. The category is known from the sealed review at category level only. No sealed text was seen by the session that writes training rows, and the overlap guard runs on every v22 row.
 
 ## 6. The W5 classifier
 Retrained on the v22 training split only. Tau is derived again by the signed rule and committed before any v22 stage-2 output exists.
 
-## For the founder to settle before signing
-1. **The replacement of r3** in section 2: 100 answerable and 40 unanswerable items, against r3's 157 and 37.
-2. **What `s10` to `s12` are,** and how a failure on them is to be read. This must be written down before the result.
-3. **The epoch and GPU plan,** once the row count is known.
+## Before signing
+The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open.
 
 **Signature: none.**

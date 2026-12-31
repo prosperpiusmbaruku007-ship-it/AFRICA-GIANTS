@@ -1,3 +1,12 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v22 ANSWERS RECORDED (founder with the advisor). PAIR BATCHES 05-08 READY TO READ; 01-04 WAIT FOR ONE CPU CELL. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** run `kaggle/RUN_V22_RANKING.md` (CPU, no secret) and send `v22_question_ranks.json`. Batches 01-04 are then built from it.
+- **To read:** `docs/review/v22_reads/batch_05.md` to `batch_08.md` (advisor first, then the founder). 90% per half.
+- **To approve:** five texts in `docs/review/v22_index_texts.md`. The OSHA one needs the official 2023 print of the Act. TRA's notice page shows nothing that starts the 16% VAT rate.
+- **Built:** the v22 valid file (185 rows, 9 slices, report only), the hard-abstain picker, the overlap guard for v22 rows (0 hits against v21 DEV and r3).
+- **Changed:** the picking rule. In a trial 11 of 48 picks were not safe, so it now also refuses facts that answer the closest answered questions.
+- Record: `docs/decisions/2026-12-31_v22_answers.md`. The v22 pre-registration stays an unsigned draft. The DEV author must not read this file.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v22 DECISIONS (founder with the advisor); SHAPE CHECK, DEV DESIGN AND READING PLAN READY. NO ROW, BATCH OR DEV ITEM WRITTEN.
 
 - **Decided:** order = shape check, hard abstains with minimal pairs, tail, safety. 8 reading batches of 40; batches 9-17 only if the auto-picks are at least 90% right. The sealed v21 set is kept, unopened, for v22. No levy compute rows.

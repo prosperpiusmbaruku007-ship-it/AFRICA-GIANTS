@@ -1,6 +1,6 @@
 # v22 reading plan: batches 1 to 8
 
-**2026-12-31, for the founder and the advisor.** Hard abstains and minimal pairs (options rows 1 and 2). No batch has been generated.
+**2026-12-31, for the founder and the advisor.** Hard abstains and minimal pairs (options rows 1 and 2). **Adopted by the founder on 2026-12-31**, with the answers at the end. Batches 5 to 8 exist; 1 to 4 wait for the ranking cell.
 
 ## The target
 About half of the 1,804 abstain rows show a same-topic fact, **the same share at each number of facts**.
@@ -17,10 +17,12 @@ The new rows **replace** abstain rows of the same size, so the total and the 20%
 ## How a row is picked
 **Hard abstains (batches 1-4, 160 rows).** The question already exists: it is a v21 abstain row that shows only other-topic facts.
 1. Rank the index for that question with the live search.
-2. Keep the facts on the question's own topic that pass the non-answering rule (`non_answering.fact_ok`).
+2. Keep the facts on the question's own topic that pass the non-answering rule (`non_answering.fact_ok`), **and that do not answer any of the closest answered training questions** (added 2026-12-31: see the trial below).
 3. Swap the highest-ranked one in. The position rotates. No fact is used more than 6 times.
 
-There is enough to pick from: 1,564 such questions, and 298 of a random 300 have at least five facts that pass step 2.
+There is enough to pick from: 1,524 such questions show none of the five facts under review.
+
+**The trial that changed step 2.** For the valid file, 48 questions with 2 or 3 facts got the same-topic fact that shared the most words and passed the old rule. The assistant read all 48: **11 answered the question or could not be ruled out (23%)**. Most abstain rows do not record which fact would answer them, so the old rule cannot refuse it. The closest answered questions usually name it. The effect of the new step is not measured yet; the reading measures it.
 
 **Minimal pairs (batches 5-8, 160 rows).** The answered half is an **existing** v21 answer row (4,645 to choose from, across all 16 topics), so it needs no new read. Only the abstain half is written: the same facts in the same order, and the question changed in one thing (who, what, when or where) so that no shown fact answers it. The half goes through the same rule, and both halves carry one `pair_id`.
 
@@ -46,10 +48,10 @@ Per row: **ok**, or **BAD: reason**. The question is: "Is the marked fact on the
 ## The number after batch 8
 Accuracy = rows with **ok** at the first read / 320. A repaired or replaced row still counts as BAD. It is reported for hard abstains and for pairs apart, and by facts shown.
 
-**A stricter reading I propose:** each half must reach 90% by itself, so at most 16 BAD of 160. The two methods fail differently: one picks a fact, the other writes a question. A good half could hide a bad one. If only one half passes, only that half goes on to batches 9 to 17.
+**Adopted: each half must reach 90% by itself,** so at most 16 BAD of 160. A half that fails stops alone. The two methods fail differently: one picks a fact, the other writes a question.
 
-## What I need
-1. **The v22 index first.** The index changes once `docs/v22_index_findings.md` is worked through (F13 and F14 disagree on the 16% VAT rate). A row read before that must be read again if its fact changes. So: settle and freeze the v22 index, or confirm that batches 1 to 8 use the v21 index and leave out the facts under review.
-2. **One CPU cell run by the founder** to rank the index for the 1,564 questions. No GPU and no model reply. I will build it after point 1.
-3. **A yes for this session to write the 160 pair questions.** I have read the diagnosis, which is allowed for training rows. The overlap guards check them.
-4. **One CPU cell run by the founder** for the sealed overlap guard, once the rows exist. It prints ids, scores and hashes only.
+## Settled (founder, 2026-12-31)
+1. **Batches 1 to 8 use the v21 index.** No row may show `efd_device_failure_steps`, `OSHA_safety_officer_threshold`, `vat_standard_rate`, `vat_reduced_rates` or `risk_assessment_frequency`.
+2. **The ranking cell** is `kaggle/RUN_V22_RANKING.md`: a CPU cell the founder runs. Batches 1 to 4 need it.
+3. **The 160 pair questions** are written by this session: `docs/v22_new_rows/pair_questions.json`.
+4. **The sealed overlap guard** is one more CPU cell, run once all v22 rows exist.

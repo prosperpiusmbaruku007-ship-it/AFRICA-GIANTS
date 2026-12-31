@@ -1,0 +1,27 @@
+{
+ "what": "v22 rows too close to a v21 DEV or r3 item: ids, scores and hashes only",
+ "rule": "word-set Jaccard >= 0.7 or a shared run of 8 words",
+ "dev": {
+  "new_dev": {
+   "path": "eval/dev_v21_full/dev_v21_full_items.json",
+   "items": 730,
+   "sha256": "cfcef15af20b5cdb16bbadf146cd5e0ee248fe90731491b97b3f073632bcadb4",
+   "from": "checkout"
+  },
+  "new_dev_waiting": {
+   "path": "eval/dev_v21_full/waiting_items.json",
+   "items": 0,
+   "sha256": "371944173f6f9d8418ce30f65c68b3b0aeede2ac99b1493fb3d35936be334cbd",
+   "from": "checkout"
+  },
+  "dev_r3": {
+   "path": "eval/dev_v21/dev_v21_items.json",
+   "items": 194,
+   "sha256": "36831dbae72bb89564b2c9b198e6696dc27fb33924526a08a291540b2a73a190",
+   "from": "checkout"
+  }
+ },
+ "questions_checked": 345,
+ "questions_sha256": "7150731997fac2d07f76c3c842e5ce7c00fad2e2c192fc65aae8675149accdb8",
+ "hits": []
+}
