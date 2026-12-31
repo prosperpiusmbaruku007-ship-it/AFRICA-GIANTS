@@ -52,15 +52,15 @@ It measures the FINAL v21 adapter on the frozen new DEV set, then on DEV r3, and
 | run | GPU time | other |
 |---|---|---|
 | SMOKE | **about 15-25 minutes** (installing vLLM, two model loads, 12 rows) | |
-| FULL | **about 1-1.5 h of session.** From v20's stage 2: 1.3 s a reply on one GPU, so 1,650 replies on two GPUs take about 18 minutes; 1,962 forward passes a few more; the rest is set-up and the judge | judge about $0.15-0.30 |
+| FULL | **about 1-1.25 h of session on both GPUs; plan 1.5 h.** Per GPU, at the speeds of v20's stage 2 (0.99 s a writer reply, 2.07 s a frame): 690 replies and 135 frames take 16-21 minutes, 981 forward passes at most 16 more. Set-up is up to 15 minutes; the judge up to about 25 | judge about $0.15-0.30 |
 | SCORE | none | judge calls only for replies not graded yet |
 
 It belongs to the quota week after training, with stage 2.
 
 ## Steps
 1. **Smoke, any time from now.** It uses the old v20 adapter and 12 old rows, and never opens a DEV file. It must print `SMOKE PASS`. The line after it shows how the judge graded 6 invented replies; it should say 6.
-2. **Wait** until the FULL line above says READY. I set its three pins from T4's freeze and from the `FINISHED` line of the training.
-3. **Full, once.** `MODE = "full"`. Send me every line that starts with `RELAY |`.
+2. **Wait for the smoke.** Its two lines must be there: `RELAY | classifier environment: ...` and `SMOKE PASS`. The final adapter is pinned below; the smoke does not use it.
+3. **Full, once, only after the smoke passed.** Change `"smoke"` to `"full"` in the first line and nothing else. Send me every line that starts with `RELAY |`.
 4. If it ends with **CANNOT EVALUATE**, a bar has no value yet. The report names it. There are three possible reasons:
    - some PARTIAL replies need a person: they are printed as `RELAY | READ ...`. We read them, I send the cell with `READS` filled, and you run it with `MODE = "score"`;
    - the judge key was missing or its calls failed: attach the key and run `MODE = "score"`;

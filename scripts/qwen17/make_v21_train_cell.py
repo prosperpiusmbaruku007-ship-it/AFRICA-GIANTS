@@ -124,6 +124,9 @@ def cell(p=None):
 def page(p=None):
     p = p or pin()
     full = "READY, dataset `%s`" % p["dataset_sha256"] if p["dataset_sha256"] else "NOT READY: the v21 dataset is not frozen yet, so the cell refuses"
+    done = json.load(io.open(os.path.join(REPO, "eval", "results", "v21_training_result.json"), encoding="utf-8"))
+    if p == pin():
+        full = "FINISHED on 2026-12-31 (%d of %d steps, adapter revision `%s`). Do not run it again: the cell refuses" % (done["steps"], done["max_steps"], done["adapter_revision"][:12])
     return PAGE % {"smoke_state": SMOKE_PASSED, "full_state": full, "repo": R.ADAPTER_REPO, "smoke_repo": R.SMOKE_REPO, "cell": cell(p)}
 
 

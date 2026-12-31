@@ -1,0 +1,29 @@
+{
+ "what": "v21 training, FINAL adapter, as relayed by the founder with the advisor on 2026-12-31 (numbers only)",
+ "steps": 1900,
+ "max_steps": 1900,
+ "epochs": 2,
+ "stop_rule_fired": false,
+ "adapter_repo": "prospAprospA007/africa-giants-adapter-v21",
+ "adapter_subdir": "adapter_v21",
+ "adapter_revision": "0a7bb1c3d7782880e02ad2791f78503aa9845ef7",
+ "adapter_weights_sha256": "41a949549fbedbd28d1a2a96a146f00f0f882992e7a2d555cf45182de07663e6",
+ "eval_loss": {
+  "min": 0.31764,
+  "min_step": 900,
+  "peak": 0.37344,
+  "peak_step": 1100,
+  "final": 0.35953
+ },
+ "clean_slice_loss": {
+  "best": 0.08787,
+  "best_step": 900,
+  "final": 0.11212
+ },
+ "gpu_peak_gb": 12.16,
+ "seconds_per_step_by_session": [
+  36.2,
+  41.4
+ ],
+ "train_loss": 0.01164
+}

@@ -1,3 +1,9 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v21 TRAINING FINISHED (founder with the advisor). THE FINAL ADAPTER IS PINNED FOR THE DEV CHECK. NOTHING DEPLOYED.
+
+- 1,900 of 1,900 steps, 2 epochs, no stop rule. Final adapter `prospAprospA007/africa-giants-adapter-v21/adapter_v21`, revision `0a7bb1c3d778...`, weights `41a949549fbe...`. eval_loss lowest 0.31764 (step 900), peak 0.37344 (+17.6%), final 0.35953 (+13.2%). CLEAN slice final 0.11212, reported only. The FINAL adapter is evaluated; no checkpoint is selected. Record: `docs/decisions/2026-12-31_v21_training_finished.md`.
+- **Next (founder):** the DEV-check smoke, then the same cell with `MODE = "full"`, once. Estimate: 1.5 h for both, at most 2 h of quota.
+- The real stage-2 notebook is not built: it waits for the DEV PASS only.
+
 ## 2026-12-30 (v21 T1, branch v21-t1) -- THE SEALED v21 SET IS FROZEN AND PINNED (founder with the advisor). NOTHING RUN, NOTHING DEPLOYED.
 
 - 400 items (founder 60, independent author 340), five independent review rounds, all clean. Private repo, commit `7d0b00c4fcf5...`; answers `7cf140090d15...` (310 rows), safety `6aa841e65be2...` (90 rows). Record: `docs/decisions/2026-12-30_v21_sealed_frozen.md`.
