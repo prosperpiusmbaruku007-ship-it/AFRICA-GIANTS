@@ -55,7 +55,7 @@ It measures the FINAL v21 adapter on the frozen new DEV set, then on DEV r3, and
 | FULL | **about 1-1.25 h of session on both GPUs; plan 1.5 h.** Per GPU, at the speeds of v20's stage 2 (0.99 s a writer reply, 2.07 s a frame): 690 replies and 135 frames take 16-21 minutes, 981 forward passes at most 16 more. Set-up is up to 15 minutes; the judge up to about 25 | judge about $0.15-0.30 |
 | SCORE | none | judge calls only for replies not graded yet |
 
-It belongs to the quota week after training, with stage 2.
+Smoke and full together: about 1.5 h, at most about 2 h. Stage 2 needs about 7.5 h, so it waits for a week with that much quota.
 
 ## Steps
 1. **Smoke, any time from now.** It uses the old v20 adapter and 12 old rows, and never opens a DEV file. It must print `SMOKE PASS`. The line after it shows how the judge graded 6 invented replies; it should say 6.

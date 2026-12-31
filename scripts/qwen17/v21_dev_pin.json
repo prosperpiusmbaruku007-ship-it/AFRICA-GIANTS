@@ -1,7 +1,7 @@
 {
- "adapter_revision": "",
- "adapter_weights_sha256": "",
+ "adapter_revision": "0a7bb1c3d7782880e02ad2791f78503aa9845ef7",
+ "adapter_weights_sha256": "41a949549fbedbd28d1a2a96a146f00f0f882992e7a2d555cf45182de07663e6",
  "dev_frozen_sha256": "0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323",
- "pin": "d3c7cb4384c5218dc3c2f6d2f47b794c6c6a70ca",
+ "pin": "aa4dd3b2971e85228a2bd064913cf93aa2eb8e4c",
  "reads": {}
 }
