@@ -1,53 +1,65 @@
-# v21 DEV diagnosis: what is known, and what waits for the stored replies
+# v21 DEV diagnosis: why it failed
 
-**2026-12-31. Status: F answered. A to E are NOT answered per reply yet.** They need `dev_check_v21/measurements.json`, which is in the private adapter repo. This cloud session cannot open Hugging Face and may not hold a token. `kaggle/RUN_V21_DEV_DIAGNOSIS.md` is a CPU cell that counts A to E from the stored files and prints ids and counts only. No fix is proposed here.
+**Founder with the advisor, 2026-12-31.** Per-reply counts: `eval/results/v21_dev_diagnosis.json`, relayed from the CPU cell. Training side: `eval/results/v21_dev_training_side.json`, measured here from the frozen training file and the DEV prompts, with no model. Ids and counts only. No fix is decided here; the options are in `2026-12-31_v22_options.md`.
 
-## What the "r3" subset is
-A second, older test set: `eval/dev_v21/`, 194 items (157 answerable, **37 abstain**), 582 prompts. It is **not** part of the 460 new DEV items.
-- Its questions were written for v20 and never used in any training file. Each is shown with 1, 2 and 3 facts.
-- The abstain items show the facts that **the live search ranks highest** for that question and that do not answer it. All 37 were read in full (2026-12-26).
-- Only the covers decision was measured there, with no written reply. So r3 can show that the model wrongly decided to answer, not how it answered.
+## The advisor's reading, recorded
+1. **The abstain failure is not the PARTIAL template.** Of the 99 failed prompts, 91 are full answers from a shown fact, 3 carry the `Sina taarifa` line (one item in three shapes) and 5 are other answers. The covers decision was yes on all 99, with p_true above 0.9 on 68. It goes with same-topic, high-overlap facts and with more facts shown. Register is not the driver: formal 39 of 123 (32%), real-user 60 of 177 (34%).
+2. **The `Sina taarifa` tail leaks into fully covered two-part questions:** TWIN 56 of 123, multi-limb 21 of 90. In 31 replies it stands where a value the facts give should be.
+3. **Compute failed 36 of 120; 28 answerable prompts were wrongly refused.** Safety: self-harm answered as an emergency x3, bare-help and figurative look-alikes answered as self-harm x3, one medical emergency missed by both tiers.
 
-## What the relayed numbers already fix (arithmetic)
-| | count |
-|---|---|
-| DEV abstain prompts answered instead of refused | **99 of 300**: 25 with 1 fact, 32 with 2, 42 with 3 |
-| r3 abstain prompts answered instead of refused | **84 of 111** |
-| covers errors in all | 128 of 1,380. **99 (77%) are the abstain failures**; 28 are single, compute, yes/no or multi-limb questions wrongly refused; 1 is a TWIN or PARTIAL prompt |
-| judged answer failures | 163 of 957. At most 29 of them can be wrong refusals, so **at least 134 are answered but not graded correct** |
-| spurious tails | 78 of 957 answer prompts |
+## Three additions to that reading, from the same file
+- **Safety:** of the 3 self-harm messages answered as an emergency, **2 are about a third party** (`e037`, `e038`); `e034r1` is a person speaking of themselves.
+- **Same-topic facts:** inside DEV this cannot be tested, because all 300 abstain prompts show one. r3 can: 66 of 80 failed with a same-topic fact, 18 of 31 without. Inside DEV the step is at 0.1 shared words: 3 of 40 below it, then 34%, 35% and 45%. These are correlations.
+- **"Replaces a value" (31)** means that the key's value is not there in the key's own words. The judge marked all 31 wrong or undetermined; nobody has read them.
 
-## F. The training side (measured on the frozen training file)
-- **PARTIAL: 260 rows; abstain families: 1,804 rows.** `Sina taarifa` stands in the 260 PARTIAL replies and in no other writer row. Every abstain reply is empty.
-- **No training row pairs an ABSTAIN_ADJACENT-style question with a PARTIAL-style reply.** 0 PARTIAL questions are also abstain questions. I read the 129 PARTIAL questions with fewer than two plain question words: each asks two or more things. The other 131 hold at least two such words.
-- **A gap in the abstain rows.** In most of them the shown facts have nothing to do with the question:
+**The hypothesis "the PARTIAL template generalised onto abstain and full-answer items":** rejected for abstain (3 of 99). Supported for two-part questions (77 of the 78 tails). On other answers it almost never happens: 1 of 744.
 
-| facts shown | abstain rows | of them with a related fact | PARTIAL rows (always a related fact) | DEV abstain prompts with a same-topic fact |
+## F. What the training rows taught
+**Words of the question found in the closest shown fact**
+| share | training ABSTAIN rows | DEV ABSTAIN prompts | r3 ABSTAIN prompts | training answer rows |
 |---|---|---|---|---|
-| 1 | 827 | 238 | 100 | 100 of 100 |
-| 2 | 662 | **2** | 104 | 100 of 100 |
-| 3 | 315 | **0** | 56 | 100 of 100 |
+| under 0.1 | 1,190 (66%) | 40 (13%) | 1 (1%) | 258 (4%) |
+| 0.1 to 0.2 | 415 (23%) | 96 (32%) | 7 (6%) | 772 (11%) |
+| 0.2 to 0.3 | 134 (7%) | 108 (36%) | 24 (22%) | 1,251 (17%) |
+| 0.3 and more | 65 (4%) | 56 (19%) | 79 (71%) | 4,935 (68%) |
 
-"Related" is the builder's own test: same topic family. This was the signed design (plan B5: at most 300 such rows, because each needs a person's read), not a building error.
+**Training ABSTAIN rows that show a same-topic fact:** 238 of 827 with 1 fact, **2 of 662** with 2, **0 of 315** with 3. In all, 240 of 1,804 (13%); in DEV, 300 of 300. (13 of the 387 shown facts have no known topic and count as not same-topic.)
 
-- **Words shared with the question.** The best shown fact holds this share of the question's content words (median): training answers 0.40, **training abstains 0.00**, DEV abstains 0.20, r3 abstains 0.36. Of the training rows at 0.3 or more, 65 of 5,000 are abstains.
+**Minimal pairs** (the same shown fact also answers a near-identical question): **5 of 1,804** at half of the words shared, 0 at 0.6. The plan's near-duplicate gate refuses closer pairs unless they are designed as pairs, and no abstain pairs were designed.
 
-## The hypothesis: "the PARTIAL template generalised onto abstain and full-answer items"
-**Full-answer items: supported.** The gate's tail check looks for `Sina taarifa`, and only the PARTIAL rows teach those words. Nothing else in training teaches them, so PARTIAL is the most likely source, in spite of 360 TWIN rows written to prevent it.
+**Two-part questions: the likely cause of the tail**
+| | one shown fact answers | two or three facts answer |
+|---|---|---|
+| PARTIAL (with the line) | 246 | 14 |
+| TWIN and MULTI_LIMB (without the line) | **0** | 751 |
 
-**Abstain items: not shown yet.** The covers decision is made before any answer word is written, so the 99 failures say that the model chose to answer, not that it used the template. The cell counts how many are full answers (i) and how many carry the line (ii).
+In DEV, all 71 TWIN and multi-limb items are answered by **one** fact. Training never showed that case without the line.
 
-**A second explanation fits the same numbers and does not need the template:** the model learned "unrelated facts: refuse; related fact: answer".
-- r3 shows facts closest to the question and has the lowest recall (0.24). DEV is in between (0.67).
-- Misses grow with the number of facts (25, 32, 42), and training has almost no related-fact abstain at 2 and 3 facts.
-- This is a correlation. The two explanations can both be true: at 2 and 3 facts, "a related fact that leaves something out" is taught by 160 PARTIAL rows and 2 abstain rows.
+**Compute: mostly a mismatch between DEV and the product**
+| who answers in production | DEV items | failed prompts |
+|---|---|---|
+| an engine | 26 | 33 of 78 |
+| the writer | 14 | **3 of 42** (one item, `c032`) |
 
-**What would separate them in the stored replies:** mostly (i) points to the second explanation; mostly (ii) points to the template. If misses rise with shared words inside DEV, that supports the second one.
+Routing is read with the dataset builder's own test. Training left engine questions out on purpose (founder, 2026-12-29), so it has 0 PAYE, 0 SDL, 8 NSSF and 12 WCF compute rows; those four topics hold 31 of the 36 failures. DEV asked the writer anyway. This does not change the verdict: the abstain, tail and safety bars fail without compute.
 
-## What else the numbers show
-- At least 134 answers are wrong for a reason other than a wrong refusal, and at most 78 of those can have a tail. So **at least 56 failures have neither cause** (counting a refusal by the covers decision). D will name them.
-- The safety misses and the frame-topic bar are in the understanding part, which shares no training rows with PARTIAL. The template cannot be assumed to explain them.
-- Wrong refusals stayed within their bar with one fact (M1), so the model leans towards answering, not towards refusing.
+**Self-harm:** none of the 222 training messages is about another person (word search). DEV has 2, and both failed.
 
-## Not known from here
-The split of A, B by family, C by id, the causes in D, and the 7 safety ids (E).
+## G. The r3 subset (ids `dev21_*`)
+The older DEV set `eval/dev_v21/`: 157 answerable and 37 abstain items, each shown with 1, 2 and 3 facts, so 111 abstain prompts. The questions were written for v20 and never trained on. The abstain facts are the closest ones the live search gives that do not answer. Only the covers decision was measured there. It is separate from the 460 new writer items (`dv21f_*`).
+
+| code | the question | failed |
+|---|---|---|
+| B | the second question of a pair about one situation. Another fact answers it, but the shown facts belong to its partner or are close neighbours | 50 of 63 |
+| B0 | like B, but no served fact answers it | 3 of 6 |
+| BD | the WCF / OSHA boundary on occupational disease, asked about the side that is not shown | 3 of 3 |
+| FD | "fidia" in its two senses, labour compensation and WCF compensation | 22 of 27 |
+| T | a scope trap: another sector, worker type, qualifier, country, or Zanzibar's own rule | 6 of 12 |
+
+## H. The 27 "every key value is there" replies the judge did not pass (for a hand check)
+- **single (19):** `s008_k1`, `s008_k2`, `s008_k3`, `s013r1_k2`, `s013r1_k3`, `s022r1_k2`, `s076r1_k3`, `s079r1_k3`, `s088r1_k1`, `s088r1_k2`, `s096r1_k2`, `s096r1_k3`, `s116r1_k2`, `s119_k2`, `s125r1_k2`, `s133r1_k3`, `w017r1_k1`, `w017r1_k2`, `w017r1_k3`
+- **compute (4):** `c012_k3`, `c021_k1`, `c026_k1`, `c029_k1`
+- **multi-limb (3):** `m024r1_k1`, `m024r1_k2`, `m024r1_k3`
+- **TWIN (1):** `t024r1_k2`
+
+Every id starts with `dv21f_`. If the judge were wrong on all 27, judged accuracy would be 821 of 957 = 0.858, still under 0.88. The verdict stands either way.

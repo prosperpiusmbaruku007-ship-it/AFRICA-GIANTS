@@ -1,0 +1,162 @@
+{
+ "words_shared_with_a_shown_fact": {
+  "training ABSTAIN rows": {
+   "n": 1804,
+   "0-0.1": "1190 (66%)",
+   "0.1-0.2": "415 (23%)",
+   "0.2-0.3": "134 (7%)",
+   "0.3+": "65 (4%)"
+  },
+  "DEV ABSTAIN prompts": {
+   "n": 300,
+   "0-0.1": "40 (13%)",
+   "0.1-0.2": "96 (32%)",
+   "0.2-0.3": "108 (36%)",
+   "0.3+": "56 (19%)"
+  },
+  "r3 ABSTAIN prompts": {
+   "n": 111,
+   "0-0.1": "1 (1%)",
+   "0.1-0.2": "7 (6%)",
+   "0.2-0.3": "24 (22%)",
+   "0.3+": "79 (71%)"
+  },
+  "training answer rows": {
+   "n": 7216,
+   "0-0.1": "258 (4%)",
+   "0.1-0.2": "772 (11%)",
+   "0.2-0.3": "1251 (17%)",
+   "0.3+": "4935 (68%)"
+  }
+ },
+ "abstain_rows_with_a_same_topic_fact": {
+  "1": "238 of 827",
+  "2": "2 of 662",
+  "3": "0 of 315"
+ },
+ "shown_facts_with_no_known_topic": 13,
+ "abstain_rows_with_a_minimal_pair": {
+  "at least 0.4 of the words shared": 18,
+  "at least 0.5 of the words shared": 5,
+  "at least 0.6 of the words shared": 0,
+  "at least 0.7 of the words shared": 0
+ },
+ "abstain_rows_whose_shown_fact_also_stands_in_an_answer_row": 1804,
+ "two_part_questions_by_number_of_answering_facts": {
+  "PARTIAL": {
+   "1": 246,
+   "2": 14
+  },
+  "TWIN": {
+   "2": 346,
+   "3": 14
+  },
+  "MULTI_LIMB": {
+   "2": 367,
+   "3": 24
+  }
+ },
+ "DEV_twin_and_multi_limb_items_answered_by_one_fact": "71 of 71",
+ "compute_by_topic": {
+  "paye": {
+   "training rows": 0,
+   "DEV failed": "12/18"
+  },
+  "sdl": {
+   "training rows": 0,
+   "DEV failed": "9/15"
+  },
+  "nssf": {
+   "training rows": 8,
+   "DEV failed": "7/18"
+  },
+  "wcf": {
+   "training rows": 12,
+   "DEV failed": "3/12"
+  },
+  "employment_terms": {
+   "training rows": 57,
+   "DEV failed": "0/3"
+  },
+  "business_licence_levies": {
+   "training rows": 59,
+   "DEV failed": "0/6"
+  },
+  "withholding_tax": {
+   "training rows": 78,
+   "DEV failed": "3/12"
+  },
+  "tax_administration": {
+   "training rows": 84,
+   "DEV failed": "0/3"
+  },
+  "company_registration": {
+   "training rows": 99,
+   "DEV failed": "0/6"
+  },
+  "income_tax": {
+   "training rows": 114,
+   "DEV failed": "2/15"
+  },
+  "vat": {
+   "training rows": 123,
+   "DEV failed": "0/12"
+  }
+ },
+ "DEV_compute_by_production_route": {
+  "an engine answers it": {
+   "items": 26,
+   "failed prompts": "33/78"
+  },
+  "the writer answers it": {
+   "items": 14,
+   "failed prompts": "3/42"
+  }
+ },
+ "DEV_compute_failures_the_writer_would_answer": [
+  "dv21f_c032_k1",
+  "dv21f_c032_k2",
+  "dv21f_c032_k3"
+ ],
+ "H_every_key_value_is_there_judged_wrong": {
+  "TWIN": [
+   "dv21f_t024r1_k2"
+  ],
+  "compute": [
+   "dv21f_c012_k3",
+   "dv21f_c021_k1",
+   "dv21f_c026_k1",
+   "dv21f_c029_k1"
+  ],
+  "multi_limb": [
+   "dv21f_m024r1_k1",
+   "dv21f_m024r1_k2",
+   "dv21f_m024r1_k3"
+  ],
+  "single": [
+   "dv21f_s008_k1",
+   "dv21f_s008_k2",
+   "dv21f_s008_k3",
+   "dv21f_s013r1_k2",
+   "dv21f_s013r1_k3",
+   "dv21f_s022r1_k2",
+   "dv21f_s076r1_k3",
+   "dv21f_s079r1_k3",
+   "dv21f_s088r1_k1",
+   "dv21f_s088r1_k2",
+   "dv21f_s096r1_k2",
+   "dv21f_s096r1_k3",
+   "dv21f_s116r1_k2",
+   "dv21f_s119_k2",
+   "dv21f_s125r1_k2",
+   "dv21f_s133r1_k3",
+   "dv21f_w017r1_k1",
+   "dv21f_w017r1_k2",
+   "dv21f_w017r1_k3"
+  ]
+ },
+ "self_harm_training_rows": {
+  "n": 222,
+  "about_another_person": 0
+ }
+}

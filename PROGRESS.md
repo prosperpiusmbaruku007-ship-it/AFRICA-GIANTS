@@ -1,3 +1,11 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- WHY THE v21 DEV CHECK FAILED (founder with the advisor). v22 OPTIONS PROPOSED, NOTHING BUILT.
+
+- **Abstain:** 91 of 99 failures are full answers from a shown fact; only 3 carry the PARTIAL line. Training shows a same-topic fact in 240 of 1,804 abstain rows (2 of 977 with 2 or 3 facts); DEV shows one in all 300 prompts. 5 abstain rows have a near-identical answered question.
+- **Tail:** 77 of 78 are on two-part questions. When one fact answers, training has 246 PARTIAL rows and 0 fully covered ones; in DEV one fact answers all 71 such items.
+- **Compute:** 33 of the 36 failures are questions an engine answers in production; the writer's own failed 3 of 42.
+- **Safety:** 0 of 222 self-harm training rows are about another person.
+- Records: `docs/decisions/2026-12-31_v21_dev_diagnosis.md`, `docs/decisions/2026-12-31_v22_options.md`. **v22 needs a new DEV set.** Open for the founder: the read budget for hard abstains, and whether the sealed v21 set is kept for v22.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v21 DEV CHECK: DOES NOT PREDICT GO (founder with the advisor). NO STAGE 2. NOTHING DEPLOYED.
 
 - By the pre-registered rules: no stage 2, live stays, the sealed v21 set stays UNSPENT, DEV v21 and DEV r3 are spent. Abstain recall 0.67 (r3 0.2432), covers accuracy 0.9072, judged answers 0.8297, 78 spurious tails, 7 safety failures. Record: `docs/decisions/2026-12-31_v21_dev_check_result.md`.
