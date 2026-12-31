@@ -32,7 +32,7 @@ def test_the_dev_cell_carries_the_final_adapter_and_stays_a_smoke():
     p, s = M.pin(), io.open(M.OUT, encoding="utf-8").read()
     assert {k: p[k] for k in ADAPTER} == ADAPTER and p["dev_frozen_sha256"] == M.D.DEV_FROZEN_SHA256
     assert (T.ADAPTER_REPO, T.FINAL) == (RES["adapter_repo"], RES["adapter_subdir"])
-    assert 'MODE = "smoke" ' in s and 'MODE = "full" ' not in s and "**FULL: READY" in s
+    assert 'MODE = "smoke" ' in s and 'MODE = "full" ' not in s and "**FULL: DONE on 2026-12-31: DOES NOT PREDICT GO" in s
     for v in ADAPTER.values():
         assert '": "%s",' % v in s
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}

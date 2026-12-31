@@ -97,7 +97,9 @@ def cell(p=None):
 def page(p=None):
     p = p or pin()
     miss = [n for k, n in zip(FULL_PINS, ("the frozen DEV set", "the final adapter's revision", "its weights hash")) if not p[k]]
-    return PAGE % {"short": p["pin"][:8], "state": "READY" if not miss else "NOT READY, it refuses: missing " + ", ".join(miss), "cell": cell(p)}
+    res = json.load(io.open(os.path.join(REPO, "eval", "results", "v21_dev_check_result.json"), encoding="utf-8"))
+    done = p == pin() and "DONE on 2026-12-31: %s. The DEV sets are spent; do not run it again (the cell refuses)" % res["verdict"]
+    return PAGE % {"short": p["pin"][:8], "state": done or "READY" if not miss else "NOT READY, it refuses: missing " + ", ".join(miss), "cell": cell(p)}
 
 
 def main(argv):

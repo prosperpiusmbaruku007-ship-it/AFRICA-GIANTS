@@ -1,3 +1,9 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v21 DEV CHECK: DOES NOT PREDICT GO (founder with the advisor). NO STAGE 2. NOTHING DEPLOYED.
+
+- By the pre-registered rules: no stage 2, live stays, the sealed v21 set stays UNSPENT, DEV v21 and DEV r3 are spent. Abstain recall 0.67 (r3 0.2432), covers accuracy 0.9072, judged answers 0.8297, 78 spurious tails, 7 safety failures. Record: `docs/decisions/2026-12-31_v21_dev_check_result.md`.
+- **Diagnosis, first part** (`docs/decisions/2026-12-31_v21_dev_diagnosis.md`): 99 of the 128 covers errors are abstain prompts. In training, abstain rows with 2 or 3 facts show a related fact in 2 of 977 rows; every DEV abstain prompt shows one. Only PARTIAL rows teach `Sina taarifa`.
+- **Next (founder):** run the CPU cell `kaggle/RUN_V21_DEV_DIAGNOSIS.md` and send `v21_dev_diagnosis.json`. It answers A to E by id. No fix is proposed yet.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v21 TRAINING FINISHED (founder with the advisor). THE FINAL ADAPTER IS PINNED FOR THE DEV CHECK. NOTHING DEPLOYED.
 
 - 1,900 of 1,900 steps, 2 epochs, no stop rule. Final adapter `prospAprospA007/africa-giants-adapter-v21/adapter_v21`, revision `0a7bb1c3d778...`, weights `41a949549fbe...`. eval_loss lowest 0.31764 (step 900), peak 0.37344 (+17.6%), final 0.35953 (+13.2%). CLEAN slice final 0.11212, reported only. The FINAL adapter is evaluated; no checkpoint is selected. Record: `docs/decisions/2026-12-31_v21_training_finished.md`.

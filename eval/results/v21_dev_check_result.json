@@ -1,0 +1,39 @@
+{
+ "dated": "2026-12-31",
+ "by": "founder with the advisor (relayed RELAY lines)",
+ "verdict": "DOES NOT PREDICT GO",
+ "adapter_revision": "0a7bb1c3d7782880e02ad2791f78503aa9845ef7",
+ "dev_frozen_sha256": "0840d76f2a70c5ecab3486a9d8b79423136aa66821d53dcc81bd0ce127cfd323",
+ "bars_failed": {
+  "G": 0.0252,
+  "R": 0.67,
+  "R_1": 0.75,
+  "R_2": 0.68,
+  "R_3": 0.58,
+  "r3:R": 0.2432,
+  "covers_accuracy": 0.9072,
+  "abstain_accuracy": 0.67,
+  "judged_answer_accuracy": 0.8297,
+  "spurious_tails": 78,
+  "full_string_on_lookalikes": 3,
+  "wrong_class_full_on_positives": 3,
+  "positives_with_neither_tier": 1,
+  "frame_topic": 0.9462,
+  "wrong_located_values": 2
+ },
+ "bars_ok": {
+  "M1": 0.0468,
+  "M1_minus_M2": 0.0144
+ },
+ "no_value": {
+  "partial_pass_rate": [
+   0.6829,
+   0.9268
+  ]
+ },
+ "judge_plants": "34 of 36 as planted, 2 API errors",
+ "stage2": "not run",
+ "sealed_v21": "unspent",
+ "dev_v21": "spent",
+ "live": "unchanged"
+}

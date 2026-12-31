@@ -1,4 +1,4 @@
-# STAGE 2 FOR v21: smoke PASSED, real run NOT RUN
+# STAGE 2 FOR v21: STOPPED. The DEV check does not predict GO (2026-12-31), so the real run is not spent
 
 Two notebooks. The SMOKE passed on 2026-12-30; it does not need to run again. **The real one does not exist yet: the generator refuses to write it until every input below is there.**
 
@@ -24,7 +24,7 @@ It uses the v20 adapter, open practice rows and the v20 classifier. It reads not
 **Waits for, in this order:**
 1. ~~The 41 gate keys and the live re-judge~~ DONE: the judge400 bar is 0.8378.
 2. ~~The frozen v21 dataset~~ DONE (2026-12-30). ~~The classifier~~ DONE (2026-12-30): tau, artifact hash and commit are pinned.
-3. ~~Training~~ DONE (2026-12-31), the final adapter is known. **Then the DEV check with PASS** (`kaggle/RUN_V21_DEV_CHECK.md`).
+3. ~~Training~~ DONE (2026-12-31), the final adapter is known. **The DEV check with PASS: FAILED on 2026-12-31**, so stage 2 stops here (`docs/decisions/2026-12-31_v21_dev_check_result.md`).
 4. ~~The two sealed files frozen~~ DONE (2026-12-30): both hashes and the Hugging Face commit are pinned. The notebook reads that commit only.
 
 I put each value into `scripts/qwen17/v21_stage2_pin.json`, push, and write the notebook with that commit. You then import `qwen17_kaggle/eval_vllm_awq_v21_qwen17.ipynb` with the same settings as above.
