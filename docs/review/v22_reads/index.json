@@ -8,13 +8,1608 @@
   "vat_reduced_rates",
   "vat_standard_rate"
  ],
- "waiting": [
-  1,
-  2,
-  3,
-  4
- ],
+ "waiting": [],
  "rows": [
+  {
+   "id": "v22_586a9ad9ea84",
+   "batch": 1,
+   "facts": 1,
+   "digest": "8ea5156bd9f0992fd4e0bece048be8a820dab6a94fdb9a1fc83586baea897ed5",
+   "picked": "market_dues_exemptions",
+   "search_rank": 53,
+   "refused_above": 10,
+   "replaces": "v21_f553f6d58e4f"
+  },
+  {
+   "id": "v22_4247b61017f5",
+   "batch": 1,
+   "facts": 1,
+   "digest": "f1f084f5e073a790ee1a3f16f647f009ac687776c174088495cec47f0548b01a",
+   "picked": "vat_credit_sale_timing",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_bc0e3668c4db"
+  },
+  {
+   "id": "v22_2117c49d4f49",
+   "batch": 1,
+   "facts": 1,
+   "digest": "03d3923f7193bec64835ca4e905547a434328356891adec5f7cec19f392ecbcf",
+   "picked": "application_fee_patent",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_8f794c66911a"
+  },
+  {
+   "id": "v22_eefc7b42b9e7",
+   "batch": 1,
+   "facts": 1,
+   "digest": "065bcc777a9aa1e669b1dd4e243b65f5f9c9efc802c4fe0535bf3f8fb5bd3e95",
+   "picked": "wcf_employer_pays_first_month",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_ca985be428b5"
+  },
+  {
+   "id": "v22_54ef3547084f",
+   "batch": 1,
+   "facts": 1,
+   "digest": "7bd27f37c998f32b87a98a4dc00cabf0418d5661b672be6af108e12a5971744e",
+   "picked": "nssf_employer_registration_deadline",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_b462018ec0d5"
+  },
+  {
+   "id": "v22_bf28314146e1",
+   "batch": 1,
+   "facts": 1,
+   "digest": "5f080f92039595a6576bf9ff3c6fe2e80f6a35cf98addffc11a133986a447da1",
+   "picked": "sdl_threshold",
+   "search_rank": 17,
+   "refused_above": 3,
+   "replaces": "v21_95bd265d7ed3"
+  },
+  {
+   "id": "v22_d515fc7589ef",
+   "batch": 1,
+   "facts": 1,
+   "digest": "3eeb2977799fbff96564a6bfcc527b009a4225b86adf71ecbc79c934f04c8f17",
+   "picked": "gn487a_shareholder_vs_operator_distinction",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_5310db04eb73"
+  },
+  {
+   "id": "v22_1c8c3a3e53bd",
+   "batch": 1,
+   "facts": 1,
+   "digest": "4757e9677a94e343747f439680a94e1fd956095e2a432821e57fb98f2d191232",
+   "picked": "wht_agent_late_interest_not_recoverable",
+   "search_rank": 62,
+   "refused_above": 5,
+   "replaces": "v21_a314f7521afe"
+  },
+  {
+   "id": "v22_fc91084ba9c8",
+   "batch": 1,
+   "facts": 1,
+   "digest": "af0d67601e13b7f3a7bc615ac7043ea01d3b2de5fac20d7ca8cbd0c38f76a20c",
+   "picked": "depreciation_initial_allowance_50_percent",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_198316e95795"
+  },
+  {
+   "id": "v22_424c2a9775b2",
+   "batch": 1,
+   "facts": 1,
+   "digest": "60a2d7af550fcaf7d09982a7bed012833fdd5801b4d0aceb0aebc2a415070ded",
+   "picked": "tra_pay_instalments_extension",
+   "search_rank": 6,
+   "refused_above": 3,
+   "replaces": "v21_48c024fc0f87"
+  },
+  {
+   "id": "v22_ec42c792eb7b",
+   "batch": 1,
+   "facts": 1,
+   "digest": "42666d40a791f77f3f6fa218c7305404102db73a5e7a3605165ce183c8ace535",
+   "picked": "efd_approved_supplier_verification",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_5534db6e1727"
+  },
+  {
+   "id": "v22_683e95918652",
+   "batch": 1,
+   "facts": 2,
+   "digest": "87ebcc72c40c756a7645382b33c6edc09ef7bfea87a075073746d7feba8a621d",
+   "picked": "gn605a_underpayment_legal_consequences",
+   "search_rank": 11,
+   "refused_above": 3,
+   "replaces": "v21_91f842831cf4"
+  },
+  {
+   "id": "v22_44237c8492f5",
+   "batch": 1,
+   "facts": 2,
+   "digest": "167b7da3f333087339d1d23ea7c86f7ae52a3df634d8ba432f7379e1ba146a47",
+   "picked": "OSHA_penalties",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_c2771b2a9fab"
+  },
+  {
+   "id": "v22_cb8d27216a48",
+   "batch": 1,
+   "facts": 2,
+   "digest": "c146d78310236b323766d3e72b4c6843897a63e50fcedcc9c0f71668062945e8",
+   "picked": "paye_employer_loan_benefit",
+   "search_rank": 62,
+   "refused_above": 5,
+   "replaces": "v21_af3a093702bc"
+  },
+  {
+   "id": "v22_f9dd4f581fbc",
+   "batch": 1,
+   "facts": 2,
+   "digest": "9c8b27c2799984702e180f19c4d812b63775e90001b56163c485c6a0dfd654c5",
+   "picked": "working_hours_limits",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_bbeaccb09c49"
+  },
+  {
+   "id": "v22_2dccf0eb28b4",
+   "batch": 1,
+   "facts": 2,
+   "digest": "f320f2dcc98668c0373305df61e55f2063750eabb76345bcdfaf0a10243d923b",
+   "picked": "late_filing_penalty_monthly_fee",
+   "search_rank": 5,
+   "refused_above": 2,
+   "replaces": "v21_851c325876de"
+  },
+  {
+   "id": "v22_88d14a441501",
+   "batch": 1,
+   "facts": 2,
+   "digest": "df6c329ef5a247d7dc36ff0d40301a97d679f27e031444dd0bf6a7b0611bb065",
+   "picked": "nssf_employer_registration_deadline",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_0b25ccf06530"
+  },
+  {
+   "id": "v22_d95996dda0f8",
+   "batch": 1,
+   "facts": 2,
+   "digest": "fc6464d274b8b15914e046ae662e8e9f9671c8aac1878921b62b29f4c89e0e74",
+   "picked": "gn605a_increment_range",
+   "search_rank": 24,
+   "refused_above": 1,
+   "replaces": "v21_3804b2d9c09d"
+  },
+  {
+   "id": "v22_7fbb8fd57cc1",
+   "batch": 1,
+   "facts": 2,
+   "digest": "63705a664255a088490d6a921e7fea36b7130a7301b4e8232510d0a9ed647cc9",
+   "picked": "tax_refund_timing_interest",
+   "search_rank": 16,
+   "refused_above": 3,
+   "replaces": "v21_61c7298b7b0f"
+  },
+  {
+   "id": "v22_ac0cc09f82b0",
+   "batch": 1,
+   "facts": 2,
+   "digest": "1db822659c863eec98c3333b818a214fd0c5b559ab99978f915d50c38d9ab7a5",
+   "picked": "gn487a_effective_date",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_6f869555eec7"
+  },
+  {
+   "id": "v22_f7aa7f72a2aa",
+   "batch": 1,
+   "facts": 2,
+   "digest": "6e74e6c04df2cd34d3f4dde0e0a9235d83c9b9fcc8bde4fa75bec6419d01efd5",
+   "picked": "osha_registration_before_operations",
+   "search_rank": 33,
+   "refused_above": 3,
+   "replaces": "v21_5fdc0839f06c"
+  },
+  {
+   "id": "v22_8f956c0ffbc9",
+   "batch": 1,
+   "facts": 2,
+   "digest": "ad86aa83a5be59bafd99cb605b8861879c92b69c666e8ac13ced2c2eb81f7f6a",
+   "picked": "vat_registration_threshold_annual",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_651178d6daec"
+  },
+  {
+   "id": "v22_dc22cfc78516",
+   "batch": 1,
+   "facts": 2,
+   "digest": "e3d3aa822f42a460393ef0875b11b8330f0b51e84e7e3051f688c03c0dab63e0",
+   "picked": "loss_relief_floor_exceptions",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_d854bb78e86f"
+  },
+  {
+   "id": "v22_79fe303461c7",
+   "batch": 1,
+   "facts": 2,
+   "digest": "3ff2b3aa9f30224fa01912c706aa661929345fe27d87d448be7a1c7f6b0a91bf",
+   "picked": "elra_sick_leave",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_7d3162c9912d"
+  },
+  {
+   "id": "v22_15797ad86ebf",
+   "batch": 1,
+   "facts": 2,
+   "digest": "a20142b5cd37341ae6e5d714fc53ff851cb9c2c2be87a419e98328286303722e",
+   "picked": "brela_business_structures",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_9b3482dea3b2"
+  },
+  {
+   "id": "v22_b3b36f536b1c",
+   "batch": 1,
+   "facts": 2,
+   "digest": "761bd353afc9335163edcc17fdb08cb93b5ec79b401f998176d13ee11b954b03",
+   "picked": "paye_bands_with_examples",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_3c96ad0a4a43"
+  },
+  {
+   "id": "v22_46d77edfa71c",
+   "batch": 1,
+   "facts": 2,
+   "digest": "f0d6fe967a07ede17f65cecc252bb515821bc8db28b42baea8fd11654302b2f2",
+   "picked": "trademark_registration_criteria_documents",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_c1c4a7a42fb7"
+  },
+  {
+   "id": "v22_58a60e14bbe5",
+   "batch": 1,
+   "facts": 2,
+   "digest": "0208e5e53b3ed785cadb2a6473b0be7bc3a1630ac5c3d55943061288b8a9e83f",
+   "picked": "sdl_rate",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_d806572039b2"
+  },
+  {
+   "id": "v22_5d2c62bbfce6",
+   "batch": 1,
+   "facts": 2,
+   "digest": "17e28265cd0b9280c9314d3153cea88acc0eaa61058038c3f5be6c628b68094a",
+   "picked": "wht_deadline",
+   "search_rank": 9,
+   "refused_above": 1,
+   "replaces": "v21_a851e3b5be16"
+  },
+  {
+   "id": "v22_64daf3e1a9e6",
+   "batch": 1,
+   "facts": 2,
+   "digest": "a980722599cf04cfab6db2f969ce0225d5b8ba4e8c9b1bf7975a928225bc599a",
+   "picked": "wcf_disease_reporting_deadline",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_c7fd7b52bafb"
+  },
+  {
+   "id": "v22_41ecdef1a99c",
+   "batch": 1,
+   "facts": 2,
+   "digest": "e94094d13d1f27ae72ed51ebe46566689cc3c7282ebd1239b48c7a51bd6a028e",
+   "picked": "efd_manual_receipt_particulars",
+   "search_rank": 30,
+   "refused_above": 2,
+   "replaces": "v21_32463b3dc375"
+  },
+  {
+   "id": "v22_22ddb22845ad",
+   "batch": 1,
+   "facts": 3,
+   "digest": "34d36d1ce03bea20f2608d67d181d81dcca30e15f2c59e66cf4c243990e569de",
+   "picked": "council_service_levy_who_pays_threshold",
+   "search_rank": 8,
+   "refused_above": 1,
+   "replaces": "v21_1f1bd0659f65"
+  },
+  {
+   "id": "v22_7950229f6553",
+   "batch": 1,
+   "facts": 3,
+   "digest": "9f527e4a2f14ca515235d32f5059f20e3a7c1564b0758626be845dc35d3e8bf1",
+   "picked": "sdl_deemed_month_of_payment",
+   "search_rank": 5,
+   "refused_above": 1,
+   "replaces": "v21_bd1611a9b018"
+  },
+  {
+   "id": "v22_94a3778152ea",
+   "batch": 1,
+   "facts": 3,
+   "digest": "c3b7be2d05997dfbe22faef6aba71225b560b24e296f7ffce8ad98881286639b",
+   "picked": "domestic_worker_minimum_wage",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_7e4de6f48b9c"
+  },
+  {
+   "id": "v22_317de27d6d6d",
+   "batch": 1,
+   "facts": 3,
+   "digest": "df64afb9a0c00e2907f7d6b45ff769325d9dc6b1e4eba918984bc2c75fe0740c",
+   "picked": "nssf_pension_formula_since_2022",
+   "search_rank": 9,
+   "refused_above": 8,
+   "replaces": "v21_7ce72e741235"
+  },
+  {
+   "id": "v22_6df4ef60d063",
+   "batch": 1,
+   "facts": 3,
+   "digest": "78e09b31ca3b2ff5f1798796e98e6665516917a152caed574e88fbe7ce4c0e8e",
+   "picked": "vat_apply_within_30_days",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_2a43b2439646"
+  },
+  {
+   "id": "v22_ad4f43549bc0",
+   "batch": 1,
+   "facts": 3,
+   "digest": "5a00e4f9c0168bb869e654af0a6d1826ecf7fefd418eabe760e5c36eaea702b1",
+   "picked": "trademark_fees",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_d1060aa10bb4"
+  },
+  {
+   "id": "v22_e6f140158637",
+   "batch": 1,
+   "facts": 3,
+   "digest": "d778685aebcaa44d8b7d1aab888feb678f2450e7c5990aa4c7b08bbf5d846436",
+   "picked": "depreciation_road_vehicle_cap",
+   "search_rank": 21,
+   "refused_above": 2,
+   "replaces": "v21_6427fb94d548"
+  },
+  {
+   "id": "v22_ecc034484b51",
+   "batch": 1,
+   "facts": 3,
+   "digest": "fadc0aa0e1ffe8b7b0b7a077f11e560c3a64d903c13d42d685ce98f807b57538",
+   "picked": "wcf_late_contribution_interest",
+   "search_rank": 3,
+   "refused_above": 2,
+   "replaces": "v21_17fea0190c2b"
+  },
+  {
+   "id": "v22_0a1a8cd63a94",
+   "batch": 1,
+   "facts": 3,
+   "digest": "2ee757ee402ce458109f8083d8d77e0546392865c4e2155e14bea42fadbabaf0",
+   "picked": "osha_registration_threshold_b004",
+   "search_rank": 60,
+   "refused_above": 1,
+   "replaces": "v21_b3b7bae25f18"
+  },
+  {
+   "id": "v22_e56cf1591bfc",
+   "batch": 2,
+   "facts": 1,
+   "digest": "4cd5aee3f7873514f24ad586983506fb58a5eff9ccbccd8700f11c4a01efe4eb",
+   "picked": "gn487a_licensing_authority_no_issue_renew",
+   "search_rank": 14,
+   "refused_above": 6,
+   "replaces": "v21_30f6e5ea9fe5"
+  },
+  {
+   "id": "v22_36d89c10231f",
+   "batch": 2,
+   "facts": 1,
+   "digest": "b2f14c8b93bc8a1d2a07f532e439efb0737abfdbf977a29c244f80109e0ce73c",
+   "picked": "council_service_levy_who_pays_threshold",
+   "search_rank": 24,
+   "refused_above": 9,
+   "replaces": "v21_78c77b27ee0d"
+  },
+  {
+   "id": "v22_f4468a49c0b2",
+   "batch": 2,
+   "facts": 1,
+   "digest": "51f94105c1b3c45e5e3bbbfa5132acf78ac9eb3fb7c0272c77c234d1c0c4c973",
+   "picked": "trab_appeal_two_steps",
+   "search_rank": 10,
+   "refused_above": 3,
+   "replaces": "v21_7cf0ad33bcc5"
+  },
+  {
+   "id": "v22_999b8cf8f58f",
+   "batch": 2,
+   "facts": 1,
+   "digest": "f84689977aaf087614e7c738a818655936f152db33d6af3d671e4483b76daf73",
+   "picked": "paye_personal_relief",
+   "search_rank": 3,
+   "refused_above": 0,
+   "replaces": "v21_620b37c8581a"
+  },
+  {
+   "id": "v22_7c5127457975",
+   "batch": 2,
+   "facts": 1,
+   "digest": "8b873b3617c06ef3f426c4661c607f9c704718335e1ca20da9ebe9e48460aebf",
+   "picked": "business_name_maintenance_fee",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_2adbcb898377"
+  },
+  {
+   "id": "v22_4e77e56370c5",
+   "batch": 2,
+   "facts": 1,
+   "digest": "57369b073a12f0efd81c1de11c390315b0d28b1c12af5136cefd7233c73d1df3",
+   "picked": "wht_agent_failure_to_withhold",
+   "search_rank": 25,
+   "refused_above": 2,
+   "replaces": "v21_c0394d6f8a24"
+  },
+  {
+   "id": "v22_54ee2d71e5d2",
+   "batch": 2,
+   "facts": 1,
+   "digest": "95200a6b6eac1dfb339852fc94a98c30dc38b93b51de75a55096764d323e6811",
+   "picked": "working_hours_limits",
+   "search_rank": 13,
+   "refused_above": 6,
+   "replaces": "v21_a1a6994d5f29"
+  },
+  {
+   "id": "v22_5c1c220c7791",
+   "batch": 2,
+   "facts": 1,
+   "digest": "3865236289c5c3a8c33a4aeb8914edd93e371175fd00ac85b958c256e302e2df",
+   "picked": "efd_device_not_transferable_and_visible",
+   "search_rank": 16,
+   "refused_above": 6,
+   "replaces": "v21_972917d2f5c3"
+  },
+  {
+   "id": "v22_f4cca8b40bf4",
+   "batch": 2,
+   "facts": 1,
+   "digest": "3a43309692cac52f8dbc555cebec157728648af55944031234fc01ae0c18d8c2",
+   "picked": "nssf_unemployment_benefit",
+   "search_rank": 16,
+   "refused_above": 2,
+   "replaces": "v21_d8f1a477c126"
+  },
+  {
+   "id": "v22_2bd3bbed3e00",
+   "batch": 2,
+   "facts": 1,
+   "digest": "f310f875e342bece115b340345965d19f87e86b483721a3615edf575030ca5e8",
+   "picked": "council_service_levy_non_corporate_schedule_conflict_current",
+   "search_rank": 10,
+   "refused_above": 2,
+   "replaces": "v21_b18f5c7439a2"
+  },
+  {
+   "id": "v22_f43a7264eeb1",
+   "batch": 2,
+   "facts": 1,
+   "digest": "dfe722ac887f7c3334cecf71bf0f1b80211737a7de856a89fb1ff03f4296abac",
+   "picked": "vat_exports_zero_rated",
+   "search_rank": 9,
+   "refused_above": 7,
+   "replaces": "v21_bb3204dcfaf0"
+  },
+  {
+   "id": "v22_497bd65afc31",
+   "batch": 2,
+   "facts": 2,
+   "digest": "3641b968c5b43e2d50fcd08c1ecb41a19518a565b2e89d904334784d27335a71",
+   "picked": "application_fee_patent",
+   "search_rank": 13,
+   "refused_above": 2,
+   "replaces": "v21_c860c7e90e07"
+  },
+  {
+   "id": "v22_24132464ee6a",
+   "batch": 2,
+   "facts": 2,
+   "digest": "2a9c229818004299c140c65eb91182c09a5f100e7b8b14d9bfa6af86686c17cb",
+   "picked": "wcf_death_benefit_spouse",
+   "search_rank": 10,
+   "refused_above": 6,
+   "replaces": "v21_89a83e5f16b8"
+  },
+  {
+   "id": "v22_32d15e3ffd55",
+   "batch": 2,
+   "facts": 2,
+   "digest": "a04cb5f53af4c2deface7ead9d92c15b94b9f3405508432240bf017823c5d860",
+   "picked": "gn487a_marriage_no_exemption",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_19cfdb84e7d3"
+  },
+  {
+   "id": "v22_8272eb7368ed",
+   "batch": 2,
+   "facts": 2,
+   "digest": "64ef217e17315ee4d97515fb4a2b83ef02cc6bf54271828bb7285b08dc0c6f59",
+   "picked": "sdl_late_payment_consequence",
+   "search_rank": 5,
+   "refused_above": 3,
+   "replaces": "v21_e753b902477e"
+  },
+  {
+   "id": "v22_c9e0d673bfb2",
+   "batch": 2,
+   "facts": 2,
+   "digest": "21b16994c12f964a00d491d6c003d25289d66060948b32ff93d83797029e72dd",
+   "picked": "wht_deadline",
+   "search_rank": 39,
+   "refused_above": 2,
+   "replaces": "v21_d55053e9d532"
+  },
+  {
+   "id": "v22_e78b00bcd0d4",
+   "batch": 2,
+   "facts": 2,
+   "digest": "88a645b0023f906b5fb2c64b694858521c3943457db4a5e790d634185f2c98ed",
+   "picked": "tra_tin_online_individual",
+   "search_rank": 7,
+   "refused_above": 0,
+   "replaces": "v21_56421171f454"
+  },
+  {
+   "id": "v22_01417a377821",
+   "batch": 2,
+   "facts": 2,
+   "digest": "6169b31eb924b8cd1903d2332fe458dc7d416071c3cba5a79ca7d6ffe34c913f",
+   "picked": "small_headcount_still_register",
+   "search_rank": 11,
+   "refused_above": 2,
+   "replaces": "v21_d132cebf05fe"
+  },
+  {
+   "id": "v22_6815964e2888",
+   "batch": 2,
+   "facts": 2,
+   "digest": "8beb23a1c0436e1d262d09a3c0e1a0acd7ad70e999578fa6878268da813a2437",
+   "picked": "presumptive_excluded_services",
+   "search_rank": 18,
+   "refused_above": 1,
+   "replaces": "v21_50a38d429e57"
+  },
+  {
+   "id": "v22_1199633c498f",
+   "batch": 2,
+   "facts": 2,
+   "digest": "1b83ae377dfa342a15b23ad55581dd42ef7014671ae2116ee40d896b26427c36",
+   "picked": "paye_p9_deadline",
+   "search_rank": 9,
+   "refused_above": 0,
+   "replaces": "v21_b71bade11668"
+  },
+  {
+   "id": "v22_3492ce9e13e0",
+   "batch": 2,
+   "facts": 2,
+   "digest": "f2d4c8aa63d67692c1c300558f46f141b958e69be1b4b70097df3e27a9cb8231",
+   "picked": "brela_striking_off_non_filing",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_40f21ac9517d"
+  },
+  {
+   "id": "v22_3fd5f7556c21",
+   "batch": 2,
+   "facts": 2,
+   "digest": "809aef336a31f62dd5837f02b57750bdc6f688e26c2c3ae3d280355f1aba0062",
+   "picked": "termination_transport_to_recruitment_place",
+   "search_rank": 8,
+   "refused_above": 1,
+   "replaces": "v21_90cde00f04d3"
+  },
+  {
+   "id": "v22_940bdcbf512f",
+   "batch": 2,
+   "facts": 2,
+   "digest": "5293610688d13b9d99a8d5bc5faaf14c47ae25240d8f1af42325d7f060dc1f2e",
+   "picked": "gn605a_increment_range",
+   "search_rank": 7,
+   "refused_above": 3,
+   "replaces": "v21_7e237c15ad41"
+  },
+  {
+   "id": "v22_862e0e77d97e",
+   "batch": 2,
+   "facts": 2,
+   "digest": "769484268c57f9a12ac13239cc4be05df2e003afd06a911a4d854f0f41a147cb",
+   "picked": "efd_not_every_business",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_28f9ff8ec1ec"
+  },
+  {
+   "id": "v22_2ea6522420f2",
+   "batch": 2,
+   "facts": 2,
+   "digest": "b0d65b73d76470f286c3c9b83d2bde6c43c23fb73abf979be5ee3629969ed4fa",
+   "picked": "gn487a_license_lending_is_facilitation",
+   "search_rank": 10,
+   "refused_above": 8,
+   "replaces": "v21_f1b697415cb7"
+  },
+  {
+   "id": "v22_4de423620d1b",
+   "batch": 2,
+   "facts": 2,
+   "digest": "4b071cad6cac7c25090853281d92942153eb9449071b6415b8cc19c0b762648d",
+   "picked": "tax_refund_timing_interest",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_4d4cb2211d47"
+  },
+  {
+   "id": "v22_218196c7e964",
+   "batch": 2,
+   "facts": 2,
+   "digest": "f23dfe8b16aaefd5bbd4f0eab20bc253ebe973cb14c62871cbbfb9fc96627ee9",
+   "picked": "nssf_unemployment_benefit",
+   "search_rank": 7,
+   "refused_above": 6,
+   "replaces": "v21_aaad6e5b62f2"
+  },
+  {
+   "id": "v22_9c53acbfc9ff",
+   "batch": 2,
+   "facts": 2,
+   "digest": "52b9692e55cb7984517f78ab4404362a2e4fbf2bf8b36b4c491f04134d4476a2",
+   "picked": "company_registration_online_steps",
+   "search_rank": 3,
+   "refused_above": 2,
+   "replaces": "v21_6637f476beea"
+  },
+  {
+   "id": "v22_72586abfcfc2",
+   "batch": 2,
+   "facts": 2,
+   "digest": "0a2071d7f8afce7776ee46b2e29c003104973e451365e9b462779133aca303c7",
+   "picked": "vat_late_registration_penalty",
+   "search_rank": 4,
+   "refused_above": 3,
+   "replaces": "v21_2ecb9443e35b"
+  },
+  {
+   "id": "v22_a7891b9a965b",
+   "batch": 2,
+   "facts": 2,
+   "digest": "781e1ac1fc4b0ea6685ab4287f921785b1b00a0e077deaa399fad0cf5de8936e",
+   "picked": "paye_remittance_deadline",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_5b7c93d74f8e"
+  },
+  {
+   "id": "v22_08f16db9e061",
+   "batch": 2,
+   "facts": 2,
+   "digest": "22a26e7947e7bc7ec316ac9a3f98bb4dd46c048371ca392ce2ba1603206602df",
+   "picked": "depreciation_initial_allowance_50_percent",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_8fd318b58777"
+  },
+  {
+   "id": "v22_418a07bfcc7e",
+   "batch": 2,
+   "facts": 3,
+   "digest": "3c28c6e19006e18a1c9933a6f0c2fb420992a38e356def499580301c334eb82a",
+   "picked": "sdl_deductible_for_income_tax",
+   "search_rank": 9,
+   "refused_above": 8,
+   "replaces": "v21_3d7fc7df84d8"
+  },
+  {
+   "id": "v22_de944aa60c15",
+   "batch": 2,
+   "facts": 3,
+   "digest": "ee5656f837150211db4c54c58c6a2f062832067b00026951df43468d06cb86b4",
+   "picked": "wcf_annual_return_of_earnings",
+   "search_rank": 10,
+   "refused_above": 5,
+   "replaces": "v21_0a89011b1da0"
+  },
+  {
+   "id": "v22_8a34344a253e",
+   "batch": 2,
+   "facts": 3,
+   "digest": "30131dace231667f5dff65b84fc3c5e6facb775909acc22caa7d9602c4366102",
+   "picked": "trademark_fees",
+   "search_rank": 33,
+   "refused_above": 2,
+   "replaces": "v21_eefc0f40ea4d"
+  },
+  {
+   "id": "v22_6dd0b7942ef7",
+   "batch": 2,
+   "facts": 3,
+   "digest": "1811350246c18f8d8fc68363fd08501e7bc8924b21501d9d291683f547e0a910",
+   "picked": "small_headcount_still_register",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_dcb6cd390bd2"
+  },
+  {
+   "id": "v22_ec7627c5e924",
+   "batch": 2,
+   "facts": 3,
+   "digest": "775280f8997ec8c109d51b8a9ce844095906e58d38abe2675da0c95141b14fa9",
+   "picked": "wht_deadline",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_25782950fb57"
+  },
+  {
+   "id": "v22_822e389be883",
+   "batch": 2,
+   "facts": 3,
+   "digest": "e4bd728683a938ec0aa336cd01092129854cd00b932e6e4072b1dcc4730b50e0",
+   "picked": "efd_receipt_per_transaction_no_minimum",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_5e61c856cad6"
+  },
+  {
+   "id": "v22_0562a3de6a50",
+   "batch": 2,
+   "facts": 3,
+   "digest": "b5350564bc013ac1d3cb4de2989d608a99760e8a49ba23f91f631857ca65c5fc",
+   "picked": "gn605a_underpayment_legal_consequences",
+   "search_rank": 10,
+   "refused_above": 7,
+   "replaces": "v21_b97c3b2dcc33"
+  },
+  {
+   "id": "v22_18bba081fa85",
+   "batch": 2,
+   "facts": 3,
+   "digest": "849eeb507d73a29315d01f14612c1a05b4e4bd33ca6032b46dd5d73a96fef5f0",
+   "picked": "retrenchment_no_agreement_route",
+   "search_rank": 22,
+   "refused_above": 11,
+   "replaces": "v21_9440f124e240"
+  },
+  {
+   "id": "v22_3e5047a46632",
+   "batch": 2,
+   "facts": 3,
+   "digest": "8c35dd2e61823f038b7c43adbc675ae56575dd46b52dd5fb35edc67eddb0644e",
+   "picked": "council_service_levy_is_a_cap_not_a_rate",
+   "search_rank": 50,
+   "refused_above": 3,
+   "replaces": "v21_9148a66548a7"
+  },
+  {
+   "id": "v22_f6e345474c9b",
+   "batch": 3,
+   "facts": 1,
+   "digest": "633e65b19392212c812e8bbc229cef405d2f5c26b67f1f4428fc44e73da867c1",
+   "picked": "wcf_particulars_after_february",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_231e9c151850"
+  },
+  {
+   "id": "v22_19aa8965df2c",
+   "batch": 3,
+   "facts": 1,
+   "digest": "5d6cdeb1fe21eda524a74b1293a06a76e609fb9db90b15af5f3e27ff6eb918fc",
+   "picked": "depreciation_initial_allowance_50_percent",
+   "search_rank": 11,
+   "refused_above": 2,
+   "replaces": "v21_c709c7ac57ba"
+  },
+  {
+   "id": "v22_48eb838af1c8",
+   "batch": 3,
+   "facts": 1,
+   "digest": "899d1e1c6e33302e04dec2d2b607bbb91c46d928cc92cebeffe2a15b62e86cd7",
+   "picked": "wht_director_fees",
+   "search_rank": 60,
+   "refused_above": 2,
+   "replaces": "v21_6f2f54e91bfa"
+  },
+  {
+   "id": "v22_151884775b5d",
+   "batch": 3,
+   "facts": 1,
+   "digest": "721e1c63ec7a90c762476ec14ba637632836c355413da4c821e4d3c08644c397",
+   "picked": "efd_receipt_per_transaction_no_minimum",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_37f12ec24a76"
+  },
+  {
+   "id": "v22_06aae8e3e5c7",
+   "batch": 3,
+   "facts": 1,
+   "digest": "6ae35d378954a696fa5b4c40c9d662e232cf8d52db77e8b81f7e52faaa5b675c",
+   "picked": "paye_p9_deadline",
+   "search_rank": 5,
+   "refused_above": 2,
+   "replaces": "v21_5a2e7db4508e"
+  },
+  {
+   "id": "v22_1997ce12563a",
+   "batch": 3,
+   "facts": 1,
+   "digest": "f6fcaea8fad037ceb7044740b100529f579fdbf78c8b4e0d38b81c8e67855948",
+   "picked": "employer_notification_deadline_before_retirement",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_f3569117e135"
+  },
+  {
+   "id": "v22_7ee7705ceb20",
+   "batch": 3,
+   "facts": 1,
+   "digest": "339533eb6f8d0243201f8196fea9f48e31a2a3965479c4bb2d5a8a74d5c81c25",
+   "picked": "gn487a_marriage_no_exemption",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_e62541dfc14c"
+  },
+  {
+   "id": "v22_80a9dbb6551b",
+   "batch": 3,
+   "facts": 1,
+   "digest": "4de9ef6476c33c8262be1dc50e3e9e82d5b44df4e4e5b5cc54fb581b2013f71a",
+   "picked": "vat_deferment_threshold_percentage",
+   "search_rank": 16,
+   "refused_above": 3,
+   "replaces": "v21_24f6755539bb"
+  },
+  {
+   "id": "v22_413a9ce37b3d",
+   "batch": 3,
+   "facts": 1,
+   "digest": "842ce9a3ffe77b5c854157793c9639981d459ed547891e768810db6715886709",
+   "picked": "company_minimum_directors_and_members",
+   "search_rank": 3,
+   "refused_above": 2,
+   "replaces": "v21_f457d43f2e0d"
+  },
+  {
+   "id": "v22_9a5930b420ed",
+   "batch": 3,
+   "facts": 1,
+   "digest": "fbd481acdca2f5e3c50905c271d017c62616434deedb2e8719251e4f533cb8f9",
+   "picked": "sdl_deductible_for_income_tax",
+   "search_rank": 7,
+   "refused_above": 5,
+   "replaces": "v21_bb022ba7d0ca"
+  },
+  {
+   "id": "v22_bc2e389baede",
+   "batch": 3,
+   "facts": 1,
+   "digest": "09c81bc3507c1191a9d0ff147febc8ce1edb03ec081390c1f2dc15dfc8ca4312",
+   "picked": "gn605a_underpayment_legal_consequences",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_de259b85b402"
+  },
+  {
+   "id": "v22_eed27610a180",
+   "batch": 3,
+   "facts": 2,
+   "digest": "794a2f7e3771b83a6668563aa103d366bdc2454885efbe1e40ae09fdd40ab752",
+   "picked": "trademark_fees",
+   "search_rank": 11,
+   "refused_above": 2,
+   "replaces": "v21_768ad225dfa9"
+  },
+  {
+   "id": "v22_a8325e5650a5",
+   "batch": 3,
+   "facts": 2,
+   "digest": "a4470bd38bc45844c8f0f7524f47425bdde70907ea79d3b8483fe2cf43633cc3",
+   "picked": "business_licence_fee_paid_where",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_a417a4a5b9f2"
+  },
+  {
+   "id": "v22_937041644a76",
+   "batch": 3,
+   "facts": 2,
+   "digest": "2c8cc36920b0f151e0db1e1ed8f55de48598031ce5eb12b33edbcaed21b0d691",
+   "picked": "tax_penalties_apply_to_which_taxes",
+   "search_rank": 23,
+   "refused_above": 4,
+   "replaces": "v21_365f79f77dfe"
+  },
+  {
+   "id": "v22_1bff7248da79",
+   "batch": 3,
+   "facts": 2,
+   "digest": "6f4b57a27cbf383d6973af70cef4bfec1eec438fb0d4c07fff7938b55a868013",
+   "picked": "termination_payments_due_on_exit",
+   "search_rank": 46,
+   "refused_above": 3,
+   "replaces": "v21_994cd43d0027"
+  },
+  {
+   "id": "v22_f6c315686380",
+   "batch": 3,
+   "facts": 2,
+   "digest": "e191e3c46d88b5769946188259ee56a3c21c336fd5c75ca74b0662cc6b619398",
+   "picked": "electrical_test_fee_reduction",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_d74578961571"
+  },
+  {
+   "id": "v22_14b9bb4218a1",
+   "batch": 3,
+   "facts": 2,
+   "digest": "a82ffcdcf9d025ac1bfd5cb3881a91ffb6c13d42740249b8bbe76eb81b21c1ce",
+   "picked": "wcf_particulars_after_february",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_ff7997056cff"
+  },
+  {
+   "id": "v22_4413de90b81a",
+   "batch": 3,
+   "facts": 2,
+   "digest": "c3b73af14142aaeca24e8e86a1917585a77bbddc9bcb97309fd52b9581825696",
+   "picked": "maternity_cash_benefit_rate",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_34009d1404ec"
+  },
+  {
+   "id": "v22_786c4fa76a20",
+   "batch": 3,
+   "facts": 2,
+   "digest": "f9c564956b89e2ea1107e40b25d4ba7f397e1df1573ef2a23f4182170b9fe5f1",
+   "picked": "gn487a_nature",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_b768a7c1edea"
+  },
+  {
+   "id": "v22_4d059c0d42d4",
+   "batch": 3,
+   "facts": 2,
+   "digest": "9cee2eae5dbc787f7bbef52ff4fc12e7cd91e38c689d385715f6d44276fe5b32",
+   "picked": "efd_threshold_tzs_11m",
+   "search_rank": 9,
+   "refused_above": 1,
+   "replaces": "v21_00c65c521a6c"
+  },
+  {
+   "id": "v22_95fcecc72eb3",
+   "batch": 3,
+   "facts": 2,
+   "digest": "29f458baa1cf45af6f1519d188d0bbefc8c39116846bc44e1c156be3e9c7f9be",
+   "picked": "VAT_withholding_base_disputed",
+   "search_rank": 6,
+   "refused_above": 3,
+   "replaces": "v21_600d82ad2640"
+  },
+  {
+   "id": "v22_80f76ef89c55",
+   "batch": 3,
+   "facts": 2,
+   "digest": "336ad0b97695062dfc4416bf7d509270c3944cf15ccb69a3014510c6ba8699a6",
+   "picked": "tra_pay_instalments_extension",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_502b630a0b61"
+  },
+  {
+   "id": "v22_7da37ecc2a41",
+   "batch": 3,
+   "facts": 2,
+   "digest": "ab6fab46a517bbb47cc0746a3cd91c555c31ba17165c6969f97fb61f7b3232a9",
+   "picked": "paye_employer_loan_benefit",
+   "search_rank": 26,
+   "refused_above": 2,
+   "replaces": "v21_6010c5b7634e"
+  },
+  {
+   "id": "v22_61fa2277f0f2",
+   "batch": 3,
+   "facts": 2,
+   "digest": "78c44de84eb68c6ce25361f18c52be70ddfae05e1b052aa5ce9a94e3842599cc",
+   "picked": "wht_agent_failure_to_withhold",
+   "search_rank": 63,
+   "refused_above": 5,
+   "replaces": "v21_3b86a0588346"
+  },
+  {
+   "id": "v22_2ab38f817e01",
+   "batch": 3,
+   "facts": 2,
+   "digest": "fb7b10c7cd03f1842a11e5efe7a14084ee27375fa54d728187614e59457c6463",
+   "picked": "cma_non_attendance_consequences",
+   "search_rank": 7,
+   "refused_above": 6,
+   "replaces": "v21_f67e64551868"
+  },
+  {
+   "id": "v22_4138cc2438b9",
+   "batch": 3,
+   "facts": 2,
+   "digest": "64c1d33ce4c1c389459ef3c408e4f1e4c7924848e7ba5b2502ddda72fca15e9d",
+   "picked": "sdl_deductible_for_income_tax",
+   "search_rank": 7,
+   "refused_above": 6,
+   "replaces": "v21_fb7d5da91dc2"
+  },
+  {
+   "id": "v22_e4a3552eef7d",
+   "batch": 3,
+   "facts": 2,
+   "digest": "f90e057b26d62a61da2da14b57402d72e5a46b3da2d1fbe9f489f1a7acddb8bd",
+   "picked": "late_filing_penalty_monthly_fee",
+   "search_rank": 12,
+   "refused_above": 8,
+   "replaces": "v21_fffb01f20bf8"
+  },
+  {
+   "id": "v22_13369c094f0d",
+   "batch": 3,
+   "facts": 2,
+   "digest": "d7deb5fda170b53f01e5f24f85b763c3abab6f08517d5af6d72a6146a065fdfe",
+   "picked": "depreciation_initial_allowance_50_percent",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_cc538ee25bd0"
+  },
+  {
+   "id": "v22_fe1fbe1771d4",
+   "batch": 3,
+   "facts": 2,
+   "digest": "b4103d8427c04663ff1ff0a37b8a7845b5c85c974a2410f8c8832b28477eabed",
+   "picked": "BRELA_COSOTA_split",
+   "search_rank": 22,
+   "refused_above": 1,
+   "replaces": "v21_2978d79a2da5"
+  },
+  {
+   "id": "v22_f8a9db60fa4c",
+   "batch": 3,
+   "facts": 2,
+   "digest": "6b8315dc2232989baf5df0676339ea337d5004cd561d6471c3197d6eb0ca9347",
+   "picked": "business_licence_fee_national_schedule_local_collection",
+   "search_rank": 11,
+   "refused_above": 5,
+   "replaces": "v21_618e36d8955d"
+  },
+  {
+   "id": "v22_7a81ddb9d5a0",
+   "batch": 3,
+   "facts": 2,
+   "digest": "c9cbb822716759a2f2222d03c0f41e913bb6dba5b11d76e6c7e408b64b86b8bb",
+   "picked": "small_headcount_still_register",
+   "search_rank": 10,
+   "refused_above": 4,
+   "replaces": "v21_6f3ded7464c3"
+  },
+  {
+   "id": "v22_3c36f7b37fc8",
+   "batch": 3,
+   "facts": 3,
+   "digest": "49ab3a20a034e9017e7669e79dcaff5daf3186241ce3215b12814bebf4aa910f",
+   "picked": "gn605a_increment_range",
+   "search_rank": 18,
+   "refused_above": 4,
+   "replaces": "v21_d2abeb361a41"
+  },
+  {
+   "id": "v22_87c8f56521e6",
+   "batch": 3,
+   "facts": 3,
+   "digest": "4789b6018ca3e50b0c70e6cd4a0cd495e689c27d9e6ca4862a7df5a01c92bda5",
+   "picked": "gn487a_marriage_no_exemption",
+   "search_rank": 4,
+   "refused_above": 3,
+   "replaces": "v21_f8ea334deb8e"
+  },
+  {
+   "id": "v22_1111121a8793",
+   "batch": 3,
+   "facts": 3,
+   "digest": "bb17d733d6769ba9e00c6eb9af0cfe3684a958f0e79ba1d19b7d6b24045ea7ec",
+   "picked": "wcf_funeral_grant",
+   "search_rank": 3,
+   "refused_above": 1,
+   "replaces": "v21_177d905304b3"
+  },
+  {
+   "id": "v22_ccf5f32e37c3",
+   "batch": 3,
+   "facts": 3,
+   "digest": "5636e14019806f6f7ea30845a1e76e2681ac1e2a702b1f1e378f72feeff9efb0",
+   "picked": "vat_apply_within_30_days",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_94b773205593"
+  },
+  {
+   "id": "v22_a876656f3569",
+   "batch": 3,
+   "facts": 3,
+   "digest": "68380f1c4d499d27548904dcd489c69ffc9e8e6e28c644675bf19fc10120d59e",
+   "picked": "commissioner_objection_deadline",
+   "search_rank": 8,
+   "refused_above": 2,
+   "replaces": "v21_9e5f8d88134b"
+  },
+  {
+   "id": "v22_88611de6e9c2",
+   "batch": 3,
+   "facts": 3,
+   "digest": "53aa896ff899cd20687175f07e0fa0f260beb956eaed8d9eed4efc9631ed89d2",
+   "picked": "employer_notification_deadline_before_retirement",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_7919975be9e4"
+  },
+  {
+   "id": "v22_bca235bb1d18",
+   "batch": 3,
+   "facts": 3,
+   "digest": "dd530368659a529c8ff2b643b6a4746f07259e753a0f5aed6be3f79a86f18040",
+   "picked": "retrenchment_severance_still_due",
+   "search_rank": 10,
+   "refused_above": 4,
+   "replaces": "v21_1447552b961b"
+  },
+  {
+   "id": "v22_775f7cea5148",
+   "batch": 3,
+   "facts": 3,
+   "digest": "e9fd7ea78cda9d42af63965062059736c7615296a12d2cbf41b57e24c7b6fb35",
+   "picked": "deduction_trading_stock",
+   "search_rank": 21,
+   "refused_above": 2,
+   "replaces": "v21_2c6b58d51e66"
+  },
+  {
+   "id": "v22_dc951a6ef853",
+   "batch": 3,
+   "facts": 3,
+   "digest": "b73bcb6783c88f6fd996c6d904f3615baa71f6e7def836b24fd9b55a2502b703",
+   "picked": "company_private_company_meaning",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_39e33937bfc2"
+  },
+  {
+   "id": "v22_f2d0ce3caf37",
+   "batch": 4,
+   "facts": 1,
+   "digest": "f66be152ed684fc78229988f23fddc286ac00762374c4ea24595f2c09239c840",
+   "picked": "efd_receipt_per_transaction_no_minimum",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_52d371ca40ef"
+  },
+  {
+   "id": "v22_fe4a5f71031a",
+   "batch": 4,
+   "facts": 1,
+   "digest": "219a0a9f34b7c0a437222a2c4a48158728213a0c1543be45e20f63dc7e30ba76",
+   "picked": "paye_personal_relief",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_778caad7de49"
+  },
+  {
+   "id": "v22_fc7d3d3a9895",
+   "batch": 4,
+   "facts": 1,
+   "digest": "06c5ab455205a64455642d3ebec7e911d752a4188dec95f08d98524b7543fd7c",
+   "picked": "sdl_late_payment_consequence",
+   "search_rank": 9,
+   "refused_above": 6,
+   "replaces": "v21_9c08158bcc32"
+  },
+  {
+   "id": "v22_00e1288ae7f7",
+   "batch": 4,
+   "facts": 1,
+   "digest": "15bf8dcd4a50711b81ff526123ef1d62cfef6f37d8857bffcd85ba5f4c1fa020",
+   "picked": "business_licence_penalty_trading_without",
+   "search_rank": 34,
+   "refused_above": 4,
+   "replaces": "v21_3c7a82f90007"
+  },
+  {
+   "id": "v22_4bba3599282b",
+   "batch": 4,
+   "facts": 1,
+   "digest": "5f4fd10ec5bbedcffa0570e37ffc1e7c236b3c15f838a5a7292b08e8e6558d7b",
+   "picked": "BRELA_COSOTA_split",
+   "search_rank": 40,
+   "refused_above": 2,
+   "replaces": "v21_bb91667701bc"
+  },
+  {
+   "id": "v22_2681df2a5311",
+   "batch": 4,
+   "facts": 1,
+   "digest": "344a76e3e915097131f947a621b4cd57f50594e8e5a4dfee430bda608dbbe082",
+   "picked": "gn605a_underpayment_legal_consequences",
+   "search_rank": 11,
+   "refused_above": 6,
+   "replaces": "v21_da4e1d7ef101"
+  },
+  {
+   "id": "v22_87eae3785467",
+   "batch": 4,
+   "facts": 1,
+   "digest": "f79f34b1884aabd5a68a30a36a22a386f07f87b5bb53bc7f1c97f755b59f5779",
+   "picked": "wht_agent_failure_to_withhold",
+   "search_rank": 2,
+   "refused_above": 0,
+   "replaces": "v21_1ac1c5c1fe5d"
+  },
+  {
+   "id": "v22_131a04992003",
+   "batch": 4,
+   "facts": 1,
+   "digest": "3254f4bda8cd98843c4e4cecebf99c355202ae76bc11f6f987fa2b6bf43e1cb1",
+   "picked": "OSHA_annual_inspection",
+   "search_rank": 50,
+   "refused_above": 7,
+   "replaces": "v21_02d14d2bf1ad"
+  },
+  {
+   "id": "v22_aee6b4acd026",
+   "batch": 4,
+   "facts": 1,
+   "digest": "ab6ee553ae2765f45f652d149835ab4c46353580d8937498e969c6f6afa7e2c6",
+   "picked": "wcf_death_benefit_other_dependants",
+   "search_rank": 4,
+   "refused_above": 2,
+   "replaces": "v21_fb435240ca6b"
+  },
+  {
+   "id": "v22_7c264e7f45de",
+   "batch": 4,
+   "facts": 1,
+   "digest": "5af7d4c96f7730bb4e0a1a4b9d6bf716fd4af9a1e5c37efa33d02c71e151d26f",
+   "picked": "minimum_monthly_contributions_maternity_benefit",
+   "search_rank": 5,
+   "refused_above": 4,
+   "replaces": "v21_dee31e7fe630"
+  },
+  {
+   "id": "v22_bdca223a5baa",
+   "batch": 4,
+   "facts": 1,
+   "digest": "cc77bee1c50721bdf9d14e27b28f50c431dafcf2d9dc6d719c4b6a95883d8d7b",
+   "picked": "gn487a_license_lending_is_facilitation",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_dd13308aa26e"
+  },
+  {
+   "id": "v22_a7a82359f5a7",
+   "batch": 4,
+   "facts": 2,
+   "digest": "8960491ad340525aa02662e5f70ecdbcb38186ffde63607290ace75316278ff8",
+   "picked": "sdl_payment_deadline",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_2e8079add035"
+  },
+  {
+   "id": "v22_e3a116a9015d",
+   "batch": 4,
+   "facts": 2,
+   "digest": "d62f6ff7a13442f2c189b02626507c128e710bfc2735b66670c707b7b091fad2",
+   "picked": "tax_refund_timing_interest",
+   "search_rank": 9,
+   "refused_above": 1,
+   "replaces": "v21_92598f1b7cd9"
+  },
+  {
+   "id": "v22_f102162a64fa",
+   "batch": 4,
+   "facts": 2,
+   "digest": "5162e7836b83df54cf5429e81dadd1ca4197967e78b1802f81623928021ea69a",
+   "picked": "paye_band_2_rate",
+   "search_rank": 5,
+   "refused_above": 2,
+   "replaces": "v21_a4d0b04d0628"
+  },
+  {
+   "id": "v22_447655cb6796",
+   "batch": 4,
+   "facts": 2,
+   "digest": "6b942dd80ae3bacedcbd71a20cb205f505056c51d8aa357f8f9053571f3065f3",
+   "picked": "depreciation_classes_rates",
+   "search_rank": 14,
+   "refused_above": 1,
+   "replaces": "v21_5d6f554af7ba"
+  },
+  {
+   "id": "v22_1ca4b529fbfb",
+   "batch": 4,
+   "facts": 2,
+   "digest": "1ddb4bb1fa83c6d1898f76821741842cba6e58a59b72e8a71584479fedde3cc3",
+   "picked": "gn605a_increment_range",
+   "search_rank": 35,
+   "refused_above": 5,
+   "replaces": "v21_5e1cb7679ffa"
+  },
+  {
+   "id": "v22_1daaa2fba732",
+   "batch": 4,
+   "facts": 2,
+   "digest": "99a83fd80ec4c1b20bbaf9edbfc3a35e31d936b2bddf6dd724d2c4097777dbec",
+   "picked": "vat_registration_threshold_annual",
+   "search_rank": 10,
+   "refused_above": 7,
+   "replaces": "v21_99dbd239123e"
+  },
+  {
+   "id": "v22_d17ca078d343",
+   "batch": 4,
+   "facts": 2,
+   "digest": "28844ddec7bcf836b940ce4c551646da7947dc63ab376ee73950a935fd5c90b3",
+   "picked": "business_licence_group_a_brela_vs_council",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_562d8e5e208a"
+  },
+  {
+   "id": "v22_14d7c9ea604f",
+   "batch": 4,
+   "facts": 2,
+   "digest": "b793f6e9c3f45f7dd76d31cb149e32ba9a10fc3e6df985f89604cda4df58281e",
+   "picked": "efd_threshold_tzs_11m",
+   "search_rank": 11,
+   "refused_above": 2,
+   "replaces": "v21_9c9a65a49b5e"
+  },
+  {
+   "id": "v22_e54bc2597834",
+   "batch": 4,
+   "facts": 2,
+   "digest": "6a17c5e2accda458581ab61a1afb84b0fd62045bb2073df290704df38be66216",
+   "picked": "act_section_12",
+   "search_rank": 9,
+   "refused_above": 5,
+   "replaces": "v21_54d3da81355b"
+  },
+  {
+   "id": "v22_29bc1233f999",
+   "batch": 4,
+   "facts": 2,
+   "digest": "25eac29d9bdba11802a9cfa8a0d3b09051460b47c827d1be6af7d99f31456f38",
+   "picked": "wht_agent_late_interest_not_recoverable",
+   "search_rank": 38,
+   "refused_above": 1,
+   "replaces": "v21_652509e0334e"
+  },
+  {
+   "id": "v22_79967a59b293",
+   "batch": 4,
+   "facts": 2,
+   "digest": "809ad6ccb7f1d476668fbbe280599c2cea4722d411611e7adf61b5b5bfdbfe7d",
+   "picked": "retrenchment_no_agreement_route",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_4d042d99d164"
+  },
+  {
+   "id": "v22_98ccae37aa4f",
+   "batch": 4,
+   "facts": 2,
+   "digest": "8d2ced3bba4f4fa611323ecd6682fa1a6ee6baf83566c28846d978f8fb188550",
+   "picked": "trademark_fees",
+   "search_rank": 4,
+   "refused_above": 1,
+   "replaces": "v21_0699fa3957fc"
+  },
+  {
+   "id": "v22_ed6033757f51",
+   "batch": 4,
+   "facts": 2,
+   "digest": "574d78eac315763e364f4ac95b009c9947b7059c2adcee629ebc64467780c7b3",
+   "picked": "osha_vs_wcf_roles",
+   "search_rank": 2,
+   "refused_above": 1,
+   "replaces": "v21_2bc229d63fae"
+  },
+  {
+   "id": "v22_637421c9a27d",
+   "batch": 4,
+   "facts": 2,
+   "digest": "31e293a6f9f88f655fb1c98df6682c61b80f30686acf46e4d6a6c1ac986e696b",
+   "picked": "nssf_payment_deadline",
+   "search_rank": 12,
+   "refused_above": 2,
+   "replaces": "v21_313d6b0e8ed2"
+  },
+  {
+   "id": "v22_a6bf45e1f8a7",
+   "batch": 4,
+   "facts": 2,
+   "digest": "cd88109f6cdcb86185816235bd2d6d85a88a2940939583806426fe7f5b5a6656",
+   "picked": "vat_decisions_you_may_ask_about",
+   "search_rank": 6,
+   "refused_above": 3,
+   "replaces": "v21_0e818f4b9359"
+  },
+  {
+   "id": "v22_949ca032d6d9",
+   "batch": 4,
+   "facts": 2,
+   "digest": "310cc073383949e5c54c1614005380aea236206bb07427f5801b8d608d0d304c",
+   "picked": "gn487a_legal_authority",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_7d8c515389d3"
+  },
+  {
+   "id": "v22_594fed2c545c",
+   "batch": 4,
+   "facts": 2,
+   "digest": "a170b9cdc36470cf01a7429f519f48519a0ee722181af10d7f8063b455ee10a2",
+   "picked": "commissioner_objection_deadline",
+   "search_rank": 29,
+   "refused_above": 3,
+   "replaces": "v21_523c2ac747c2"
+  },
+  {
+   "id": "v22_a24fb5155f09",
+   "batch": 4,
+   "facts": 2,
+   "digest": "16e88c737f8cfd136e083c0b54c8104d6df21fbd2faa81fa232a1dd17a9ffd72",
+   "picked": "wcf_particulars_after_february",
+   "search_rank": 3,
+   "refused_above": 2,
+   "replaces": "v21_774bb6d82297"
+  },
+  {
+   "id": "v22_d4f82a4833b2",
+   "batch": 4,
+   "facts": 2,
+   "digest": "baf9784dac18772e79be2078ccdb6a1b3d464b83cb50abba003eacb424160051",
+   "picked": "company_minimum_directors_and_members",
+   "search_rank": 6,
+   "refused_above": 2,
+   "replaces": "v21_ee019e545454"
+  },
+  {
+   "id": "v22_04022dbd2727",
+   "batch": 4,
+   "facts": 2,
+   "digest": "63ece9251fe0e52c5a0417380e9c345433e0f46975f7428e4c543cc78c0ebf5c",
+   "picked": "cma_ex_parte_and_revision_time_limits",
+   "search_rank": 24,
+   "refused_above": 3,
+   "replaces": "v21_d2be6eabb124"
+  },
+  {
+   "id": "v22_a4b5b5af796c",
+   "batch": 4,
+   "facts": 3,
+   "digest": "49b8f5446f5d9c90212760ce55d3dceef2ec695e17bd9db7efdd50061eb768ad",
+   "picked": "minimum_turnover_tax",
+   "search_rank": 14,
+   "refused_above": 2,
+   "replaces": "v21_aa5fa693f51b"
+  },
+  {
+   "id": "v22_4fe1ff5bfa38",
+   "batch": 4,
+   "facts": 3,
+   "digest": "37e626ed60e1be5ddae17fa8c0e462cf5960dbe83fb48b84dac6e0225718e96c",
+   "picked": "council_service_levy_is_a_cap_not_a_rate",
+   "search_rank": 95,
+   "refused_above": 6,
+   "replaces": "v21_acc8f2c69eda"
+  },
+  {
+   "id": "v22_27855662dbb7",
+   "batch": 4,
+   "facts": 3,
+   "digest": "49b6291cfca6f7eb7dfcf0e3e02fdc588d94df1e55f48071bf70e2b235f047a6",
+   "picked": "rent_wht_rate",
+   "search_rank": 88,
+   "refused_above": 2,
+   "replaces": "v21_eb9b1c0c6d30"
+  },
+  {
+   "id": "v22_370f7090c155",
+   "batch": 4,
+   "facts": 3,
+   "digest": "13b27d2f687bab287add42d725d3762f53166f3e3be1a701145bfeeb5e5b8b5a",
+   "picked": "paye_band_2_rate",
+   "search_rank": 6,
+   "refused_above": 0,
+   "replaces": "v21_a8637fac6c42"
+  },
+  {
+   "id": "v22_d53a100e969e",
+   "batch": 4,
+   "facts": 3,
+   "digest": "1cc169e4b01f6d38759493cd78ad895d38de92474f2410e590a83e2e55fdb273",
+   "picked": "BRELA_COSOTA_split",
+   "search_rank": 1,
+   "refused_above": 0,
+   "replaces": "v21_ee99765e1b26"
+  },
+  {
+   "id": "v22_574e39d8f31b",
+   "batch": 4,
+   "facts": 3,
+   "digest": "215b8d0d31e6352f91da4628e40f9ac9062550527692aabfdfef0ae5b018b201",
+   "picked": "efd_device_not_transferable_and_visible",
+   "search_rank": 3,
+   "refused_above": 2,
+   "replaces": "v21_a46521ff2827"
+  },
+  {
+   "id": "v22_13a882ad8d1e",
+   "batch": 4,
+   "facts": 3,
+   "digest": "8444fcf50aa23715ee3f18049bcf61ff1d852267baba79493664092ef83256e2",
+   "picked": "OSHA_penalties",
+   "search_rank": 100,
+   "refused_above": 3,
+   "replaces": "v21_b322706ba939"
+  },
+  {
+   "id": "v22_600f80513480",
+   "batch": 4,
+   "facts": 3,
+   "digest": "d4b2b77962553ed03448b93bef818ff27372c0289bc7797386330b506f861ee5",
+   "picked": "SDL_source_law",
+   "search_rank": 4,
+   "refused_above": 3,
+   "replaces": "v21_be8c623a7a0d"
+  },
+  {
+   "id": "v22_b1dea62cc4d2",
+   "batch": 4,
+   "facts": 3,
+   "digest": "1e392f9d82239299edbea59439b44d2194932ad3ae4de7969114354f971043ea",
+   "picked": "gn605a_increment_range",
+   "search_rank": 28,
+   "refused_above": 5,
+   "replaces": "v21_cf143e262359"
+  },
   {
    "id": "v22_94fbd274b3cd",
    "batch": 5,

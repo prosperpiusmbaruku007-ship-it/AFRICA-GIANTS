@@ -18,7 +18,10 @@ import build_v22_reads as B  # noqa: E402
 import build_v22_valid as VA  # noqa: E402
 import rank_questions_v22 as Q  # noqa: E402
 import v22_index_draft as ID  # noqa: E402
+import build_v22_rereads as RR  # noqa: E402
+import v22_pair_shares as SH  # noqa: E402
 import v22_rows as R  # noqa: E402
+import v22_verdicts as V  # noqa: E402
 
 FIVE = {"efd_device_failure_steps", "OSHA_safety_officer_threshold", "vat_standard_rate", "vat_reduced_rates", "risk_assessment_frequency"}
 
@@ -40,12 +43,12 @@ ROW = {"id": "r", "topic": "a", "question": "swali", "facts": ["ukweli d"], "sou
 
 
 def test_the_picker_takes_the_highest_ranked_same_topic_fact_that_passes():
-    assert R.pick(ROW, ["b_other_q", "a_rate_x", "a_form_z"], [], CTX, collections.Counter()) == ("a_rate_x", 2, 0)
+    assert R.pick(ROW, ["b_other_q", "a_rate_x", "a_form_z"], [], CTX, collections.Counter()) == ("a_rate_x", 2, {})
 
 
 def test_each_refusal_of_the_picker_on_its_own():
     ranked = ["vat_standard_rate", "a_date_y", "a_rate_x", "a_form_z"]
-    assert R.pick(ROW, ranked, [], CTX, collections.Counter()) == ("a_rate_x", 3, 2)                                   # under review, then refused by the rule
+    assert R.pick(ROW, ranked, [], CTX, collections.Counter()) == ("a_rate_x", 3, {"under_review": 1, "word_rule": 1})                                   # under review, then refused by the rule
     assert R.pick(ROW, ranked, ["a_rate_x"], CTX, collections.Counter())[0] == "a_form_z"                             # it answers a close answered question
     assert R.pick(ROW, ranked, [], CTX, collections.Counter({"a_rate_x": R.MAX_USE}))[0] == "a_form_z"                # used up
     assert R.pick(dict(ROW, facts=["ukweli a"]), ranked, [], CTX, collections.Counter())[0] == "a_form_z"             # already shown
@@ -59,6 +62,21 @@ def test_the_word_neighbours_name_the_answering_fact_the_old_rule_let_through(wo
         q = world["by"][i]["question"]
         assert R.refused_by_neighbours(key, R.word_nearest(q, wa), world["ctx"]["sibling"], world["ctx"]["family"]), i
     assert not R.refused_by_neighbours("trademark_fees", R.word_nearest(world["by"]["v21_907a5e9b7a86"]["question"], wa), world["ctx"]["sibling"], world["ctx"]["family"])
+
+
+def test_a_figure_keeps_its_unit_and_a_notice_number_is_not_one():
+    f = R.figures("GN 605A: 3.5% kwa wafanyakazi 10, TZS 11,000,000, tangu 1 Januari 2026 na mfanyakazi wa kwanza")
+    assert f == {("asilimia", "3.5"), ("wafanyakazi", "10"), ("n", "11000000"), ("januari", "1"), ("mfanyakazi", "kwanza")}
+    assert not R.figures("siku 10") & R.figures("asilimia 10")
+
+
+@pytest.mark.parametrize("question,key,answers", [("kiwango cha SDL", "sdl_calculation_example", "sdl_rate"), ("mashine ya risiti inanihusu", "efd_not_every_business", "efd_threshold_tzs_11m"), ("kima kipya kimeanza lini", "gn605a_issuer", "gn605a_effective_date"),
+                                                  ("nafungwa muda gani", "gn487a_msaidizi_definition", "penalty_imprisonment_tanzanian_citizen"), ("watu wangapi ndipo WCF", "osha_vs_wcf_roles", "wcf_threshold_no_minimum")])
+def test_a_fact_that_states_the_answer_in_passing_is_refused(world, question, key, answers):
+    """five of the eleven the assistant found in the first 160 picks; the older rules let each one through."""
+    c = dict(world["ctx"], fact_ok=lambda *a: True)
+    assert R.refusal({"question": question}, key, [answers], c, collections.Counter()) == "states_the_same_figure"
+    assert R.refusal({"question": question}, key, ["trademark_fees"], c, collections.Counter()) is None
 
 
 def _fake_ranks(world, rows):
@@ -132,7 +150,7 @@ def test_a_digest_moves_with_the_question_and_with_a_fact():
 
 def test_the_sheets_match_the_index_file():
     idx = B.load_json(os.path.join(B.READS, "index.json"))
-    for b, rows in _batches().items():
+    for b, rows in {**_hard(), **_batches()}.items():
         with open(os.path.join(B.READS, "batch_%02d.md" % b), encoding="utf-8") as f:
             s = f.read()
         assert len(re.findall(r"(?m)^VERDICT:", s)) == 40 and all(f in s for r in rows for f in r["facts"])
@@ -154,7 +172,7 @@ def test_the_valid_file_is_current_and_leaves_training():
     assert "Sina taarifa" not in text and text.count('"covers": true') == 20
     old = {k: t for k, t in ID.v21_rows()}
     assert not [x["id"] for x in rows for f in x.get("facts", []) if f in {old[k] for k in FIVE}]
-    batch = {r["question"] for b in _batches().values() for r in b}
+    batch = {r["question"] for b in _batches().values() for r in b} | {r["question"] for b in _hard().values() for r in b}
     assert not batch & {x["question"] for x in rows}
 
 
@@ -231,6 +249,150 @@ def test_a_sixth_change_an_unchanged_text_or_a_section_number_is_refused():
         with pytest.raises(ValueError):
             ID.draft_rows(drafts=bad)
     assert ID.draft_rows(drafts=ok)
+
+
+def _v21_final():
+    old = B.load_json(os.path.join(REPO, "scripts", "v21_index_frozen.json"))["rows"]
+    return [(r["key"], r["text"], r["text"]) for r in old], old
+
+
+def test_the_v22_index_is_frozen_with_five_changes_and_says_what_is_pending(tmp_path):
+    d, old = B.load_json(ID.FROZEN), B.load_json(os.path.join(REPO, "scripts", "v21_index_frozen.json"))
+    keys, texts = ID.load_frozen()
+    assert keys == [r["key"] for r in old["rows"]] and dict(zip(keys, texts)) == dict(ID.draft_rows())
+    assert {r["key"] for r, o in zip(d["rows"], old["rows"]) if r["text"] != o["text"]} == FIVE == set(d["changed_texts"])
+    moved = {r["key"] for r, o in zip(d["rows"], old["rows"]) if r["passage_sha256"] != o["passage_sha256"]}
+    assert moved == set(d["vectors"]["pending"]) == FIVE - {"vat_reduced_rates"}
+    assert all(ID.sha(p) == d["rows"][keys.index(k)]["passage_sha256"] and dict(zip(keys, texts))[k] in p for k, p in d["vectors"]["pending"].items())
+    d["rows"][0]["text"] += " x"
+    p = tmp_path / "f.json"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    with pytest.raises(ValueError, match="not the frozen index"):
+        ID.load_frozen(str(p))
+
+
+def test_the_freeze_needs_five_approvals_and_the_real_v21_index():
+    with open(ID.SHEET, encoding="utf-8") as f:
+        s = f.read()
+    assert ID.open_verdicts(s) == [] and ID.main(["--check"]) == 0
+    one = s.replace("VERDICT: " + ID.APPROVED, "VERDICT: ", 1)
+    with pytest.raises(ValueError, match="vat_standard_rate"):
+        ID.frozen(one, [])
+    with pytest.raises(ValueError, match="not the one these texts give"):
+        ID.frozen(s.replace("asilimia 18", "asilimia 19"), [])
+    with pytest.raises(ValueError, match="not the frozen v21 index"):
+        ID.frozen(s, _v21_final()[0])
+
+
+# ---------------------------------------------------------------- batches 1-4, from the founder's ranking
+def _hard():
+    return {b: B.load_json(os.path.join(R.OUT, "batch_%02d.json" % b))["rows"] for b in (1, 2, 3, 4)}
+
+
+def test_the_ranking_file_is_the_one_the_founder_relayed():
+    with open(B.RANKS, "rb") as f:
+        assert R.sha(f.read()) == "791184dbe8634d11e379aaef6acc482df0f1c0df8b19092535b2260066bd0298"
+
+
+def test_the_hard_abstains_are_160_abstain_questions_with_one_same_topic_fact(world):
+    flat = [r for b in _hard().values() for r in b]
+    assert len(flat) == 160 == len({r["v22_replaces"] for r in flat}) and max(collections.Counter(r["v22_picked"] for r in flat).values()) <= R.MAX_USE
+    for rows in _hard().values():
+        assert collections.Counter(r["v21_shape"] for r in rows) == R.PER_BATCH and sum(r["v21_real_user"] for r in rows) == 19
+    wa = [(i, k, R.words(q)) for i, q, k in R.answered(world["rows"])]
+    ans = {i: k for i, _q, k in R.answered(world["rows"])}
+    ranks = B.load_json(B.RANKS)["rows"]
+    c = world["ctx"]
+    for r in flat:
+        old = world["by"][r["v22_replaces"]]
+        assert old["covers"] is False and r["covers"] is False and r["question"] == old["question"] and not {c["by_text"][f] for f in r["facts"]} & FIVE
+        nb = [x for i in ranks[old["id"]]["answered"] for x in ans[i]] + R.word_nearest(r["question"], wa)
+        assert R.refusal(old, r["v22_picked"], nb, c, collections.Counter()) is None and r["v22_refused_above"] == sum(r["v22_refused_why"].values())
+
+
+# ---------------------------------------------------------------- the verdicts
+LIST = "## batch_05: x\n\n- 1. `v22_a1`: ok\n- 2. `v22_b2`: BAD: partly answered.\n"
+SHEET = "Reader\n\nSIGNED: \n\n### 1. `v22_a1`\n\nq\n\nVERDICT: \n\n### 2. `v22_b2`\n\nq\n\nVERDICT: \n"
+
+
+def test_a_reader_list_fills_its_own_sheet_and_never_changes_a_verdict():
+    v = V.reader_list(LIST)[5]
+    s = V.fill(SHEET, v, "advisor, x")
+    assert "VERDICT: ok (advisor, x)" in s and "VERDICT: BAD: partly answered. (advisor, x)" in s and V.fill(s, v, "advisor, x") == s
+    with pytest.raises(ValueError, match="another verdict"):
+        V.fill(s, {1: ("v22_a1", "BAD: no"), 2: v[2]}, "advisor, x")
+    with pytest.raises(ValueError, match="not of this sheet"):
+        V.fill(SHEET, {1: v[2], 2: v[1]}, "advisor, x")
+    with pytest.raises(ValueError, match="not a verdict line"):
+        V.reader_list("## batch_05\n- 1. `v22_a1`: maybe\n")
+    with pytest.raises(ValueError, match="open verdicts"):
+        V.sign(SHEET, "founder, x")
+    assert "\nSIGNED: founder, x\n" in V.sign(s, "founder, x")
+    with pytest.raises(ValueError, match="no empty signature"):
+        V.sign(V.sign(s, "founder, x"), "founder, x")
+
+
+def test_the_pairs_pass_their_bar_and_the_five_bad_rows_are_not_usable():
+    a = V.accuracy()
+    assert a == B.load_json(V.OUT)
+    p = a["halves"]["pairs"]
+    assert (p["read"], p["ok"], p["bad"], p["accuracy"], p["result"]) == (160, 155, 5, 0.9688, "PASS")
+    rows = [r for b in _batches().values() for r in b]
+    ok = V.usable_ids(rows)
+    assert len(ok) == 155 and not ok & {b["id"] for b in p["bad_rows"]}
+    moved = [dict(r, question=r["question"] + " x") for r in rows]
+    assert V.usable_ids(moved) == set(), "a verdict belongs to the text that was read"
+    if a["halves"]["hard_abstains"]["result"] == "NOT READ":
+        assert V.usable_ids([r for b in _hard().values() for r in b]) == set()
+
+
+# ---------------------------------------------------------------- the A -> B rule from batch 9 on
+def test_the_share_rule_stops_a_batch_whose_b_half_asks_for_fees_or_changes_one_thing():
+    even = [("nani anasajili duka", "nani anasajili shamba", c) for c in SH.CHANGES * 10]
+    assert SH.require(9, even)["breaks"] == []
+    fee = [(a, "ada ni shilingi ngapi" if i < 3 else b, c) for i, (a, b, c) in enumerate(even)]
+    with pytest.raises(ValueError, match="fee_or_amount: B is 7.5 points over A"):
+        SH.require(9, fee)
+    assert SH.require(9, [(a, "ada ni shilingi ngapi" if i < 2 else b, c) for i, (a, b, c) in enumerate(even)])["breaks"] == []      # 5 points is allowed
+    with pytest.raises(ValueError, match="deadline_or_days"):
+        SH.require(9, [(a, "mwisho ni lini" if i < 3 else b, c) for i, (a, b, c) in enumerate(even)])
+    with pytest.raises(ValueError, match="not spread evenly"):
+        SH.require(9, [(a, b, "what" if i < 20 else c) for i, (a, b, c) in enumerate(even)])
+    with pytest.raises(ValueError, match="does not name its change"):
+        SH.require(9, [(a, b, None) for a, b, _c in even])
+    assert SH.require(8, fee)["breaks"], "batches 5-8 were read before the rule: reported, not stopped"
+
+
+# ---------------------------------------------------------------- the 248 rows that show a changed fact
+def test_the_rereads_are_current_and_split_by_the_changed_claim(world):
+    assert RR.main(["--check"]) == 0
+    rows = B.load_json(RR.ROWS)["rows"]
+    new = dict(zip(*ID.load_frozen()))
+    assert len(rows) == 248 == ID.rows_to_reread()[1] and collections.Counter(r["v22_group"] for r in rows) == {"a": 29, "b": 219}
+    oldt = {t for k, t in ID.v21_rows() if k in FIVE}
+    for r in rows:
+        assert not set(r["facts"]) & oldt and all(new[k] in r["facts"] for k in r["v22_changed"]) and r["messages"][1]["content"] == R.user_message(r["question"], r["facts"])
+        was = world["by"][r["v22_from"]]
+        assert r["covers"] == was["covers"] and json.loads(r["messages"][2]["content"]) == {"covers": r["covers"], "answer": r["answer"]}
+        assert (r["answer"] != was["answer"]) == (r["v22_group"] == "a") and (r["v22_group"] == "b" or not RR.changed_claim(r["answer"]))
+    assert not {r["v22_from"] for r in rows} & {r["v22_replaces"] for b in _hard().values() for r in b}
+
+
+@pytest.mark.parametrize("answer,claim", [("Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi", "single_osha_threshold"), ("Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda.", "manual_receipts_without_the_condition"),
+                                          ("workplaces zenye hazardous processes", "the_english_only_text"), ("VAT ni asilimia 16", "the_16_percent_rate"), ("SIYO 14%", "a_dropped_sentence")])
+def test_a_changed_claim_is_found_and_the_new_wording_is_not(answer, claim):
+    assert claim in RR.changed_claim(answer)
+    assert RR.changed_claim("Kamishna Mkuu akikubali sababu ya hitilafu, unaweza kuruhusiwa kutumia risiti za mkono kwa muda. VAT ni asilimia 18.") == []
+
+
+def test_a_reread_without_its_rewrite_or_with_a_stray_one_is_refused(world):
+    old, new, w = dict(ID.v21_rows()), dict(zip(*ID.load_frozen())), B.load_json(RR.REWRITES)["answers"]
+    i = "v21_9617aef61611"
+    row = [world["by"][i]]
+    assert len(RR.build(row, old, new, {i: w[i]})) == 1
+    for bad, held in (({}, ()), ({i: w[i], "v21_x": "y"}, ()), ({i: row[0]["answer"]}, ()), ({i: w[i]}, (i,))):
+        with pytest.raises(ValueError):
+            RR.build(row, old, new, bad, held)
 
 
 # ---------------------------------------------------------------- the documents

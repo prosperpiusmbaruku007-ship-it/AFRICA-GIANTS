@@ -12,6 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import v22_pair_shares as SH  # noqa: E402
 import v22_rows as R  # noqa: E402
 
 READS = os.path.join(R.REPO, "docs", "review", "v22_reads")
@@ -72,14 +73,14 @@ def sheet(b, rows):
     kind = "pair" if rows[0]["v22_kind"] == "pair" else "hard"
     who = "advisor first; the founder reads every pair and signs" if kind == "pair" else "advisor first; the founder signs the verdict list"
     L = ["# v22 reading batch %02d: %s (%d rows)" % (b, "minimal pairs" if kind == "pair" else "hard abstains", len(rows)), "", "Reader: **%s**." % who, "",
-         ASK[kind], "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. This half needs 90% on its own: at most 16 BAD in its 160 rows.", ""]
+         ASK[kind], "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. This half needs 90% on its own: at most 16 BAD in its 160 rows.", "", "SIGNED: ", ""]
     for n, r in enumerate(rows, 1):
         L += card(n, r)
     return "\n".join(L)
 
 
 def strip_verdicts(s):
-    return re.sub(r"(?m)^VERDICT:.*$", "VERDICT: ", s)
+    return re.sub(r"(?m)^(VERDICT|SIGNED):.*$", r"\1: ", s)
 
 
 def index_entry(b, r):
@@ -95,6 +96,8 @@ def outputs():
     if halves["train_sha256"] != train_sha:
         raise ValueError("the pair halves were drawn from another train file")
     done = {int(k): v for k, v in pair_rows(("5", "6", "7", "8"), halves["halves"], load_json(QUESTIONS)["questions"], by_id, ctx["by_text"], ctx["fact_ok"]).items()}
+    for b, got in done.items():
+        SH.require(b, [(r["pair_question"], r["question"], r.get("v22_change")) for r in got])      # the A -> B rule, from batch 9 on
     wait = [1, 2, 3, 4]
     if os.path.exists(RANKS):
         ranks = load_json(RANKS)
@@ -128,7 +131,7 @@ def main(argv):
     if "--check" in argv:
         print("OK: %d files are current; waiting for the ranking: %s" % (len(out), wait or "none") if not stale else "STALE: " + ", ".join(os.path.relpath(p, R.REPO) for p in stale))
         return 1 if stale else 0
-    held = [p for p in stale if re.search(r"(?m)^VERDICT:[ \t]*\S", have.get(p, ""))]
+    held = [p for p in stale if re.search(r"(?m)^(?:VERDICT|SIGNED):[ \t]*\S", have.get(p, ""))]
     if held:
         raise SystemExit("REFUSED: verdicts are written on %s" % ", ".join(os.path.basename(p) for p in held))
     for d in (READS, R.OUT):

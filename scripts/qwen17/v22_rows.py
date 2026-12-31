@@ -4,12 +4,15 @@
 THE PICK. A v21 abstain question that shows only other-topic facts gets ONE fact on its own topic: the highest-ranked in the live search order that
   (1) is not under review, not already shown and not used MAX_USE times,
   (2) passes the non-answering rule (non_answering.Checker.fact_ok), and
-  (3) is not the answering fact, or a sibling of it, of any of the NEAREST ANSWERED training questions (nearest by the live embedder and nearest by words).
-(3) was added after a trial on 2026-12-31: of 48 picks that passed (1) and (2) alone, 11 answered the question or could not be ruled out, because most abstain rows do not record which fact would answer them."""
+  (3) is not the answering fact, or a sibling of it, of any of the NEAREST ANSWERED training questions (nearest by the live embedder and nearest by words), and
+  (4) shares no FIGURE (a rate, amount, day, period or headcount) with one of those answering facts.
+(3) was added after a trial on 2026-12-31: of 48 picks that passed (1) and (2) alone, 11 answered the question or could not be ruled out, because most abstain rows do not record which fact would answer them.
+(4) was added the same day after the assistant read the first 160 picks made with (1) to (3): 11 clearly answered the question IN PASSING ("kiwango cha SDL" got a worked example that says 3.5%). Each refusal is counted by its reason."""
 import collections
 import hashlib
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -89,16 +92,47 @@ def refused_by_neighbours(key, neighbours, sibling, family):
     return any(key == n or family(key) == family(n) or sibling(key, n) for n in neighbours)
 
 
+_UNIT = r"(asilimia|siku|miezi|mwezi|miaka|mwaka|saa|wafanyakazi|watu|wakurugenzi|sekta|tarehe|wiki)"
+_MONTH = "januari|februari|machi|aprili|mei|juni|julai|agosti|septemba|oktoba|novemba|desemba"
+
+
+def figures(text):
+    """the figures a fact states, each with its unit: ("asilimia", "3.5"), ("wafanyakazi", "10"), ("januari", "1"), ("mfanyakazi", "kwanza"), or ("n", "11000000") for an amount. A Government Notice number is not one."""
+    t = re.sub(r"\bgn\s?(?:no\.?\s?)?\d+\w*", "", text.lower())
+    t = re.sub(r"(\d[\d,.]*\d|\d)\s?%", r"asilimia \1", t)
+    out = {(u, n.replace(",", "")) for u, n in re.findall(r"\b" + _UNIT + r"\s+(?:ya\s+|wa\s+)?(\d[\d,.]*\d|\d)", t)}
+    out |= {("n", n.replace(",", "")) for n in re.findall(r"\d{1,3}(?:,\d{3})+", t)}
+    out |= {(m, d) for d, m in re.findall(r"\b(\d{1,2}) (%s)\b" % _MONTH, t)}
+    return out | {(u, "kwanza") for u in re.findall(r"(\w+) [wy]a kwanza", t)}
+
+
+def refusal(row, key, neighbours, ctx, used):
+    """why this same-topic fact may not be picked, or None. The two rules of 2026-12-31 come last, so their counts are what they refuse beyond the older ones."""
+    if key in UNDER_REVIEW:
+        return "under_review"
+    if used[key] >= MAX_USE:
+        return "used_up"
+    if not ctx["fact_ok"](row["question"], key, None, row.get("source")):
+        return "word_rule"
+    if refused_by_neighbours(key, neighbours, ctx["sibling"], ctx["family"]):
+        return "answers_a_near_question"
+    mine = figures(ctx["T"][key])
+    if any(mine & figures(ctx["T"][n]) for n in neighbours if n in ctx["T"]):
+        return "states_the_same_figure"
+    return None
+
+
 def pick(row, ranked, neighbours, ctx, used):
-    """(key, search rank, how many same-topic facts ranked above it were refused) or None. `ctx`: T, topic_of, by_text, fact_ok, sibling, family."""
-    shown, skipped = {ctx["by_text"][f] for f in row["facts"]}, 0
+    """(key, search rank, {reason: same-topic facts ranked above it that were refused}) or None. `ctx`: T, topic_of, by_text, fact_ok, sibling, family."""
+    shown, why = {ctx["by_text"][f] for f in row["facts"]}, collections.Counter()
     for n, key in enumerate(ranked, 1):
         if ctx["topic_of"].get(key) != row["topic"] or key in shown:
             continue
-        if key in UNDER_REVIEW or used[key] >= MAX_USE or refused_by_neighbours(key, neighbours, ctx["sibling"], ctx["family"]) or not ctx["fact_ok"](row["question"], key, None, row.get("source")):
-            skipped += 1
+        no = refusal(row, key, neighbours, ctx, used)
+        if no:
+            why[no] += 1
             continue
-        return key, n, skipped
+        return key, n, dict(why)
     return None
 
 
@@ -126,7 +160,7 @@ def hard_abstains(rows, ranks, ans_key, ctx, batches=(1, 2, 3, 4), held_out=()):
                         got = pick(r, ranks[r["id"]]["facts"], nb, ctx, used)
                         if got:
                             break
-                    key, rank, skipped = got
+                    key, rank, why = got
                     used[key] += 1
                     topics[r["topic"]] += 1
                     taken.add(r["id"])
@@ -135,7 +169,7 @@ def hard_abstains(rows, ranks, ans_key, ctx, batches=(1, 2, 3, 4), held_out=()):
                     facts = list(r["facts"])
                     facts[at] = ctx["T"][key]
                     out[b].append(writer_row(r, r["question"], facts, False, "", v21_family="ABSTAIN_ADJACENT", v21_real_user=bool(r["v21_real_user"]), v21_answering_key=None, source=r.get("source"),
-                                             v22_kind="hard_abstain", v22_picked=key, v22_picked_place=at + 1, v22_search_rank=rank, v22_refused_above=skipped, v22_replaces=r["id"], v22_batch=b))
+                                             v22_kind="hard_abstain", v22_picked=key, v22_picked_place=at + 1, v22_search_rank=rank, v22_refused_above=sum(why.values()), v22_refused_why=why, v22_replaces=r["id"], v22_batch=b))
     return out
 
 

@@ -1,3 +1,11 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v22: PAIRS PASS THEIR READ (155 OF 160), FIVE INDEX TEXTS FROZEN, HARD ABSTAINS 01-04 READY TO READ. NOTHING TRAINED OR DEPLOYED.
+
+- **Pairs 05-08:** 96.9%, signed by the founder; the 5 BAD rows are dropped. Batches 9-17 are open for pairs, under a new rule: B may not ask for fees, deadlines or forms more than 5 points oftener than A.
+- **v22 index:** texts frozen (`scripts/v22_index_frozen.json`, text sha256 `01da8cec35fa...`). Vectors for four facts are still to be made in a CPU cell; search with the new texts is not measured.
+- **To read (advisor first, then the founder signs):** `docs/review/v22_reads/batch_01.md` to `batch_04.md`, then `reread_01.md` (29 rewritten rows) and `reread_02.md` to `reread_07.md` (219 to confirm).
+- **Picker:** one more rule. 11 of the first 160 picks answered the question in passing; a pick may no longer state the same figure as a fact that answers a close question.
+- Record: `docs/decisions/2026-12-31_v22_reading_and_index.md`. The DEV author must not read this file.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v22 ANSWERS RECORDED (founder with the advisor). PAIR BATCHES 05-08 READY TO READ; 01-04 WAIT FOR ONE CPU CELL. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_RANKING.md` (CPU, no secret) and send `v22_question_ranks.json`. Batches 01-04 are then built from it.

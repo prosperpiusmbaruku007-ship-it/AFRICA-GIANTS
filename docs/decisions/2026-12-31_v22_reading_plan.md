@@ -1,6 +1,6 @@
 # v22 reading plan: batches 1 to 8
 
-**2026-12-31, for the founder and the advisor.** Hard abstains and minimal pairs (options rows 1 and 2). **Adopted by the founder on 2026-12-31**, with the answers at the end. Batches 5 to 8 exist; 1 to 4 wait for the ranking cell.
+**2026-12-31, for the founder and the advisor.** Hard abstains and minimal pairs (options rows 1 and 2). **Adopted by the founder on 2026-12-31**, with the answers at the end. All 8 batches exist; the result so far is in `2026-12-31_v22_reading_and_index.md`.
 
 ## The target
 About half of the 1,804 abstain rows show a same-topic fact, **the same share at each number of facts**.
@@ -22,7 +22,7 @@ The new rows **replace** abstain rows of the same size, so the total and the 20%
 
 There is enough to pick from: 1,524 such questions show none of the five facts under review.
 
-**The trial that changed step 2.** For the valid file, 48 questions with 2 or 3 facts got the same-topic fact that shared the most words and passed the old rule. The assistant read all 48: **11 answered the question or could not be ruled out (23%)**. Most abstain rows do not record which fact would answer them, so the old rule cannot refuse it. The closest answered questions usually name it. The effect of the new step is not measured yet; the reading measures it.
+**The trial that changed step 2.** For the valid file, 48 questions with 2 or 3 facts got the same-topic fact that shared the most words and passed the old rule. The assistant read all 48: **11 answered the question or could not be ruled out (23%)**. Most abstain rows do not record which fact would answer them, so the old rule cannot refuse it. The closest answered questions usually name it. A last step was added when batches 1 to 4 were built: the pick may not state the same **figure** as one of those facts. The reading measures the result.
 
 **Minimal pairs (batches 5-8, 160 rows).** The answered half is an **existing** v21 answer row (4,645 to choose from, across all 16 topics), so it needs no new read. Only the abstain half is written: the same facts in the same order, and the question changed in one thing (who, what, when or where) so that no shown fact answers it. The half goes through the same rule, and both halves carry one `pair_id`.
 
