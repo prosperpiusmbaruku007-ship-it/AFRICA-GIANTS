@@ -200,6 +200,12 @@ def test_the_ranking_stops_when_the_recorded_search_does_not_reproduce():
     assert Q.run(_enc, [("r1", "moja")], [("a1", "jibu")], KEYS, TEXTS, FV, [])["STOPPED"], "nothing checked is not a pass"
 
 
+def test_the_check_sample_holds_no_near_tie_and_every_input_is_real():
+    asks, ans, keys, texts, vec, rec, _sha = Q.load()
+    assert len(rec) == Q.SAMPLE and min(t[3][1] - t[4][1] for _q, t in rec) >= Q.CLEAR and all(k in keys for _q, t in rec for k, _s in t)
+    assert len(keys) == len(texts) == len(vec) == 389 and len(asks) > 1500 and len(ans) > 6000
+
+
 def test_the_cell_page_is_current_and_pinned_to_a_commit_that_holds_the_script():
     import make_v22_ranking_cell as M
     with open(M.OUT, encoding="utf-8") as f:

@@ -15,6 +15,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 PHASE1 = os.path.join(REPO, "eval", "controls", "v21_phase1")
 EMBED_MODEL = "intfloat/multilingual-e5-base"
 KEEP, NEAREST, SAMPLE = 100, 5, 25
+CLEAR = 0.001          # a sampled question whose 4th and 5th facts are closer than this could swap on another CPU: it is not a fair check
 NAME = "v22_question_ranks.json"
 
 
@@ -91,7 +92,7 @@ def recorded_sample(VF, n=SAMPLE):
     """questions whose top 10 on the FINAL index is stored in the V2 result."""
     L = VF.load()
     top = L["res"]["top10"]["final"]
-    ids = sorted((i for i in top if i in L["ask"]), key=lambda i: hashlib.sha256(i.encode()).hexdigest())[:n]
+    ids = sorted((i for i in top if i in L["ask"] and top[i][3][1] - top[i][4][1] >= CLEAR), key=lambda i: hashlib.sha256(i.encode()).hexdigest())[:n]
     return [(L["ask"][i], [tuple(x) for x in top[i]]) for i in ids]
 
 
