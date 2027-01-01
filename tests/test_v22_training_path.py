@@ -259,7 +259,7 @@ def test_a_question_added_after_the_sealed_check_closes_the_gate(world):
 
 
 # ---- the 30 rows
-def test_the_sample_is_the_draw_the_gate_recomputes(tmp_path, monkeypatch):
+def test_the_sample_is_the_draw_the_gate_recomputes(tmp_path, monkeypatch, capsys):
     import shutil
     d = tmp_path / "qwen17_v22"
     d.mkdir()
@@ -268,13 +268,17 @@ def test_the_sample_is_the_draw_the_gate_recomputes(tmp_path, monkeypatch):
         f.writelines(json.dumps(row("r%03d" % i, rule_id=fams[i % 4])) + "\n" for i in range(200))
     shutil.copy(D.B21.V20_VALID, d / "valid.jsonl")
     out = str(tmp_path / "s.json")
+    monkeypatch.setattr(SA, "DATA", str(d))
+    monkeypatch.setattr(SA, "ONLY", dict(SA.ONLY, sample=out))
     audit = {"dataset_sha256": TG.AD.dataset_sha256(str(d)), "failures": 0}
     (d / "audit_report.json").write_text(json.dumps(audit))
     picks = SA.draw(str(d), out)
-    ok, rep = TG.check(str(d), out)
-    assert len(picks) == 30 and not ok and rep["problems"] == ["sample: 30 of 30 verdicts still awaiting the founder"]
+    assert len(picks) == 30 and SA.gate() == 1 and "30 of 30 verdicts still awaiting the founder" in capsys.readouterr().out
     SA.record({i: "approve" for i, _f in picks}, out, "x")
-    assert TG.check(str(d), out)[0]
+    assert SA.gate() == 0 and "qwen17_v22" not in TG.TRAIN_ONLY
+    (d / "train.jsonl").write_text((d / "train.jsonl").read_text() + "\n")
+    assert SA.gate() == 1, "a new build voids the sample"
+    SA.write({}, str(d / "audit_report.json"))
     with pytest.raises(SystemExit):
         SA.record({picks[0][0]: "approve"}, out)
     (d / "audit_report.json").write_text(json.dumps(dict(audit, failures=1)))
@@ -320,6 +324,15 @@ def test_the_pages_are_current_and_show_no_training_cell_before_the_pin():
     assert "NOT READY" in t and "```python" not in t
     t = M.pages(dict(p, train="a" * 40, dataset_sha256="b" * 64))[M.TRAIN]
     assert "READY, dataset" in t and re.search(r'v22_train_run\.main\(CLONE, PIN, "b{64}"\)', t) and "What is still open" not in t
+
+
+def test_the_sealed_cells_pinned_commit_holds_the_files_tested_here():
+    with open(M.PIN, encoding="utf-8") as f:
+        pin = json.load(f)["sealed"]
+    for p in ("scripts/qwen17/v22_sealed_overlap.py", "docs/v22_new_rows/sealed_questions.json", "scripts/qwen17/v21_stage2_pin.json", "scripts/qwen17/v21_reserve_fit.py"):
+        r = subprocess.run(["git", "show", pin + ":" + p], cwd=REPO, capture_output=True)
+        with open(os.path.join(REPO, p), "rb") as f:
+            assert r.returncode == 0 and r.stdout == f.read(), "%s changed: pin the cell again" % p
 
 
 def test_the_training_pin_refuses_behind_a_closed_gate(monkeypatch, capsys):

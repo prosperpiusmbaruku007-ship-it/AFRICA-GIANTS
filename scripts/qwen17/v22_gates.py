@@ -96,8 +96,8 @@ def prereg(repo=None):
 
 
 def r50(repo=None):
-    rc = subprocess.run([sys.executable, "-X", "utf8", "scripts/qwen17/training_gate.py", "--data", DATASET], cwd=repo or REPO, capture_output=True, text=True, encoding="utf-8")
-    return "" if rc.returncode == 0 else "training_gate.py exited %d: %s" % (rc.returncode, " ".join(re.findall(r"(?m)^  - (.*)$", rc.stdout))[:300])
+    rc = subprocess.run([sys.executable, "-X", "utf8", "scripts/qwen17/v22_sample.py", "gate"], cwd=repo or REPO, capture_output=True, text=True, encoding="utf-8")
+    return "" if rc.returncode == 0 else "the R50 gate exited %d: %s" % (rc.returncode, " ".join(re.findall(r"(?m)^  - (.*)$", rc.stdout))[:300])
 
 
 GATES = [("1. smoke PASS", smoke, "founder: kaggle/RUN_V22_TRAIN_SMOKE.md"), ("2. index freeze", index, "this session"), ("3. dataset build (383 refusals out, sheets signed)", dataset, "advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)"),

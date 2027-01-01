@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """THE FOUNDER'S 30 ROWS FOR v22 (R50), drawn from train.jsonl alone as for v21: valid.jsonl is v20's file, read long ago.
     python scripts/qwen17/v22_sample.py draw             # after the last build: docs/founder_sample_v22_30.json and .md
+    python scripts/qwen17/v22_sample.py gate             # the R50 training gate for v22: exit 0 cleared, 1 refused, 2 could not evaluate
     python scripts/qwen17/v22_sample.py record V.json    # ONLY on the founder's own reply: {"row id": "approve" | "reject: reason"} for all 30
-The draw and its rule are founder_sample.py's; training_gate.py computes it again. A new build voids it."""
+The draw and its rule are founder_sample.py's; training_gate.py computes it again. A new build voids it.
+training_gate.py itself is pinned in v21's training record and is not edited: `gate` runs it unchanged, with v22's entry in its table of datasets drawn from train.jsonl alone."""
 import datetime
 import io
 import json
@@ -15,6 +17,7 @@ if HERE not in sys.path:
 import founder_sample as FS  # noqa: E402
 import training_gate as TG  # noqa: E402
 
+ONLY = {"sample": os.path.join(TG.REPO, "docs", "founder_sample_v22_30.json"), "valid_sha256": TG.TRAIN_ONLY["qwen17_v21"]["valid_sha256"]}      # the same v20 valid.jsonl, byte for byte
 DATA = os.path.join(TG.REPO, "datasets", "qwen17_v22")
 
 
@@ -24,7 +27,7 @@ def write(rec, path):
 
 
 def draw(data=DATA, out=None):
-    out, only = out or TG.TRAIN_ONLY["qwen17_v22"]["sample"], TG.TRAIN_ONLY["qwen17_v22"]
+    out, only = out or ONLY["sample"], ONLY
     with io.open(os.path.join(data, "audit_report.json"), encoding="utf-8") as f:
         rep = json.load(f)
     if rep.get("dataset_sha256") != TG.AD.dataset_sha256(data) or rep.get("failures") != 0:
@@ -42,7 +45,7 @@ def draw(data=DATA, out=None):
 
 
 def record(verdicts, out=None, today=None):
-    out = out or TG.TRAIN_ONLY["qwen17_v22"]["sample"]
+    out = out or ONLY["sample"]
     with io.open(out, encoding="utf-8") as f:
         rec = json.load(f)
     if set(verdicts) != {p["id"] for p in rec["picks"]} or not all(v == "approve" or str(v).startswith("reject:") for v in verdicts.values()):
@@ -52,12 +55,23 @@ def record(verdicts, out=None, today=None):
     write(dict(rec, recorded_by="founder", recorded_date=today or datetime.date.today().isoformat()), out)
 
 
+def gate():
+    """training_gate.py's own main on the v22 dataset. Its table gets v22's entry for the length of this call."""
+    TG.TRAIN_ONLY["qwen17_v22"] = ONLY
+    try:
+        return TG.main(["--data", DATA])
+    finally:
+        del TG.TRAIN_ONLY["qwen17_v22"]
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     import v21_g0
     v21_g0.require_g0()
     if sys.argv[1:] == ["draw"]:
         print("drew %d rows" % len(draw()))
+    elif sys.argv[1:] == ["gate"]:
+        sys.exit(gate())
     elif sys.argv[1:2] == ["record"] and len(sys.argv) == 3:
         with io.open(sys.argv[2], encoding="utf-8") as fh:
             record(json.load(fh))
