@@ -2,6 +2,8 @@
 
 Written from `docs/decisions/2026-12-31_v22_dev_design.md` and `scripts/v22_index_frozen.json` only.
 
+Re-checked on 2027-01-01 against `scripts/v22_index_final.json` on `v21-t1` (text sha256 `b57119cd...`) for the five facts that changed there or were under review: `OSHA_safety_officer_threshold` (v21 text kept), `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. One item was replaced: `dv22_u4_039` by `dv22_u4_062`. The tests still read `scripts/v22_index_frozen.json` for all other values.
+
 **Not frozen.** The builder session still has to run the overlap and router checks. A person still has to do the reads the design asks for before the freeze. A rewritten item gets a new id; old ids are not reused.
 
 Check with `python -m pytest tests/test_dev_v22_items.py -q`.

@@ -337,3 +337,33 @@ def test_planted_defects_are_caught(data, facts, topic_of):
     assert check_common([sloppy], "w1")
     with pytest.raises(ValueError):
         evaluate("abs(3)")
+
+
+# The founder kept the v21 text of this one fact for v22 (2027-01-01), so its items are checked against the v21 row.
+def _not_in_osha_row(items, text):
+    """Ids of items on the fact whose values, or the assistant's turn in the history, are not in the fact word for word."""
+    key, bad = "OSHA_safety_officer_threshold", []
+    for x in items:
+        said = list(x.get("values", [])) if x.get("fact_keys") == [key] else []
+        if key in x.get("history_fact_keys", []):
+            said += [h["text"].rstrip(".") for h in x["history"] if h["role"] == "assistant"]
+        if any(s not in text for s in said):
+            bad.append(x["item_id"])
+    return bad
+
+
+def _osha_v21_text():
+    rows = json.loads((REPO / "scripts" / "v21_index_frozen.json").read_text(encoding="utf-8"))["rows"]
+    return next(r["text"] for r in rows if r["key"] == "OSHA_safety_officer_threshold")
+
+
+def test_items_on_the_osha_fact_stand_on_its_v21_text():
+    items = [json.loads(line) for f in sorted(DATA.glob("*.jsonl")) for line in f.read_text(encoding="utf-8").splitlines()]
+    on_fact = [x for x in items if "OSHA_safety_officer_threshold" in x.get("fact_keys", []) + x.get("history_fact_keys", [])]
+    assert len(on_fact) == 7
+    assert _not_in_osha_row(items, _osha_v21_text()) == []
+
+
+def test_planted_osha_item_off_the_v21_text_is_found():
+    planted = {"item_id": "x", "history_fact_keys": ["OSHA_safety_officer_threshold"], "history": [{"role": "assistant", "text": "Ukiwa na wafanyakazi 5 hadi 20 uliza OSHA."}]}
+    assert _not_in_osha_row([planted], _osha_v21_text()) == ["x"]
