@@ -11,7 +11,7 @@
         - its ids are EXACTLY the draw recomputed here from that hash (`founder_sample.draw`): a hand-picked or stale list is refused,
         - every verdict is "approve", recorded by "founder" with a date (a pending verdict, a reject, or anyone else's record is refused).
 
-  v21 ONLY (founder, 2026-12-30, as ruled for the pilot on 2026-12-27): datasets/qwen17_v21 takes its 30 rows from TRAIN.JSONL ALONE, because its valid.jsonl is v20's file byte for byte and was read in the v20
+  v21 AND v22 (founder, 2026-12-30, as ruled for the pilot on 2026-12-27): datasets/qwen17_v21 takes its 30 rows from TRAIN.JSONL ALONE, because its valid.jsonl is v20's file byte for byte and was read in the v20
   round. The seed is fixed by rule before any row is seen (the first 8 hex digits of train.jsonl's sha256); the record (docs/founder_sample_v21_30.json) names the train sha256 and v20's valid sha256, and this gate
   recomputes both and the draw. Which datasets may do this is the table TRAIN_ONLY below, never the record's own word.
 
@@ -29,8 +29,8 @@ import audit_dataset as AD  # noqa: E402
 import founder_sample as FS  # noqa: E402
 
 REPO = AD.REPO
-TRAIN_ONLY = {"qwen17_v21": {"sample": os.path.join(REPO, "docs", "founder_sample_v21_30.json"),
-                             "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf"}}      # v20's valid.jsonl
+V20_VALID_SHA256 = "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf"
+TRAIN_ONLY = {n: {"sample": os.path.join(REPO, "docs", "founder_sample_%s_30.json" % n[-3:]), "valid_sha256": V20_VALID_SHA256} for n in ("qwen17_v21", "qwen17_v22")}      # v22 carries the same v20 valid.jsonl, byte for byte
 
 
 def file_sha256(path):

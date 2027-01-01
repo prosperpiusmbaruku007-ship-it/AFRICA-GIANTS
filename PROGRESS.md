@@ -1,3 +1,11 @@
+## 2027-01-01, fifth entry (v21 T1, branch v21-t1) -- v22: DATASET BUILDER, SEALED OVERLAP CELL, TRAINING DRIVER AND GATE LIST BUILT. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** run `kaggle/RUN_V22_SEALED_OVERLAP.md` (CPU, about 5 minutes) and send its two RELAY lines; read and sign `docs/review/v22_check_reads.md`; decide the self-harm reply (below, fourth entry).
+- **Where we are:** `python scripts/qwen17/v22_gates.py`. Seven gates; the index has passed.
+- **Dry run of the build:** 15,783 rows, all 17 gates pass, longest row 1,176 tokens (the smoke proves memory at 1,280), refusals 17.6%. It counts unread cards as ok; the real build refuses until they are read and signed.
+- **Training cell:** ready and tested through three sessions on a tiny model. Its page shows no cell until all gates pass.
+- Record: `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-01, fourth entry (v21 T1, branch v21-t1) -- v22: INDEX FROZEN WITH ITS VECTORS, 383 EASY REFUSALS REMOVED, SHAPE CHECK CLEAN. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** decide the self-harm reply for reports about another person (cards 10 and 59 of `batch_31.md` are held); send the smoke result when it ends.

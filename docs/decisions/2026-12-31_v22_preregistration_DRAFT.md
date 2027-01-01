@@ -34,7 +34,8 @@ All must hold. A result within one standard error of a bar is reported as such a
 - The shape check exits 0 against `scripts/qwen17/shape_specs/dev_v22.json`.
 - The new DEV set is frozen by hash, and the overlap guards have run on every v22 row against it, v21 DEV, r3 and the sealed v21 set.
 - Every same-topic abstain row has a reader's verdict, and the auto-pick accuracy is recorded.
-- The R50 training gate exits 0.
+- The R50 training gate exits 0. The 30 rows are drawn from `train.jsonl` alone, as for v21: `valid.jsonl` is the same v20 file.
+- All seven gates of `scripts/qwen17/v22_gates.py` pass at the pinned commit. The training driver checks them again on Kaggle.
 
 ## 3b. Data decisions taken before training
 - **The index (founder with the advisor, 2027-01-01).** v22 trains on `scripts/v22_index_final.json`: the v21 index with new texts for `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. `OSHA_safety_officer_threshold` failed the search check and keeps its v21 text, by the fallback set before the run.
@@ -53,6 +54,6 @@ The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and has
 Retrained on the v22 training split only. Tau is derived again by the signed rule and committed before any v22 stage-2 output exists.
 
 ## Before signing
-The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open.
+The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,783 rows** if every card still unread is ok; 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
 
 **Signature: none.**

@@ -59,16 +59,22 @@ All numbers assume that every card still unread is ok. Each BAD card takes some 
 ## 6. The order: gates, no calendar date (founder with the advisor, 2027-01-01)
 Each step starts the moment the one before it passes. No day is planned.
 
-| gate | state | who |
+| gate | state | who moves next |
 |---|---|---|
-| 1. Smoke PASS | **waiting for its result** (`kaggle/RUN_V22_TRAIN_SMOKE.md`) | founder runs |
-| 2. Index freeze | **done**: texts `b57119cd...`, vectors `ea76534c...` | - |
-| 3. 383 easy refusals removed | **done**, shape check clean | - |
-| 4. Dataset build | waits for the last verdicts and the signatures | advisor, founder |
-| 5. Sealed overlap check (CPU) | after the build | founder runs |
-| 6. DEV pushed, reviewed, frozen | the DEV session has not pushed | DEV session, advisor |
-| 7. Pre-registration signed | needs the row count and the GPU plan | founder |
-| 8. Training cell | pinned last | founder runs |
+| 1. Smoke PASS | **waiting for its result** | founder: `kaggle/RUN_V22_TRAIN_SMOKE.md`, then send `v22_train_smoke.json` |
+| 2. Index freeze | **passed**: texts `b57119cd...`, vectors `ea76534c...` | - |
+| 3. Dataset build | 383 rows are out; the builder is ready; its dry run passes all 17 gates (15,783 rows) | advisor: batch 24 and the two held cards; founder: signatures |
+| 4. Sealed overlap check (CPU) | the cell is ready | founder: `kaggle/RUN_V22_SEALED_OVERLAP.md` |
+| 5. DEV pushed, reviewed, frozen, compared | not pushed yet | the DEV session, then the advisor |
+| 6. The founder's 30 rows | drawn after the build | founder |
+| 7. Pre-registration signed | needs the built dataset | founder |
+| Training cell | built and tested; its page shows the cell only after gates 1-7 | founder runs |
+
+`python scripts/qwen17/v22_gates.py` prints this list from the files. The training driver runs the same list on Kaggle and refuses while one gate is open.
+
+**Gate 4 may run now.** It compares questions, and the questions are all written. The gate passes only if every question of the built file was among those compared; a question added later closes it again.
+
+**One more signature (new):** `docs/review/v22_check_reads.md`. 123 cards that were read as ok fail a check that compares words with the fact: they answer in short, other words, or hold a "Ndiyo" and a "Hapana" for two parts. The checks were not changed. The list names each card; the builder refuses them until the founder signs it. Figures, dates, names and grounding have their own gates, and those pass without a list.
 
 ## 7. After the second answer (same day)
 **Vectors:** the file's sha256 matches, and the 389 vectors rebuilt from it match the recorded full hash. The index is frozen.
