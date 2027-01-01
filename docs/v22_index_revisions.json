@@ -1,0 +1,15 @@
+{
+ "_what": "Revised texts for the two facts that failed the search check of 2027-01-01 (eval/controls/v22/v22_vectors.json). PROPOSED, not approved. The other three texts of docs/v22_index_drafts.json stay as approved.",
+ "texts": {
+  "vat_standard_rate": {
+   "text": "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa malipo ya kielektroniki ya mteja wa kawaida asiyesajiliwa VAT (kwa benki au mfumo wa malipo ulioidhinishwa), sheria inataja asilimia 16 kuanzia 1 Septemba 2025 (Sheria ya Fedha 2025), lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.",
+   "caused": "eval_055: the best result moved from this fact to `vat_insurance_exempt_kinds`.",
+   "why": "The v21 words the question matches are back: \"malipo ya kielektroniki\", \"mteja wa kawaida\", \"kuanzia 1 Septemba 2025\". Same claims as the approved text, in fewer words. `vat_reduced_rates` keeps its approved sentence: its search is unchanged, and the two sentences say the same thing in different words."
+  },
+  "OSHA_safety_officer_threshold": {
+   "text": "Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Ukiwa na wafanyakazi 5 hadi 20, uliza OSHA kwa maandishi: sehemu nyingine ya kifungu hicho inataja idadi inapozidi 4. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi).",
+   "caused": "eval_186, eval_190, eval_217: this fact became the best result. eval_216: it pushed out a correct fact, `osha_registration_threshold_b004`.",
+   "why": "The v21 opening is back instead of a question, and so is \"ni kuteua, si kuajiri mtu mpya\", which a training question asks about. The 5-to-20 advice is one short sentence. Same claims as the approved text."
+  }
+ }
+}

@@ -332,14 +332,14 @@ def test_a_reader_list_fills_its_own_sheet_and_never_changes_a_verdict():
         V.sign(V.sign(s, "founder, x"), "founder, x")
 
 
-def test_the_pairs_pass_their_bar_and_the_five_bad_rows_are_not_usable():
+def test_the_pairs_pass_their_bar_and_the_six_bad_rows_are_not_usable():
     a = V.accuracy()
     assert a == B.load_json(V.OUT)
     p = a["halves"]["pairs"]
-    assert (p["read"], p["ok"], p["bad"], p["accuracy"], p["result"]) == (160, 155, 5, 0.9688, "PASS")
+    assert (p["read"], p["ok"], p["bad"], p["accuracy"], p["result"]) == (160, 154, 6, 0.9625, "PASS"), "after the second pass"
     rows = [r for b in _batches().values() for r in b]
     ok = V.usable_ids(rows)
-    assert len(ok) == 155 and not ok & {b["id"] for b in p["bad_rows"]}
+    assert len(ok) == 154 and not ok & {b["id"] for b in p["bad_rows"]}
     moved = [dict(r, question=r["question"] + " x") for r in rows]
     assert V.usable_ids(moved) == set(), "a verdict belongs to the text that was read"
     if not any(a["halves"]["hard_abstains"]["signed"].values()):

@@ -73,7 +73,7 @@ def test_the_hard_abstains_pass_their_bar_and_the_nine_bad_rows_are_dropped(buil
     bad = {(b, n) for b in (1, 2, 3, 4) for n, r in enumerate(built[b], 1) if r["id"] in {x["id"] for x in h["bad_rows"]}}
     assert bad == {(1, 7), (1, 19), (1, 37), (3, 17), (3, 19), (3, 34), (4, 7), (4, 8), (4, 27)}
     assert not {x["id"] for x in h["bad_rows"]} & V.usable_ids([r for b in (1, 2, 3, 4) for r in built[b]])
-    assert (a["rereads"]["ok"], a["rereads"]["bad"]) == (246, 2), "a repaired row stays BAD"
+    assert (a["rereads"]["ok"], a["rereads"]["bad"]) == (248, 2), "a repaired row stays BAD"
 
 
 def test_a_reader_list_takes_reread_sheets_and_ignores_its_notes():

@@ -16,7 +16,7 @@ SIGNED:
 - **fact 1:** (marked) Zuio la kodi (WHT) linapelekwa lini? Linapelekwa ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda.
 - picked fact: search rank 4; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_101419d9e91e`
 
@@ -26,7 +26,7 @@ VERDICT:
 - **fact 1:** (marked) Mwajiri anasajiliwa NSSF ndani ya muda gani? Kila mwajiri anayechangia anasajiliwa NSSF ndani ya mwezi mmoja tangu anapokuwa mwajiri anayechangia, kwa njia iliyoagizwa (Sheria ya NSSF). Mwezi huo unaanza tarehe anapokuwa mwajiri anayechangia, na si tarehe biashara ilipousajiliwa.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22_4fd77eb956b7`
 
@@ -36,7 +36,7 @@ VERDICT:
 - **fact 1:** (marked) Ukilipa kodi kupita kiasi, unaomba marejesho kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, na akikubali anarejesha ndani ya siku 14 tangu uamuzi. TRA ikichelewa, inakulipa riba kwa kiwango cha kisheria kuanzia tarehe ya uamuzi hadi siku ya kulipa.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22_949ffc6cc1ad`
 
@@ -46,7 +46,7 @@ VERDICT:
 - **fact 1:** (marked) BRELA: ukichelewa kuwasilisha ritani (annual return) ya kampuni, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22_e358b3c435ac`
 
@@ -56,7 +56,7 @@ VERDICT:
 - **fact 1:** (marked) Mgeni akipatikana na hatia chini ya GN 487A, visa na kibali chake cha ukazi vinafutwa? Ndiyo: mgeni aliyehukumiwa anawajibika kufutiwa visa na kibali cha ukazi pamoja na faini au kifungo. Hutokea baada ya kuhukumiwa tu, si kwa tuhuma tu.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_8ae40bff2a76`
 
@@ -66,7 +66,7 @@ VERDICT:
 - **fact 1:** (marked) Taarifa ya ajali, ugonjwa au kifo kilichotokana na kazi inatolewa kwa Fomu WCN-1. Mfanyakazi anaweza kumjulisha mwajiri kwa mdomo, kwa maandishi au kwa njia ya kielektroniki; na WCF ina huduma ya mtandao ya kutoa taarifa hiyo ("Toa Taarifa kuhusu Ajali, Ugonjwa au Kifo kilichotokana na Kazi").
 - picked fact: search rank 5; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22_8130cc28120d`
 
@@ -76,7 +76,7 @@ VERDICT:
 - **fact 1:** (marked) Mfano wa hesabu ya PAYE: PAYE kwa mshahara wa TZS 800,000 kwa mwezi (mkazi). Mshahara huu uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 68,000 + TZS 10,000 = TZS 78,000.
 - picked fact: search rank 9; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22_e4225ff65ed6`
 
@@ -86,7 +86,7 @@ VERDICT:
 - **fact 1:** (marked) Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfululizo wa alama — ya kwanza TZS 60,000, zinazofuata TZS 30,000; kuhuisha mfululizo — ya kwanza TZS 30,000, zinazofuata TZS 10,000; taarifa ya pingamizi TZS 60,000; kujibu pingamizi TZS 50,000; kusikiliza pingamizi TZS 70,000; maelezo ya uamuzi TZS 50,000; kusajili mmiliki mpya TZS 50,000; kubadili mmiliki au mtumiaji TZS 50,000; kubadili anwani ya biashara TZS 20,000; kuvunja ubia TZS 50,000; kurejeshewa ada TZS 30,000; ada ya nyongeza kanuni 54 TZS 30,000; kiingizo kingine chochote TZS 10,000.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22_d6815ad882dd`
 
@@ -96,7 +96,7 @@ VERDICT:
 - **fact 1:** (marked) Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Thibitisha na TRA (Sheria ya Kodi ya Mapato).
 - picked fact: search rank 15; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22_ae87674bf9a9`
 
@@ -106,7 +106,7 @@ VERDICT:
 - **fact 1:** (marked) Mwajiri akikiuka kwa kiasi kikubwa masharti ya mkataba wa muda maalum, msuluhishi au Mahakama ya Kazi inaweza kuamuru akulipe fidia sawa na mshahara wa muda uliobaki wa mkataba.
 - picked fact: search rank 6; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22_a62ff8960f40`
 
@@ -116,7 +116,7 @@ VERDICT:
 - **fact 1:** (marked) Ushuru wa huduma wa halmashauri ni asilimia ngapi? Ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa, Tanzania Bara (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025). Uliza ofisi ya mapato ya halmashauri yako kwa maelezo ya aina ya biashara yako.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 12. `v22_6c40c607fc92`
 
@@ -127,7 +127,7 @@ VERDICT:
 - fact 2: Nani ni mgeni (asiye raia) chini ya GN 487A? GN 487A inatumia maana ya 'non-citizen' ya Sheria ya Uraia wa Tanzania. Sheria hiyo inatambua aina tatu za raia: raia kwa kuzaliwa, raia kwa asili ya wazazi (descent) na raia kwa kujiandikisha (naturalisation). Mwenye uraia wa Tanzania kwa aina yoyote kati ya hizo si mgeni kwa madhumuni ya GN 487A. Kama mwenye uraia pacha anayeshika pasipoti ya Tanzania ni raia inategemea sheria hiyo; ni tafsiri ya kisheria, thibitisha na wakili wa uhamiaji.
 - picked fact: search rank 4; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22_03f549a8c85f`
 
@@ -138,7 +138,7 @@ VERDICT:
 - **fact 2:** (marked) SDL, ambayo huitwa pia "mafunzo": kiwango cha mafunzo ni asilimia tatu na nusu (asilimia 3.5) ya mishahara ya wafanyakazi. Si asilimia 4, si asilimia 2.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22_70d4b797014c`
 
@@ -149,7 +149,7 @@ VERDICT:
 - fact 2: Shughuli ya 12 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Huduma za clearing and forwarding.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22_00c7d06f2ab9`
 
@@ -160,7 +160,7 @@ VERDICT:
 - **fact 2:** (marked) Ongezeko la mshahara kwa kila sekta chini ya GN 605A ni kiasi gani? Ni kati ya TZS 20,000 (sekta yenye ongezeko dogo zaidi) na TZS 195,000 (sekta yenye ongezeko kubwa zaidi) kwa mwezi.
 - picked fact: search rank 9; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22_619b901a065d`
 
@@ -171,7 +171,7 @@ VERDICT:
 - fact 2: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12 (GN 448Y ya 2023; Sheria ya VAT).
 - picked fact: search rank 6; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22_c0a1bef3f6ff`
 
@@ -182,7 +182,7 @@ VERDICT:
 - **fact 2:** (marked) Mwajiri amenikata NSSF lakini hajapeleka, nitapoteza mafao? Mkurugenzi Mkuu wa NSSF akiridhika kwamba mchango wa mfanyakazi ulikatwa kutoka mapato yake lakini mwajiri hakuupeleka pamoja na mchango wa mwajiri, anaweza kuhesabu michango hiyo kama imelipwa kikamilifu au kwa sehemu kwa ajili ya madai ya mafao. Hilo halimzuii NSSF kuchukua hatua kumdai mwajiri kiasi hicho (Sheria ya NSSF).
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22_21b0080703b8`
 
@@ -193,7 +193,7 @@ VERDICT:
 - fact 2: WHT ya ada za wakurugenzi ni asilimia ngapi? Ada za wakurugenzi wasio wa muda wote zinakatwa WHT ya asilimia 15, kiwango kimoja kwa wakazi na wasio wakazi (tovuti ya TRA, ukurasa wa kodi ya zuio).
 - picked fact: search rank 12; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22_8f6d0a5c0f0f`
 
@@ -204,7 +204,7 @@ VERDICT:
 - **fact 2:** (marked) Likizo ya uzazi mtoto akizaliwa kabla ya wakati: mfanyakazi ana likizo yenye malipo kuanzia tarehe ya kujifungua hadi wiki 40 za ujauzito zikamilike, pamoja na siku 84 za kawaida ndani ya mzunguko wa likizo (ELRA, kilichoongezwa na Sheria ya Marekebisho ya Sheria za Kazi, 2025, Kifungu 8).
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22_71b4deff209f`
 
@@ -215,7 +215,7 @@ VERDICT:
 - fact 2: Cheti cha mwaka cha zuio la mapato ya ajira kinatolewa lini? Kinatolewa ifikapo tarehe 30 Januari ya mwaka unaofuata, au ndani ya siku 30 tangu ajira iishe kwa mfanyakazi aliyeacha kazi (Sheria ya Kodi ya Mapato). Cheti hiki hakiitwi fomu P9 Tanzania.
 - picked fact: search rank 6; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22_a1ce04a7adad`
 
@@ -226,7 +226,7 @@ VERDICT:
 - **fact 2:** (marked) Kampuni inawasilisha return ya kodi ya mapato lini? Ndani ya miezi 6 baada ya mwisho wa mwaka wa mapato: kampuni ya kawaida (mwaka wa kalenda) kufikia 30 Juni ya mwaka unaofuata; mwaka tofauti ulioidhinishwa na Kamishna unahamisha tarehe. Si miezi 12, si 30 Septemba (hiyo ni awamu ya kodi). Mapato jumla zaidi ya TZS 100,000,000: return ipitiwe na CPA. Anayekaguliwa na CAG: miezi 9 (Sheria ya Kodi ya Mapato).
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22_2200eaef5bea`
 
@@ -237,7 +237,7 @@ VERDICT:
 - fact 2: SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
 - picked fact: search rank 6; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22_ed129464c199`
 
@@ -248,7 +248,7 @@ VERDICT:
 - **fact 2:** (marked) Jina la mtumiaji kwenye Taxpayer Portal ya TRA ni TIN yako, na unahitaji nywila (password) uliyoibadilisha baada ya kupewa TIN. Ukisahau nywila, unaiweka upya na TRA inakutumia OTP kwenye simu yako. Ukipata ujumbe kuwa TIN haipo, huenda TIN yako haitumiki: weka namba yako ya NIDA na namba ya simu kwenye dirisha la kujisajili.
 - picked fact: search rank 4; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22_0a599686f387`
 
@@ -259,7 +259,7 @@ VERDICT:
 - fact 2: Sheria ya Usimamizi wa Kodi inasema riba ya kodi ambayo haijalipwa inakokotolewa kwa "kiwango cha kisheria", yaani discount rate ya sasa ya Benki Kuu ya Tanzania, kuzidisha kila mwezi. Benki Kuu hutangaza Central Bank Rate (CBR) kila robo mwaka, lakini sijapata tangazo lake linalosema discount rate ya kodi ni asilimia ngapi; uliza TRA kiwango cha sasa kabla ya kukokotoa.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. Fact 2 gives interest at the statutory rate on unpaid tax, which is part of the answer on late SDL. (advisor, 2027-01-01)
 
 ### 25. `v22_7638b33166fa`
 
@@ -270,7 +270,7 @@ VERDICT:
 - **fact 2:** (marked) Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo (TRA; Kanuni za Utawala wa Kodi).
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22_acdf7a52174a`
 
@@ -281,7 +281,7 @@ VERDICT:
 - fact 2: Hati ya kodi ya zuio inapatikana kwenye IDRAS / Taxpayer Portal ya TRA, kwenye akaunti ya aliyezuia (mlipaji) au aliyezuiwa (mpokeaji), baada ya kodi ya zuio kulipwa. Kodi ya zuio inalipwa ndani ya siku 7 baada ya mwisho wa mwezi.
 - picked fact: search rank 5; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22_f4eb0e62ec30`
 
@@ -292,7 +292,7 @@ VERDICT:
 - **fact 2:** (marked) Kwenye mapato ya ajira hayahesabiwi: chakula kwenye kantini ya mwajiri inayopatikana kwa wote bila ubaguzi; huduma za matibabu au bima ya matibabu ya mfanyakazi, mwenzi wake na hadi watoto wanne, zinazotolewa bila ubaguzi; posho inayorudisha tu gharama alizotumia kikamilifu kuzalisha mapato ya ajira; faida ya matumizi ya gari ikiwa mwajiri hadai makato yoyote kuhusu gari hilo; na nauli ya mfanyakazi, mwenzi na hadi watoto wanne kwenda au kutoka kazini inayolingana na gharama halisi, kwa aliyeajiriwa mahali pasipo kwao zaidi ya maili ishirini.
 - picked fact: search rank 5; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22_1c2e5f04a8db`
 
@@ -303,7 +303,7 @@ VERDICT:
 - fact 2: Majengo ya kudumu ya kilimo, ufugaji au uvuvi (kundi la 5) hushuka thamani kwa asilimia 20 kwa mwaka; majengo mengine ya kudumu (kundi la 6) asilimia 5; mali zisizoonekana (kundi la 7) kwa 1 gawanya maisha yake ya matumizi. Makundi haya hutumia njia ya mstari ulionyooka.
 - picked fact: search rank 6; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22_c602d7eaad1d`
 
@@ -314,7 +314,7 @@ VERDICT:
 - **fact 2:** (marked) Ushuru wa huduma wa halmashauri ni asilimia ngapi? Ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa, Tanzania Bara (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025). Uliza ofisi ya mapato ya halmashauri yako kwa maelezo ya aina ya biashara yako.
 - picked fact: search rank 6; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22_e8a30807765e`
 
@@ -325,7 +325,7 @@ VERDICT:
 - fact 2: Mgeni anaweza kupata au kuhuisha leseni ya shughuli zilizozuiwa na GN 487A? Hapana: mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa. Mgeni mwenye leseni halali ya shughuli hizo aliyonayo wakati Agizo linaanza kutumika anaendelea nayo hadi leseni hiyo itakapoisha (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22_00d0dd9d8aac`
 
@@ -336,7 +336,7 @@ VERDICT:
 - **fact 2:** (marked) GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22_c89fde8af8d9`
 
@@ -348,7 +348,7 @@ VERDICT:
 - fact 3: Mfanyakazi asiye mkazi analipa PAYE kwa kiwango gani? Analipa kiwango kimoja cha asilimia 15; ni kodi ya mwisho ya zuio (final withholding), si viwango vya ngazi vya wakazi (Sheria ya Kodi ya Mapato).
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22_aa7b0bb7d87b`
 
@@ -360,7 +360,7 @@ VERDICT:
 - fact 3: Taarifa ya ugonjwa wa kazini kwa WCF inatolewa lini? Ni hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185 ya 2016). Kifo mahali pa kazi kiripotiwe WCF ndani ya miezi 12. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22_2fb220693721`
 
@@ -372,7 +372,7 @@ VERDICT:
 - **fact 3:** (marked) Likizo yenye malipo naipata baada ya muda gani kazini? Kwa huduma ya chini ya miezi 6 kwa mwajiri hakuna haki ya likizo yenye malipo, isipokuwa mfanyakazi wa msimu ana haki; aliyefanya kazi kwa mwajiri yuleyule zaidi ya mara moja kwa mwaka na jumla ya muda ikazidi miezi 6 pia ana haki (ELRA).
 - picked fact: search rank 10; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22_4f26bd16b83d`
 
@@ -384,7 +384,7 @@ VERDICT:
 - fact 3: Msuluhishi au Mahakama ya Kazi ikiona kuachishwa kazi si halali, inaweza kuamuru mwajiri akurudishe kazini bila kupoteza mshahara, akuajiri tena kwa masharti itakayoamua, au akulipe fidia. Fidia ni mshahara wa miezi: kuanzia 6 hadi 12 kwa utaratibu usio wa haki; 12 hadi 18 kwa sababu isiyo ya haki; 12 hadi 20 kwa zote mbili; na 12 hadi 24 kwa ubaguzi au unyanyasaji.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 36. `v22_fb96e20228df`
 
@@ -396,7 +396,7 @@ VERDICT:
 - fact 3: SDL, ambayo huitwa pia "mafunzo": kiwango cha mafunzo ni asilimia tatu na nusu (asilimia 3.5) ya mishahara ya wafanyakazi. Si asilimia 4, si asilimia 2.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 37. `v22_94917a295cc1`
 
@@ -408,7 +408,7 @@ VERDICT:
 - **fact 3:** (marked) Mwajiri asiyelipa michango ya WCF ndani ya muda anatozwa riba isiyozidi asilimia 2 ya kiasi kilichocheleweshwa; kiwango hiki kimeonyeshwa pia kwenye ukurasa wa WCF.
 - picked fact: search rank 9; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 38. `v22_e6477f64afe0`
 
@@ -420,7 +420,7 @@ VERDICT:
 - fact 3: Ushuru wa huduma wa halmashauri ni asilimia ngapi? Ni asilimia 0.25 ya mauzo (turnover), bila VAT na ushuru wa bidhaa, Tanzania Bara (Sheria ya Fedha za Serikali za Mitaa, ilivyorekebishwa na Sheria ya Fedha 2025). Uliza ofisi ya mapato ya halmashauri yako kwa maelezo ya aina ya biashara yako.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 39. `v22_d8b3f5e67eba`
 
@@ -432,7 +432,7 @@ VERDICT:
 - fact 3: Kamishna Mkuu akinisajili VAT bila mimi kuomba, nitajulishwa lini? Kamishna Mkuu akimsajili VAT mtu aliyetakiwa kusajiliwa lakini hakuomba, mtu huyo anajulishwa ndani ya siku 14 tangu usajili. Muda wa mtu kuomba mwenyewe ni siku 30, ambao ni wajibu tofauti.
 - picked fact: search rank 5; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 40. `v22_03376679f236`
 
@@ -444,4 +444,4 @@ VERDICT:
 - **fact 3:** (marked) Kodi ya mapato haitozwi kwenye: ufadhili wa masomo au ruzuku ya elimu ya ada ya kusoma kwa muda wote katika taasisi ya elimu; posho ya matunzo au malezi ya mtoto kwa amri ya mahakama au makubaliano ya maandishi; na zawadi, urithi au wosia, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji.
 - picked fact: search rank 9; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

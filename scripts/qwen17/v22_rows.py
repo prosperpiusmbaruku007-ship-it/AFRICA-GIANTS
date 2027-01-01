@@ -135,8 +135,10 @@ def pick(row, ranked, neighbours, ctx, used):
         return key, n, dict(why)
     return None
 
+NEVER_PICK = ("gn487a_shareholder_vs_operator_distinction",)      # founder with the advisor, 2027-01-01: it partly answers any question about a foreign-owned or foreign-partnered company (01#7, 10#11, 12#34)
 
-def hard_abstains(rows, ranks, ans_key, ctx, batches=(1, 2, 3, 4), held_out=(), before=(), max_rank=None, screened=None, elsewhere=None, per_batch_elsewhere=0):
+
+def hard_abstains(rows, ranks, ans_key, ctx, batches=(1, 2, 3, 4), held_out=(), before=(), max_rank=None, screened=None, elsewhere=None, per_batch_elsewhere=0, never=NEVER_PICK):
     """{batch: [row]}. For batches 9-13 (advisor's rules, 2026-12-31): `before` = the rows of batches 1-4 (their questions are taken, their facts count as used); `max_rank` = a pick ranked lower in the live search is too far from the question to be a neighbouring point; `screened` = {question id: [keys refused after reading]}; `elsewhere(q)` with `per_batch_elsewhere` caps other-country and Zanzibar questions. `ranks`: {id: {"facts": [key, ..], "answered": [answered row id, ..]}} from the CPU cell; `ans_key`: {answered row id: keys}. A question without a rank raises: a half-ranked pool is not a pool."""
     P = [r for r in pool(rows, ctx["by_text"], ctx["topic_of"]) if r["id"] not in held_out]
     missing = [r["id"] for r in P if r["id"] not in ranks]
@@ -160,7 +162,7 @@ def hard_abstains(rows, ranks, ans_key, ctx, batches=(1, 2, 3, 4), held_out=(), 
                         if elsewhere and elsewhere(r["question"]) and away >= per_batch_elsewhere:
                             continue
                         nb = [x for i in ranks[r["id"]]["answered"] for x in ans_key[i]] + word_nearest(r["question"], wa)
-                        got = pick(r, [f for f in ranks[r["id"]]["facts"][:max_rank] if f not in screened.get(r["id"], ())], nb, ctx, used)
+                        got = pick(r, [f for f in ranks[r["id"]]["facts"][:max_rank] if f not in never and f not in screened.get(r["id"], ())], nb, ctx, used)
                         if got:
                             break
                         no_pick.add(r["id"])

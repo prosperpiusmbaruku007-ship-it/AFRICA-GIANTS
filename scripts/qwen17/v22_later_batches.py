@@ -30,7 +30,7 @@ def screened():
 
 
 def hard(rows, table, ans_key, ctx, held_out, before):
-    out = R.hard_abstains(rows, table, ans_key, ctx, batches=HARD, held_out=held_out, before=before, max_rank=MAX_RANK, screened=screened(), elsewhere=BR.elsewhere, per_batch_elsewhere=int(BR.ELSEWHERE_SHARE * 40))
+    out = R.hard_abstains(rows, table, ans_key, ctx, batches=HARD, held_out=held_out, before=before, max_rank=MAX_RANK, screened=screened(), elsewhere=BR.elsewhere, per_batch_elsewhere=int(BR.ELSEWHERE_SHARE * 40), never=())     # never=(): these batches were read before NEVER_PICK; their BAD rows are dropped instead
     for b, got in out.items():
         bad = BR.hard_batch_problems([r["question"] for r in got])
         if bad:

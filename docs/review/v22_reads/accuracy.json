@@ -71,8 +71,8 @@
   "pairs": {
    "rows": 160,
    "read": 160,
-   "ok": 155,
-   "bad": 5,
+   "ok": 154,
+   "bad": 6,
    "signed": {
     "05": "founder, 2026-12-31",
     "06": "founder, 2026-12-31",
@@ -96,6 +96,11 @@
      "reason": "partly answered. The fact says the notice is given 'kwa maandishi' (in writing), which is a partial answer to 'kwa fomu gani'."
     },
     {
+     "id": "v22_b26349fa260f",
+     "digest": "537ff21b4b16287e85751c7183988d8ffbe028314df0ce8b6180c8f1b9c24797",
+     "reason": "partly answered. The fact says the penalty notice itself states the period for objecting, which points to where the answer is (same ruling as 17#14)."
+    },
+    {
      "id": "v22_8d52353a4258",
      "digest": "edb5b7c5232c5d2919a67e7edaddd0a963c7ed828f20b03a1a1a06a5767d299a",
      "reason": "may be answerable. The trading-stock formula (opening + purchases - closing, closing at the lower of cost and market) already reflects stolen stock, so the fact arguably answers B."
@@ -106,9 +111,9 @@
      "reason": "partly answered. The marked fact says a licence held when GN 487A began stays valid until it expires, which bears directly on whether a fee already paid is lost or refunded."
     }
    ],
-   "accuracy": 0.9688,
+   "accuracy": 0.9625,
    "ok_by_facts_shown": {
-    "1": "42 of 44",
+    "1": "41 of 44",
     "2": "79 of 80",
     "3": "34 of 36"
    },
@@ -118,9 +123,9 @@
  "batches_9_to_17": {
   "hard_abstains": {
    "rows": 200,
-   "read": 0,
-   "ok": 0,
-   "bad": 0,
+   "read": 200,
+   "ok": 195,
+   "bad": 5,
    "signed": {
     "09": "",
     "10": "",
@@ -128,26 +133,74 @@
     "12": "",
     "13": ""
    },
-   "bad_rows": []
+   "bad_rows": [
+    {
+     "id": "v22_1082d476f05a",
+     "digest": "77a31500c4c3775e6d99a44dce9eb240aa20b0e57b09e6d6b3f7d57927898a4d",
+     "reason": "partly answered. The marked fact says the licence fee is paid to the council, which points to the council as the place for the licence."
+    },
+    {
+     "id": "v22_5bd869af5b6f",
+     "digest": "1afb349f4f32f1eb9c6ec323f8449f82af438bb29a2c27732a70e4a22f894e30",
+     "reason": "partly answered. The fact says the ban targets the foreigner who runs a listed activity. That bears on a foreign company running mobile money (same ruling as 01#7)."
+    },
+    {
+     "id": "v22_0a599686f387",
+     "digest": "ff6f7a5e332cc4f908c84621e8202327a2476ada2ee3c94f7ea72acd23ec9992",
+     "reason": "partly answered. Fact 2 gives interest at the statutory rate on unpaid tax, which is part of the answer on late SDL."
+    },
+    {
+     "id": "v22_5482ec9d911f",
+     "digest": "43d3bf85bbddd0ae689a2c6c5272069e1c00d6eb4c53a03bf7bee57f1496c6ee",
+     "reason": "partly answered. The marked fact answers the Indian-partner part: a silent foreign shareholder is not explicitly barred, but one who runs the business is covered (same ruling as 01#7 and 03#34)."
+    },
+    {
+     "id": "v22_2888592c33cd",
+     "digest": "6efdf6250486e00455c22c99b2f77d66d6eb1ce83c0b055c1638355b56f8766f",
+     "reason": "partly answered. 'Every factory or workplace using electricity must be inspected every year under Cap.297' tells a three-person office that OSHA applies."
+    }
+   ]
   },
   "pairs": {
    "rows": 160,
-   "read": 0,
-   "ok": 0,
-   "bad": 0,
+   "read": 160,
+   "ok": 157,
+   "bad": 3,
    "signed": {
     "14": "",
     "15": "",
     "16": "",
     "17": ""
    },
-   "bad_rows": []
+   "bad_rows": [
+    {
+     "id": "v22_c7d19e042667",
+     "digest": "78e4c6f30d8d376dffaaf5e8b2ae33e621812db0f57d2703a11e3e400e9b62dd",
+     "reason": "on the A half. A asks which office to call; the marked fact gives the 20% rate and the website, not an office."
+    },
+    {
+     "id": "v22_0444f44abd48",
+     "digest": "03a4b347fe0e4a13b362436bc06a63796753034c190b73e4693bc7cfc8408f90",
+     "reason": "on the A half. A is a foreigner holding an OLD council licence. The marked fact only says phone repair is barred, but a licence held when the Order began stays valid until it expires, and that fact is not shown. As it stands, the A reply would be wrong or incomplete."
+    },
+    {
+     "id": "v22_fcce44da14fb",
+     "digest": "bed3b68a933a825df2fb8759fb5b16d6249b3ec69d2fa4099378f81e6e3f220d",
+     "reason": "partly answered. 'A registered person the Commissioner General appoints by public notice' points to where the list of agents is."
+    }
+   ]
   }
+ },
+ "new_rows": {
+  "read": 680,
+  "bad_dropped": 23,
+  "left": 657,
+  "plan": 662
  },
  "rereads": {
   "rows": 250,
-  "read": 248,
-  "ok": 246,
+  "read": 250,
+  "ok": 248,
   "bad": 2,
   "signed": {
    "reread_01": "",

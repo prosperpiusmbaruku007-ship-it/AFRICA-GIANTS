@@ -16,7 +16,7 @@ SIGNED:
 - **fact 1:** (marked) Gharama hizi hazikatwi hata zikilipwa na biashara: kodi inayolipwa chini ya Sheria ya Kodi ya Mapato, rushwa, faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria, gharama za kupata mapato yasiyotozwa kodi au yanayolipiwa kodi ya mwisho (final withholding), mgao wa faida wa kampuni (distribution), na kodi ya zuio iliyolipwa na mwenye wajibu wa kuzuia.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_69b9667dcacc`
 
@@ -26,7 +26,7 @@ VERDICT:
 - **fact 1:** (marked) Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - picked fact: search rank 10; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22_40b751280add`
 
@@ -36,7 +36,7 @@ VERDICT:
 - **fact 1:** (marked) Je, mfanyabiashara mmoja mmoja (si kampuni) analipa ushuru wa huduma wa halmashauri? Sheria inagongana. Kifungu cha msingi kinamtaja mtu yeyote mwenye leseni ya biashara na mauzo yanayozidi TZS 4,000,000, lakini Jedwali la Sheria ya Fedha za Serikali za Mitaa bado linaorodhesha wasio-corporate (non-corporate entities) kama wasiotozwa ushuru wa huduma. Uliza halmashauri yako na omba jibu kwa maandishi.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22_c327a8d130e9`
 
@@ -46,7 +46,7 @@ VERDICT:
 - **fact 1:** (marked) OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22_368b685a0d5e`
 
@@ -56,7 +56,7 @@ VERDICT:
 - **fact 1:** (marked) Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo cha miezi 6 au vyote (Sheria ya Taasisi za Kazi).
 - picked fact: search rank 7; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_903856fc2837`
 
@@ -66,7 +66,7 @@ VERDICT:
 - **fact 1:** (marked) Ada ya kuomba hataza ni kiasi gani? Ni TZS 12,000 (jedwali la ada la BRELA).
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22_2ea12e1ecb6a`
 
@@ -76,7 +76,7 @@ VERDICT:
 - **fact 1:** (marked) SDL ya Januari ni ya mshahara wa Januari au Desemba? Malipo yanahesabiwa kwa mwezi AMBAO yamelipwa, hata kama ni ya kazi ya mwezi mwingine: SDL ya Januari ni ya malipo yaliyolipwa Januari. Thibitisha na TRA.
 - picked fact: search rank 8; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22_f4f79766a297`
 
@@ -86,7 +86,7 @@ VERDICT:
 - **fact 1:** (marked) Zuio la kodi (WHT) linapelekwa lini? Linapelekwa ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda.
 - picked fact: search rank 14; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22_00614ae809ae`
 
@@ -96,7 +96,7 @@ VERDICT:
 - **fact 1:** (marked) Ulemavu uliotokana na kazi ukimfanya mfanyakazi ashindwe kufanya mambo muhimu ya maisha bila msaada wa mtu mwingine kila wakati, Mkurugenzi Mkuu wa WCF anaweza kutoa posho ya kusaidia gharama za huduma hiyo, ikiwa ni nyongeza ya fidia nyingine.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22_82b587a769f0`
 
@@ -106,7 +106,7 @@ VERDICT:
 - **fact 1:** (marked) Kamishna Mkuu akinisajili VAT bila mimi kuomba, nitajulishwa lini? Kamishna Mkuu akimsajili VAT mtu aliyetakiwa kusajiliwa lakini hakuomba, mtu huyo anajulishwa ndani ya siku 14 tangu usajili. Muda wa mtu kuomba mwenyewe ni siku 30, ambao ni wajibu tofauti.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22_5bd869af5b6f`
 
@@ -116,7 +116,7 @@ VERDICT:
 - **fact 1:** (marked) Mgeni anaweza kuwa mwanahisa wa kampuni inayofanya shughuli zilizozuiwa? GN 487A inawazuia wasio raia kufanya au kuendesha shughuli zilizoorodheshwa. Umiliki wa hisa au uwekezaji usio na ushiriki katika kampuni inayomilikiwa na kuendeshwa na Watanzania haujakatazwa waziwazi na GN 487A; katazo linamlenga anayefanya shughuli, si mwekezaji. Hata hivyo, mgeni ambaye ni mwanahisa na pia anasimamia au kuendesha biashara hiyo anahusika. Kwa miundo maalum, shauriana na wakili wa uhamiaji.
 - picked fact: search rank 5; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. The fact says the ban targets the foreigner who runs a listed activity. That bears on a foreign company running mobile money (same ruling as 01#7). (advisor, 2027-01-01)
 
 ### 12. `v22_791311fad742`
 
@@ -127,7 +127,7 @@ VERDICT:
 - fact 2: GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22_150f95a77100`
 
@@ -138,7 +138,7 @@ VERDICT:
 - **fact 2:** (marked) SDL inalipwa ifikapo siku ya 7 ya mwezi unaofuata.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22_c330a90226dc`
 
@@ -149,7 +149,7 @@ VERDICT:
 - fact 2: BRELA inakataa jina la kampuni kwa msingi gani wa kufanana? BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)). Asilimia 50 inayotajwa mara nyingi ni kiashiria cha kufanana kwenye mfumo wa usajili mtandaoni wa BOS (zamani ORS), si kiwango cha kisheria.
 - picked fact: search rank 14; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22_4686883ee34c`
 
@@ -160,7 +160,7 @@ VERDICT:
 - **fact 2:** (marked) Mgeni hawezi kutuma maombi ya alama ya biashara moja kwa moja BRELA; anapitia wakala wa alama za biashara na huduma aliyepo nchini. Kampuni au shirika linalomiliki alama hutumia kitambulisho cha NIDA cha mmoja wa wafanyakazi wake kufungua akaunti.
 - picked fact: search rank 6; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22_61f68b354a21`
 
@@ -171,7 +171,7 @@ VERDICT:
 - fact 2: Kutengeneza au ukarabati wa simu na vifaa vya kielektroniki ni shughuli iliyozuiliwa kwa wasio raia chini ya GN487A. Mgeni hawezi kufanya biashara ya kutengeneza simu. (Prohibited activity 3: repair of mobile phones and electronic devices.)
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22_3ab77fa4a3b2`
 
@@ -182,7 +182,7 @@ VERDICT:
 - **fact 2:** (marked) BRELA inaainisha viwanda kuwa vidogo (uwekezaji usiozidi shilingi 100,000,000) na vikubwa (uwekezaji unaozidi shilingi 100,000,000), na hutoa leseni ya kiwanda baada ya ombi la mtandaoni.
 - picked fact: search rank 8; 7 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22_cc423ced1cbb`
 
@@ -193,7 +193,7 @@ VERDICT:
 - fact 2: Posho ya nyumba, usafiri, uwajibikaji, kazi ya ziada, saa za ziada, mazingira magumu na honoraria zinazolipwa kwa mfanyakazi wa Serikali au taasisi ambayo bajeti yake inatoka kwa kiasi kikubwa kwenye ruzuku ya Serikali hazihesabiwi kwenye mapato ya ajira yanayotozwa PAYE.
 - picked fact: search rank 6; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22_f47290842b55`
 
@@ -204,7 +204,7 @@ VERDICT:
 - **fact 2:** (marked) Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Thibitisha na TRA (Sheria ya Kodi ya Mapato).
 - picked fact: search rank 11; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22_eee447ed4be3`
 
@@ -215,7 +215,7 @@ VERDICT:
 - fact 2: Severance au kiinua mgongo (malipo ya kuachishwa kazi) inakatwa kodi? Ndiyo, ni mapato ya ajira: yanaingia kwenye mapato yako na PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi; hakuna kiwango maalum cha asilimia 15. Thibitisha na TRA (Sheria ya Kodi ya Mapato).
 - picked fact: search rank 9; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22_cc54e65163c5`
 
@@ -226,7 +226,7 @@ VERDICT:
 - **fact 2:** (marked) Nina wafanyakazi wawili tu (au mmoja) dukani — je bado najisajili mahali fulani? Ndiyo. OSHA husajili maeneo YOTE ya kazi bila kikomo cha idadi ya wafanyakazi, na WCF huanza tangu mfanyakazi wa kwanza. Idadi ndogo ya wafanyakazi HAIONDOI wajibu wa kujisajili OSHA na WCF (mfuko wa fidia).
 - picked fact: search rank 10; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22_941faf0d72dd`
 
@@ -237,7 +237,7 @@ VERDICT:
 - fact 2: Kuoa au kuolewa na raia wa Tanzania HAKUKUPI msamaha wa GN487A wala uraia. Mgeni aliyeoa Mtanzania bado ni mgeni na hawezi kufanya biashara ya rejareja iliyozuiliwa. Tafuta ushauri wa wakili wa uhamiaji.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22_97e977e897fd`
 
@@ -248,7 +248,7 @@ VERDICT:
 - **fact 2:** (marked) Nani hatozwi ushuru wa soko? Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22_c50582964ec7`
 
@@ -259,7 +259,7 @@ VERDICT:
 - fact 2: Ili kupata TIN kwa biashara ya mtu binafsi, jaza fomu ya maombi ya TIN kwenye Taxpayer Portal (IDRAS) ya TRA, ukiambatisha barua kutoka mamlaka ya serikali za mitaa na mkataba wa pango la eneo la biashara au hati miliki ya eneo hilo. Omba ndani ya siku 15 tangu uanze biashara.
 - picked fact: search rank 14; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 25. `v22_780e4f5cea37`
 
@@ -270,7 +270,7 @@ VERDICT:
 - **fact 2:** (marked) Kampuni yenye hasara miaka mitatu mfululizo hulipa AMT (Alternative Minimum Tax) ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025 (awali ilikuwa asilimia 0.5). Haitumiki kwa kampuni za kilimo, afya, elimu, wala kampuni za usindikaji chai hadi Juni 2027.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22_220940f177c8`
 
@@ -281,7 +281,7 @@ VERDICT:
 - fact 2: Mwajiri akiamriwa akurudishe kazini au akuajiri tena kisha akaamua kutofanya hivyo, anakulipa fidia ya mshahara wa miezi 12, pamoja na mshahara na stahili nyingine tangu tarehe ya kuachishwa hadi malipo ya mwisho. Fidia ya kuachishwa kazi inalipwa pamoja na malipo mengine unayostahili kisheria au kwa makubaliano.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22_fa44c014e015`
 
@@ -292,7 +292,7 @@ VERDICT:
 - **fact 2:** (marked) Malipo ya kuachishwa kazi (severance pay): mfanyakazi aliyetimiza miezi 12 mfululizo na akaachishwa anapata angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili, hadi miaka 10. Hayalipwi kwa kuachishwa kihalali kwa utovu wa nidhamu, au anayekataa kazi mbadala bila sababu, au aliyestaafu au mkataba kuisha (ELRA).
 - picked fact: search rank 7; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22_1e4d152a622b`
 
@@ -303,7 +303,7 @@ VERDICT:
 - fact 2: Umri wa pensheni wa NSSF ni miaka mingapi? Ni miaka 60 (Sheria ya NSSF).
 - picked fact: search rank 8; 7 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22_8dfea4a10201`
 
@@ -314,7 +314,7 @@ VERDICT:
 - **fact 2:** (marked) Ukishalipa kodi kupitia Taxpayer Portal ya TRA, risiti ya malipo inatolewa kiotomatiki kwenye portal; unaweza pia kuichukua kwenye ofisi ya TRA baada ya kulipa.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22_4b4687899fef`
 
@@ -325,7 +325,7 @@ VERDICT:
 - fact 2: Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.
 - picked fact: search rank 11; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22_7e1351c2fb5f`
 
@@ -336,7 +336,7 @@ VERDICT:
 - **fact 2:** (marked) Kila mwaka mwajiri anawasilisha kwa Mkurugenzi Mkuu wa WCF ritani ya mapato ya wafanyakazi (return of earnings, Fomu WCR-3) ifikapo tarehe 31 Machi, pamoja na taarifa ya mapato ya mwaka ya kila mfanyakazi.
 - picked fact: search rank 7; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22_ab9acdaa4c4a`
 
@@ -348,7 +348,7 @@ VERDICT:
 - fact 3: Kwa mujibu wa NSSF, kwa wanaostaafu kuanzia 1 Julai 2022, pensheni ya mwaka ni 1/580 mara idadi ya michango mara wastani wa mapato ya mwaka ya miaka mitatu ya juu kati ya miaka 10 ya mwisho. Mkupuo wa awali ni pensheni hiyo mara 12.5 mara asilimia 33, na pensheni ya kila mwezi ni pensheni hiyo mara asilimia 67 ikigawanywa kwa 12. Pensheni ya chini ni asilimia 40 ya kima cha chini cha mshahara cha kisheria cha kisekta kilicho chini kabisa, na ya juu ni asilimia 72.5 ya mapato ya mwaka yanayokatwa pensheni.
 - picked fact: search rank 6; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22_dd7eacca3942`
 
@@ -360,7 +360,7 @@ VERDICT:
 - fact 3: Faini ya chini kabisa kwa mgeni (asiye raia) anayevunja GN 487A ni kiasi gani? Ni si chini ya TZS 10,000,000 (milioni kumi) AU kifungo kisichozidi miezi 6, pamoja na kufutwa kwa visa na kibali cha ukazi. Kiwango cha juu cha faini hakijatajwa. TZS 5,000,000 ni faini ya raia anayemsaidia mgeni.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22_34fd96c23b41`
 
@@ -372,7 +372,7 @@ VERDICT:
 - **fact 3:** (marked) Hakimiliki inasajiliwa wapi, na alama za biashara wapi? Mali bunifu Tanzania inagawanywa kati ya taasisi mbili. BRELA (Wakala wa Usajili wa Biashara na Leseni) inasimamia alama za biashara, hataza na miundo ya viwanda. COSOTA (Copyright Society of Tanzania) inasimamia hakimiliki na haki jirani (haki za ubunifu na haki jirani).
 - picked fact: search rank 8; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22_6cb0541bb910`
 
@@ -384,7 +384,7 @@ VERDICT:
 - fact 3: Mkurugenzi wa kampuni anatakiwa kuwa na umri gani angalau? Mtu hawezi kuteuliwa kuwa mkurugenzi wa kampuni ikiwa wakati wa kuteuliwa hajatimiza umri wa miaka 18 (Sheria ya Makampuni).
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 36. `v22_7e772e145d66`
 
@@ -396,7 +396,7 @@ VERDICT:
 - fact 3: BRELA: ukichelewa kuwasilisha ritani (annual return) ya kampuni, faini ni TZS 2,500 kwa kila mwezi wa kuchelewa.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 37. `v22_373d4a026343`
 
@@ -408,7 +408,7 @@ VERDICT:
 - **fact 3:** (marked) Wakala wa kodi ya zuio akichelewa kulipa kodi ya zuio, riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 38. `v22_942230eb1ad5`
 
@@ -420,7 +420,7 @@ VERDICT:
 - fact 3: Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN487A. Raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.
 - picked fact: search rank 10; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 39. `v22_5ce7ca5d3d15`
 
@@ -432,7 +432,7 @@ VERDICT:
 - fact 3: Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
 - picked fact: search rank 8; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 40. `v22_f9974e626d9c`
 
@@ -444,4 +444,4 @@ VERDICT:
 - **fact 3:** (marked) Matokeo ya kisheria ya mwajiri anayelipa chini ya kima cha chini cha GN 605A ni yapi? Mfanyakazi anaweza kudai tofauti mahakamani (Mahakama ya Wilaya au ya Hakimu Mkazi). Afisa kazi anaweza kutoa amri ya kutii (compliance order), na kutotii amri halali ya afisa kazi ni kosa: faini hadi TZS 10,000,000 au kifungo cha miezi 6 au vyote (Sheria ya Taasisi za Kazi).
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

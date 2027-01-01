@@ -61,7 +61,7 @@ def hard_rows(rows, ranks, ctx, held_out=(), later=True):
         raise ValueError("the ranking is of another index")
     table = {i: {"facts": [keys[j] for j in v["facts"]], "answered": v["answered"]} for i, v in ranks["rows"].items()}
     ans = {i: k for i, _q, k in R.answered(rows)}
-    first = R.hard_abstains(rows, table, ans, ctx, held_out=held_out)
+    first = R.hard_abstains(rows, table, ans, ctx, held_out=held_out, never=())                     # read before NEVER_PICK existed
     return {**first, **(L9.hard(rows, table, ans, ctx, held_out, [r for got in first.values() for r in got]) if later else {})}
 
 

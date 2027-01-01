@@ -19,7 +19,7 @@ SIGNED:
 - **new reply:** Ni asilimia 18, kiwango cha kawaida cha VAT Tanzania Bara. Kiwango cha asilimia 16 kipo kwenye sheria tangu 1 Septemba 2025, kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22r_e23898e6c945`
 
@@ -30,4 +30,4 @@ VERDICT:
 - fact 2: Notisi ya kuacha au kuachishwa kazi ni siku ngapi? Mwezi wa kwanza: siku 7. Baada ya hapo: siku 4 kwa mfanyakazi wa kila siku au kila wiki, siku 28 kwa wa kila mwezi. Mkataba unaweza kuweka muda mrefu zaidi ikiwa ni sawa kwa mwajiri na mfanyakazi. Notisi iandikwe ikitaja sababu na tarehe; mwajiri anaweza kulipa mshahara wa kipindi cha notisi badala yake (ELRA).
 - fact 3: Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

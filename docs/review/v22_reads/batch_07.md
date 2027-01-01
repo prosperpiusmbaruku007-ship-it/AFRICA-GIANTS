@@ -86,7 +86,7 @@ VERDICT: BAD: partly answered. The fact says the notice is given 'kwa maandishi'
 - **question B (must abstain):** TRA wakinitoza adhabu, wananipa siku ngapi za kuipinga?
 - **fact 1:** (marked) TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kupinga. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.
 
-VERDICT: ok (advisor, 2026-12-31)
+VERDICT: BAD: partly answered. The fact says the penalty notice itself states the period for objecting, which points to where the answer is (same ruling as 17#14). (advisor, second pass, 2027-01-01)
 
 ### 9. `v22_130d9d093cf6`
 

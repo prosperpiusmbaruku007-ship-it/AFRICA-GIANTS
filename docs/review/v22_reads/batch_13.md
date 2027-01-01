@@ -16,7 +16,7 @@ SIGNED:
 - **fact 1:** (marked) Ada ya kuomba hataza ni kiasi gani? Ni TZS 12,000 (jedwali la ada la BRELA).
 - picked fact: search rank 10; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_f3e2967d0588`
 
@@ -26,7 +26,7 @@ VERDICT:
 - **fact 1:** (marked) Mali ya biashara huwekwa kwenye makundi na kushuka thamani kwa viwango vya kila mwaka: kundi la 1 (kompyuta, magari na mabasi madogo ya chini ya abiria 30, malori ya chini ya tani 7, mitambo ya ujenzi) asilimia 37.5; kundi la 2 (mabasi ya abiria 30 au zaidi, malori mazito, treni, meli, ndege, mitambo ya kilimo na viwandani) asilimia 25; kundi la 3 (samani na vifaa vya ofisi, mali nyingine isiyo kwenye kundi jingine) asilimia 12.5. Makundi 1 hadi 3 hutumia njia ya salio linalopungua.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22_cdbc5f6cae0f`
 
@@ -36,7 +36,7 @@ VERDICT:
 - **fact 1:** (marked) Ulemavu uliotokana na kazi ukimfanya mfanyakazi ashindwe kufanya mambo muhimu ya maisha bila msaada wa mtu mwingine kila wakati, Mkurugenzi Mkuu wa WCF anaweza kutoa posho ya kusaidia gharama za huduma hiyo, ikiwa ni nyongeza ya fidia nyingine.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22_9f1f99d4d3da`
 
@@ -46,7 +46,7 @@ VERDICT:
 - **fact 1:** (marked) Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22_2a6d113e83a5`
 
@@ -56,7 +56,7 @@ VERDICT:
 - **fact 1:** (marked) Mfano wa hesabu ya PAYE: PAYE kwa mshahara wa TZS 800,000 kwa mwezi (mkazi). Mshahara huu uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 68,000 + TZS 10,000 = TZS 78,000.
 - picked fact: search rank 5; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_505e50aa92ed`
 
@@ -66,7 +66,7 @@ VERDICT:
 - **fact 1:** (marked) WHT ya ada za wakurugenzi ni asilimia ngapi? Ada za wakurugenzi wasio wa muda wote zinakatwa WHT ya asilimia 15, kiwango kimoja kwa wakazi na wasio wakazi (tovuti ya TRA, ukurasa wa kodi ya zuio).
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22_df2e9bbe5128`
 
@@ -76,7 +76,7 @@ VERDICT:
 - **fact 1:** (marked) Wakala wa kodi ya zuio akichelewa kulipa kodi ya zuio, riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22_3c7a722c6c9d`
 
@@ -86,7 +86,7 @@ VERDICT:
 - **fact 1:** (marked) Halmashauri inaruhusiwa kisheria kutumia mifumo ya kielektroniki kukusanya na kupokea malipo ya mapato yake, na mapato yote ya halmashauri huwekwa kwenye akaunti ya benki ya halmashauri. Njia ya kulipa ushuru wa huduma au ada ya leseni (control number, simu au benki) inatofautiana kwa halmashauri: uliza halmashauri yako njia rasmi ya kulipa na uombe risiti.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22_e0871f6dee87`
 
@@ -96,7 +96,7 @@ VERDICT:
 - **fact 1:** (marked) Baada ya kutuma ombi la alama ya biashara, BRELA hufanya uchambuzi wa awali, hupa ombi namba, hukagua kama jina au nembo tayari limesajiliwa katika daraja hilo, kisha hufanya uchambuzi wa kina na kuamua: kukubali, kukataa, kutangaza kabla ya uamuzi, au kumtaka mwombaji alete uthibitisho wa usajili kutoka nchi nyingine. Ombi lililokubaliwa hutangazwa kwenye jarida la BRELA kuruhusu pingamizi; bila pingamizi mwombaji hulipa ada ya usajili na kupata cheti kupitia akaunti yake ya mtandaoni.
 - picked fact: search rank 14; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22_471e986ef315`
 
@@ -106,7 +106,7 @@ VERDICT:
 - **fact 1:** (marked) OSHA na WCF ni taasisi mbili tofauti. OSHA husajili mahali pa kazi (Sheria ya OSHA Na.5 ya 2003), hukagua, na hutoa leseni ya utii kila mwaka — OSHA HAILIPI fidia ya ajali. Fidia ya ajali na magonjwa ya kazini hulipwa na WCF (mwajiri huchangia 0.5% ya mishahara). Usajili wa OSHA na wa WCF ni tofauti; vyote vinahitajika. WCF huanza tangu mfanyakazi wa kwanza — HAKUNA kizingiti cha wafanyakazi wawili.
 - picked fact: search rank 4; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22_31b828f60466`
 
@@ -116,7 +116,7 @@ VERDICT:
 - **fact 1:** (marked) Nani hatozwi SDL? Walioorodheshwa kisheria: Serikali (ruzuku), balozi, UN, misaada ya kimataifa, taasisi za dini, hisani, elimu iliyosajiliwa, halmashauri, wanafunzi wa TaESA, mashamba (wafanyakazi wa kilimo), mamlaka ya maji (vibarua wa miradi); Waziri wa Fedha anaweza kusamehe kwa Gazeti.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 12. `v22_7b189d51014b`
 
@@ -127,7 +127,7 @@ VERDICT:
 - fact 2: NSSF hulipa mafao haya: pensheni ya uzeeni, pensheni ya ulemavu, pensheni ya warithi, msaada wa mazishi, fao la uzazi, fao la kukosa ajira na fao la afya.
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22_2e3409423662`
 
@@ -138,7 +138,7 @@ VERDICT:
 - **fact 2:** (marked) NSSF inatakiwa kulipa pensheni ya kustaafu ndani ya muda gani? Ndani ya siku 60 baada ya tarehe ya kustaafu (Sheria ya NSSF).
 - picked fact: search rank 6; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22_9828a78d154e`
 
@@ -149,7 +149,7 @@ VERDICT:
 - fact 2: Kima cha chini kabisa cha mshahara ni kiasi gani, na cha juu ni kipi? Kwa mwezi (GN 605A, tangu 1 Januari 2026): cha chini kabisa ni TZS 80,000 (wafanyakazi wengine wa nyumbani); cha juu ni TZS 765,900 (sekta ya nishati, kampuni za kimataifa). TZS 175,000 ni kiwango cha kilimo na cha sekta yoyote isiyotajwa kwenye Agizo, si cha chini kabisa.
 - picked fact: search rank 4; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22_5b7f58c3a979`
 
@@ -160,7 +160,7 @@ VERDICT:
 - **fact 2:** (marked) Ukipunguzwa kazi kwa mahitaji ya mwajiri, bado unastahili malipo ya severance ukiwa umetimiza miezi 12 mfululizo, isipokuwa umekataa bila sababu ya msingi kazi mbadala kwa mwajiri huyo au mwingine.
 - picked fact: search rank 9; 7 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22_bdc8a42c7ec1`
 
@@ -171,7 +171,7 @@ VERDICT:
 - fact 2: Fao la uzazi la NSSF la fedha hulipwa kwa awamu mbili: ya kwanza (siku 28 za wastani wa mapato ya siku) kabla ya kujifungua, na ya pili (siku 56) baada ya kujifungua. Dai lipelekwe ndani ya siku 84 tangu kujifungua. Matibabu yanayohusiana na ujauzito yanagharamiwa kuanzia wiki ya 24 hadi saa 48 baada ya kujifungua, au siku 7 kwa upasuaji.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22_a1dd82e60d98`
 
@@ -182,7 +182,7 @@ VERDICT:
 - **fact 2:** (marked) Kizingiti cha kuanza kutumia mashine ya EFD: asiyesajiliwa VAT anatumia EFD mauzo yake ya mwaka yakiwa TZS 11,000,000 au zaidi; aliyesajiliwa VAT bila kujali kiasi; TRA pia imeorodhesha maduka ya dawa, baa na migahawa. Wengine: risiti ya mkono yenye nakala.
 - picked fact: search rank 4; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22_439dac014af6`
 
@@ -193,7 +193,7 @@ VERDICT:
 - fact 2: Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.
 - picked fact: search rank 7; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22_fcd2ce50076a`
 
@@ -204,7 +204,7 @@ VERDICT:
 - **fact 2:** (marked) Mwajiri anayeanza biashara baada ya mwezi wa Februari anawasilisha taarifa za biashara yake kwa Mkurugenzi Mkuu wa WCF kwa Fomu WCR-2 ndani ya siku saba za kazi.
 - picked fact: search rank 4; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22_ef3c3cb87c20`
 
@@ -215,7 +215,7 @@ VERDICT:
 - fact 2: Nani hatozwi ushuru wa soko? Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.
 - picked fact: search rank 9; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22_989a13ebc09a`
 
@@ -226,7 +226,7 @@ VERDICT:
 - **fact 2:** (marked) Nani analipa SDL? SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22_144ca9d2fcc3`
 
@@ -237,7 +237,7 @@ VERDICT:
 - fact 2: Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22_bd0e096e2c82`
 
@@ -248,7 +248,7 @@ VERDICT:
 - **fact 2:** (marked) Mgeni hawezi kutuma maombi ya alama ya biashara moja kwa moja BRELA; anapitia wakala wa alama za biashara na huduma aliyepo nchini. Kampuni au shirika linalomiliki alama hutumia kitambulisho cha NIDA cha mmoja wa wafanyakazi wake kufungua akaunti.
 - picked fact: search rank 13; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22_2888592c33cd`
 
@@ -259,7 +259,7 @@ VERDICT:
 - fact 2: Adhabu kwa raia wa Tanzania anayemsaidia mgeni kukiuka GN487A: faini ya TZS 5,000,000 (milioni tano) AU kifungo kisichozidi miezi 3.
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. 'Every factory or workplace using electricity must be inspected every year under Cap.297' tells a three-person office that OSHA applies. (advisor, 2027-01-01)
 
 ### 25. `v22_c2a2dbde69d1`
 
@@ -270,7 +270,7 @@ VERDICT:
 - **fact 2:** (marked) Overtime (saa za ziada) inalipwa kiasi gani? Angalau mara 1.5 ya mshahara wa msingi. Overtime ni kwa makubaliano tu, na isizidi saa 50 kwa kila wiki 4 (ELRA).
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22_c614de3d9c91`
 
@@ -281,7 +281,7 @@ VERDICT:
 - fact 2: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22_cd9f580ad0dd`
 
@@ -292,7 +292,7 @@ VERDICT:
 - **fact 2:** (marked) Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12 (GN 448Y ya 2023; Sheria ya VAT).
 - picked fact: search rank 11; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22_5cd2446e7442`
 
@@ -303,7 +303,7 @@ VERDICT:
 - fact 2: Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpayer Portal ya TRA (taxpayerportal.tra.go.tz): unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22_55c019da235f`
 
@@ -314,7 +314,7 @@ VERDICT:
 - **fact 2:** (marked) Mapato ya chama cha msingi cha ushirika kilichosajiliwa chini ya Sheria ya Vyama vya Ushirika hayatozwi kodi ya mapato ikiwa kinafanya kazi tu katika kilimo (pamoja na uuzaji na usambazaji), ujenzi wa nyumba za wanachama, biashara ya usambazaji kwa manufaa ya wanachama, au akiba na mikopo, na mauzo ya mwaka hayazidi shilingi milioni 100.
 - picked fact: search rank 7; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22_b753e00fec01`
 
@@ -325,7 +325,7 @@ VERDICT:
 - fact 2: Kodi ya makadirio ni kiasi gani kwa mtu binafsi? Kwa mauzo ya mwaka: hadi TZS 4,000,000 ni TZS 0; zaidi ya TZS 4,000,000 hadi 7,000,000 ni TZS 100,000 (asiyetunza kumbukumbu) au asilimia 3 ya mauzo yanayozidi 4,000,000 (anayetunza kumbukumbu); zaidi ya TZS 7,000,000 hadi 11,000,000 ni TZS 250,000 (asiyetunza) au TZS 90,000 pamoja na asilimia 3 ya yanayozidi 7,000,000 (anayetunza); kuanzia TZS 11,000,001 hadi 200,000,000 ni asilimia 4.0 ya mauzo yote (Sheria ya Fedha 2026, kuanzia 1 Julai 2026). Mfanyabiashara mpya mwenye TIN aliyoipata kwa ajili ya kuanzisha biashara hii ndani ya miezi 12 anaweza kustahili msamaha wa TZS 0 (hadi TZS 200,000,000 za mauzo), lakini lazima aombe kwa Kamishna na aidhinishwe.
 - picked fact: search rank 8; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22_72072b603123`
 
@@ -336,7 +336,7 @@ VERDICT:
 - **fact 2:** (marked) SDL ya Januari ni ya mshahara wa Januari au Desemba? Malipo yanahesabiwa kwa mwezi AMBAO yamelipwa, hata kama ni ya kazi ya mwezi mwingine: SDL ya Januari ni ya malipo yaliyolipwa Januari. Thibitisha na TRA.
 - picked fact: search rank 8; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22_0cd72b46679c`
 
@@ -348,7 +348,7 @@ VERDICT:
 - fact 3: Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
 - picked fact: search rank 9; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22_3148bbde0681`
 
@@ -360,7 +360,7 @@ VERDICT:
 - fact 3: Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) HAWEZI kudai input VAT. Ni makundi mawili tofauti.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22_059226322e80`
 
@@ -372,7 +372,7 @@ VERDICT:
 - **fact 3:** (marked) Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 - picked fact: search rank 12; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22_1909e339cd47`
 
@@ -384,7 +384,7 @@ VERDICT:
 - fact 3: Mwajiri anayepunguza wafanyakazi kwa sababu ya mahitaji ya biashara anapaswa: kutoa taarifa mapema iwezekanavyo, kutoa taarifa zote muhimu, na kushauriana kuhusu sababu, njia za kuepuka au kupunguza idadi, njia ya kuchagua wa kupunguzwa, wakati wa kupunguza, na malipo ya severance. Mashauriano yanafanywa na chama cha wafanyakazi kinachotambuliwa, chama kilichosajiliwa chenye wanachama, na wafanyakazi wasio na chama.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 36. `v22_408019ce27d8`
 
@@ -396,7 +396,7 @@ VERDICT:
 - fact 3: Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji. Hivyo ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Return ya VAT ni tarehe 20 ya mwezi unaofuata (Sheria ya VAT).
 - picked fact: search rank 8; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 37. `v22_8d2216c35f77`
 
@@ -408,7 +408,7 @@ VERDICT:
 - **fact 3:** (marked) OSHA hufanya ukaguzi wa lazima kila mwaka (mara moja kwa mwaka) katika maeneo yote ya kazi Tanzania.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 38. `v22_991435ee14b1`
 
@@ -420,7 +420,7 @@ VERDICT:
 - fact 3: Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfululizo wa alama — ya kwanza TZS 60,000, zinazofuata TZS 30,000; kuhuisha mfululizo — ya kwanza TZS 30,000, zinazofuata TZS 10,000; taarifa ya pingamizi TZS 60,000; kujibu pingamizi TZS 50,000; kusikiliza pingamizi TZS 70,000; maelezo ya uamuzi TZS 50,000; kusajili mmiliki mpya TZS 50,000; kubadili mmiliki au mtumiaji TZS 50,000; kubadili anwani ya biashara TZS 20,000; kuvunja ubia TZS 50,000; kurejeshewa ada TZS 30,000; ada ya nyongeza kanuni 54 TZS 30,000; kiingizo kingine chochote TZS 10,000.
 - picked fact: search rank 8; 6 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 39. `v22_68b569edcff9`
 
@@ -432,7 +432,7 @@ VERDICT:
 - fact 3: Mwajiri akikupa nyumba ya kukaa, faida inayotozwa ni kiasi kidogo kati ya kodi ya soko ya sehemu unayokaa na kiasi kikubwa kati ya asilimia 15 ya mapato yako yote ya mwaka (bila kuhesabu nyumba hiyo) na gharama ambayo mwajiri anadai kama makato kwa nyumba hiyo, ukitoa kodi unayolipa mwenyewe.
 - picked fact: search rank 9; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 40. `v22_e320b6dfd304`
 
@@ -444,4 +444,4 @@ VERDICT:
 - **fact 3:** (marked) Ukichelewesha kulipa mchango wa NSSF, adhabu (penalty) ni ASILIMIA 5 ya kiasi kisicholipwa.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

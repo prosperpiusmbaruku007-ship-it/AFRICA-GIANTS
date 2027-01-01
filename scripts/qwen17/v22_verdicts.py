@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """THE v22 READERS' VERDICTS (founder, 2026-12-31): from a reader's list into the sheets, and from the sheets into the numbers.
     python scripts/qwen17/v22_verdicts.py --record docs/review/v22_reads/advisor_05-08.md --by "advisor, 2026-12-31"    # fills empty VERDICT lines; never changes one
+    python scripts/qwen17/v22_verdicts.py --second-pass <list> --by "..."      # a second read: may only turn an ok into a BAD
     python scripts/qwen17/v22_verdicts.py --sign batch_05,batch_06 --by "founder, 2026-12-31"      # ONLY on the founder's word, sheet by sheet, after the founder read it; refused while a verdict of the batch is open
     python scripts/qwen17/v22_verdicts.py [--check]                                      # writes accuracy.json
+    python scripts/qwen17/v22_verdicts.py --blockers      # what still stops the v22 freeze
 A verdict is bound to the row's digest. `usable_ids()` gives the rows training may take: signed batch, verdict ok, digest unchanged. BAD rows are dropped and still count as BAD."""
 import io
 import json
@@ -33,6 +35,9 @@ def _write(p, s):
         f.write(s)
 
 
+PLAN = 662                                     # new rows planned for v22. Fewer is accepted as a recorded deviation (founder, 2027-01-01): no top-up batch
+
+
 def reader_list(text):
     """{sheet: {place: (id, verdict)}} of a list with '## batch_NN' or '## reread_NN' headings and '- n. `id`: ok' or '- n. `id`: BAD: reason' lines. Any other list line raises."""
     out, b = {}, None
@@ -46,10 +51,10 @@ def reader_list(text):
         elif line.startswith("#"):
             b = None                                                                     # another section: its lines are not verdicts
         elif line.startswith("- "):
-            m = re.match(r"- (\d+)\. `(v22r?_\w+)`: (ok|BAD: \S.*)$", line.rstrip())
+            m = re.match(r"- (\d+)\. `(v22r?_\w+)`: (ok|BAD(?: \(second pass\))?: \S.*|BAD on the A half\. \S.*)$", line.rstrip())
             if not m or b is None or int(m.group(1)) in out[b]:
                 raise ValueError("not a verdict line: %s" % line[:80])
-            out[b][int(m.group(1))] = (m.group(2), m.group(3))
+            out[b][int(m.group(1))] = (m.group(2), m.group(3).replace("BAD (second pass): ", "BAD: ").replace("BAD on the A half. ", "BAD: on the A half. "))
     return out
 
 
@@ -69,6 +74,24 @@ def fill(sheet, verdicts, by):
         if m.group(4).strip() not in ("", new):
             raise ValueError("row %s already holds another verdict" % m.group(1))
         return "### %s. `%s`%sVERDICT: %s" % (m.group(1), m.group(2), m.group(3), new)
+    return CARD.sub(put, sheet)
+
+
+def second_pass(sheet, verdicts, by):
+    """a second read of a sheet that holds verdicts. It may only turn an ok into a BAD; every other verdict must be the one on the sheet."""
+    have = cards(sheet)
+    if {n: i for n, (i, _v) in have.items()} != {n: i for n, (i, _v) in verdicts.items()}:
+        raise ValueError("the list is not of this sheet")
+
+    def put(m):
+        v, now = verdicts[int(m.group(1))][1], m.group(4).strip()
+        if not now:
+            raise ValueError("row %s was never read" % m.group(1))
+        if re.sub(r" \([^()]*\)$", "", now) == v:
+            return m.group(0)
+        if not (now.startswith("ok") and v.startswith("BAD: ")):
+            raise ValueError("row %s: a second pass may only turn ok into BAD" % m.group(1))
+        return "### %s. `%s`%sVERDICT: %s (%s)" % (m.group(1), m.group(2), m.group(3), v, by)
     return CARD.sub(put, sheet)
 
 
@@ -120,6 +143,8 @@ def accuracy(reads=READS):
     for half, batches in LATER.items():
         there = [b for b in batches if os.path.exists(os.path.join(reads, "batch_%02d.md" % b))]
         out["batches_9_to_17"][half] = tally(there, reads)[2]
+    new = [*out["halves"].values(), *out["batches_9_to_17"].values()]
+    out["new_rows"] = {"read": sum(t["read"] for t in new), "bad_dropped": sum(t["bad"] for t in new), "left": sum(t["ok"] for t in new), "plan": PLAN}
     out["rereads"] = tally(reread_sheets(reads), reads)[2]
     return out
 
@@ -134,18 +159,39 @@ def usable_ids(rows, reads=READS):
     return out
 
 
+def freeze_blockers(reads=READS, rerun=os.path.join(R.REPO, "eval", "controls", "v22", "v22_vectors_2.json")):
+    """why the v22 data may not be frozen yet (founder, 2027-01-01): every sheet read and signed by the founder, and the second search check done and clean. Empty list = clear. Anything missing is a blocker."""
+    out = []
+    for b in [*(x for v in HALVES.values() for x in v), *(x for v in LATER.values() for x in v), *reread_sheets(reads)]:
+        rows, signed = state(b, reads)
+        name = b if isinstance(b, str) else "batch_%02d" % b
+        if any(not v for _e, v in rows):
+            out.append("%s: not read" % name)
+        elif not signed.startswith("founder"):
+            out.append("%s: not signed" % name)
+    done = json.loads(_read(rerun)) if os.path.exists(rerun) else {}
+    if (done.get("final_bar") or {}).get("zero") is not True:
+        out.append("the second search check is not done")
+    return out
+
+
 def main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     arg = lambda n: argv[argv.index(n) + 1]                                              # noqa: E731
-    if "--record" in argv or "--sign" in argv:
-        todo = reader_list(_read(arg("--record"))) if "--record" in argv else dict.fromkeys(arg("--sign").split(","))
+    mode = next((m for m in ("--record", "--second-pass") if m in argv), None)
+    if mode or "--sign" in argv:
+        todo = reader_list(_read(arg(mode))) if mode else dict.fromkeys(arg("--sign").split(","))
         new = {}
         for b, v in todo.items():
             p = os.path.join(READS, b + ".md")
-            new[p] = fill(_read(p), v, arg("--by")) if v else sign(_read(p), arg("--by"))
+            new[p] = (fill if mode == "--record" else second_pass)(_read(p), v, arg("--by")) if v else sign(_read(p), arg("--by"))
         for p, s in new.items():
             _write(p, s)
+    if "--blockers" in argv:
+        left = freeze_blockers()
+        print("\n".join(left) or "no blocker")
+        return 1 if left else 0
     s = json.dumps(accuracy(), ensure_ascii=False, indent=1) + "\n"
     if "--check" in argv:
         ok = os.path.exists(OUT) and _read(OUT) == s

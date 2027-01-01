@@ -1,3 +1,12 @@
+## 2027-01-01 (v21 T1, branch v21-t1) -- v22: ALL 680 NEW ROWS READ (657 LEFT), THE SEARCH CHECK FAILED ON TWO TEXTS. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** approve or change the two texts in `docs/review/v22_index_texts_revised.md`, then run `kaggle/RUN_V22_VECTORS_2.md` (CPU, no secret).
+- **Search check, first run: FAIL.** 4 best results changed, 1 correct fact lost. All five come from `vat_standard_rate` (1) and `OSHA_safety_officer_threshold` (4). The bar is not changed. A text that fails again keeps its v21 text in v22.
+- **Reading:** hard abstains 346 of 360 ok, pairs 311 of 320 ok. 23 BAD rows dropped; 657 left for a plan of 662, accepted as a recorded deviation.
+- **To sign:** batches 01-04, 09-13, 15-17 now. Batch 14 and the re-read sheets wait: two rows of 14 and 152 re-read rows show a text that may still change.
+- **No freeze** until every sheet is signed and the second check is clean (`v22_verdicts.py --blockers`).
+- Record: `docs/decisions/2027-01-01_v22_search_check_and_reading.md`. The DEV author must not read this file.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v22: HARD ABSTAINS PASS (151 OF 160), BATCHES 09-17 BUILT, ONE CPU CELL FOR THE FOUNDER. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_VECTORS.md` (CPU, no secret) and send `v22_vectors.json` with the RELAY lines.
