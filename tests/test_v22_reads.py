@@ -92,7 +92,7 @@ def test_batches_1_to_4_come_out_as_planned_from_a_ranking(world, monkeypatch):
     c = world["ctx"]
     monkeypatch.setitem(c, "fact_ok", lambda q, k, i, s: True)                    # the rule itself has its own tests; here the shape is tested
     held = VA.held_out_ids()
-    out = B.hard_rows(world["rows"], _fake_ranks(world, R.pool(world["rows"], c["by_text"], c["topic_of"])), c, held_out=held)
+    out = B.hard_rows(world["rows"], _fake_ranks(world, R.pool(world["rows"], c["by_text"], c["topic_of"])), c, held_out=held, later=False)
     flat = [r for b in out.values() for r in b]
     assert sorted(out) == [1, 2, 3, 4] and len({r["question"] for r in flat}) == 160
     use = collections.Counter(r["v22_picked"] for r in flat)
@@ -316,7 +316,7 @@ SHEET = "Reader\n\nSIGNED: \n\n### 1. `v22_a1`\n\nq\n\nVERDICT: \n\n### 2. `v22_
 
 
 def test_a_reader_list_fills_its_own_sheet_and_never_changes_a_verdict():
-    v = V.reader_list(LIST)[5]
+    v = V.reader_list(LIST)["batch_05"]
     s = V.fill(SHEET, v, "advisor, x")
     assert "VERDICT: ok (advisor, x)" in s and "VERDICT: BAD: partly answered. (advisor, x)" in s and V.fill(s, v, "advisor, x") == s
     with pytest.raises(ValueError, match="another verdict"):
@@ -342,8 +342,8 @@ def test_the_pairs_pass_their_bar_and_the_five_bad_rows_are_not_usable():
     assert len(ok) == 155 and not ok & {b["id"] for b in p["bad_rows"]}
     moved = [dict(r, question=r["question"] + " x") for r in rows]
     assert V.usable_ids(moved) == set(), "a verdict belongs to the text that was read"
-    if a["halves"]["hard_abstains"]["result"] == "NOT READ":
-        assert V.usable_ids([r for b in _hard().values() for r in b]) == set()
+    if not any(a["halves"]["hard_abstains"]["signed"].values()):
+        assert V.usable_ids([r for b in _hard().values() for r in b]) == set(), "read but not signed: training may take none"
 
 
 # ---------------------------------------------------------------- the A -> B rule from batch 9 on
@@ -366,7 +366,7 @@ def test_the_share_rule_stops_a_batch_whose_b_half_asks_for_fees_or_changes_one_
 # ---------------------------------------------------------------- the 248 rows that show a changed fact
 def test_the_rereads_are_current_and_split_by_the_changed_claim(world):
     assert RR.main(["--check"]) == 0
-    rows = B.load_json(RR.ROWS)["rows"]
+    rows = [r for r in B.load_json(RR.ROWS)["rows"] if r["v22_group"] != "c"]                     # group c: the second rewrites, tests/test_v22_later.py
     new = dict(zip(*ID.load_frozen()))
     assert len(rows) == 248 == ID.rows_to_reread()[1] and collections.Counter(r["v22_group"] for r in rows) == {"a": 29, "b": 219}
     oldt = {t for k, t in ID.v21_rows() if k in FIVE}

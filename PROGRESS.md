@@ -1,3 +1,11 @@
+## 2026-12-31 (v21 T1, branch v21-t1) -- v22: HARD ABSTAINS PASS (151 OF 160), BATCHES 09-17 BUILT, ONE CPU CELL FOR THE FOUNDER. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** run `kaggle/RUN_V22_VECTORS.md` (CPU, no secret) and send `v22_vectors.json` with the RELAY lines.
+- **Hard abstains 01-04:** 94.4% by the advisor's read; 9 BAD rows dropped. NOT signed yet. Re-reads: 246 ok, 2 BAD, rewritten on `reread_08.md`.
+- **To read:** `reread_08.md`, `batch_09.md` to `batch_13.md` (200 hard abstains), `batch_14.md` to `batch_17.md` (160 pairs).
+- **Three new rules, enforced in code:** at most 10% other-country or Zanzibar questions per hard batch; new replies open with the conclusion; risk-assessment replies carry their condition.
+- Record: `docs/decisions/2026-12-31_v22_second_reading.md`. The DEV author must not read this file.
+
 ## 2026-12-31 (v21 T1, branch v21-t1) -- v22: PAIRS PASS THEIR READ (155 OF 160), FIVE INDEX TEXTS FROZEN, HARD ABSTAINS 01-04 READY TO READ. NOTHING TRAINED OR DEPLOYED.
 
 - **Pairs 05-08:** 96.9%, signed by the founder; the 5 BAD rows are dropped. Batches 9-17 are open for pairs, under a new rule: B may not ask for fees, deadlines or forms more than 5 points oftener than A.

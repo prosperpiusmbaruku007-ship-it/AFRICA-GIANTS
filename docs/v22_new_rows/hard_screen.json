@@ -1,0 +1,92 @@
+{
+ "_what": "Picks of the automatic rule refused after the assistant read them (2026-12-31 / 2027-01-01), before any reader saw the sheet. 'answers' = the fact answers the question; 'doubtful' = it may answer a part. A refused pick is replaced by the next fact that passes, or the question is left out.",
+ "questions": {
+  "v21_e9d3fcf12665": {
+   "refused": {
+    "nssf_employer_registration_deadline": "answers"
+   }
+  },
+  "v21_df2d63a2acf2": {
+   "refused": {
+    "wcf_pay_contributions_channel": "answers"
+   }
+  },
+  "v21_a2b074b1b358": {
+   "refused": {
+    "sdl_no_return_if_not_required": "answers"
+   }
+  },
+  "v21_5088933c5043": {
+   "refused": {
+    "osha_vs_wcf_roles": "answers"
+   }
+  },
+  "v21_161f9fdc80b5": {
+   "refused": {
+    "gn487a_nature": "answers"
+   }
+  },
+  "v21_f521809a0452": {
+   "refused": {
+    "GN605A_sector_count": "doubtful"
+   }
+  },
+  "v21_e711d5fe154e": {
+   "refused": {
+    "penalty_imprisonment_non_citizen": "doubtful"
+   }
+  },
+  "v21_ae06c0a7f376": {
+   "refused": {
+    "gn487a_licensing_authority_no_issue_renew": "doubtful",
+    "gn487a_wholesale_retail_meaning": "answers",
+    "gn487a_marriage_no_exemption": "answers",
+    "gn487a_license_lending_is_facilitation": "doubtful",
+    "gn487a_wholesale_retail_exceptions": "answers"
+   }
+  },
+  "v21_c1b702b155f1": {
+   "refused": {
+    "OSHA_annual_inspection": "doubtful",
+    "electrical_test_fee_reduction": "doubtful"
+   }
+  },
+  "v21_df32749400be": {
+   "refused": {
+    "paye_government_employee_allowances": "doubtful"
+   }
+  },
+  "v21_149cd7951c5a": {
+   "refused": {
+    "osha_vs_wcf_roles": "doubtful"
+   }
+  },
+  "v21_13cf3464e07d": {
+   "refused": {
+    "gn487a_marriage_no_exemption": "doubtful",
+    "gn487a_wholesale_retail_exceptions": "doubtful"
+   }
+  },
+  "v21_e8ca8a63f2a1": {
+   "refused": {
+    "vat_decisions_you_may_ask_about": "doubtful"
+   }
+  },
+  "v21_345b9a22da9f": {
+   "refused": {
+    "sdl_no_return_if_not_required": "doubtful"
+   }
+  },
+  "v21_4eb9dcfed14d": {
+   "refused": {
+    "osha_licence_renewal_frequency": "doubtful"
+   }
+  },
+  "v21_0ae97ef19a3d": {
+   "refused": {
+    "osha_vs_wcf_roles": "answers",
+    "electrical_test_fee_reduction": "doubtful"
+   }
+  }
+ }
+}

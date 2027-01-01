@@ -2482,6 +2482,26 @@
     "efd_device_failure_steps"
    ],
    "digest": "50953a65d49ecb38617125c84523ed7ccb29b7cd7a050fe25b22f05a037781f5"
+  },
+  {
+   "id": "v22r_84eb431c9a89",
+   "sheet": 8,
+   "group": "c",
+   "from": "v21_3eb26b98ce6a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "dfef3400f30248ed10c4fb88e5f4cdba075cd6c5970f08e3c74cf3b24dfe2fb4"
+  },
+  {
+   "id": "v22r_e23898e6c945",
+   "sheet": 8,
+   "group": "c",
+   "from": "v21_ad56e6abe2b4",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "eaf4b45bf71039b94a56b00183a2025ebc25b84acd78b65cde1abd07161330d0"
   }
  ]
 }

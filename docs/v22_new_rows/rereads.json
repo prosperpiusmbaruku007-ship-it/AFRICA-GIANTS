@@ -14971,6 +14971,132 @@
     "efd_device_failure_steps"
    ],
    "v22_old_answer": null
+  },
+  {
+   "answer": "Ni asilimia 18, kiwango cha kawaida cha VAT Tanzania Bara. Kiwango cha asilimia 16 kipo kwenye sheria tangu 1 Septemba 2025, kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.",
+   "ask_type": "rate_amount",
+   "category": "C07",
+   "covers": true,
+   "fact_sha256": [
+    "0227cec2aa98f40c02cd0de06c82fd10543b4368b64546d09d0dd8bf18566689"
+   ],
+   "facts": [
+    "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025)."
+   ],
+   "history_len": 0,
+   "id": "v22r_84eb431c9a89",
+   "kind": "answer",
+   "messages": [
+    {
+     "content": "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Jibu kwa Kiswahili kwa kutumia UKWELI ULIOTHIBITISHWA tu; usiongeze nambari wala jina lisilo kwenye ukweli. Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\".",
+     "role": "system"
+    },
+    {
+     "content": "Swali: oya, VAT ni 14 au 16 au 20?\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).\n\nToa JSON.",
+     "role": "user"
+    },
+    {
+     "content": "{\"covers\": true, \"answer\": \"Ni asilimia 18, kiwango cha kawaida cha VAT Tanzania Bara. Kiwango cha asilimia 16 kipo kwenye sheria tangu 1 Septemba 2025, kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "verified_text",
+   "polar_lead": null,
+   "qsrc": "authored",
+   "qual": "none",
+   "question": "oya, VAT ni 14 au 16 au 20?",
+   "rule_id": "AN12",
+   "rule_ids": [
+    "AN01",
+    "AN12",
+    "H09"
+   ],
+   "seed_i": null,
+   "situation": "h09:vat_standard_rate:ap:vat_standard_rate",
+   "source": "ap:vat_standard_rate",
+   "split": "train",
+   "template": "v18h09m:vat_standard_rate:58e3c5",
+   "topic": "vat",
+   "v18_class": "writer",
+   "v18_kind": "writer",
+   "v21_answering_key": "vat_standard_rate",
+   "v21_family": "ANSWER_1F",
+   "v21_from": "qwen17_v18:q18_11943",
+   "v21_origin": "carried",
+   "v21_real_user": true,
+   "v21_shape": 1,
+   "v22_from": "v21_3eb26b98ce6a",
+   "v22_kind": "reread",
+   "v22_group": "c",
+   "v22_why": [],
+   "v22_changed": [
+    "vat_standard_rate"
+   ],
+   "v22_old_answer": "Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.",
+   "v22_supersedes": "v22r_c41994de1da5"
+  },
+  {
+   "answer": "Siku za notisi zinategemea unavyolipwa: siku 28 ukilipwa kwa mwezi, siku 4 ukilipwa kwa siku au kwa wiki. Kama bado uko kwenye mwezi wa kwanza wa kazi, ni siku 7. Sina taarifa kuhusu usafiri wa kurudi.",
+   "ask_type": "other",
+   "category": "C07",
+   "covers": true,
+   "fact_sha256": [
+    "0227cec2aa98f40c02cd0de06c82fd10543b4368b64546d09d0dd8bf18566689",
+    "08054d2acf10b53d170eafb83d9afea7c22993aa59017b6c797fec028757b422",
+    "17a7e6e6886cc23581e88335fa165b105e8351bfe75470560a9cb0e4e170df31"
+   ],
+   "facts": [
+    "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).",
+    "Notisi ya kuacha au kuachishwa kazi ni siku ngapi? Mwezi wa kwanza: siku 7. Baada ya hapo: siku 4 kwa mfanyakazi wa kila siku au kila wiki, siku 28 kwa wa kila mwezi. Mkataba unaweza kuweka muda mrefu zaidi ikiwa ni sawa kwa mwajiri na mfanyakazi. Notisi iandikwe ikitaja sababu na tarehe; mwajiri anaweza kulipa mshahara wa kipindi cha notisi badala yake (ELRA).",
+    "Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi."
+   ],
+   "history_len": 0,
+   "id": "v22r_e23898e6c945",
+   "kind": "answer",
+   "messages": [
+    {
+     "content": "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Jibu kwa Kiswahili kwa kutumia UKWELI ULIOTHIBITISHWA tu; usiongeze nambari wala jina lisilo kwenye ukweli. Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\".",
+     "role": "system"
+    },
+    {
+     "content": "Swali: contract yangu inakatishwa, notisi ni siku ngapi, na gharama za kunirudisha nilikotoka ni za nani\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).\n2. Notisi ya kuacha au kuachishwa kazi ni siku ngapi? Mwezi wa kwanza: siku 7. Baada ya hapo: siku 4 kwa mfanyakazi wa kila siku au kila wiki, siku 28 kwa wa kila mwezi. Mkataba unaweza kuweka muda mrefu zaidi ikiwa ni sawa kwa mwajiri na mfanyakazi. Notisi iandikwe ikitaja sababu na tarehe; mwajiri anaweza kulipa mshahara wa kipindi cha notisi badala yake (ELRA).\n3. Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.\n\nToa JSON.",
+     "role": "user"
+    },
+    {
+     "content": "{\"covers\": true, \"answer\": \"Siku za notisi zinategemea unavyolipwa: siku 28 ukilipwa kwa mwezi, siku 4 ukilipwa kwa siku au kwa wiki. Kama bado uko kwenye mwezi wa kwanza wa kazi, ni siku 7. Sina taarifa kuhusu usafiri wa kurudi.\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "verified_text",
+   "pair_id": "pairs_03:85",
+   "question": "contract yangu inakatishwa, notisi ni siku ngapi, na gharama za kunirudisha nilikotoka ni za nani",
+   "rule_id": "AN16",
+   "rule_ids": [
+    "AN01",
+    "AN02",
+    "AN16"
+   ],
+   "source": "v21n:pairs_03:85",
+   "split": "train",
+   "template": "v21n:pairs_03:85",
+   "topic": "employment_terms",
+   "v21_answering_key": "termination_notice_period",
+   "v21_family": "PARTIAL",
+   "v21_from": "pairs_03:85",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v21_shape": 3,
+   "v21_waiting": [],
+   "v22_from": "v21_ad56e6abe2b4",
+   "v22_kind": "reread",
+   "v22_group": "c",
+   "v22_why": [],
+   "v22_changed": [
+    "vat_standard_rate"
+   ],
+   "v22_old_answer": "Notisi ni siku 28 kwa mfanyakazi wa kila mwezi, baada ya mwezi wa kwanza. Sina taarifa kuhusu usafiri wa kurudi.",
+   "v22_supersedes": "v22r_fbdfb307a7e2"
   }
  ]
 }

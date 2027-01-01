@@ -21,7 +21,7 @@ SIGNED:
 - fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 - fact 2: Mwajiri analipa michango ya WCF kwa njia ya mtandao kupitia portal.wcf.go.tz baada ya kupata kumbukumbu namba ya malipo (control number). Kanuni zinaruhusu malipo kupitia akaunti ya benki, wakala, taasisi ya fedha au njia nyingine ya malipo inayodhibitiwa na Benki Kuu. Michango ya mwezi inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika; mwajiri anaweza kuchagua kulipa mwaka mzima, nusu mwaka au robo mwaka mwanzoni mwa kipindi, akimjulisha Mkurugenzi Mkuu kwa maandishi kabla.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 2. `v22r_caf17660a7b2`
 
@@ -29,7 +29,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 3. `v22r_6d772c6edef5`
 
@@ -37,7 +37,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 4. `v22r_81ee61b56396`
 
@@ -45,7 +45,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 5. `v22r_b3d207444f7d`
 
@@ -54,7 +54,7 @@ VERDICT:
 - fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 - fact 2: Gharama ya kununua gari la barabarani lisilo la kibiashara inayozidi shilingi milioni 30 haitambuliwi kwa kukokotoa kushuka thamani; ziada hiyo haikatwi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 6. `v22r_b9e2e6da8894`
 
@@ -63,7 +63,7 @@ VERDICT:
 - fact 1: **NEW `risk_assessment_frequency`** (above)
 - fact 2: Kesi ikisikilizwa upande mmoja au kufutwa kwenye usuluhishi wa kisheria kwa kutohudhuria, aliyeathirika anaweza kuomba ndani ya siku 14 tangu uamuzi kuiondoa amri hiyo au kurejesha shauri. Aliyeathirika na dosari kwenye tuzo anaweza kuomba Mahakama ya Kazi iitengue ndani ya wiki sita tangu alipopewa tuzo.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 7. `v22r_41889731e5a8`
 
@@ -73,7 +73,7 @@ VERDICT:
 - fact 2: Fao la uzazi la fedha la NSSF linalipwa kwa muda gani? Kwa wiki 12, kwa asilimia 100 ya wastani wa mapato ya kila siku (Sheria ya NSSF).
 - fact 3: Maombi ya kusajili VAT yanafanywa kupitia Taxpayer Portal (IDRAS) ya TRA baada ya kuingia kwenye mfumo; ukisajiliwa unapewa Cheti cha Usajili wa VAT.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 8. `v22r_2ac0264405ad`
 
@@ -83,7 +83,7 @@ VERDICT:
 - fact 2: **NEW `risk_assessment_frequency`** (above)
 - fact 3: Taarifa ya ajali, ugonjwa au kifo kilichotokana na kazi inatolewa kwa Fomu WCN-1. Mfanyakazi anaweza kumjulisha mwajiri kwa mdomo, kwa maandishi au kwa njia ya kielektroniki; na WCF ina huduma ya mtandao ya kutoa taarifa hiyo ("Toa Taarifa kuhusu Ajali, Ugonjwa au Kifo kilichotokana na Kazi").
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 9. `v22r_d78559379d7c`
 
@@ -93,7 +93,7 @@ VERDICT:
 - fact 2: GN 605A ilianza kutumika lini? Agizo la Kima cha Chini cha Mshahara kwa Sekta Binafsi (GN 605A) lilianza kutumika tarehe 1 Januari 2026.
 - fact 3: **NEW `risk_assessment_frequency`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 10. `v22r_70497876a17e`
 
@@ -102,7 +102,7 @@ VERDICT:
 - fact 1: **NEW `risk_assessment_frequency`** (above)
 - fact 2: Mwajiri akikupa gari la kutumia, thamani ya faida hiyo kwa mwaka mmoja (kwa mwaka) kwa PAYE ni: gari la chini ya miaka 5: hadi cc 1,000 shilingi 250,000, zaidi ya cc 1,000 hadi 2,000 shilingi 500,000, zaidi ya cc 2,000 hadi 3,000 shilingi 1,000,000, zaidi ya cc 3,000 shilingi 1,500,000; gari la zaidi ya miaka 5: nusu ya kiasi hicho kwa kila kundi la cc (125,000; 250,000; 500,000; 750,000).
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 11. `v22r_e261523393ad`
 
@@ -111,7 +111,7 @@ VERDICT:
 - fact 1: Mauzo yangu ya mwaka yamefikia kizingiti cha VAT; nina muda gani kuomba usajili? Unaomba usajili wa VAT kwa Kamishna Mkuu wa TRA ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Mwakilishi wako anaweza kuomba kwa niaba yako (Sheria ya VAT).
 - fact 2: **NEW `risk_assessment_frequency`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 12. `v22r_cf76fd584b20`
 
@@ -121,7 +121,7 @@ VERDICT:
 - fact 2: Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) HAWEZI kudai input VAT. Ni makundi mawili tofauti.
 - fact 3: **NEW `efd_device_failure_steps`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 13. `v22r_25b880e73c8c`
 
@@ -129,7 +129,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `efd_device_failure_steps`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 14. `v22r_366160784602`
 
@@ -139,7 +139,7 @@ VERDICT:
 - fact 2: **NEW `efd_device_failure_steps`** (above)
 - fact 3: TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kupinga. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 15. `v22r_973415e18c06`
 
@@ -148,7 +148,7 @@ VERDICT:
 - fact 1: **NEW `efd_device_failure_steps`** (above)
 - fact 2: Kamishna Mkuu akinisajili VAT bila mimi kuomba, nitajulishwa lini? Kamishna Mkuu akimsajili VAT mtu aliyetakiwa kusajiliwa lakini hakuomba, mtu huyo anajulishwa ndani ya siku 14 tangu usajili. Muda wa mtu kuomba mwenyewe ni siku 30, ambao ni wajibu tofauti.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 16. `v22r_09c294391ed9`
 
@@ -158,7 +158,7 @@ VERDICT:
 - fact 2: **NEW `efd_device_failure_steps`** (above)
 - fact 3: Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 17. `v22r_c13fafd1703f`
 
@@ -167,7 +167,7 @@ VERDICT:
 - fact 1: **NEW `efd_device_failure_steps`** (above)
 - fact 2: Ukikosea ritani ya VAT, unaomba kwa Kamishna Mkuu kuirekebisha ndani ya miaka mitatu baada ya kipindi cha kodi cha ritani hiyo. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, kwa maandishi na kwa sababu. Ukiomba kabla hujapokea notisi ya ukaguzi, unalipa kodi ambayo haijalipwa pamoja na riba ya kuchelewa kulipa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 18. `v22r_1c40d9ca72c6`
 
@@ -176,7 +176,7 @@ VERDICT:
 - fact 1: **NEW `efd_device_failure_steps`** (above)
 - fact 2: Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 19. `v22r_bcf16ed114d6`
 
@@ -186,4 +186,4 @@ VERDICT:
 - fact 2: **NEW `efd_device_failure_steps`** (above)
 - fact 3: Mwajiri anajisajili WCF kwa njia ya mtandao (portal.wcf.go.tz) au kwa kujaza fomu za usajili WCR-1 na WCR-2 na kuziwasilisha kwenye ofisi ya Mfuko iliyo karibu naye. Mwajiri mpya anatakiwa kujisajili ndani ya siku 30 tangu aajiri mfanyakazi wa kwanza (ukurasa wa WCF); na mwajiri anayeanza biashara baada ya Februari anawasilisha taarifa zake kwa Fomu WCR-2 ndani ya siku saba za kazi (Kanuni za Fidia kwa Wafanyakazi, 2016).
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)

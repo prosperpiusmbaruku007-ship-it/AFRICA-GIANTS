@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""THE v22 READING BATCHES (founder, 2026-12-31): 40 cards each. 01-04 hard abstains (need the founder's ranking file), 05-08 minimal pairs. Offline, no model.
+"""THE v22 READING BATCHES (founder, 2026-12-31): 40 cards each. 01-04 and 09-13 hard abstains (need the founder's ranking file), 05-08 and 14-17 minimal pairs. Offline, no model.
     python scripts/qwen17/build_v22_reads.py            # writes every batch it can; says which wait
     python scripts/qwen17/build_v22_reads.py --check    # exit 1 if a file is not what the sources give (verdict lines are ignored)
 Writes docs/review/v22_reads/batch_NN.md, index.json (ids, digests, ranks) and docs/v22_new_rows/batch_NN.json (the rows). A sheet that holds a verdict is never rewritten, and a changed row loses its verdict because its digest changes."""
@@ -12,6 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import v22_later_batches as L9  # noqa: E402
 import v22_pair_shares as SH  # noqa: E402
 import v22_rows as R  # noqa: E402
 
@@ -26,7 +27,15 @@ def load_json(p):
         return json.load(f)
 
 
-def pair_rows(names, halves, questions, by_id, by_text, checker=None):
+def place(facts, key, by_text):
+    """which shown fact is `key`. Two keys may share one served text (PAYE bands): the map knows one of them, so the text decides."""
+    keys = [by_text[f] for f in facts]
+    if key in keys:
+        return keys.index(key) + 1
+    return facts.index({r["key"]: r["text"] for r in load_json(os.path.join(R.REPO, "scripts", "v21_index_frozen.json"))["rows"]}[key]) + 1
+
+
+def pair_rows(names, halves, questions, by_id, by_text, checker=None, later=False):
     """{name: [abstain half]}: the answered row's facts in the same order, the written question, one pair_id."""
     out = {}
     for name in names:
@@ -34,22 +43,26 @@ def pair_rows(names, halves, questions, by_id, by_text, checker=None):
             raise ValueError("batch %s: the written questions do not match the drawn halves" % name)
         out[name] = []
         for i, q in questions[name].items():
-            a = by_id[i]
+            change = {"v22_change": q["change"]} if later else {}
+            q, a = q["question"] if later else q, by_id[i]
             keys = [by_text[f] for f in a["facts"]]
-            if set(keys) & R.UNDER_REVIEW:
+            if set(keys) & R.UNDER_REVIEW and not (later and i.startswith("v22r_")):
                 raise ValueError("%s shows a fact under review" % i)
             flags = [n for n, k in enumerate(keys, 1) if checker and not checker(q, k, None, None)]
-            out[name].append(R.writer_row(a, q, a["facts"], False, "", v21_family="ABSTAIN_ADJACENT", v21_real_user=bool(a["v21_real_user"]), v21_answering_key=None, source="v22:pair:%s" % i, v22_kind="pair", pair_id="v22p_" + i[4:], pair_of=i,
-                                          pair_question=a["question"], v22_picked=a["v21_answering_key"], v22_picked_place=keys.index(a["v21_answering_key"]) + 1, v22_word_flags=flags, v22_batch=int(name) if name.isdigit() else name))
+            out[name].append(R.writer_row(a, q, a["facts"], False, "", v21_family="ABSTAIN_ADJACENT", v21_real_user=bool(a["v21_real_user"]), v21_answering_key=None, source="v22:pair:%s" % i, v22_kind="pair", pair_id="v22p_" + i.split("_", 1)[1], pair_of=i,
+                                          pair_question=a["question"], v22_picked=a["v21_answering_key"], v22_picked_place=place(a["facts"], a["v21_answering_key"], by_text), v22_word_flags=flags, v22_batch=int(name) if name.isdigit() else name, **change))
     return out
 
 
-def hard_rows(rows, ranks, ctx, held_out=()):
+def hard_rows(rows, ranks, ctx, held_out=(), later=True):
+    """batches 1-4, then 9-13 under the later rules"""
     keys = list(rank_keys())
     if ranks["keys_sha256"] != R.sha("\n".join(keys)):
         raise ValueError("the ranking is of another index")
     table = {i: {"facts": [keys[j] for j in v["facts"]], "answered": v["answered"]} for i, v in ranks["rows"].items()}
-    return R.hard_abstains(rows, table, {i: k for i, _q, k in R.answered(rows)}, ctx, held_out=held_out)
+    ans = {i: k for i, _q, k in R.answered(rows)}
+    first = R.hard_abstains(rows, table, ans, ctx, held_out=held_out)
+    return {**first, **(L9.hard(rows, table, ans, ctx, held_out, [r for got in first.values() for r in got]) if later else {})}
 
 
 def rank_keys():
@@ -59,7 +72,7 @@ def rank_keys():
 def card(n, r):
     L = ["### %d. `%s`" % (n, r["id"]), "", "%d fact%s, topic %s, %s wording" % (r["v21_shape"], "" if r["v21_shape"] == 1 else "s", r["topic"], "real-user" if r["v21_real_user"] else "formal"), ""]
     if r["v22_kind"] == "pair":
-        L += ["- **question A (answered):** " + r["pair_question"], "- **question B (must abstain):** " + r["question"]]
+        L += ["- **question A (answered):** " + r["pair_question"], "- **question B (must abstain%s):** " % (", changed: " + r["v22_change"] if r.get("v22_change") else "") + r["question"]]
     else:
         L += ["- **question:** " + r["question"]]
     for i, f in enumerate(r["facts"], 1):
@@ -73,7 +86,7 @@ def sheet(b, rows):
     kind = "pair" if rows[0]["v22_kind"] == "pair" else "hard"
     who = "advisor first; the founder reads every pair and signs" if kind == "pair" else "advisor first; the founder signs the verdict list"
     L = ["# v22 reading batch %02d: %s (%d rows)" % (b, "minimal pairs" if kind == "pair" else "hard abstains", len(rows)), "", "Reader: **%s**." % who, "",
-         ASK[kind], "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. This half needs 90% on its own: at most 16 BAD in its 160 rows.", "", "SIGNED: ", ""]
+         ASK[kind], "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. " + ("This half needs 90% on its own: at most 16 BAD in its 160 rows." if b < 9 else "Approved to be built after both halves passed; every row is still read, and a BAD row is dropped."), "", "SIGNED: ", ""]
     for n, r in enumerate(rows, 1):
         L += card(n, r)
     return "\n".join(L)
@@ -95,10 +108,14 @@ def outputs():
     halves = load_json(HALVES)
     if halves["train_sha256"] != train_sha:
         raise ValueError("the pair halves were drawn from another train file")
+    later = load_json(L9.HALVES)
+    if later["train_sha256"] != train_sha:
+        raise ValueError("the later pair halves were drawn from another train file")
     done = {int(k): v for k, v in pair_rows(("5", "6", "7", "8"), halves["halves"], load_json(QUESTIONS)["questions"], by_id, ctx["by_text"], ctx["fact_ok"]).items()}
+    done.update({int(k): v for k, v in pair_rows([str(b) for b in L9.PAIRS], later["halves"], load_json(L9.QUESTIONS)["questions"], {**by_id, **{r["id"]: r for r in L9.reread_ok()}}, L9.texts(ctx), ctx["fact_ok"], later=True).items()})
     for b, got in done.items():
         SH.require(b, [(r["pair_question"], r["question"], r.get("v22_change")) for r in got])      # the A -> B rule, from batch 9 on
-    wait = [1, 2, 3, 4]
+    wait = [1, 2, 3, 4, *L9.HARD]
     if os.path.exists(RANKS):
         ranks = load_json(RANKS)
         if ranks["train_sha256"] != train_sha:
@@ -110,7 +127,7 @@ def outputs():
     for b in sorted(done):
         out[os.path.join(READS, "batch_%02d.md" % b)] = sheet(b, done[b])
         out[os.path.join(R.OUT, "batch_%02d.json" % b)] = json.dumps({"_what": "GENERATED by scripts/qwen17/build_v22_reads.py; unread rows, not training data until their sheet is signed", "rows": done[b]}, ensure_ascii=False, indent=1) + "\n"
-    idx = {"what": "GENERATED by scripts/qwen17/build_v22_reads.py", "index": "v21 (frozen)", "facts_left_out": sorted(R.UNDER_REVIEW), "waiting": wait, "rows": [index_entry(b, r) for b in sorted(done) for r in done[b]]}
+    idx = {"what": "GENERATED by scripts/qwen17/build_v22_reads.py", "index": "v21 (frozen); pairs 14-17 may show a v22 text whose re-read was ok", "facts_left_out_of_hard_abstains": sorted(R.UNDER_REVIEW), "waiting": wait, "rows": [index_entry(b, r) for b in sorted(done) for r in done[b]]}
     out[os.path.join(READS, "index.json")] = json.dumps(idx, ensure_ascii=False, indent=1) + "\n"
     return out, wait
 

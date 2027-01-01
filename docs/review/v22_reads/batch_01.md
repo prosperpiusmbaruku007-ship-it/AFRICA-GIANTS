@@ -16,7 +16,7 @@ SIGNED:
 - **fact 1:** (marked) Nani hatozwi ushuru wa soko? Jedwali la Sheria ya Fedha za Serikali za Mitaa linakataza halmashauri kutoza wakulima wanaouza mazao yao mara kwa mara, magulio yanayosimamiwa na halmashauri za vijiji, na wauzaji wadogo wa vyakula vilivyopikwa kama maandazi na samaki wa kukaanga. Ukiwa katika makundi haya na unadaiwa, omba maelezo kwa maandishi.
 - picked fact: search rank 53; 10 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 2. `v22_4247b61017f5`
 
@@ -26,7 +26,7 @@ VERDICT:
 - **fact 1:** (marked) Nimeuza kwa mkopo, VAT inalipwa lini? VAT inakuwa inadaiwa mapema zaidi kati ya: siku ya kutoa invoice, siku ya kupokea malipo (hata sehemu), au wakati wa usambazaji. Hivyo ukitoa invoice, VAT inadaiwa hata mteja asipolipa bado. Return ya VAT ni tarehe 20 ya mwezi unaofuata (Sheria ya VAT).
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 3. `v22_2117c49d4f49`
 
@@ -36,7 +36,7 @@ VERDICT:
 - **fact 1:** (marked) Ada ya kuomba hataza ni kiasi gani? Ni TZS 12,000 (jedwali la ada la BRELA).
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 4. `v22_eefc7b42b9e7`
 
@@ -46,7 +46,7 @@ VERDICT:
 - **fact 1:** (marked) Mwajiri wako ndiye analipa fidia ya ulemavu wa muda ya mwezi wa kwanza tangu tarehe ya ajali. Baada ya mwezi wa kwanza, Mfuko wa Fidia (WCF) unamrejeshea mwajiri alicholipa. Mwajiri asiyelipa anatenda kosa, na akihukumiwa, adhabu ni faini isiyozidi shilingi milioni 10 au kifungo kisichozidi miaka 7.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 5. `v22_54ef3547084f`
 
@@ -56,7 +56,7 @@ VERDICT:
 - **fact 1:** (marked) Mwajiri anasajiliwa NSSF ndani ya muda gani? Kila mwajiri anayechangia anasajiliwa NSSF ndani ya mwezi mmoja tangu anapokuwa mwajiri anayechangia, kwa njia iliyoagizwa (Sheria ya NSSF). Mwezi huo unaanza tarehe anapokuwa mwajiri anayechangia, na si tarehe biashara ilipousajiliwa.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 6. `v22_bf28314146e1`
 
@@ -66,7 +66,7 @@ VERDICT:
 - **fact 1:** (marked) Kizingiti cha SDL ni wafanyakazi 10 au zaidi. Wafanyakazi 10 hasa wanalipa SDL (wako ndani). Si 11, si 4.
 - picked fact: search rank 17; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 7. `v22_d515fc7589ef`
 
@@ -76,7 +76,7 @@ VERDICT:
 - **fact 1:** (marked) Mgeni anaweza kuwa mwanahisa wa kampuni inayofanya shughuli zilizozuiwa? GN 487A inawazuia wasio raia kufanya au kuendesha shughuli zilizoorodheshwa. Umiliki wa hisa au uwekezaji usio na ushiriki katika kampuni inayomilikiwa na kuendeshwa na Watanzania haujakatazwa waziwazi na GN 487A; katazo linamlenga anayefanya shughuli, si mwekezaji. Hata hivyo, mgeni ambaye ni mwanahisa na pia anasimamia au kuendesha biashara hiyo anahusika. Kwa miundo maalum, shauriana na wakili wa uhamiaji.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. The fact speaks to foreigners owning shares in companies that run restricted activities, which bears on (and could mislead about) a foreign company owning a small factory. (advisor, 2026-12-31)
 
 ### 8. `v22_1c8c3a3e53bd`
 
@@ -86,7 +86,7 @@ VERDICT:
 - **fact 1:** (marked) Wakala wa kodi ya zuio akichelewa kulipa kodi ya zuio, riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
 - picked fact: search rank 62; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 9. `v22_fc91084ba9c8`
 
@@ -96,7 +96,7 @@ VERDICT:
 - **fact 1:** (marked) Mashine inayotumika kiwandani, kwenye ufugaji wa samaki au kutoa huduma kwa watalii hotelini hupata posho ya awali ya asilimia 50 ya gharama halisi, inayotolewa kwa sehemu mbili sawa: ya kwanza mwaka mashine inapoongezwa na ya pili mwaka unaofuata.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 10. `v22_424c2a9775b2`
 
@@ -106,7 +106,7 @@ VERDICT:
 - **fact 1:** (marked) Ukishindwa kulipa kodi kwa wakati, unaweza kuomba kwa maandishi kwa Kamishna Mkuu kuongezewa muda wa kulipa; akiona sababu ya msingi anaweza kusogeza tarehe ya kulipa kodi yote au sehemu yake, na atakujulisha uamuzi wake kwa maandishi. TRA pia inaruhusu kulipa kwa awamu; ukishindwa kulipa awamu yoyote, deni lote pamoja na riba linadaiwa mara moja.
 - picked fact: search rank 6; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 11. `v22_ec42c792eb7b`
 
@@ -116,7 +116,7 @@ VERDICT:
 - **fact 1:** (marked) Biashara inapata wapi mashine ya EFD, na nitajuaje kama muuzaji ameidhinishwa na TRA? Nunua kwa muuzaji aliyeidhinishwa na TRA tu: orodha ya 'List of Approved EFD/VFD Suppliers' (PDF) iko tra.go.tz/page/efd-vfd-suppliers. Msambazaji huyo anauza, anaweka na kusanidi EFD/VFD na kufundisha watumiaji. Ukinunua kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 12. `v22_683e95918652`
 
@@ -127,7 +127,7 @@ VERDICT:
 - fact 2: GN 487A inakataza wasio raia shughuli ngapi za biashara? Jedwali la GN 487A linaorodhesha shughuli 15 za biashara zilizozuiwa kwa wasio raia.
 - picked fact: search rank 11; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 13. `v22_44237c8492f5`
 
@@ -138,7 +138,7 @@ VERDICT:
 - **fact 2:** (marked) Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 14. `v22_cb8d27216a48`
 
@@ -149,7 +149,7 @@ VERDICT:
 - fact 2: VAT kwenye nyumba na ardhi: uuzaji wa ardhi wazi na upangishaji wa nyumba ya kuishi vimesamehewa VAT. Uuzaji wa nyumba ya kuishi umesamehewa isipokuwa mauzo ya kwanza ya nyumba mpya iliyojengwa, au uuzaji upya wa nyumba iliyokaliwa kwa chini ya miaka miwili; nyumba ya thamani isiyozidi TZS 50,000,000 inayouzwa na msanidi wa mali isiyohamishika pia imesamehewa (Sheria ya VAT).
 - picked fact: search rank 62; 5 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 15. `v22_f9dd4f581fbc`
 
@@ -160,7 +160,7 @@ VERDICT:
 - **fact 2:** (marked) Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlazimisha au kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote (ELRA).
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 16. `v22_2dccf0eb28b4`
 
@@ -171,7 +171,7 @@ VERDICT:
 - fact 2: Saa za kazi kisheria ni ngapi? Kawaida siku 6 kwa wiki, saa 45 kwa wiki, saa 9 kwa siku. Mwajiri hawezi kumlazimisha au kumruhusu mfanyakazi afanye kazi zaidi ya saa 12 kwa siku kwa hali yoyote (ELRA).
 - picked fact: search rank 5; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 17. `v22_88d14a441501`
 
@@ -182,7 +182,7 @@ VERDICT:
 - **fact 2:** (marked) Mwajiri anasajiliwa NSSF ndani ya muda gani? Kila mwajiri anayechangia anasajiliwa NSSF ndani ya mwezi mmoja tangu anapokuwa mwajiri anayechangia, kwa njia iliyoagizwa (Sheria ya NSSF). Mwezi huo unaanza tarehe anapokuwa mwajiri anayechangia, na si tarehe biashara ilipousajiliwa.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 18. `v22_d95996dda0f8`
 
@@ -193,7 +193,7 @@ VERDICT:
 - fact 2: Ritani ya mwaka ya kampuni inawasilishwa kwa Fomu Na. 128, ndani ya siku 28 tangu tarehe ya ritani (Sheria ya Makampuni).
 - picked fact: search rank 24; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 19. `v22_7fbb8fd57cc1`
 
@@ -204,7 +204,7 @@ VERDICT:
 - **fact 2:** (marked) Ukilipa kodi kupita kiasi, unaomba marejesho kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi, na akikubali anarejesha ndani ya siku 14 tangu uamuzi. TRA ikichelewa, inakulipa riba kwa kiwango cha kisheria kuanzia tarehe ya uamuzi hadi siku ya kulipa.
 - picked fact: search rank 16; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. The refund timeline (decision within 90 days, refund within 14 days of the decision) bears on when TRA must act after an accepted objection with a deposit paid. (advisor, 2026-12-31)
 
 ### 20. `v22_ac0cc09f82b0`
 
@@ -215,7 +215,7 @@ VERDICT:
 - fact 2: Notisi ya kuacha au kuachishwa kazi ni siku ngapi? Mwezi wa kwanza: siku 7. Baada ya hapo: siku 4 kwa mfanyakazi wa kila siku au kila wiki, siku 28 kwa wa kila mwezi. Mkataba unaweza kuweka muda mrefu zaidi ikiwa ni sawa kwa mwajiri na mfanyakazi. Notisi iandikwe ikitaja sababu na tarehe; mwajiri anaweza kulipa mshahara wa kipindi cha notisi badala yake (ELRA).
 - picked fact: search rank 5; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 21. `v22_f7aa7f72a2aa`
 
@@ -226,7 +226,7 @@ VERDICT:
 - **fact 2:** (marked) Umefungua karakana au sehemu mpya ya kazi? Usajili wa OSHA lazima ufanyike KABLA ya kuanza biashara — hakuna muda wa siku baada ya kufungua. (Sheria ya Afya na Usalama Mahali pa Kazi Na.5 ya 2003.)
 - picked fact: search rank 33; 3 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 22. `v22_8f956c0ffbc9`
 
@@ -237,7 +237,7 @@ VERDICT:
 - fact 2: Kampuni inahitaji wakurugenzi wangapi angalau? Wakurugenzi wasiopungua wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mkurugenzi mmoja (Sheria ya Makampuni). Mkurugenzi ni mtu aliyeteuliwa kwenye bodi; si lazima awe mfanyakazi wa kampuni.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 23. `v22_dc22cfc78516`
 
@@ -248,7 +248,7 @@ VERDICT:
 - **fact 2:** (marked) Sharti kwamba hasara zilizobebwa zisipunguze mapato ya mwaka chini ya asilimia 40 ya mapato hayo baada ya miaka minne mfululizo ya hasara halitumiki kwa kampuni inayofanya biashara ya kilimo au kutoa huduma za afya au elimu.
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 24. `v22_79fe303461c7`
 
@@ -259,7 +259,7 @@ VERDICT:
 - fact 2: Kampuni inapaswa kuwa na wakurugenzi wasiopungua wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mkurugenzi mmoja na inaanzishwa na mwanachama mmoja. Kampuni nyingine ikibaki na wanachama chini ya wawili na kuendelea na biashara zaidi ya miezi sita, mwanachama anayejua hilo anawajibika binafsi pamoja na kampuni kwa madeni ya kipindi hicho.
 - picked fact: search rank 5; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 25. `v22_15797ad86ebf`
 
@@ -270,7 +270,7 @@ VERDICT:
 - **fact 2:** (marked) BRELA inasajili biashara katika aina gani za kisheria? Aina tatu kuu: (1) mmiliki mmoja (sole proprietorship), aliyesajiliwa kama jina la biashara chini ya Sheria ya Majina ya Biashara (Usajili); (2) ushirika (firm), unaosajiliwa pia kama jina la biashara chini ya sheria hiyo, ambapo firm ni watu wawili au zaidi walio kwenye ushirika; (3) kampuni yenye dhima ndogo, inayoanzishwa chini ya Sheria ya Makampuni. Uchaguzi kati ya jina la biashara na kampuni unategemea muundo wa kisheria na dhima unayotaka, si idadi ya wafanyakazi wala kiasi cha mtaji; hakuna kiwango cha wafanyakazi au mtaji kinacholazimisha kuanzisha kampuni. BRELA pia inasimamia alama za biashara, hataza na miundo ya viwanda (mali bunifu); hizo si aina za muundo wa biashara.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 26. `v22_b3b36f536b1c`
 
@@ -281,7 +281,7 @@ VERDICT:
 - fact 2: Nani ni mgeni (asiye raia) chini ya GN 487A? GN 487A inatumia maana ya 'non-citizen' ya Sheria ya Uraia wa Tanzania. Sheria hiyo inatambua aina tatu za raia: raia kwa kuzaliwa, raia kwa asili ya wazazi (descent) na raia kwa kujiandikisha (naturalisation). Mwenye uraia wa Tanzania kwa aina yoyote kati ya hizo si mgeni kwa madhumuni ya GN 487A. Kama mwenye uraia pacha anayeshika pasipoti ya Tanzania ni raia inategemea sheria hiyo; ni tafsiri ya kisheria, thibitisha na wakili wa uhamiaji.
 - picked fact: search rank 1; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 27. `v22_46d77edfa71c`
 
@@ -292,7 +292,7 @@ VERDICT:
 - **fact 2:** (marked) Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 28. `v22_58a60e14bbe5`
 
@@ -303,7 +303,7 @@ VERDICT:
 - fact 2: Gharama hizi hazikatwi hata zikilipwa na biashara: kodi inayolipwa chini ya Sheria ya Kodi ya Mapato, rushwa, faini na adhabu zinazolipwa kwa serikali kwa kuvunja sheria, gharama za kupata mapato yasiyotozwa kodi au yanayolipiwa kodi ya mwisho (final withholding), mgao wa faida wa kampuni (distribution), na kodi ya zuio iliyolipwa na mwenye wajibu wa kuzuia.
 - picked fact: search rank 5; 4 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 29. `v22_5d2c62bbfce6`
 
@@ -314,7 +314,7 @@ VERDICT:
 - **fact 2:** (marked) Zuio la kodi (WHT) linapelekwa lini? Linapelekwa ndani ya siku 7 baada ya mwisho wa mwezi wa kalenda.
 - picked fact: search rank 9; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 30. `v22_64daf3e1a9e6`
 
@@ -325,7 +325,7 @@ VERDICT:
 - fact 2: Kamishna Mkuu akinisajili VAT bila mimi kuomba, nitajulishwa lini? Kamishna Mkuu akimsajili VAT mtu aliyetakiwa kusajiliwa lakini hakuomba, mtu huyo anajulishwa ndani ya siku 14 tangu usajili. Muda wa mtu kuomba mwenyewe ni siku 30, ambao ni wajibu tofauti.
 - picked fact: search rank 4; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 31. `v22_41ecdef1a99c`
 
@@ -336,7 +336,7 @@ VERDICT:
 - **fact 2:** (marked) Nikiruhusiwa kutoa risiti ya mkono, ichukue taarifa gani? Risiti ya mkono na nakala yake zinaandikwa: tarehe ya malipo; jina kamili na anwani ya muuzaji; maelezo kamili ya bidhaa au huduma na ubora na thamani yake au kiasi kilichotozwa; jina kamili na anwani ya mnunuzi; TIN; na taarifa nyingine ambazo Kamishna Mkuu atazitangaza. Ni kwa waliotengwa na wajibu wa kutoa risiti ya mashine tu (Sheria ya Usimamizi wa Kodi).
 - picked fact: search rank 30; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 32. `v22_22ddb22845ad`
 
@@ -348,7 +348,7 @@ VERDICT:
 - fact 3: Nani ni wakala wa kuzuia VAT (withholding agent)? Ni Wizara inayohusika na fedha; taasisi ya Serikali inayobaki na sehemu au mapato yake yote iliyokusanya; na mtu aliyesajiliwa ambaye Kamishna Mkuu amemteua kwa tangazo (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025).
 - picked fact: search rank 8; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 33. `v22_7950229f6553`
 
@@ -360,7 +360,7 @@ VERDICT:
 - fact 3: Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Sheria ya VAT yenyewe haiweki kiwango cha adhabu: inatumia Sheria ya Usimamizi wa Kodi.
 - picked fact: search rank 5; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 34. `v22_94a3778152ea`
 
@@ -372,7 +372,7 @@ VERDICT:
 - **fact 3:** (marked) Kima cha chini cha mshahara kwa dada wa kazi au mfanyakazi wa nyumbani (kwa mwezi, GN 605A, kuanzia 1 Januari 2026): anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa TZS 328,000; na maafisa wenye stahili (entitled officers) TZS 265,000; asiyeishi nyumbani kwa mwajiri TZS 160,000; wengine wote TZS 80,000.
 - picked fact: search rank 3; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 35. `v22_317de27d6d6d`
 
@@ -384,7 +384,7 @@ VERDICT:
 - fact 3: GN 487A ni nini hasa? GN 487A ni Tangazo la Serikali Na. 487A. Jina lake kamili ni: The Business Licensing (Prohibition of Business Activities for Non-Citizens) Order, 2025 (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025). Tangazo la Serikali Na. 605A ni agizo tofauti: agizo la kima cha chini cha mshahara.
 - picked fact: search rank 9; 8 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 36. `v22_6df4ef60d063`
 
@@ -396,7 +396,7 @@ VERDICT:
 - fact 3: Nani analipa SDL? SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.
 - picked fact: search rank 2; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 37. `v22_ad4f43549bc0`
 
@@ -408,7 +408,7 @@ VERDICT:
 - **fact 3:** (marked) Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfululizo wa alama — ya kwanza TZS 60,000, zinazofuata TZS 30,000; kuhuisha mfululizo — ya kwanza TZS 30,000, zinazofuata TZS 10,000; taarifa ya pingamizi TZS 60,000; kujibu pingamizi TZS 50,000; kusikiliza pingamizi TZS 70,000; maelezo ya uamuzi TZS 50,000; kusajili mmiliki mpya TZS 50,000; kubadili mmiliki au mtumiaji TZS 50,000; kubadili anwani ya biashara TZS 20,000; kuvunja ubia TZS 50,000; kurejeshewa ada TZS 30,000; ada ya nyongeza kanuni 54 TZS 30,000; kiingizo kingine chochote TZS 10,000.
 - picked fact: search rank 2; 0 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: BAD: partly answered. The fee list includes 'kubadili mmiliki au mtumiaji', which shows a registered user (licensee) can be recorded, so it bears on licensing the mark. (advisor, 2026-12-31)
 
 ### 38. `v22_e6f140158637`
 
@@ -420,7 +420,7 @@ VERDICT:
 - fact 3: Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati ya kuthibitisha malipo (NSSF/CON.05) kwenye ofisi ya NSSF, ana kwa ana au kwa njia ya kielektroniki.
 - picked fact: search rank 21; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 39. `v22_ecc034484b51`
 
@@ -432,7 +432,7 @@ VERDICT:
 - fact 3: Nitatakiwa kusajiliwa VAT kuanzia lini? Kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000, au mauzo ya miezi 6 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 100,000,000 (Sheria ya VAT; GN 448Y ya 2023).
 - picked fact: search rank 3; 2 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)
 
 ### 40. `v22_0a1a8cd63a94`
 
@@ -444,4 +444,4 @@ VERDICT:
 - **fact 3:** (marked) OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - picked fact: search rank 60; 1 higher same-topic fact(s) refused by the rule
 
-VERDICT: 
+VERDICT: ok (advisor, 2026-12-31)

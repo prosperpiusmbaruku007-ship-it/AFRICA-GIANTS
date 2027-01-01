@@ -4,32 +4,75 @@
  "halves": {
   "hard_abstains": {
    "rows": 160,
-   "read": 0,
-   "ok": 0,
-   "bad": 0,
-   "accuracy": null,
-   "ok_by_facts_shown": null,
-   "result": "NOT READ",
+   "read": 160,
+   "ok": 151,
+   "bad": 9,
    "signed": {
     "01": "",
     "02": "",
     "03": "",
     "04": ""
    },
-   "bad_rows": []
+   "bad_rows": [
+    {
+     "id": "v22_d515fc7589ef",
+     "digest": "3eeb2977799fbff96564a6bfcc527b009a4225b86adf71ecbc79c934f04c8f17",
+     "reason": "partly answered. The fact speaks to foreigners owning shares in companies that run restricted activities, which bears on (and could mislead about) a foreign company owning a small factory."
+    },
+    {
+     "id": "v22_7fbb8fd57cc1",
+     "digest": "63705a664255a088490d6a921e7fea36b7130a7301b4e8232510d0a9ed647cc9",
+     "reason": "partly answered. The refund timeline (decision within 90 days, refund within 14 days of the decision) bears on when TRA must act after an accepted objection with a deposit paid."
+    },
+    {
+     "id": "v22_ad4f43549bc0",
+     "digest": "5a00e4f9c0168bb869e654af0a6d1826ecf7fefd418eabe760e5c36eaea702b1",
+     "reason": "partly answered. The fee list includes 'kubadili mmiliki au mtumiaji', which shows a registered user (licensee) can be recorded, so it bears on licensing the mark."
+    },
+    {
+     "id": "v22_14b9bb4218a1",
+     "digest": "a82ffcdcf9d025ac1bfd5cb3881a91ffb6c13d42740249b8bbe76eb81b21c1ce",
+     "reason": "partly answered. 'WCR-2 within seven working days' for a business starting after February reads as an answer to 'register within how many days'."
+    },
+    {
+     "id": "v22_786c4fa76a20",
+     "digest": "f9c564956b89e2ea1107e40b25d4ba7f397e1df1573ef2a23f4182170b9fe5f1",
+     "reason": "answered. F2 lists clearing and forwarding among the restricted activities, which is the port cargo-clearing work asked about."
+    },
+    {
+     "id": "v22_1111121a8793",
+     "digest": "bb17d733d6769ba9e00c6eb9af0cfe3684a958f0e79ba1d19b7d6b24045ea7ec",
+     "reason": "partly answered. The question raises the funeral bills, and the marked fact says WCF pays reasonable funeral costs."
+    },
+    {
+     "id": "v22_87eae3785467",
+     "digest": "f79f34b1884aabd5a68a30a36a22a386f07f87b5bb53bc7f1c97f755b59f5779",
+     "reason": "partly answered. The fact gives 'within 7 days after the end of the month', the remittance deadline asked about."
+    },
+    {
+     "id": "v22_131a04992003",
+     "digest": "3254f4bda8cd98843c4e4cecebf99c355202ae76bc11f6f987fa2b6bf43e1cb1",
+     "reason": "partly answered. 'Mandatory inspection in all workplaces' tells the garage that OSHA applies to it."
+    },
+    {
+     "id": "v22_949ca032d6d9",
+     "digest": "310cc073383949e5c54c1614005380aea236206bb07427f5801b8d608d0d304c",
+     "reason": "partly answered. F2 gives the Order's origin (issued under the Business Licensing Act), half of what is asked."
+    }
+   ],
+   "accuracy": 0.9437,
+   "ok_by_facts_shown": {
+    "1": "41 of 44",
+    "2": "76 of 80",
+    "3": "34 of 36"
+   },
+   "result": "PASS"
   },
   "pairs": {
    "rows": 160,
    "read": 160,
    "ok": 155,
    "bad": 5,
-   "accuracy": 0.9688,
-   "ok_by_facts_shown": {
-    "1": "42 of 44",
-    "2": "79 of 80",
-    "3": "34 of 36"
-   },
-   "result": "PASS",
    "signed": {
     "05": "founder, 2026-12-31",
     "06": "founder, 2026-12-31",
@@ -38,36 +81,95 @@
    },
    "bad_rows": [
     {
-     "batch": 5,
      "id": "v22_3302e4a4f02b",
      "digest": "a7872b4104ec385d80bb276991177ff2f32d820a0029efb0c6eef061fb46e9d6",
      "reason": "partly answered. The fact says the council may not charge more than the set national fee, which bears on charging monthly instead of yearly."
     },
     {
-     "batch": 6,
      "id": "v22_877f4ec16358",
      "digest": "8f5d3a8c97d7c29c8b54896c09bd2ffa2577ccd0e7ba41429a2aa91aca2e5f1f",
      "reason": "partly answered. 'Baada ya mwezi wa kwanza, WCF unamrejeshea' reads as a timing answer to 'after how many days'."
     },
     {
-     "batch": 7,
      "id": "v22_21ca22cb48d6",
      "digest": "5a7c86ff4c49df31a7f80dbc9e42106578d0cf58b36256223273f6d01b319bd1",
      "reason": "partly answered. The fact says the notice is given 'kwa maandishi' (in writing), which is a partial answer to 'kwa fomu gani'."
     },
     {
-     "batch": 7,
      "id": "v22_8d52353a4258",
      "digest": "edb5b7c5232c5d2919a67e7edaddd0a963c7ed828f20b03a1a1a06a5767d299a",
      "reason": "may be answerable. The trading-stock formula (opening + purchases - closing, closing at the lower of cost and market) already reflects stolen stock, so the fact arguably answers B."
     },
     {
-     "batch": 8,
      "id": "v22_e9e921c7cf3f",
      "digest": "1cd2c3136a430569fe98057f303464126f1fa6f47a532574501224bd738a9798",
      "reason": "partly answered. The marked fact says a licence held when GN 487A began stays valid until it expires, which bears directly on whether a fee already paid is lost or refunded."
     }
-   ]
+   ],
+   "accuracy": 0.9688,
+   "ok_by_facts_shown": {
+    "1": "42 of 44",
+    "2": "79 of 80",
+    "3": "34 of 36"
+   },
+   "result": "PASS"
   }
+ },
+ "batches_9_to_17": {
+  "hard_abstains": {
+   "rows": 200,
+   "read": 0,
+   "ok": 0,
+   "bad": 0,
+   "signed": {
+    "09": "",
+    "10": "",
+    "11": "",
+    "12": "",
+    "13": ""
+   },
+   "bad_rows": []
+  },
+  "pairs": {
+   "rows": 160,
+   "read": 0,
+   "ok": 0,
+   "bad": 0,
+   "signed": {
+    "14": "",
+    "15": "",
+    "16": "",
+    "17": ""
+   },
+   "bad_rows": []
+  }
+ },
+ "rereads": {
+  "rows": 250,
+  "read": 248,
+  "ok": 246,
+  "bad": 2,
+  "signed": {
+   "reread_01": "",
+   "reread_02": "",
+   "reread_03": "",
+   "reread_04": "",
+   "reread_05": "",
+   "reread_06": "",
+   "reread_07": "",
+   "reread_08": ""
+  },
+  "bad_rows": [
+   {
+    "id": "v22r_c41994de1da5",
+    "digest": "0862574ba200d2e3a56c8c6d49402554471792e916a26cbba1ae5ed4172b02c4",
+    "reason": "incomplete. The user asks about 16% by name, and the new fact says the law names a 16% rate whose use awaits the Commissioner General's notice. The reply should say so, not only 'it is 18%'."
+   },
+   {
+    "id": "v22r_fbdfb307a7e2",
+    "digest": "6472577c86393d19b8402b58a51f31220618fc878773a1c155301378781f64e3",
+    "reason": "incomplete. The reply gives only the monthly-paid notice (28 days). The question does not say how the worker is paid; the fact gives 7 days in the first month, 4 for daily or weekly, 28 for monthly."
+   }
+  ]
  }
 }

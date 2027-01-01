@@ -2,7 +2,8 @@
 """THE 248 v21 TRAINING ROWS THAT SHOW ONE OF THE FIVE CHANGED FACTS (founder, 2026-12-31): the new text goes in, and every row is read again. Offline, no model.
     python scripts/qwen17/build_v22_rereads.py [--check]
 Writes docs/review/v22_reads/reread_NN.md, reread_index.json and docs/v22_new_rows/rereads.json. Sheet 01 holds group (a): the old reply states a changed claim, so docs/v22_new_rows/reread_rewrites.json gives a new one. The rest is group (b): the reply stays, a confirm read.
-`changed_claim()` finds group (a); a row it finds that has no rewrite stops the build, and so does a rewrite it does not call for. A sheet that holds a verdict is never rewritten."""
+`changed_claim()` finds group (a); a row it finds that has no rewrite stops the build, and so does a rewrite it does not call for. A sheet that holds a verdict is never rewritten.
+A row the reader called BAD stays as it was read; its second rewrite (docs/v22_new_rows/reread_second.json) is a new row, group (c), on a later sheet."""
 import io
 import json
 import os
@@ -14,15 +15,16 @@ for _p in (HERE, os.path.normpath(os.path.join(HERE, ".."))):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import build_v22_reads as B  # noqa: E402
+import v22_batch_rules as BR  # noqa: E402
 import v22_index_draft as ID  # noqa: E402
 import v22_rows as R  # noqa: E402
 
-REWRITES, ROWS, INDEX = os.path.join(R.OUT, "reread_rewrites.json"), os.path.join(R.OUT, "rereads.json"), os.path.join(B.READS, "reread_index.json")
+REWRITES, SECOND, ROWS, INDEX = os.path.join(R.OUT, "reread_rewrites.json"), os.path.join(R.OUT, "reread_second.json"), os.path.join(R.OUT, "rereads.json"), os.path.join(B.READS, "reread_index.json")
 PER_SHEET = 40
 CHANGED = {"single_osha_threshold": re.compile(r"wafanyakazi zaidi ya 20, unateua"),
            "manual_receipts_without_the_condition": re.compile(r"[Uu]kishatoa taarifa hiyo, unaweza kutumia risiti za mkono|kutumia risiti za mkono kwa muda(?<!kuruhusiwa kutumia risiti za mkono kwa muda)"),
            "the_english_only_text": re.compile(r"hazardous (?:processes|equipment|chemicals)", re.I),
-           "the_16_percent_rate": re.compile(r"asilimia 16\b|\b16\s?%"),
+           "the_16_percent_rate": re.compile(r"(?:asilimia 16\b|\b16\s?%)(?!.*yanasubiri tangazo)"),
            "a_dropped_sentence": re.compile(r"tangu 2015|si(?:yo)? (?:asilimia )?14\b|B2B|malipo taslimu|si kuajiri mtu mpya|mauzo nje ya nchi", re.I)}
 
 
@@ -53,6 +55,19 @@ def build(rows, old_text, new_text, rewrites, held=()):
     return sorted(out, key=lambda r: (r["v22_group"], not r["covers"], ID.FIVE.index(r["v22_changed"][0]), r["v22_changed"][0] not in (r.get("v21_answering_key") or ""), r["v22_from"]))
 
 
+def second(rows, answers):
+    """[row] of group (c): a row that was read BAD, with a newer reply that keeps the rules for new replies (v22_batch_rules)."""
+    by, out = {r["v22_from"]: r for r in rows}, []
+    for i, w in answers.items():
+        r, text = by[i], w["answer"]
+        bad = BR.new_reply_problems(r["question"], text, w["conclusion"], (r.get("v21_answering_key") or "").split("+")) + changed_claim(text)
+        if bad or text == r["answer"]:
+            raise ValueError("%s: %s" % (i, bad or "the reply did not change"))
+        out.append(dict(r, id="v22r_" + R.sha(i + "\n".join(r["facts"]) + text)[:12], answer=text, v22_group="c", v22_supersedes=r["id"], v22_old_answer=r["answer"],
+                        messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps({"covers": r["covers"], "answer": text}, ensure_ascii=False))]))
+    return out
+
+
 def digest(r):
     return R.sha(json.dumps([r["question"], [R.sha(f) for f in r["facts"]], r["covers"], r["answer"]], ensure_ascii=False))
 
@@ -60,19 +75,20 @@ def digest(r):
 def sheets(rows):
     a = [r for r in rows if r["v22_group"] == "a"]
     b = [r for r in rows if r["v22_group"] == "b"]
-    return [x[i:i + PER_SHEET] for x in (a, b) for i in range(0, len(x), PER_SHEET)]
+    c = [r for r in rows if r["v22_group"] == "c"]
+    return [x[i:i + PER_SHEET] for x in (a, b, c) for i in range(0, len(x), PER_SHEET)]
 
 
 def sheet(n, rows, new_text):
     group = rows[0]["v22_group"]
     keys = [k for k in ID.FIVE if any(k in r["v22_changed"] for r in rows)]
-    L = ["# v22 re-read %02d: %s (%d rows)" % (n, "group (a), the reply was rewritten" if group == "a" else "group (b), the reply is unchanged, confirm it", len(rows)), "", "Reader: **advisor first; the founder signs the verdict list**.", "",
+    L = ["# v22 re-read %02d: %s (%d rows)" % (n, {"a": "group (a), the reply was rewritten", "b": "group (b), the reply is unchanged, confirm it", "c": "group (c), rewritten after a BAD verdict"}[group], len(rows)), "", "Reader: **advisor first; the founder signs the verdict list**.", "",
          "With the **new** fact text: is the reply right, complete for the question, and nothing more than the shown facts say? Where the reply is **ABSTAIN**: does no shown fact answer the question?", "",
          "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. A BAD row is dropped or rewritten and read again. These rows are not part of the 90% number of the two new halves.", "", "SIGNED: ", "", "## The new texts on this sheet", ""]
     L += ["- **NEW `%s`:** %s" % (k, new_text[k]) for k in keys] + [""]
     for i, r in enumerate(rows, 1):
         L += ["### %d. `%s`" % (i, r["id"]), "", "- **question:** " + r["question"]]
-        if group == "a":
+        if group != "b":
             L += ["- **old reply:** " + r["v22_old_answer"], "- **new reply:** " + r["answer"]]
         else:
             L += ["- **reply:** " + (r["answer"] if r["covers"] else "ABSTAIN")]
@@ -88,6 +104,7 @@ def outputs():
     halves = B.load_json(B.HALVES)["halves"]
     replaced = {r["v22_replaces"] for b in (1, 2, 3, 4) for r in B.load_json(os.path.join(R.OUT, "batch_%02d.json" % b))["rows"]}
     got = build(rows, old, new, B.load_json(REWRITES)["answers"], held=set(held_out_ids()) | {i for v in halves.values() for i in v} | replaced)
+    got += second(got, B.load_json(SECOND)["answers"])
     out, idx = {}, []
     for n, part in enumerate(sheets(got), 1):
         out[os.path.join(B.READS, "reread_%02d.md" % n)] = sheet(n, part, new)
@@ -112,7 +129,7 @@ def main(argv):
     for p in stale:
         with io.open(p, "w", encoding="utf-8", newline="\n") as f:
             f.write(out[p])
-    print("rows", len(got), {g: sum(r["v22_group"] == g for r in got) for g in "ab"}, "abstain", sum(not r["covers"] for r in got), "files", len(out))
+    print("rows", len(got), {g: sum(r["v22_group"] == g for r in got) for g in "abc"}, "abstain", sum(not r["covers"] for r in got), "files", len(out))
     return 0
 
 

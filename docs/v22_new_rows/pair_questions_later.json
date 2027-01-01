@@ -1,0 +1,653 @@
+{
+ "_what": "the unanswered halves of pair batches 14-17, written by hand 2026-12-31: the answered half's question changed in ONE thing (change: who, what, when or where) so that no shown fact answers it; order follows pair_halves_later.json",
+ "questions": {
+  "14": {
+   "v22r_e82c8987f47b": {
+    "change": "what",
+    "question": "mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani"
+   },
+   "v22r_36335e7e5e39": {
+    "change": "what",
+    "question": "ripoti ya risk assessment ya workplace inatakiwa iwe na vipengele gani ndani"
+   },
+   "v22r_0c9431ef8cd7": {
+    "change": "where",
+    "question": "EFD iko kwa fundi wiki hii, fundi mwingine aliyeidhinishwa Mbeya nampata wapi"
+   },
+   "v22r_743a18c76a01": {
+    "change": "what",
+    "question": "bill ya umeme na soda ya dukani vina ushuru wa bidhaa (excise) wa asilimia ngapi"
+   },
+   "v22r_f8314abb4c29": {
+    "change": "who",
+    "question": "kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi"
+   },
+   "v21_ac08730c2ea8": {
+    "change": "when",
+    "question": "nimestaafu juzi, pensheni ya kila mwezi NSSF wanaingiza tarehe gani ya mwezi?"
+   },
+   "v21_8b8889c396d1": {
+    "change": "who",
+    "question": "mke wangu akijifungua, mimi baba nitapumzika kazini kwa siku ngapi nikilipwa?"
+   },
+   "v21_5193ab09a450": {
+    "change": "when",
+    "question": "jina la biashara yetu tulilipia kiasi gani kwa mwaka 2012?"
+   },
+   "v21_f3b837e96890": {
+    "change": "where",
+    "question": "TIN ya biashara yangu nimeisahau, naiona wapi?"
+   },
+   "v21_a9740f396ff3": {
+    "change": "who",
+    "question": "Nimemkopesha rafiki yangu hela ya biashara, riba anayonilipa inatozwa kodi kwangu?"
+   },
+   "v21_fe4301f71386": {
+    "change": "who",
+    "question": "Mfanyakazi wangu ameumia kazini, nani anampima kiwango cha ulemavu kwa ajili ya WCF?"
+   },
+   "v21_f1304a27c42c": {
+    "change": "when",
+    "question": "niliuacha uraia wangu wa Tanzania zamani nikiwa Yemen, naweza kuurudisha sasa"
+   },
+   "v21_f19bb331288e": {
+    "change": "who",
+    "question": "kijiji wanadai cess ya mazao, anayetakiwa kuilipa ni mkulima au mnunuzi"
+   },
+   "v21_d23170d5650c": {
+    "change": "where",
+    "question": "notisi ya TRA ya adhabu ya PAYE nimeipata mkuu, barua ya kuipinga naipeleka ofisi ipi"
+   },
+   "v21_85751c7d6748": {
+    "change": "who",
+    "question": "form ya SDL inasainiwa na nani kwenye company, staff wa TRA hakuniambia"
+   },
+   "v21_6bfb85755a70": {
+    "change": "when",
+    "question": "nimesaini contract mbili za miezi miwili miwili kwa employer mmoja, nahesabika staff wa kudumu kuanzia contract ya ngapi"
+   },
+   "v21_c70ca76f09f5": {
+    "change": "where",
+    "question": "banda la kudumu la kufugia kuku wa business, kibali cha ujenzi naomba ofisi gani"
+   },
+   "v21_18670ccf1a29": {
+    "change": "where",
+    "question": "mimi Mtanzania naomba wapi kitambulisho cha kuongoza watalii Serengeti"
+   },
+   "v21_afb577762420": {
+    "change": "where",
+    "question": "poa, ofisi ya NSSF ya Morogoro iko mtaa gani?"
+   },
+   "v21_7afe852a0770": {
+    "change": "when",
+    "question": "TIN naifunga ndani ya siku ngapi nikiacha shughuli?"
+   },
+   "v21_4764a7fef8df": {
+    "change": "what",
+    "question": "Kampuni ya umma inahitaji wanachama wangapi angalau kwa mujibu wa BRELA?"
+   },
+   "v21_9c4511b5e658": {
+    "change": "who",
+    "question": "mimi ni fundi wa kujitegemea bila mwajiri, naweza kujiunga WCF mwenyewe?"
+   },
+   "v21_36947f1d7c7b": {
+    "change": "when",
+    "question": "Nilikuwa nauza vifaa vya simu bila leseni mwaka juzi ila sasa ninayo, bado naweza kushtakiwa kwa ya zamani?"
+   },
+   "v21_d4973234f09a": {
+    "change": "when",
+    "question": "bonasi na kamisheni za staff za mwaka jana nilizisahau kwenye SDL, bado naweza kuirekebisha return ya zamani?"
+   },
+   "v21_94dfb7e23aa8": {
+    "change": "who",
+    "question": "Mwajiri akifunga biashara, nani anakamilisha vyeti vya zuio la mapato ya ajira vya mwaka uliopita?"
+   },
+   "v21_a960980b53f0": {
+    "change": "where",
+    "question": "ombi la kulipa deni la VAT kidogo kidogo linapelekwa ofisi gani?"
+   },
+   "v21_60393ad38cf9": {
+    "change": "what",
+    "question": "Msaada wa mazishi wa NSSF unaombwa kwa kuambatisha nyaraka zipi?"
+   },
+   "v21_37e7a55bb8b9": {
+    "change": "what",
+    "question": "Nahitaji ufafanuzi kuhusu ukubwa wa eneo linaloruhusiwa katika leseni ya uchimbaji wa kiwango cha chini wa madini."
+   },
+   "v21_0255a5e911b1": {
+    "change": "what",
+    "question": "Naomba kujua saa za mapumziko zinazotakiwa kisheria kati ya siku moja ya kazi na siku inayofuata."
+   },
+   "v21_c801a63c6727": {
+    "change": "when",
+    "question": "Kampuni ya kigeni ikibadilisha katiba yake, inapeleka nakala mpya kwa Msajili ndani ya muda gani?"
+   },
+   "v21_ecefd528f627": {
+    "change": "where",
+    "question": "mwajiri akikataa kulipa michango ya WCF, mfanyakazi anamripoti ofisi gani?"
+   },
+   "v21_40bcf0dc90b4": {
+    "change": "what",
+    "question": "school yetu private ina loss miaka 6 mfululizo, bado tunatakiwa kuwa na auditor wa nje kwenye hesabu"
+   },
+   "v21_1bd78568cbaa": {
+    "change": "when",
+    "question": "sina internet, ofisi ya TRA niliyosajiliwa inapokea watu hata siku ya sikukuu"
+   },
+   "v21_438015139f3c": {
+    "change": "where",
+    "question": "nina shop Mwanza na nyingine Geita, service levy ya sales zote nalipa council ipi"
+   },
+   "v21_98fa3756f0b6": {
+    "change": "who",
+    "question": "staff zaidi ya kumi wamekuja kupitia agency, SDL yao inalipwa na agency au na mimi"
+   },
+   "v21_2c7040f0a293": {
+    "change": "when",
+    "question": "mwaka 2014 mshahara wa kiasi gani ulikuwa haukatwi PAYE kwa kila staff"
+   },
+   "v21_3dc668579616": {
+    "change": "what",
+    "question": "Mfanyakazi akiwa kwenye likizo bila malipo, NSSF ya mwezi huo inachangiwa?"
+   },
+   "v21_752aff322150": {
+    "change": "who",
+    "question": "kampuni yangu inapata hasara kila mwaka, nani anaruhusiwa kisheria kukagua hesabu zake?"
+   },
+   "v21_79f5a801db36": {
+    "change": "when",
+    "question": "Mfanyabiashara aliyeomba usajili wa VAT hupewa cheti baada ya siku ngapi?"
+   },
+   "v21_d1568f68e007": {
+    "change": "where",
+    "question": "Mauzo ya rolling 12-month ya VAT yanajazwa sehemu gani kwenye Taxpayer Portal?"
+   }
+  },
+  "15": {
+   "v21_34cf7a1f2d16": {
+    "change": "who",
+    "question": "Mwanangu amezaliwa njiti, baba yake anaongezewa likizo ya kazini?"
+   },
+   "v21_a2c9c620bdd9": {
+    "change": "when",
+    "question": "kibali cha ukazi cha mwekezaji mgeni anaejiajiri kinaisha baada ya miaka mingapi"
+   },
+   "v21_14d8a2a32a6b": {
+    "change": "who",
+    "question": "mke wangu ndiye mhudumu wangu, posho ya mhudumu WCF wanamlipa yeye?"
+   },
+   "v21_5b4d55468f65": {
+    "change": "where",
+    "question": "nilichelewa ku-file annual return, deni la penalty naliona wapi kwenye account ya BRELA?"
+   },
+   "v21_91c322d7da04": {
+    "change": "when",
+    "question": "biashara mpya inapewa leseni baada ya siku ngapi"
+   },
+   "v21_f734e72939cc": {
+    "change": "when",
+    "question": "viwango vya PAYE vilivyotumika mwaka 2016"
+   },
+   "v21_10d260142aa6": {
+    "change": "what",
+    "question": "Mteja wa mauzo ya mkopo amekataa kabisa kunilipa, VAT niliyoipeleka TRA narudishiwa?"
+   },
+   "v21_d3d60c9950ed": {
+    "change": "where",
+    "question": "BRELA ada ya kutunza jina la kampuni nalipia benki ipi"
+   },
+   "v21_7369c3573219": {
+    "change": "where",
+    "question": "mkurugenzi wetu ni Mhindi asiye raia, ombi la leseni ya supermarket Mbeya alipeleke ofisi gani?"
+   },
+   "v21_abc958f3ced6": {
+    "change": "what",
+    "question": "Hasara ya kuuza bondi za serikali kabla ya muda wake inapunguza kodi ya biashara yangu?"
+   },
+   "v21_a706f3fe2144": {
+    "change": "what",
+    "question": "makadirio ya kodi naweza kuyarekebisha mara ngapi ndani ya mwaka?"
+   },
+   "v21_084c5b8ce817": {
+    "change": "who",
+    "question": "kaka, mkuu, manager naye analipwa overtime?"
+   },
+   "v21_2fb017cbd762": {
+    "change": "who",
+    "question": "mke wangu hajaajiriwa, hela ya uzazi ya NSSF anaweza kuipata kupitia michango yangu"
+   },
+   "v21_1ade7da7a87a": {
+    "change": "where",
+    "question": "staff aliyeumia anatibiwa hospital zipi zinazokubaliwa na WCF"
+   },
+   "v21_5622e90d6fb3": {
+    "change": "when",
+    "question": "council wananidai service levy ya mwaka 2013 na mimi sina company, deni la zamani hivyo bado linadaiwa"
+   },
+   "v21_61d4445aa0bc": {
+    "change": "where",
+    "question": "customer wa serikali amekata VAT ya zuio kwenye invoice yangu na hataki kunipa cheti, nalalamika wapi"
+   },
+   "v21_ea67db556a0f": {
+    "change": "when",
+    "question": "staff amelipwa kiinua mgongo cha milioni 5, PAYE yake TRA inapokelewa mwisho tarehe ngapi"
+   },
+   "v21_04d9c32636f0": {
+    "change": "where",
+    "question": "mimi raia, license ya radio ya mkoa naiomba mamlaka gani"
+   },
+   "v21_e1539d7c144d": {
+    "change": "what",
+    "question": "return imechelewa kwa sababu mfumo wa TRA ulikuwa chini, adhabu inafutwa kwa sababu hiyo"
+   },
+   "v21_32de212834e9": {
+    "change": "what",
+    "question": "manager amepunguza staff 15, akiajiri tena lazima awape hao nafasi ya kwanza"
+   },
+   "v21_82b15fd6ba33": {
+    "change": "who",
+    "question": "nani anathibitisha ulemavu wangu kwa ajili ya pensheni ya ulemavu ya NSSF?"
+   },
+   "v21_ab45bee0848a": {
+    "change": "when",
+    "question": "Kiungo cha kuamilisha akaunti ya BRELA kinaisha muda baada ya saa ngapi?"
+   },
+   "v21_4da4a236075b": {
+    "change": "what",
+    "question": "Mchango wa WCF uliolipwa mara mbili kwa makosa unarudishwa au unahamishiwa mwezi unaofuata?"
+   },
+   "v21_1e1a4f7be199": {
+    "change": "where",
+    "question": "Adhabu ya kuchelewa kuhuisha leseni inalipwa kwenye akaunti ipi?"
+   },
+   "v21_9e8a36fa81ea": {
+    "change": "when",
+    "question": "Ombi la ahirisho la VAT kwa bidhaa za mtaji linajibiwa na TRA baada ya siku ngapi?"
+   },
+   "v21_80dcf6941425": {
+    "change": "who",
+    "question": "Naomba ufafanuzi kama mzawa wa miaka 17 anaruhusiwa kuwa wakala wa huduma za fedha kupitia simu."
+   },
+   "v21_1c203eaa6fd5": {
+    "change": "who",
+    "question": "mtoto wangu akiugua, naruhusiwa kukaa nyumbani siku ngapi nikilipwa?"
+   },
+   "v21_b670bf198821": {
+    "change": "where",
+    "question": "mama kajifungua na amehama mkoa, claim yake ya uzazi NSSF aipeleke ofisi ipi"
+   },
+   "v21_a38412fca18e": {
+    "change": "who",
+    "question": "Hati ya uhamisho wa hisa inapaswa kusainiwa na nani upande wa kampuni?"
+   },
+   "v21_f5165c51c16a": {
+    "change": "where",
+    "question": "Rafiki yangu anasema TRA wamekataa pingamizi lake, sijui rufaa anaipeleka wapi."
+   },
+   "v21_8058c1754488": {
+    "change": "what",
+    "question": "Baba yetu amekufa kazini, sisi watoto tunapeleka nyaraka gani kudai WCF?"
+   },
+   "v21_0de3f4d0f16c": {
+    "change": "what",
+    "question": "mashine ya hoteli ya kuhudumia tourist nikiiuza baada ya mwaka mmoja, posho ya tax niliyopata nairudisha"
+   },
+   "v21_cced3e3281bc": {
+    "change": "who",
+    "question": "nataka license ya clearing and forwarding, lazima niwe na staff mwenye cheti cha forodha"
+   },
+   "v21_1fa9a4e6477a": {
+    "change": "when",
+    "question": "mama amestaafu bila kufikisha michango inayotakiwa ya NSSF, mkupuo wake unaingia kwenye account baada ya siku ngapi"
+   },
+   "v21_177c4f236b89": {
+    "change": "where",
+    "question": "jirani yangu mgeni anatumia license ya salon ya Mtanzania, naripoti wapi"
+   },
+   "v21_fc726f376871": {
+    "change": "who",
+    "question": "employer akichelewa WCF na staff akaumia wakati huo, fidia inalipwa na nani"
+   },
+   "v21_d0f09ad42f36": {
+    "change": "what",
+    "question": "Risiti ya malipo ya kodi ya TRA ikitoka na jina lisilo sahihi inasahihishwaje?"
+   },
+   "v21_a275fff0588a": {
+    "change": "when",
+    "question": "Malipo ya ushuru wa huduma yanafanyika kila baada ya miezi mingapi?"
+   },
+   "v21_1ac63e8c9216": {
+    "change": "when",
+    "question": "Chama cha msingi cha ushirika hufanyiwa ukaguzi wa hesabu kila baada ya muda gani?"
+   },
+   "v21_7e36cfd5003f": {
+    "change": "who",
+    "question": "Mkataba wa ajira unapaswa kushuhudiwa na mtu gani?"
+   }
+  },
+  "16": {
+   "v21_ea429fe379a8": {
+    "change": "when",
+    "question": "mashine yangu moja imepata ahirisho, hiyo VAT iliyoahirishwa naanza kuilipa lini"
+   },
+   "v21_305b524cd271": {
+    "change": "who",
+    "question": "mkuu, ritani ya mwaka ya kampuni BRELA lazima iandaliwe na mwanasheria?"
+   },
+   "v21_fbd5551bd9af": {
+    "change": "where",
+    "question": "Bosi akimfukuza mfanyakazi bila haki, mfanyakazi anapeleka malalamiko wapi?"
+   },
+   "v21_aeb847045a22": {
+    "change": "where",
+    "question": "staff wanataja GN 605A na mwenye shop hana nakala, ya Kiswahili tunaipata wapi"
+   },
+   "v21_63acf5fb0c50": {
+    "change": "what",
+    "question": "nikichelewa NSSF wiki mbili tu, penalty naweza kuomba isamehewe"
+   },
+   "v21_22c53b56c147": {
+    "change": "when",
+    "question": "Tuko watatu tunataka kuanzisha kampuni, cheti cha BRELA kinatoka baada ya siku ngapi?"
+   },
+   "v21_e9ff94e33c2d": {
+    "change": "where",
+    "question": "Natoa mafunzo ya ushonaji kwa ada, kituo changu nakisajili VETA au ofisi gani?"
+   },
+   "v21_d044ac4fd6f9": {
+    "change": "when",
+    "question": "Mjane au mgane wa mfanyakazi aliyekufa kwa jeraha la kazini akioa au kuolewa tena, pensheni ya WCF inasimama lini?"
+   },
+   "v21_94ed1a5a9830": {
+    "change": "when",
+    "question": "naweza kudai input VAT ya manunuzi niliyofanya kabla sijasajiliwa VAT?"
+   },
+   "v21_791964a70305": {
+    "change": "who",
+    "question": "Nani ana mamlaka ya kupandisha thamani ya sarafu ya adhabu za kodi?"
+   },
+   "v21_b0ca95e7918c": {
+    "change": "where",
+    "question": "Ofisi ya TMDA ya kanda ya ziwa iko mji gani?"
+   },
+   "v21_fc1bba7a0ad5": {
+    "change": "when",
+    "question": "shop ndogo ikikubaliwa VAT ya hiari inaweza kujitoa mwaka huo huo"
+   },
+   "v21_fddd79f2e7ee": {
+    "change": "who",
+    "question": "company ya mtu mmoja peke yangu, nikifa nani anaisimamia"
+   },
+   "v21_9b3041d775fc": {
+    "change": "who",
+    "question": "nikichelewa PAYE ya staff, TRA wanamdai director binafsi au company tu"
+   },
+   "v21_eeabe9ae1daa": {
+    "change": "what",
+    "question": "nikijifungua hospital binafsi, NSSF watarudisha bill yote ya hospital"
+   },
+   "v21_cfd48093789e": {
+    "change": "where",
+    "question": "mgeni mwenye license ya zamani ya council ya kutengeneza simu anataka ada yake irudishwe, aende ofisi gani"
+   },
+   "v21_f5f2b6ea2582": {
+    "change": "what",
+    "question": "dada aliyekuwa akilipiwa kila kitu na marehemu aliyekufa kazini anathibitisha utegemezi kwa karatasi zipi"
+   },
+   "v21_a6da432a3e54": {
+    "change": "who",
+    "question": "kaka, mfanyakazi aliyeachishwa akifa kabla ya kulipwa, malipo yake ya kuachishwa kazi anapewa nani?"
+   },
+   "v21_6d6bc2c8b914": {
+    "change": "where",
+    "question": "mwaka wetu wa hesabu umeisha desemba, list ya ma-auditor waliosajiliwa tunaipata wapi"
+   },
+   "v21_713526c213be": {
+    "change": "what",
+    "question": "nililipia license miaka mitatu mbele na sasa nafunga shop, cash iliyobaki council wanarudisha"
+   },
+   "v21_df95714f5c5e": {
+    "change": "who",
+    "question": "Kosa kwenye ritani ya VAT limefanywa na mhasibu wangu, adhabu ni yake au yangu?"
+   },
+   "v21_e40820e2c56c": {
+    "change": "where",
+    "question": "Wakala wa viwanja ambaye ni Mtanzania anajisajili wapi?"
+   },
+   "v21_12cf5ed1a1a7": {
+    "change": "when",
+    "question": "Kesi ya kufukuzwa kazi inafunguliwa CMA ndani ya siku ngapi?"
+   },
+   "v21_c375f91b66db": {
+    "change": "what",
+    "question": "kamishna akipitisha muda wake bila kuamua, pingamizi linahesabika limekubaliwa?"
+   },
+   "v21_fd63c9cd58fc": {
+    "change": "what",
+    "question": "Nilinunua kwa mkulima asiyetoa risiti ya mashine, natakiwa kumkata kodi ya zuio?"
+   },
+   "v21_7a8f49ef4d97": {
+    "change": "when",
+    "question": "nimeachishwa kazi nina miaka 50, fao la kukosa ajira nitalipwa kwa miezi mingapi?"
+   },
+   "v21_55af05f78718": {
+    "change": "where",
+    "question": "WCF contribution yangu nimelipa, cheti cha kuwa mwanachama nakichukua wapi?"
+   },
+   "v21_b7eb1c09cd65": {
+    "change": "when",
+    "question": "Ombi la BRELA lisipolipiwa, control number inaisha muda baada ya siku ngapi?"
+   },
+   "v21_e19159c48f6c": {
+    "change": "when",
+    "question": "Nikifunga tawi la saluni yangu, leseni yake nairudisha halmashauri lini?"
+   },
+   "v21_5d5af5de46fb": {
+    "change": "what",
+    "question": "business imepungua sana, nikifuta VAT stock iliyobaki inatozwa kodi"
+   },
+   "v21_6d62ec7f9141": {
+    "change": "who",
+    "question": "mwajiri amekataa kunirudisha kazini licha ya amri, nani anakamata mali zake ili nilipwe?"
+   },
+   "v21_49f3b802d4b7": {
+    "change": "who",
+    "question": "Nikimchukua mwanafunzi wa mafunzo kwa vitendo, NSSF yake ni lazima?"
+   },
+   "v21_bc20b83c8001": {
+    "change": "who",
+    "question": "utovu wa nidhamu wa staff kwenye ajali, nani anauchunguza kwa niaba ya WCF"
+   },
+   "v21_a4e7fde44559": {
+    "change": "what",
+    "question": "jina la company nililoreserve BRELA mwezi uliopita, naweza kumhamishia mtu mwingine alitumie"
+   },
+   "v21_147ecf80b5f3": {
+    "change": "where",
+    "question": "nimejenga ukuta wa kiwanda utakaodumu miaka 20, kodi ya jengo naipeleka TRA au halmashauri"
+   },
+   "v21_29d41e151080": {
+    "change": "what",
+    "question": "mgeni anaweza kuikopesha hela company yetu ya clearing, BOT lazima wasajili huo mkopo"
+   },
+   "v21_1fa5fbdbf170": {
+    "change": "who",
+    "question": "Mhasibu wangu apewe vipi ruhusa ya kuingia kwenye Taxpayer Portal ya kampuni?"
+   },
+   "v21_8c4a859431a3": {
+    "change": "where",
+    "question": "nimeambiwa kodi ya mapato inalipwa kidogo kidogo, makadirio yenyewe ya mwaka nayajaza wapi"
+   },
+   "v21_4978e014e9e8": {
+    "change": "where",
+    "question": "kikokotoo cha pensheni ya NSSF kinapatikana ukurasa gani mtandaoni?"
+   },
+   "v21_c2558bc37ba1": {
+    "change": "what",
+    "question": "Kampuni ya usafi inapotoa huduma kwa wakala wa kuzuia, malipo hayo yanakatwa pia kodi ya zuio ya mapato?"
+   }
+  },
+  "17": {
+   "v21_15768259f2b4": {
+    "change": "when",
+    "question": "nina ugomvi na employer kuhusu salary, CMA wananiita kikao cha kwanza baada ya siku ngapi"
+   },
+   "v21_914391ce349f": {
+    "change": "who",
+    "question": "mke wa mgeni anayevunja GN 487A naye anafutiwa kibali chake cha ukazi?"
+   },
+   "v21_99cc9616ab6f": {
+    "change": "who",
+    "question": "nimenunua kiwanja cha milioni 12 na nabadilisha hati, stamp duty inalipwa na mimi au aliyeniuzia"
+   },
+   "v21_4516bbdf8dd8": {
+    "change": "when",
+    "question": "jina la business yangu ya catering BRELA wanalipitisha baada ya siku ngapi"
+   },
+   "v21_94d95c909665": {
+    "change": "who",
+    "question": "msaada wa mazishi WCF wanamkabidhi nani kwenye familia"
+   },
+   "v21_4a29ddd8ee4d": {
+    "change": "where",
+    "question": "mgeni aliyeajiriwa kiwandani kwetu akapige wapi alama za vidole za kibali?"
+   },
+   "v21_a8f316bffdf9": {
+    "change": "when",
+    "question": "NSSF ya mfanyakazi aliyeanza kazi katikati ya mwezi inahesabiwa kuanzia tarehe gani?"
+   },
+   "v21_34ceaadee432": {
+    "change": "what",
+    "question": "shule yetu ya chekechea ya kijijini inalipa VAT kwenye sare tunazouza?"
+   },
+   "v21_7b57a9232bd4": {
+    "change": "what",
+    "question": "likizo ya harusi siku ngapi"
+   },
+   "v21_e72d9b806d25": {
+    "change": "when",
+    "question": "kampuni ya nje BRELA inasajiliwa ndani ya siku ngapi"
+   },
+   "v21_3c203ce0617f": {
+    "change": "what",
+    "question": "nani ana mamlaka ya kusamehe deni la kodi yenyewe, si adhabu?"
+   },
+   "v21_3c190bca9d01": {
+    "change": "who",
+    "question": "fidia ya ulemavu wa muda ya WCF, daktari yupi anathibitisha staff bado anaumwa"
+   },
+   "v21_ae9522d958d8": {
+    "change": "where",
+    "question": "company imelipa faini ya serikali kwa kuvunja sheria, risiti yake inatolewa ofisi gani"
+   },
+   "v21_5f19cb5fdc71": {
+    "change": "where",
+    "question": "orodha ya mawakala wa kuzuia VAT inapatikana wapi"
+   },
+   "v21_4d1aef1fd99f": {
+    "change": "what",
+    "question": "kufungua private company, hisa moja lazima iwe na thamani ya sh ngapi"
+   },
+   "v21_d8f18946dee8": {
+    "change": "what",
+    "question": "business ilisajiliwa mwaka jana ila staff wa kwanza kaja leo, NSSF watataka nakala ya contract yake"
+   },
+   "v21_5539ba26b05c": {
+    "change": "who",
+    "question": "Nikimwachisha mfanyakazi, nalazimika kukijulisha chama chake cha wafanyakazi?"
+   },
+   "v21_bc0b2d4f7ed7": {
+    "change": "when",
+    "question": "license za wageni zilizotolewa kabla ya order ya kuwazuia kwenye business bado zinatumika"
+   },
+   "v21_410c342bf84e": {
+    "change": "what",
+    "question": "business imeanza mwezi uliopita bila TIN, faini ya kuchelewa kuomba ni kiasi gani"
+   },
+   "v21_bab851922992": {
+    "change": "where",
+    "question": "form WCR-2 ya WCF inapakuliwa wapi"
+   },
+   "v21_4957a9c09222": {
+    "change": "where",
+    "question": "posho ya matunzo ya mtoto inadaiwa mahakama ipi"
+   },
+   "v21_d8f5d406eb2a": {
+    "change": "when",
+    "question": "Mtu akiomba kibali cha ukazi Class C, kinatoka baada ya siku ngapi?"
+   },
+   "v21_e29108d3d227": {
+    "change": "who",
+    "question": "nikiwa sina VAT ya kulipa mwezi huu, rafiki yangu anaweza kuniwasilishia ritani?"
+   },
+   "v21_850fe25caedd": {
+    "change": "where",
+    "question": "Mtu anayemsaidia mlipakodi kukwepa kodi anaripotiwa wapi?"
+   },
+   "v21_4746d8cae597": {
+    "change": "what",
+    "question": "Naomba kufahamu kama mfanyakazi anaweza kuhamishia mapumziko ya kulipwa ya mwaka huu kwenda mwaka ujao."
+   },
+   "v21_fe11cc4a5225": {
+    "change": "who",
+    "question": "mwajiri amefunga biashara, nani aijulishe nssf kwamba nastaafu"
+   },
+   "v21_951576d2d5ac": {
+    "change": "when",
+    "question": "Mwajiri wangu ananipa makazi, nikiachishwa kazi natakiwa kuhama nyumba baada ya siku ngapi?"
+   },
+   "v21_0efc701b798a": {
+    "change": "who",
+    "question": "Kampuni ya kigeni inapaswa kumteua mkazi wa Tanzania kupokea hati kwa niaba yake?"
+   },
+   "v21_082ba786c558": {
+    "change": "when",
+    "question": "nimenunua gari la 45m, kubadilisha umiliki TRA ni ndani ya siku ngapi?"
+   },
+   "v21_38bc30d42bc2": {
+    "change": "when",
+    "question": "Je, mgeni ambaye tayari ana saluni Tanzania anapewa muda gani wa kuifunga?"
+   },
+   "v21_ed62ecdf2dcf": {
+    "change": "where",
+    "question": "cheti cha VAT ya zuio kimepotea, naomba kingine wapi?"
+   },
+   "v21_078c3d76d70a": {
+    "change": "when",
+    "question": "staff ameacha kazi na leave yake hakuichukua, malipo yake tumpe ndani ya siku ngapi"
+   },
+   "v21_d92ad1b36080": {
+    "change": "where",
+    "question": "kosa la NSSF linasikilizwa mahakama ya ngazi gani"
+   },
+   "v21_df30c8e3b73d": {
+    "change": "who",
+    "question": "nimepewa ulemavu wa asilimia 20 na daktari, nani anasikiliza malalamiko nikiona ni kidogo"
+   },
+   "v21_eea6242cd74a": {
+    "change": "what",
+    "question": "kampuni ya mtaji wa milioni 10, hela hiyo lazima iwe benki kabla ya usajili BRELA"
+   },
+   "v21_a422e0d06e9e": {
+    "change": "what",
+    "question": "supplier anadai hati ya kodi ya zuio yenye TIN sahihi, iliyotoka ina makosa tunairekebishaje"
+   },
+   "v21_afe20ee376c3": {
+    "change": "what",
+    "question": "Mwanachama aliyebaki peke yake anaongezaje mwanachama mpya kwenye kampuni?"
+   },
+   "v21_6f5572837a2b": {
+    "change": "what",
+    "question": "Nimenunua gari la kutembelea wateja na limeharibika injini, nimeambiwa malipo ya bima ya gari hayana VAT, sijui kama ni kweli."
+   },
+   "v21_c0a8465c74ea": {
+    "change": "where",
+    "question": "Pensheni ya kustaafu ya NSSF inaweza kulipwa kwenye akaunti ya benki ya nje ya nchi?"
+   },
+   "v21_6f36e999f162": {
+    "change": "who",
+    "question": "company mpya imebadilisha mkurugenzi, nani anaijulisha TRA kuhusu mwakilishi mpya"
+   }
+  }
+ }
+}
