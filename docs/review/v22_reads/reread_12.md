@@ -20,7 +20,7 @@ SIGNED:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Pensheni ya ulemavu ya NSSF hulipwa kwa mwanachama aliye chini ya umri wa kustaafu mwenye ulemavu wa kudumu wa kupoteza theluthi mbili au zaidi ya uwezo wa kuchuma kipato, ikiwa amechangia miezi 180, au angalau miezi 36 kati yake 12 au zaidi zikiwa ndani ya miezi 36 kabla ulemavu kuanza. Kiwango ni asilimia 30 ya wastani wa mapato ya mwezi, na asilimia 1 zaidi kwa kila miezi 12 ya michango zaidi ya 180. Kiwango cha chini ni asilimia 80 ya kima cha chini cha mshahara cha taifa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22r_7fd06a49b37a`
 
@@ -29,7 +29,7 @@ VERDICT:
 - fact 1: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22r_9c1cb5333b6c`
 
@@ -39,7 +39,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: Kampuni binafsi (private company) ni kampuni ambayo kwa katiba yake inazuia uhamishaji wa hisa, inapunguza idadi ya wanachama hadi 50 (bila kuhesabu wafanyakazi wake), na inakataza mwaliko wa umma kununua hisa au hati fungani. BRELA inaorodhesha aina tatu za kampuni: ya kigeni, binafsi na ya umma.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22r_0286ea2b8b38`
 
@@ -48,7 +48,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Naweza kudai VAT ya manunuzi (input VAT)? Anayeuza bidhaa za zero-rated (kiwango 0%) ANAWEZA kudai input VAT ya manunuzi yake; anayeuza bidhaa za msamaha (exempt) HAWEZI kudai input VAT. Ni makundi mawili tofauti.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22r_677cfc57dd76`
 
@@ -57,7 +57,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati ya kuthibitisha malipo (NSSF/CON.05) kwenye ofisi ya NSSF, ana kwa ana au kwa njia ya kielektroniki.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22r_598597a18dde`
 
@@ -66,7 +66,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Nani hatozwi SDL? Walioorodheshwa kisheria: Serikali (ruzuku), balozi, UN, misaada ya kimataifa, taasisi za dini, hisani, elimu iliyosajiliwa, halmashauri, wanafunzi wa TaESA, mashamba (wafanyakazi wa kilimo), mamlaka ya maji (vibarua wa miradi); Waziri wa Fedha anaweza kusamehe kwa Gazeti.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22r_f89059be1a82`
 
@@ -75,7 +75,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Daktari au kliniki inatozwa VAT? Huduma za afya ni msamaha zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uliza TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22r_7b785f7f9e36`
 
@@ -84,7 +84,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: NSSF likizo ya uzazi (maternity benefit): mfanyakazi analipwa 100% ya mshahara wakati wa likizo ya uzazi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22r_046926b042e4`
 
@@ -93,7 +93,7 @@ VERDICT:
 - fact 1: Jina la sasa la mamlaka ya dawa ni lipi? Ni TMDA (Tanzania Medicines and Medical Devices Authority); TFDA haipo tena.
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22r_79c5ff1df73f`
 
@@ -103,7 +103,7 @@ VERDICT:
 - fact 2: Gawio (dividend) linakatwa kodi ya zuio asilimia ngapi? Kampuni iliyoorodheshwa Soko la Hisa la Dar es Salaam: 5%; kampuni mkazi kwenda kampuni mkazi inayomiliki 25% au zaidi: 5%; kampuni nyingine: 10%. 15% si kiwango cha gawio; ni vilevile kwa mpokeaji asiye mkazi. Mkataba wa kodi mara mbili unaweza kubadilisha: thibitisha na TRA. Mtu binafsi anayelipa nje ya biashara hahusiki (Sheria ya Kodi ya Mapato).
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22r_61a3c3ed3157`
 
@@ -113,7 +113,7 @@ VERDICT:
 - fact 2: Taarifa ya ugonjwa wa kazini kwa WCF inatolewa lini? Ni hatua mbili: mfanyakazi amjulishe mwajiri ndani ya siku 14 za kazi tangu kugunduliwa ugonjwa; mwajiri aijulishe WCF ndani ya siku 7 za kazi tangu apokee taarifa ya mfanyakazi, kwa hiyo muda mrefu zaidi kutoka utambuzi hadi WCF ni hadi siku 21 za kazi (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185 ya 2016). Kifo mahali pa kazi kiripotiwe WCF ndani ya miezi 12. Madai ya fidia yawasilishwe ndani ya miezi 12 tangu ajali au kugunduliwa ugonjwa.
 - fact 3: Mgeni anaweza kuendesha supermarket au duka la jumla? Biashara ya kuuza bidhaa kwa jumla na rejareja imezuiwa kwa wasio raia, isipokuwa supermarket, maduka ya bidhaa maalum (specialised product outlets) na vituo vya jumla vya wazalishaji wa ndani (wholesale centers for local producers). Agizo halifafanui maneno hayo (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 12. `v22r_137b7fc953bc`
 
@@ -122,7 +122,7 @@ VERDICT:
 - fact 1: **NEW `risk_assessment_frequency`** (above)
 - fact 2: Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22r_5e6b35da0492`
 
@@ -130,7 +130,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22r_ffa354b319c5`
 
@@ -139,7 +139,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Ada ya kubadilisha jina la kampuni ni kiasi gani? Ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22r_3d67224af636`
 
@@ -147,7 +147,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22r_f1f74fbcce50`
 
@@ -155,7 +155,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22r_85a168bce783`
 
@@ -164,7 +164,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Mwajiri akikupa nyumba ya kukaa, faida inayotozwa ni kiasi kidogo kati ya kodi ya soko ya sehemu unayokaa na kiasi kikubwa kati ya asilimia 15 ya mapato yako yote ya mwaka (bila kuhesabu nyumba hiyo) na gharama ambayo mwajiri anadai kama makato kwa nyumba hiyo, ukitoa kodi unayolipa mwenyewe.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22r_61bef1fa977d`
 
@@ -172,7 +172,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22r_ec8710a8b294`
 
@@ -182,7 +182,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22r_6651790880da`
 
@@ -192,7 +192,7 @@ VERDICT:
 - fact 2: Mwajiri mpya ajisajili WCF ndani ya siku ngapi? Ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1 (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185/2016, kanuni ya 9(1)). Thibitisha na WCF.
 - fact 3: Nikibadilisha jina, anwani au shughuli ya biashara yangu, nimjulishe TRA ndani ya siku ngapi kuhusu VAT? Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko: jina la mtu, la biashara au la kibiashara; anwani au mawasiliano; mahali pa kufanyia shughuli Tanzania Bara; aina ya shughuli; na hali yake ya usajili (Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22r_51470050bfc0`
 
@@ -200,7 +200,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22r_eceaf7cf803b`
 
@@ -209,7 +209,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma (Sheria ya Fedha 2026). Kiwango cha bidhaa ni 3% na cha huduma ni 6%.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22r_d5c267e4d1dd`
 
@@ -217,7 +217,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22r_c0d9b8dc2eb4`
 
@@ -226,7 +226,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 25. `v22r_fb334efcb743`
 
@@ -235,7 +235,7 @@ VERDICT:
 - fact 1: Kampuni yenye hasara miaka mitatu mfululizo hulipa AMT (Alternative Minimum Tax) ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025 (awali ilikuwa asilimia 0.5). Haitumiki kwa kampuni za kilimo, afya, elimu, wala kampuni za usindikaji chai hadi Juni 2027.
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22r_3ed895c1759e`
 
@@ -244,7 +244,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Mteja wangu si taasisi ya Serikali, atazuia VAT? Kuzuiwa VAT kunatumika tu mauzo ya Tanzania Bara kwa kiwango cha kawaida yanapouzwa kwa wakala wa kuzuia VAT. Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22r_323b491c8e0c`
 
@@ -252,7 +252,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22r_20d1fa9e62ee`
 
@@ -260,7 +260,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22r_5eb3b0d4e509`
 
@@ -269,7 +269,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Wakala wa kodi ya zuio akichelewa kulipa kodi ya zuio, riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22r_8a88a647e51f`
 
@@ -277,7 +277,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22r_5d7186c64635`
 
@@ -285,7 +285,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22r_f4d242a52fd8`
 
@@ -293,7 +293,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22r_22a4f90271bc`
 
@@ -303,7 +303,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: Mwanachama aliyefikia umri wa kustaafu (miaka 60) na kustaafu, lakini hajatimiza michango ya miezi 180, hulipwa mkupuo maalum badala ya pensheni. Kiasi huwekwa kwa fomula iliyoainishwa kwenye kanuni; kwa mujibu wa NSSF ni jumla ya michango pamoja na riba.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22r_7e9300c81a10`
 
@@ -311,7 +311,7 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22r_9d49a6263cc4`
 
@@ -319,4 +319,4 @@ VERDICT:
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

@@ -17,7 +17,7 @@ Write after `VERDICT:` either **keep** (the v21 reply stays), **rewrite** (the p
 - **proposed (read ok on 2026-12-31 with the other text; the v21 text also says all of it):** Kamati ya usalama inahitajika ukiwa na wawakilishi wa usalama na afya 2 au zaidi. Kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100.
 - why it is here: the v21 reply answers a different question (when a representative is appointed)
 
-VERDICT: 
+VERDICT: rewrite, use the proposed reply (advisor, 2027-01-01); read again on `batch_24.md`
 
 ### 2. `v21_e0fae8e7079e`
 
@@ -26,7 +26,7 @@ VERDICT:
 - **proposed (read ok on 2026-12-31 with the other text; the v21 text also says all of it):** Kamati ya usalama inahitajika ukiwa na wawakilishi wa usalama na afya 2 au zaidi. Ofisini ni mwakilishi 1 kwa kila wafanyakazi 100.
 - why it is here: the v21 reply does not say whether a small office needs the committee
 
-VERDICT: 
+VERDICT: rewrite, use the proposed reply (advisor, 2027-01-01); read again on `batch_24.md`
 
 ## All rows that go back: 33
 

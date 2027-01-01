@@ -3,6 +3,7 @@
 import collections
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -36,6 +37,10 @@ def reads(tmp_path, made):
     for p in made:
         if os.path.dirname(p) == X.READS:
             shutil.copy(p, d)
+    for n in os.listdir(d):                                                  # the tests read the sheets themselves: they start empty
+        if n.endswith(".md"):
+            t = (d / n).read_text(encoding="utf-8")
+            (d / n).write_text(re.sub(r"(?m)^(VERDICT|SIGNED):.*$", r"\1: ", t), encoding="utf-8")
     return str(d)
 
 
@@ -61,7 +66,7 @@ def test_a_reply_that_keeps_to_its_fact_passes():
 def test_every_two_part_row_is_answered_by_its_marked_fact_only(built):
     ctx, place, n = R.context(), collections.Counter(), 0
     for b, (_s, cards) in built.items():
-        for c in cards if b < X.SAFETY_FIRST else []:
+        for c in cards if b < X.REWRITTEN_BATCH else []:
             assert [len(r["facts"]) for r in c["rows"]] in ([2, 2, 3], [2, 3], [2, 3, 1], [2, 2], [2], [2, 1]), c["key"]
             for r in c["rows"]:
                 n += 1
@@ -141,6 +146,42 @@ def test_the_blockers_name_every_unread_sheet(monkeypatch):
     assert X.freeze_blockers() == got + ["shape check: THIN x"], "a shape flag blocks the freeze too"
 
 
-def test_the_planned_rows_clear_every_two_part_and_safety_shape():
+def test_the_planned_rows_clear_every_shape():
     rep = X.shapes_report()
-    assert rep["design_cells"] >= 35 and not [f for f in rep["flags"] if f["shape"]["family"] not in ("abstain",)], rep["flags"]
+    assert rep["design_cells"] >= 35 and not rep["flags"], rep["flags"]
+
+
+# ---- rewritten cards (the advisor's replies, 2027-01-01)
+def test_a_rewritten_reply_reaches_every_row_and_the_old_rows_leave(built):
+    cards = built[X.REWRITTEN_BATCH][1]
+    assert len(cards) == 3
+    plan = X.planned_rows()
+    ids, by = {r["id"] for r in plan}, {r["id"]: r for r in plan}
+    for c in cards:
+        for r in c["rows"]:
+            assert json.loads(r["messages"][2]["content"]) == {"covers": True, "answer": c["answer"]} and r["id"] in by
+            assert not {r.get("v22_rewrites"), r.get("v22_supersedes")} & ids, "the old reply is still in the plan"
+
+
+@pytest.mark.parametrize("change, why", [
+    ({"answer": "Kamati inahitajika ukiwa na wafanyakazi 37."}, "37|figure"),
+    ({"accepted": {"check": "another check", "why": "x"}}, "must open with the yes"),
+])
+def test_a_rewritten_reply_is_checked(change, why):
+    with open(X.REWRITTEN, encoding="utf-8") as f:
+        x = [i for i in json.load(f)["rows"] if "accepted" in i][0]
+    with open(os.path.join(REPO, "datasets", "qwen17_v21", "train.jsonl"), encoding="utf-8") as f:
+        old = [r for r in map(json.loads, f) if r["id"] == x["v21"]]
+    ctx = R.context()
+    assert X.rewritten_cards([x], [], old, ctx)
+    with pytest.raises(ValueError, match=why):
+        X.rewritten_cards([dict(x, **change)], [], old, ctx)
+    with pytest.raises(ValueError, match="did not change"):
+        X.rewritten_cards([dict(x, answer=old[0]["answer"])], [], old, ctx)
+
+
+def test_the_two_held_cards_block_the_freeze():
+    """batch_31 cards 10 and 59: the founder decides how the self-harm reply speaks of another person. Edit when decided."""
+    empty = [e["id"] for e, v in X.state(31)[0] if not v.strip()]
+    assert empty in ([], ["v22_1f944e3b42c0", "v22_df018a9735c1"])
+    assert not empty or any(x.startswith("batch_31") for x in X.freeze_blockers())

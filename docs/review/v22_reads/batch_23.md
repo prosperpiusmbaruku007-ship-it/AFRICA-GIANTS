@@ -2,7 +2,7 @@
 
 Reader: **advisor first; the founder signs after.**
 
-For each card: does the **marked fact** answer **both** parts? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?
+For each card: does the **marked fact** answer **both parts**? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.
 
@@ -20,7 +20,7 @@ topic wcf, formal wording; rows with 2, 2, 3 facts
 - neighbour: Mshahara unaotumika kukokotoa fidia ya WCF unajumuisha thamani ya chakula au makazi aliyotoa mwajiri, na malipo ya saa za ziada au malipo mengine maalum yanayolipwa kwa kawaida. Haujumuishi saa za ziada za hapa na pale (zisizo za kawaida), malipo ya kazi za nasibu, fedha za gharama maalum, wala zawadi za hiari.
 - neighbour: Maelezo ya maandishi ya ajira: mkataba wenye yote hayo unatosha, hakuna hati nyingine. Mwajiri ayahifadhi miaka 5 baada ya mfanyakazi kuacha kazi. Hayahitajiki kwa anayefanya kazi chini ya siku 6 kwa mwezi. Mwajiri asipoweza kuonyesha mkataba, yeye ndiye anayethibitisha masharti ya ajira (ELRA).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_c0b6a6f00dfc`
 
@@ -34,7 +34,7 @@ topic wcf, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Kila anayefanya biashara Tanzania anahitaji leseni halali ya biashara hiyo, na leseni ni ya mahali palipotajwa kwenye leseni. Hawahitaji leseni hii: kilimo na ufugaji (pamoja na kuuza mazao ya shamba au mifugo yako mwenyewe), biashara ya pombe yenye leseni ya pombe, biashara ya madini yenye leseni ya madini, na biashara isiyo na ada ya leseni kwenye Jedwali la Sheria.
 - neighbour: Mwajiri asiyelipa michango ya WCF ndani ya muda anatozwa riba isiyozidi asilimia 2 ya kiasi kilichocheleweshwa; kiwango hiki kimeonyeshwa pia kwenye ukurasa wa WCF.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22_19a6d73bef50`
 
@@ -48,7 +48,7 @@ topic wcf, formal wording; rows with 2, 2, 3 facts
 - neighbour: Mfanyakazi akifa kwa jeraha la ajali kazini, Mfuko wa Fidia (WCF) hulipa gharama za mazishi zinazofaa, kwa kiasi cha chini kati ya gharama halisi na kiwango cha juu kilichowekwa. Kiasi na utaratibu hubainishwa na Mkurugenzi Mkuu kupitia miongozo; kiasi hakijatajwa hapa.
 - neighbour: Nawezaje kurejeshewa VAT (VAT refund)? Kwa kawaida VAT ya ziada hubebwa mbele hadi vipindi 6. Marejesho ya pesa hupewa mwenye 50% au zaidi ya mauzo au pembejeo zake za zero-rated, au Kamishna akiridhika kuwa biashara yake mara kwa mara ina VAT ya ziada (Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22_0bb8d05e452b`
 
@@ -61,7 +61,7 @@ topic wcf, real-user wording; rows with 2, 3, 1 facts
 - neighbour: Mfanyakazi ameumia, nina siku ngapi za kupeleka taarifa ya ajali? Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue ajali; mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi.
 - neighbour: Nani anatakiwa kuomba TIN? Mtu yeyote anayeanza ajira, biashara au uwekezaji unaoweza kumfanya alipe kodi anaomba TIN ndani ya siku 15 tangu aanze shughuli hiyo (Sheria ya Usimamizi wa Kodi, kama ilivyobadilishwa na Sheria ya Fedha 2026).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22_c1af0db0ba2c`
 
@@ -74,7 +74,7 @@ topic wcf, formal wording; rows with 2, 3 facts
 - neighbour: Kamishna Mkuu wa TRA akiridhika kuwa kuna sababu ya msingi, anaweza kusamehe riba au adhabu yote au sehemu yake.
 - neighbour: Kila mwaka mwajiri anawasilisha kwa Mkurugenzi Mkuu wa WCF ritani ya mapato ya wafanyakazi (return of earnings, Fomu WCR-3) ifikapo tarehe 31 Machi, pamoja na taarifa ya mapato ya mwaka ya kila mfanyakazi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_5811969a5393`
 
@@ -88,7 +88,7 @@ topic wcf, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Mtu anayemsaidia, kumshawishi au kumshauri mtu mwingine kutenda kosa la kodi, akihukumiwa, anaweza kulipa adhabu ya asilimia 100 ya kodi iliyopungua.
 - neighbour: WCF inakatwa kwenye nini? Kwenye mapato ya wafanyakazi: mshahara wa msingi NA posho zisizobadilika zinazolipwa kila mwezi pamoja nao, si 'fedha taslimu' tu; kiwango asilimia 0.5 kwa mujibu wa WCF, hulipwa kila mwezi. Mwajiri haruhusiwi kumkata mfanyakazi. Thibitisha na WCF.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22_22bde2e05115`
 
@@ -102,7 +102,7 @@ topic wcf, real-user wording; rows with 2, 2, 3 facts
 - neighbour: WCF inalipwa wapi, TRA au WCF? Mwajiri analipa michango ya WCF moja kwa moja kwa Mfuko kupitia portal.wcf.go.tz, si kwa TRA. WCF na SDL ni ushuru tofauti unaokusanywa na taasisi tofauti: WCF ni asilimia 0.5 ya mapato ya mfanyakazi (mshahara wa msingi na posho zisizobadilika), inalipwa Mfuko wa WCF na inagharamia fidia ya majeraha kazini; SDL ni asilimia 3.5 ya jumla ya mapato ghafi (waajiri wenye wafanyakazi 10 au zaidi), inalipwa TRA na inagharamia mafunzo ya ujuzi. Mfanyakazi hachangii WCF; ni kosa la jinai kwa mwajiri kukata mchango wa WCF kutoka kwa mfanyakazi.
 - neighbour: Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22_2500a80ab664`
 
@@ -116,7 +116,7 @@ topic withholding_tax, formal wording; rows with 2, 2, 3 facts
 - neighbour: Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
 - neighbour: Wakala wa kodi ya zuio akishindwa kuzuia kodi anayotakiwa kuzuia, bado analazimika kuilipa TRA kama vile ameizuia, na anaweza kuidai kutoka kwa aliyelipwa. Aliyelipwa naye anawajibika pamoja naye kuilipa ndani ya siku 7 baada ya mwisho wa mwezi ambao alipokea malipo.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22_7ebe8f740271`
 
@@ -129,7 +129,7 @@ topic sdl, real-user wording; rows with 2, 3, 1 facts
 - neighbour: PAYE ya mshahara wa mwezi kwa mkazi inakokotolewaje? Kila ngazi inatozwa kwenye KIASI KINACHOZIDI mwanzo wake: hadi TZS 270,000 = sifuri; 270,001-520,000 = 8% ya kinachozidi 270,000; 520,001-760,000 = TZS 20,000 + 20% ya kinachozidi 520,000; 760,001-1,000,000 = TZS 68,000 + 25% ya kinachozidi 760,000; zaidi ya 1,000,000 = TZS 128,000 + 30% ya kinachozidi 1,000,000 (TRA 2025/26).
 - neighbour: SDL, ambayo huitwa pia "mafunzo": kiwango cha mafunzo ni asilimia tatu na nusu (asilimia 3.5) ya mishahara ya wafanyakazi. Si asilimia 4, si asilimia 2.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22_0a6c5e8e1b31`
 
@@ -140,4 +140,4 @@ topic withholding_tax, real-user wording; rows with 2 facts
 - **fact (marked):** Zuio la kodi la mirabaha ni asilimia ngapi? Asilimia 15 kwa wakazi na wasio wakazi; mirabaha ya filamu, kanda za video na kurekodi sauti ni asilimia 10. Mirabaha inayolipwa kwa klabu ya michezo ya mkazi au Shirikisho la Mpira wa Miguu Tanzania haina kiwango tofauti tangu 1 Julai 2026: ni asilimia 15 kama mirabaha mingine (Sheria ya Fedha 2026; Sheria ya Kodi ya Mapato).
 - neighbour: Nani anapeleka VAT ya zuio TRA, mnunuzi au muuzaji? Wakala wa kuzuia (mnunuzi anayehitimu) anapeleka VAT ya zuio moja kwa moja TRA, si kupitia ritani ya VAT ya muuzaji. TRA inasema wakala wa kuzuia atazuia asilimia 3 au 6 na kuipeleka kwa Kamishna Mkuu. Muuzaji anapokea cheti cha VAT ya zuio kama uthibitisho kwamba kiasi kilichozuiwa kimepelekwa, na anakipunguza kama kodi ya mauzo iliyozuiwa kwenye ritani yake ya VAT (Sheria ya Fedha 2025). Msingi wa hesabu ni thamani ya mauzo (ankara bila VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

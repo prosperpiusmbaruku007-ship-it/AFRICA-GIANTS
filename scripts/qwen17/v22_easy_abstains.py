@@ -5,7 +5,7 @@ WHY: 26-36% of the abstain rows show a same-topic fact; the shape check needs 41
 WHAT MAY LEAVE: a v21 abstain row that shows NO fact on its question's topic. Lowest word overlap between the question and the shown facts first. A row written for v22 never leaves.
 GUARDRAILS, the founder's: (b) no abstain pattern loses more than half its v21 rows, and a row already gone for another reason counts as lost; (c) every topic keeps at least 60% of its abstain rows, counted with the minimal pairs and again without them.
 A size that cannot reach 41% inside the guardrails stops the removal: no row leaves, and the report says what was possible and what the founder can choose.
-TOPICS: the shape check does not know the facts whose text changed and counts them as off-topic. Here the index itself gives the topic, so a row with an on-topic fact is never taken; the 41% is counted as the check counts."""
+TOPICS: the shape check was taught the changed facts first (founder, choice 1, 2027-01-01), so it and this file see the same topics; its limits did not change."""
 import collections
 import io
 import json
@@ -32,7 +32,7 @@ def overlap(question, facts):
 
 def choose(rows, v21_counts):
     """([ids in the order they leave], {facts shown: [wanted, taken]}).
-    `rows`: every planned abstain row, {id, pattern (None for a v22 row), topic, k, same (as the check counts), pair, easy, overlap}. `v21_counts`: {pattern: rows in v21}"""
+    `rows`: every planned abstain row, {id, pattern (None for a v22 row), topic, k, same (the check sees a fact on the topic), pair, easy, overlap}. `v21_counts`: {pattern: rows in v21}"""
     want = {}
     for k in sorted({r["k"] for r in rows}):
         g = [r for r in rows if r["k"] == k and not r["pair"]]
@@ -73,6 +73,7 @@ def table():
     now = {old[k]: t for k, t in zip(keys, texts) if old[k] != t}
     key_of = {**ctx["by_text"], **{t: k for k, t in zip(keys, texts) if t in now.values()}}
     kt, key, _chk = C._topics()
+    final = C.final_index_topics()
     abstains = lambda r: r["kind"] == "answer" and not json.loads(r["messages"][-1]["content"])["covers"]      # noqa: E731
     counts = collections.Counter(r["v21_family"] for r in v21 if abstains(r))
     out, writer, by = [], 0, {r["id"]: r for r in v21}
@@ -83,21 +84,14 @@ def table():
         i = r["id"] if r["id"] in by else r["v22_from"] if r.get("v22_kind") == "reread" else None      # a re-read row is the v21 row with a new text
         facts = [now.get(f, f) for f in r["facts"]]
         topics = [ctx["topic_of"].get(key_of.get(f)) for f in facts]
-        out.append({"id": i or r["id"], "pattern": by[i]["v21_family"] if i else None, "topic": r["topic"], "k": len(facts), "same": r["topic"] in [kt.get(key(f)) for f in facts], "pair": bool(r.get("pair_id")),
+        out.append({"id": i or r["id"], "pattern": by[i]["v21_family"] if i else None, "topic": r["topic"], "k": len(facts), "same": r["topic"] in [kt.get(key(f)) or final.get(f) for f in facts], "pair": bool(r.get("pair_id")),
                     "on_topic": r["topic"] in topics, "easy": bool(i) and None not in topics and r["topic"] not in topics, "overlap": round(overlap(r["question"], facts), 4)})
     return out, counts, writer
 
 
-def options(rows, counts):
-    """what would clear 41%, for the founder: {name: ([ids], sizes)}"""
-    left = collections.Counter(r["pattern"] for r in rows if r["pattern"])
-    apart = {p: max(0, 2 * (left[p] - math.floor(HALF * n))) for p, n in counts.items()}      # a floor of left - half of v21: rows gone earlier are not counted
-    return {"as the check counts": choose(rows, counts), "facts seen": choose([dict(r, same=r["on_topic"]) for r in rows], counts), "earlier losses apart": choose(rows, apart)}
-
-
 def report(rows, counts, writer):
-    opts = options(rows, counts)
-    gone, sizes = opts["as the check counts"]
+    gone, sizes = choose(rows, counts)
+    order = gone
     short = {k: v for k, v in sizes.items() if v[1] < v[0]}
     gone = set(gone)
     after = [r for r in rows if r["id"] not in gone]
@@ -111,23 +105,15 @@ def report(rows, counts, writer):
         L += ["**%d v21 rows leave.** Founder with the advisor, 2027-01-01, before training." % len(gone), ""]
     L += ["A row may go only if it shows no fact on its question's topic. Lowest word overlap first (the highest taken: %.2f)." % max([r["overlap"] for r in rows if r["id"] in gone] or [0]), "",
           "**Refusals among the writer's rows:** %d of %d (%.1f%%) before, %d of %d (%.1f%%) after. v21 had 20.0%%." % (len(rows), writer, share(()), len(after), writer - len(gone), share(gone)), "",
-          "## By facts shown (pairs apart, as the shape check counts)", "", "| facts | before | with a same-topic fact | wanted out | can go | after | share after | needed |", "|---|---|---|---|---|---|---|---|"]
+          "## By facts shown (pairs apart, as the shape check counts)", "", "| facts | before | with a same-topic fact | wanted out | out | after | share after | needed |", "|---|---|---|---|---|---|---|---|"]
     for k in sorted(sizes):
         b, a, s = n(rows, k=k, pair=False), n(after, k=k, pair=False), n(after, k=k, pair=False, same=True)
         L.append("| %d | %d | %d (%s) | %d | %d | %d | **%.1f%%** | 41%% |" % (k, b, s, pct(s, b), sizes[k][0], b - a, a, 100 * s / a))
-    L += ["", "## By pattern (guardrail: no pattern loses more than half of its v21 rows)", "", "| pattern | v21 | before | can go | after | kept of v21 |", "|---|---|---|---|---|---|"]
+    L += ["", "## By pattern (guardrail: no pattern loses more than half of its v21 rows)", "", "| pattern | v21 | before | out | after | kept of v21 |", "|---|---|---|---|---|---|"]
     L += ["| %s | %d | %d | %d | %d | %s |" % (p, counts[p], n(rows, pattern=p), n(rows, pattern=p) - n(after, pattern=p), n(after, pattern=p), pct(n(after, pattern=p), counts[p])) for p in sorted(counts)]
-    L += ["", "\"Before\" is smaller than v21 where rows left earlier (the valid file, rows that a hard abstain replaces). They count as lost.", "", "## By topic (guardrail: at least 60% stay)", "", "| topic | before | can go | after | kept | kept, pairs apart |", "|---|---|---|---|---|---|"]
+    L += ["", "\"Before\" is smaller than v21 where rows left earlier (the valid file, rows that a hard abstain replaces). They count as lost.", "", "## By topic (guardrail: at least 60% stay)", "", "| topic | before | out | after | kept | kept, pairs apart |", "|---|---|---|---|---|---|"]
     L += ["| %s | %d | %d | %d | %s | %s |" % (t, n(rows, topic=t), n(rows, topic=t) - n(after, topic=t), n(after, topic=t), pct(n(after, topic=t), n(rows, topic=t)), pct(n(after, topic=t, pair=False), n(rows, topic=t, pair=False))) for t in sorted({r["topic"] for r in rows})]
-    if short:
-        unseen = [r for r in rows if r["on_topic"] and not r["same"] and not r["pair"]]
-        L += ["", "## What the founder can choose", "", "The shape check does not recognise the facts whose text is new since v20, so it counts **%d rows that do show a same-topic fact** as if they did not (%s with 1, 2, 3 facts). %d of them were written for v22." % (len(unseen), " / ".join(str(n(unseen, k=k)) for k in sorted(sizes)), sum(r["pattern"] is None for r in unseen)), "",
-              "| choice | rows out (1 / 2 / 3 facts) | reaches 41% | refusal share after | most any pattern has lost of its v21 rows |", "|---|---|---|---|---|"]
-        for name, key in (("**1.** Let the check see every fact of the v22 index; its limits stay", "facts seen"), ("**2.** Keep the check; count only the rows that leave now against the half", "earlier losses apart")):
-            o, z = opts[key]
-            left = collections.Counter(r["pattern"] for r in rows if r["pattern"] and r["id"] not in set(o))
-            L.append("| %s | %d (%s) | %s | %.1f%% | %.0f%% |" % (name, len(o), " / ".join(str(z[k][1]) for k in sorted(z)), "yes" if all(a <= b for a, b in z.values()) else "no", share(o), max(100 * (1 - left[p] / counts[p]) for p in counts)))
-    return "\n".join(L) + "\n", list(opts["as the check counts"][0]) if not short else None, sizes
+    return "\n".join(L) + "\n", None if short else order, sizes
 
 
 def outputs():

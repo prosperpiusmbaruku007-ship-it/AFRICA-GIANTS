@@ -20,7 +20,7 @@ SIGNED:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: Adhabu kwa raia wa Tanzania anayemsaidia mgeni kukiuka GN487A: faini ya TZS 5,000,000 (milioni tano) AU kifungo kisichozidi miezi 3.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22r_30b66137e959`
 
@@ -30,7 +30,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: NSSF hulipa msaada wa mazishi kwa mwanafamilia aliyegharamia mazishi ya mwanachama aliyefariki, kwa gharama halisi isiyozidi kikomo kinachowekwa na Bodi ya Wadhamini. Mwanachama lazima awe amechangia ndani ya miezi 12 kabla ya kifo, na dai lifanywe ndani ya siku 60 tangu kifo. Vikomo vya sasa kulingana na mchango wa kila mwezi: chini ya shilingi 30,000: 150,000; 30,001-80,000: 300,000; 80,001-160,000: 400,000; 160,001-240,000: 500,000; zaidi ya 240,000: 600,000.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22r_dd30636cfdce`
 
@@ -38,7 +38,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 120 × TZS 12,000 = TZS 1,440,000, kisha 18% × TZS 1,440,000 = TZS 259,200. Hivyo VAT ya order ni TZS 259,200.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22r_a26b0a2fa7e7`
 
@@ -47,7 +47,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Kizingiti cha kusajili VAT ni mauzo ya kiasi gani kwa mwaka? Mauzo ya TZS 200,000,000 kwa miezi 12 (GN 448Y ya 2023; Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22r_8e1d7c0cd74e`
 
@@ -55,7 +55,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 1,500,000 = TZS 270,000, kisha TZS 1,500,000 + TZS 270,000 = TZS 1,770,000. Hivyo na VAT bill inakuwa TZS 1,770,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22r_af4550d54075`
 
@@ -65,7 +65,7 @@ VERDICT:
 - fact 2: Kibali cha ukazi Class C ni cha nani? Ni cha watafiti, wastaafu, wamisionari, wafanyakazi wa zamani wanaomaliza shughuli zao, watu wanaopata matibabu, wajitolea, wanafunzi wa mafunzo kwa vitendo (intern), wahusika au mashahidi mahakamani, wanunuzi wa mali isiyohamishika, na makundi mengine yanayofanana; si cha wafanyakazi wa kigeni walioajiriwa.
 - fact 3: BRELA inakataa jina la kampuni kwa msingi gani wa kufanana? BRELA haitumii asilimia ya kufanana kama sheria ya kukataa jina. Kipimo cha kisheria ni cha ubora: jina linakataliwa likiwa sawa au linalofanana na jina lililopo kiasi kwamba linaweza kupotosha umma, au halifai vinginevyo, kwa uamuzi wa Msajili (Kanuni za Makampuni 2006; Sheria ya Makampuni; Sheria ya Majina ya Biashara (Usajili)). Asilimia 50 inayotajwa mara nyingi ni kiashiria cha kufanana kwenye mfumo wa usajili mtandaoni wa BOS (zamani ORS), si kiwango cha kisheria.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22r_3dfbf67a2cd4`
 
@@ -74,7 +74,7 @@ VERDICT:
 - fact 1: NSSF jumla: asilimia 20 ya mshahara (10% mwajiri + 10% mfanyakazi). Tovuti sahihi ni nssf.go.tz (si nssf.or.tz).
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22r_2b63e565fa8b`
 
@@ -84,7 +84,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiashara anayejitegemea), wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF). Je, aliyejiajiri anaweza kujiunga mwenyewe? Sheria haisemi kama ni lazima au kwa hiari: thibitisha na NSSF.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22r_b978bb8562ab`
 
@@ -94,7 +94,7 @@ VERDICT:
 - fact 2: Ninahitaji michango mingapi ili kupata pensheni ya kustaafu ya NSSF? Angalau michango 180 ya kila mwezi (Sheria ya NSSF).
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22r_4de539d30290`
 
@@ -102,7 +102,7 @@ VERDICT:
 - **reply:** Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22r_74675b0c9d7b`
 
@@ -112,7 +112,7 @@ VERDICT:
 - fact 2: Pamoja na katiba ya kampuni (memorandum na articles) unawasilisha kwa Msajili taarifa ya wakurugenzi wa kwanza na katibu wa kwanza: namba ya NIDA, TIN, barua pepe, anwani, simu (pasi ya kusafiria kwa wageni), na ofisi iliyosajiliwa. Pia unawasilisha rekodi za wamiliki manufaa (beneficial owners): majina, tarehe na mahali pa kuzaliwa, simu, utaifa na kitambulisho, anwani, kazi, aina ya maslahi, na kiapo kama ni mtu mwenye nafasi ya kisiasa (PEP).
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 12. `v22r_e61fadd4cd58`
 
@@ -120,7 +120,7 @@ VERDICT:
 - **reply:** VAT ya bidhaa ni asilimia 18: 18% × TZS 2,800,000 = TZS 504,000, kisha TZS 2,800,000 + TZS 504,000 = TZS 3,304,000. Hivyo jumla na VAT ni TZS 3,304,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22r_cdd05be94d7c`
 
@@ -128,7 +128,7 @@ VERDICT:
 - **reply:** VAT ya bidhaa ni asilimia 18: 18% × TZS 1,500,000 = TZS 270,000, kisha TZS 1,500,000 + TZS 270,000 = TZS 1,770,000. Hivyo bei ikiwa na VAT ni TZS 1,770,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22r_38c339012c6d`
 
@@ -137,7 +137,7 @@ VERDICT:
 - fact 1: Mteja amenunua kwa kiasi kidogo tu (mfano shilingi 2,000) -- nampa risiti ya mashine (EFD)? Anayetakiwa kutumia EFD anatoa risiti ya mashine KWA KILA muamala, bila kujali kiasi kidogo kiasi gani -- hakuna kiwango cha chini cha muamala.
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22r_0a5dc2fbbd60`
 
@@ -145,7 +145,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22r_287180812ee6`
 
@@ -153,7 +153,7 @@ VERDICT:
 - **reply:** Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22r_d5954713c8db`
 
@@ -162,7 +162,7 @@ VERDICT:
 - fact 1: Vitabu na vifaa vya elimu vinatozwa VAT? Vimesamehewa VAT: vitabu vilivyochapishwa, kamusi na ensaiklopidia, magazeti yanayochapishwa na kuchapishwa nchini na mtu mwenye leseni (tangu Sheria ya Fedha 2025), ramani, karatasi za maswali na za majibu ya mtihani, na chati za kufundishia (Sheria ya VAT).
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22r_168b89f00428`
 
@@ -172,7 +172,7 @@ VERDICT:
 - fact 2: Mashauriano ya kupunguza wafanyakazi yasipofikia makubaliano, jambo hupelekwa kwenye usuluhishi (mediation) chini ya Sheria. Usuluhishi ukishindwa, hupelekwa kwenye uamuzi wa msuluhishi (arbitration) unaomalizika ndani ya siku 30, na katika kipindi hicho kupunguza wafanyakazi hakuanzi kutekelezwa. Wafanyakazi wasioridhika wakienda Mahakama ya Kazi kuomba mapitio, mwajiri anaweza kuendelea kuwapunguza.
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22r_555e0b42d774`
 
@@ -182,7 +182,7 @@ VERDICT:
 - fact 2: GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22r_1d318811f3b4`
 
@@ -190,7 +190,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 250,000 = TZS 45,000, kisha TZS 250,000 + TZS 45,000 = TZS 295,000. Hivyo customer anatoa jumla ya TZS 295,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22r_b8e14a3acb78`
 
@@ -198,7 +198,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 260 × TZS 54,000 = TZS 14,040,000, kisha 18% × TZS 14,040,000 = TZS 2,527,200. Hivyo VAT ya ndoo zote ni TZS 2,527,200.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22r_feba76a7f9b0`
 
@@ -207,7 +207,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Daktari au kliniki inatozwa VAT? Huduma za afya ni msamaha zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uliza TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22r_a9094df20d19`
 
@@ -215,7 +215,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 950,000 = TZS 171,000, kisha TZS 950,000 + TZS 171,000 = TZS 1,121,000. Hivyo ni TZS 1,121,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22r_ed86867999db`
 
@@ -223,7 +223,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 500 × TZS 17,000 = TZS 8,500,000, kisha 18% × TZS 8,500,000 = TZS 1,530,000. Hivyo VAT inayoingia kwenye bill ni TZS 1,530,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 25. `v22r_1566d3ef6302`
 
@@ -231,7 +231,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 1,350,000 = TZS 243,000. Hivyo VAT yake ni TZS 243,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22r_8241d6aa8952`
 
@@ -239,7 +239,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 4,100,000 = TZS 738,000, kisha TZS 4,100,000 + TZS 738,000 = TZS 4,838,000. Hivyo mteja atalipa jumla ya TZS 4,838,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22r_57b795ef75d0`
 
@@ -247,7 +247,7 @@ VERDICT:
 - **reply:** VAT ni asilimia 18: 18% × TZS 2,250,000 = TZS 405,000. Hivyo VAT ni TZS 405,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22r_ef4c69094125`
 
@@ -256,7 +256,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma (Sheria ya Fedha 2026). Kiwango cha bidhaa ni 3% na cha huduma ni 6%.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22r_0c12a5d7e37c`
 
@@ -264,7 +264,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 35 × TZS 62,000 = TZS 2,170,000, kisha 18% × TZS 2,170,000 = TZS 390,600. Hivyo VAT ya stock hiyo ni TZS 390,600.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22r_1467779c4e04`
 
@@ -273,7 +273,7 @@ VERDICT:
 - fact 1: Ushuru wa hoteli (hotel levy) wa Tanzania Bara ni asilimia 2 ya malipo ya nyumba ya wageni anayolipa mgeni.
 - fact 2: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22r_340a9a514560`
 
@@ -281,7 +281,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 2,150,000 = TZS 387,000. Hivyo inaongeza VAT ya TZS 387,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22r_91f10cde4033`
 
@@ -289,7 +289,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 5,500,000 = TZS 990,000, kisha TZS 5,500,000 + TZS 990,000 = TZS 6,490,000. Hivyo invoice ya mwisho iwe TZS 6,490,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22r_ae69900c6748`
 
@@ -299,7 +299,7 @@ VERDICT:
 - fact 2: Jina la sasa la mamlaka ya dawa ni lipi? Ni TMDA (Tanzania Medicines and Medical Devices Authority); TFDA haipo tena.
 - fact 3: GN 487A imetolewa chini ya sheria gani? Imetolewa chini ya Sheria ya Leseni za Biashara.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22r_7e9ee414609e`
 
@@ -307,7 +307,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 1,150,000 = TZS 207,000. Hivyo VAT inayoongezwa ni TZS 207,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22r_85841de6d518`
 
@@ -317,7 +317,7 @@ VERDICT:
 - fact 2: Faini ya juu kabisa kwa kosa la NSSF ni TZS 10,000,000 (shilingi milioni kumi), au kifungo cha hadi miaka miwili, au vyote viwili. SI TZS 100,000 — kiwango hicho kimepitwa na wakati.
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 36. `v22r_50973b730f8a`
 
@@ -327,7 +327,7 @@ VERDICT:
 - fact 2: VAT ya zuio inapelekwa TRA lini? Inapelekwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, kuanzia 1 Julai 2026 (Sheria ya Fedha 2026, Kifungu 95). Taarifa ya VAT ya zuio, ambayo ni wajibu mpya tofauti, pia inawasilishwa ndani ya siku 10 za mwezi unaofuata kipindi cha kodi.
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 37. `v22r_3734dccc8c12`
 
@@ -336,7 +336,7 @@ VERDICT:
 - fact 1: **NEW `vat_standard_rate`** (above)
 - fact 2: Kodi ya kampuni Tanzania ni asilimia 30 kwa kampuni za kawaida. Kampuni zilizoorodheshwa DSE (Soko la Hisa la Dar es Salaam) zenye angalau asilimia 25 ya hisa zao kwa umma hulipa asilimia 25 kwa miaka mitatu tangu tarehe ya kuorodheshwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 38. `v22r_f4f084fd91ff`
 
@@ -344,7 +344,7 @@ VERDICT:
 - **reply:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma ni asilimia 18: 18% × TZS 7,800,000 = TZS 1,404,000, kisha TZS 7,800,000 + TZS 1,404,000 = TZS 9,204,000. Hivyo na VAT itasoma TZS 9,204,000.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 39. `v22r_cbcafe222e80`
 
@@ -354,7 +354,7 @@ VERDICT:
 - fact 2: **NEW `vat_standard_rate`** (above)
 - fact 3: Ritani ya VAT inawasilishwa lini? Ritani ya VAT ya mauzo ya ndani (yasiyo ya kuagiza kutoka nje) inatakiwa ifikapo tarehe 20 ya mwezi unaofuata kipindi cha kodi, ambayo ndiyo tarehe VAT yenyewe inapolipwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 40. `v22r_b4fa8656ddb1`
 
@@ -364,4 +364,4 @@ VERDICT:
 - fact 2: Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
 - fact 3: **NEW `vat_standard_rate`** (above)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

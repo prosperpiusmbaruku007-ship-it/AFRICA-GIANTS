@@ -14,7 +14,9 @@ for _p in (REPO, os.path.join(REPO, "scripts"), os.path.join(REPO, "scripts", "q
         sys.path.insert(0, _p)
 import build_v22_reads as B  # noqa: E402
 import build_v22_rereads as RR  # noqa: E402
+import shape_check as SC  # noqa: E402
 import v22_easy_abstains as EA  # noqa: E402
+import v22_extra as X  # noqa: E402
 import v22_index_draft as ID  # noqa: E402
 import v22_index_final as FI  # noqa: E402
 import v22_index_revisions as RV  # noqa: E402
@@ -122,13 +124,18 @@ def test_the_committed_report_is_current_and_says_whether_rows_left():
     assert (EA.OUT in got) == os.path.exists(EA.OUT) == ("STOPPED" not in got[EA.REPORT])
 
 
-def test_no_choice_breaks_a_guardrail():
-    rows, counts, _w = EA.table()
+def test_the_removal_breaks_no_guardrail_and_clears_the_check():
+    rows, counts = EA.table()[:2]
     at, every = {r["id"]: r for r in rows}, collections.Counter(r["topic"] for r in rows)
     left = collections.Counter(r["pattern"] for r in rows if r["pattern"])
-    opts = EA.options(rows, counts)
-    for name in ("as the check counts", "facts seen"):
-        gone, _s = opts[name]
-        p, t = collections.Counter(at[i]["pattern"] for i in gone), collections.Counter(at[i]["topic"] for i in gone)
-        assert all(2 * (left[x] - p[x]) >= counts[x] for x in counts) and all(every[x] - t[x] >= 0.6 * every[x] for x in every)
-        assert all(at[i]["easy"] and not at[i]["on_topic"] for i in gone)
+    gone, _s = EA.choose(rows, counts)
+    p, t = collections.Counter(at[i]["pattern"] for i in gone), collections.Counter(at[i]["topic"] for i in gone)
+    assert all(2 * (left[x] - p[x]) >= counts[x] for x in counts) and all(every[x] - t[x] >= 0.6 * every[x] for x in every)
+    assert gone and all(at[i]["easy"] and not at[i]["on_topic"] for i in gone)
+    assert not X.shapes_report()["flags"]
+
+
+def test_the_check_knows_the_topic_of_every_final_text():
+    final = SC.final_index_topics()
+    changed = [t for k, t in zip(*FI.load_frozen()) if k in ("vat_standard_rate", "vat_reduced_rates")]
+    assert len(final) >= 380 and [final[t] for t in changed] == ["vat", "vat"]

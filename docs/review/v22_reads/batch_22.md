@@ -2,7 +2,7 @@
 
 Reader: **advisor first; the founder signs after.**
 
-For each card: does the **marked fact** answer **both** parts? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?
+For each card: does the **marked fact** answer **both parts**? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.
 
@@ -20,7 +20,7 @@ topic non_citizen_rules, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Shughuli ya 14 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Umiliki au uendeshaji wa mashine au vifaa vya kamari, isipokuwa ndani ya majengo ya kasino.
 - neighbour: Nalipa SDL kwa fomu gani? Jina la fomu halijathibitishwa: ritani ya SDL inawasilishwa TRA kupitia IDRAS na malipo kwa Kamishna kufikia tarehe 7. ITX 300.01.E ni ya mwongozo wa zamani, si uhakika. Thibitisha na TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_e45d753db563`
 
@@ -34,7 +34,7 @@ topic nssf, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Nimekosea kuingiza taarifa kwenye mashine ya EFD, nirekebishe vipi? Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe; wakati huo huo ingiza taarifa sahihi kwenye mashine na umpe mteja risiti sahihi (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 - neighbour: Ninahitaji michango mingapi ili kupata pensheni ya kustaafu ya NSSF? Angalau michango 180 ya kila mwezi (Sheria ya NSSF).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 3. `v22_59e335393472`
 
@@ -48,7 +48,7 @@ topic nssf, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Mwajiri analipa michango ya NSSF ya kila mwezi kupitia GePG, kisha anapeleka hati ya kuthibitisha malipo (NSSF/CON.05) kwenye ofisi ya NSSF, ana kwa ana au kwa njia ya kielektroniki.
 - neighbour: Shughuli ya 1 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uuzaji wa bidhaa kwa jumla na rejareja, ukiondoa supermarket, maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 4. `v22_c60eb3577350`
 
@@ -61,7 +61,7 @@ topic nssf, real-user wording; rows with 2, 3, 1 facts
 - neighbour: NSSF inamhusu nani? Sheria inahusu Tanzania Bara: walioajiriwa katika sekta binafsi, waliojiajiri (mfanyabiashara anayejitegemea), wageni walioajiriwa Tanzania Bara, na walioajiriwa katika mashirika ya kimataifa yanayofanya kazi Tanzania Bara; Waziri anaweza kutaja makundi mengine (Sheria ya NSSF). Je, aliyejiajiri anaweza kujiunga mwenyewe? Sheria haisemi kama ni lazima au kwa hiari: thibitisha na NSSF.
 - neighbour: Mwajiri anajisajili WCF kwa njia ya mtandao (portal.wcf.go.tz) au kwa kujaza fomu za usajili WCR-1 na WCR-2 na kuziwasilisha kwenye ofisi ya Mfuko iliyo karibu naye. Mwajiri mpya anatakiwa kujisajili ndani ya siku 30 tangu aajiri mfanyakazi wa kwanza (ukurasa wa WCF); na mwajiri anayeanza biashara baada ya Februari anawasilisha taarifa zake kwa Fomu WCR-2 ndani ya siku saba za kazi (Kanuni za Fidia kwa Wafanyakazi, 2016).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 5. `v22_4e94e669c21c`
 
@@ -74,7 +74,7 @@ topic nssf, formal wording; rows with 2, 3 facts
 - neighbour: Nikichelewa kulipa PAYE adhabu ni nini? Kwa kila mwezi au sehemu ya mwezi: 2.5% ya kiasi ambacho hakijalipwa, au TZS 100,000 kwa mtu binafsi (currency points 5) au TZS 300,000 kwa kampuni (currency points 15), kinachozidi. Currency point moja ni TZS 20,000. Thibitisha kiasi na TRA (Sheria ya Usimamizi wa Kodi).
 - neighbour: NSSF inatakiwa kulipa pensheni ya kustaafu ndani ya muda gani? Ndani ya siku 60 baada ya tarehe ya kustaafu (Sheria ya NSSF).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_fc3604899ef4`
 
@@ -88,7 +88,7 @@ topic osha, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Marekebisho ya Kanuni za Fidia kwa Wafanyakazi ni yapi? Ni Kanuni za Fidia kwa Wafanyakazi (Marekebisho) za mwaka 2021 (Workers Compensation (Amendment) Regulations, 2021), Tangazo la Serikali Na. 668, lililochapishwa 10 Septemba 2021.
 - neighbour: Ada ya ukaguzi wa umeme OSHA kwa VITUO VYA MAFUTA VIJIJINI (majaribio manne: Polarity, Continuity, Earth Resistance, Insulation Test) ilipunguzwa mwaka 2025 kutoka TZS 650,000 hadi TZS 150,000 ili kuhamasisha uwekezaji vijijini. Hii SI ada ya jumla ya ukaguzi wa umeme kwa maeneo yote ya kazi -- kila kiwanda/eneo la kazi linalotumia umeme linahitajika kukaguliwa KILA MWAKA chini ya Cap.297, kwa ada tofauti isiyothibitishwa (si TZS 650,000 wala 150,000).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 7. `v22_7bec8ccaedb7`
 
@@ -102,7 +102,7 @@ topic osha, formal wording; rows with 2, 2, 3 facts
 - neighbour: OSHA Tanzania: kila mwajiri lazima asajili mahali pa kazi na OSHA. Sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
 - neighbour: Adhabu na faini nyingi za kodi hupimwa kwa "sarafu" (currency point); sarafu moja ni shilingi 20,000.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 8. `v22_edf2c348508d`
 
@@ -116,7 +116,7 @@ topic osha, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Leseni ya biashara inagharimu kiasi gani? Ada imepangwa kitaifa chini ya Sheria ya Leseni za Biashara, lakini leseni hutolewa na kukusanywa na halmashauri, na halmashauri hairuhusiwi kutoza zaidi ya ada iliyopangwa. Ada hutegemea aina ya biashara na eneo (jiji au manispaa, wilaya au mji, au kijiji) na kama ni leseni kuu au ya tawi. Uliza halmashauri yako kwa ada ya aina yako.
 - neighbour: Adhabu ya kuendesha mahali pa kazi bila usajili wa OSHA au bila leseni ya utii ni ipi? Faini ya TZS 1,000,000 hadi TZS 5,000,000, AU kifungo hadi miezi 12, AU vyote viwili; kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku (Sheria ya Afya na Usalama Mahali pa Kazi).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 9. `v22_8e7bed3013c2`
 
@@ -129,7 +129,7 @@ topic paye, formal wording; rows with 2, 3, 1 facts
 - neighbour: Nimesahau kukata NSSF ya mfanyakazi mwezi huu, naweza kuikata baadaye? Ndiyo, ndani ya mipaka: mwajiri anakata sehemu ya mfanyakazi ya NSSF kutoka mshahara wa mwezi wa michango husika, au kutoka mshahara wa kipindi chochote ndani ya miezi 6 baada ya mwezi huo kuisha, si vinginevyo. Akikata baada ya mwezi huo, akate kwa awamu zisizopungua nne takriban sawa, isipokuwa mfanyakazi akubali awamu chache au mkupuo mmoja. Sehemu aliyokata anaishikilia kwa amana kwa ajili ya Mfuko (Sheria ya NSSF).
 - neighbour: Mfanyakazi asiye mkazi analipa PAYE kwa kiwango gani? Analipa kiwango kimoja cha asilimia 15; ni kodi ya mwisho ya zuio (final withholding), si viwango vya ngazi vya wakazi (Sheria ya Kodi ya Mapato).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 10. `v22_591ef477bb61`
 
@@ -140,7 +140,7 @@ topic paye, real-user wording; rows with 2 facts
 - **fact (marked):** Mfano wa hesabu ya PAYE: PAYE kwa mshahara wa TZS 800,000 kwa mwezi (mkazi). Mshahara huu uko kwenye ngazi ya TZS 760,001 hadi 1,000,000: TZS 68,000 + asilimia 25 ya kinachozidi 760,000 (TZS 40,000) = TZS 68,000 + TZS 10,000 = TZS 78,000.
 - neighbour: Shughuli ya 8 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uongozaji wa watalii ndani ya nchi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 11. `v22_b4d56bee1be2`
 
@@ -152,7 +152,7 @@ topic sdl, real-user wording; rows with 2, 2 facts
 - neighbour: Nani analipa SDL? SDL inalipwa na mwajiri peke yake; haikatwi kwenye mshahara wa mfanyakazi.
 - neighbour: Shughuli ya 10 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uendeshaji wa makumbusho au maduka ya curio.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 12. `v22_2ae684db0667`
 
@@ -164,7 +164,7 @@ topic tax_administration, formal wording; rows with 2, 2 facts
 - neighbour: Shughuli ya 6 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Uchimbaji mdogo wa madini (small-scale mining).
 - neighbour: Nitapataje TIN? Mtu anayekuwa na uwezekano wa kulipa kodi kwa sababu ya ajira, kufanya biashara au uwekezaji aombe Namba ya Mlipakodi (TIN) kwa TRA ndani ya siku 15 tangu aanze shughuli hiyo, akiwa na ushahidi wa utambulisho. Mtu ana TIN moja tu kwa kodi zote; raia mwenye NIDA hupewa TIN iliyounganishwa na namba yake ya NIDA. TRA inaweza kutoa TIN ndani ya siku 7 tangu ombi (Sheria ya Usimamizi wa Kodi).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 13. `v22_d6fc5e2cc1aa`
 
@@ -176,7 +176,7 @@ topic tax_administration, real-user wording; rows with 2, 2 facts
 - neighbour: Ukitoa taarifa ya uongo au ya kupotosha kwa afisa wa TRA, adhabu ni asilimia 50 ya kodi iliyopungua ukiwa huna sababu ya msingi, au asilimia 75 ikiwa ulifanya hivyo kwa makusudi au kwa uzembe mkubwa. Adhabu inaongezeka kwa asilimia 10 mara ya pili au zaidi, na inapungua kwa asilimia 10 ukitoa taarifa mwenyewe kabla TRA hawajaigundua au kabla ya ukaguzi wa kodi unaofuata. Kwa miamala isiyofuata bei ya soko (arm's length) adhabu ni asilimia 100 ya kodi iliyopungua, au asilimia 30 ya marekebisho yaliyotokana na muamala huo, kutegemea kiasi kikubwa zaidi.
 - neighbour: Nimeacha biashara au mauzo yamepungua, nafutaje usajili wa VAT? Ukiacha kabisa kufanya mauzo ya kodi, omba kufutiwa usajili ndani ya siku 14 tangu uache. Ukishindwa kudumisha kizingiti cha usajili unaweza pia kuomba kufutiwa. Ukisajiliwa kwa miezi 12 au zaidi, Kamishna Mkuu akiridhika kwamba hutakiwi kusajiliwa, atakufutia kwa taarifa ya maandishi; ukisajiliwa kwa chini ya miezi 12, anaweza kukufutia akiona inafaa (Sheria ya VAT; Kanuni za VAT 2015).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 14. `v22_e9beb4585776`
 
@@ -187,7 +187,7 @@ topic tax_administration, formal wording; rows with 2, 1 facts
 - **fact (marked):** Kuchelewa kulipa kodi ifikapo tarehe ya mwisho pia ni kosa la jinai. Kodi ikizidi sarafu 50 (shilingi 1,000,000), adhabu ni faini ya sarafu 25 hadi 100 (shilingi 500,000 hadi 2,000,000) au kifungo cha miezi mitatu hadi mwaka mmoja, au vyote viwili. Kwa kodi ndogo, faini ni sarafu 10 hadi 25 (shilingi 200,000 hadi 500,000) au kifungo cha mwezi mmoja hadi miezi mitatu, au vyote viwili.
 - neighbour: Cheti cha mwaka cha zuio la mapato ya ajira kinatolewa lini? Kinatolewa ifikapo tarehe 30 Januari ya mwaka unaofuata, au ndani ya siku 30 tangu ajira iishe kwa mfanyakazi aliyeacha kazi (Sheria ya Kodi ya Mapato). Cheti hiki hakiitwi fomu P9 Tanzania.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 15. `v22_c1ba4e3934cd`
 
@@ -198,7 +198,7 @@ topic tax_administration, real-user wording; rows with 2 facts
 - **fact (marked):** Ukishindwa kutunza kumbukumbu na nyaraka zinazotakiwa na sheria ya kodi, unatozwa adhabu kila mwezi au sehemu ya mwezi ambao kosa linaendelea: sarafu 1 (shilingi 20,000) kwa mtu binafsi na sarafu 10 (shilingi 200,000) kwa kampuni.
 - neighbour: Unalipa kodi za TRA (PAYE, SDL, VAT, kodi ya zuio, kodi ya mapato) kupitia Taxpayer Portal ya TRA (taxpayerportal.tra.go.tz): unaingia kwa TIN yako, unatengeneza control number (namba ya malipo) ya deni husika, kisha unalipa kwa mobile money, benki, kadi au kituo cha malipo kilichoidhinishwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 16. `v22_f30a6bd4e6fd`
 
@@ -210,7 +210,7 @@ topic tax_administration, formal wording; rows with 2, 2 facts
 - neighbour: Je, kuna punguzo la kibinafsi (personal relief) la PAYE? Hakuna punguzo tofauti la kibinafsi la PAYE Tanzania. Kiwango cha sifuri cha TZS 270,000 za kwanza kwa mwezi ndicho kiasi kisichotozwa kodi.
 - neighbour: TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kupinga. Riba na adhabu ni nyongeza ya kodi yenyewe na haziondoi hatari ya kushtakiwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 17. `v22_fb45bdad2b2c`
 
@@ -222,7 +222,7 @@ topic tax_administration, real-user wording; rows with 2, 2 facts
 - neighbour: Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.
 - neighbour: Naweza kudai VAT ya pembejeo kwa gari la kampuni? Hapana kwa gari la abiria, vipuri au matengenezo yake, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari lilinunuliwa kwa kusudi hilo. Burudani nayo haidaiwi (Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 18. `v22_41fd91fe3924`
 
@@ -234,7 +234,7 @@ topic tax_administration, real-user wording; rows with 2, 2 facts
 - neighbour: Hasara za kodi zinapunguzwaje baada ya miaka 4 mfululizo ya hasara? Baada ya miaka 4 mfululizo ya hasara ya kodi, ni asilimia 60 tu ya mapato ya mwaka wa 5 inayoweza kupunguzwa kwa hasara hizo (Sheria ya Fedha 2024).
 - neighbour: Unawasilisha ritani ya kodi mtandaoni kupitia Taxpayer Portal ya TRA, au ana kwa ana kwenye ofisi ya TRA ambako umesajiliwa. Ukikosea ritani, unawasilisha ritani iliyorekebishwa kwa njia hiyo hiyo. Unaweza kuwasilisha ritani za miaka iliyopita, lakini adhabu au riba zinaweza kutozwa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 19. `v22_89fd3e238587`
 
@@ -245,7 +245,7 @@ topic tax_administration, real-user wording; rows with 2, 1 facts
 - **fact (marked):** Ukishindwa kulipa kodi kwa wakati, unaweza kuomba kwa maandishi kwa Kamishna Mkuu kuongezewa muda wa kulipa; akiona sababu ya msingi anaweza kusogeza tarehe ya kulipa kodi yote au sehemu yake, na atakujulisha uamuzi wake kwa maandishi. TRA pia inaruhusu kulipa kwa awamu; ukishindwa kulipa awamu yoyote, deni lote pamoja na riba linadaiwa mara moja.
 - neighbour: Ukishalipa kodi kupitia Taxpayer Portal ya TRA, risiti ya malipo inatolewa kiotomatiki kwenye portal; unaweza pia kuichukua kwenye ofisi ya TRA baada ya kulipa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 20. `v22_74ecc3ed8234`
 
@@ -256,7 +256,7 @@ topic tax_administration, real-user wording; rows with 2 facts
 - **fact (marked):** Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi unaofuata. Ritani ya VAT inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata. Ritani ya kodi ya mapato ya kampuni inawasilishwa ndani ya miezi sita baada ya mwisho wa kipindi cha hesabu; ya mtu binafsi ifikapo tarehe 30 Juni ya mwaka unaofuata mwaka wa mapato.
 - neighbour: Naweza kumpa mtu mwingine mashine yangu ya EFD aitumie? Hapana. Mtumiaji hahamishi mashine ya fiscal kwa mtu mwingine kwa matumizi yoyote wala haruhusu mtu mwingine aitumie. Mashine iwekwe mahali panapofikika na panapoonekana kwa urahisi na wateja kwenye mahali pa kazi, na bango la TRA la kudai risiti libandikwe mahali panapoonekana (Kanuni za Usimamizi wa Kodi 2016, kama zilivyorekebishwa na GN 352J ya 2025).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 21. `v22_ebe6cb8b1be7`
 
@@ -270,7 +270,7 @@ topic tax_administration, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Sheria ya Usimamizi wa Kodi inasema riba ya kodi ambayo haijalipwa inakokotolewa kwa "kiwango cha kisheria", yaani discount rate ya sasa ya Benki Kuu ya Tanzania, kuzidisha kila mwezi. Benki Kuu hutangaza Central Bank Rate (CBR) kila robo mwaka, lakini sijapata tangazo lake linalosema discount rate ya kodi ni asilimia ngapi; uliza TRA kiwango cha sasa kabla ya kukokotoa.
 - neighbour: Kusajili kampuni BRELA mtandaoni: tembelea brela.go.tz au bos.brela.go.tz; ingia kwenye akaunti yako au tengeneza akaunti; chagua huduma mtandao, kisha kampuni, aina ya huduma na aina ya kampuni; jaza taarifa za kampuni; pakia viambatisho; lipa kwa simu au benki. Ombi linashughulikiwa baada ya malipo kupokelewa.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 22. `v22_61c0998ffd72`
 
@@ -284,7 +284,7 @@ topic trademarks_ip, formal wording; rows with 2, 2, 3 facts
 - neighbour: Kanuni za Fidia kwa Wafanyakazi ni zipi? Ni Kanuni za Fidia kwa Wafanyakazi za mwaka 2016 (Workers Compensation Regulations, 2016), Tangazo la Serikali Na. 185 la 2016, lililochapishwa 27 Mei 2016.
 - neighbour: Hakimiliki inasajiliwa wapi, na alama za biashara wapi? Mali bunifu Tanzania inagawanywa kati ya taasisi mbili. BRELA (Wakala wa Usajili wa Biashara na Leseni) inasimamia alama za biashara, hataza na miundo ya viwanda. COSOTA (Copyright Society of Tanzania) inasimamia hakimiliki na haki jirani (haki za ubunifu na haki jirani).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 23. `v22_9e7950de52d0`
 
@@ -298,7 +298,7 @@ topic trademarks_ip, formal wording; rows with 2, 2, 3 facts
 - neighbour: Ada za alama ya biashara (trademark) BRELA: kusajili alama moja TZS 60,000; kuhuisha (renewal) TZS 30,000; mfululizo wa alama — ya kwanza TZS 60,000, zinazofuata TZS 30,000; kuhuisha mfululizo — ya kwanza TZS 30,000, zinazofuata TZS 10,000; taarifa ya pingamizi TZS 60,000; kujibu pingamizi TZS 50,000; kusikiliza pingamizi TZS 70,000; maelezo ya uamuzi TZS 50,000; kusajili mmiliki mpya TZS 50,000; kubadili mmiliki au mtumiaji TZS 50,000; kubadili anwani ya biashara TZS 20,000; kuvunja ubia TZS 50,000; kurejeshewa ada TZS 30,000; ada ya nyongeza kanuni 54 TZS 30,000; kiingizo kingine chochote TZS 10,000.
 - neighbour: PAYE inakatwa kwenye nini, posho zinaingia? Kwenye MAPATO YA AJIRA yote: mshahara, bonasi, kamisheni, posho za safari/malazi/burudani na faida zisizo za fedha zilizokokotolewa kisheria; si mshahara wa msingi pekee. Posho ya kurudisha gharama tu haihesabiwi. Thibitisha na TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 24. `v22_e8020af59aee`
 
@@ -311,7 +311,7 @@ topic vat, formal wording; rows with 2, 3, 1 facts
 - neighbour: Kipindi cha miezi 12 kinachozunguka (rolling 12-month) katika kizingiti cha VAT ni nini? Kila mwezi, mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita hulinganishwa na kizingiti. Mauzo ni thamani ya mauzo yote ya shughuli yako ya kiuchumi, bila mauzo ya mali ya mtaji (Sheria ya VAT).
 - neighbour: Kampuni ya kigeni (Companies Act Cap.212, Part XII, ss.437-447) ikichelewa kuwasilisha ritani ya mwaka: faini ni TZS 70,000 kwa kila mwezi au sehemu ya mwezi (kampuni za ndani hulipa TZS 2,500 kwa mwezi).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 25. `v22_51453e7330d9`
 
@@ -324,7 +324,7 @@ topic vat, real-user wording; rows with 2, 3 facts
 - neighbour: Mapato ya chama cha msingi cha ushirika kilichosajiliwa chini ya Sheria ya Vyama vya Ushirika hayatozwi kodi ya mapato ikiwa kinafanya kazi tu katika kilimo (pamoja na uuzaji na usambazaji), ujenzi wa nyumba za wanachama, biashara ya usambazaji kwa manufaa ya wanachama, au akiba na mikopo, na mauzo ya mwaka hayazidi shilingi milioni 100.
 - neighbour: Kizingiti cha VAT kiliongezwa lini? Kizingiti cha usajili wa VAT kiliongezwa kutoka TZS 100,000,000 hadi TZS 200,000,000 kuanzia tarehe 1 Julai 2023 kwa GN 448Y ya 2023, iliyorekebisha kanuni ya 14 ya Kanuni za VAT (Jumla) za 2015. Vizingiti vya sasa ni TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa kipindi chochote cha miezi 6 (nusu ya kizingiti cha miezi 12).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 26. `v22_89af3274079a`
 
@@ -338,7 +338,7 @@ topic vat, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Si sababu ya haki kumwachisha mfanyakazi kwa sababu ya ujauzito, ulemavu, ubaguzi, kuwa au kuwahi kuwa mwanachama wa chama cha wafanyakazi, kushiriki shughuli halali za chama (ikiwemo mgomo halali), kutumia haki aliyopewa na makubaliano, Sheria hii au sheria nyingine, kukataa kufanya jambo ambalo mwajiri haruhusiwi kisheria kulitaka, au kutoa taarifa ambayo ana haki au wajibu wa kuitoa.
 - neighbour: Daktari au kliniki inatozwa VAT? Huduma za afya ni msamaha zikitolewa na taasisi iliyoidhinishwa na Serikali NA mtaalamu aliyesajiliwa. Kusajili VAT kwa huduma zilizosamehewa tu: haijathibitishwa, uliza TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 27. `v22_46b73de6de9c`
 
@@ -352,7 +352,7 @@ topic vat, formal wording; rows with 2, 2, 3 facts
 - neighbour: Cheti cha VAT ya zuio (VAT withholding certificate) kinatolewa lini, na VAT iliyozuiwa inalipwa lini? Cheti kinatolewa si baadaye ya tarehe ambayo VAT inakuwa inalipwa. Kiasi kilichozuiwa kinalipwa TRA ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi, kuanzia 1 Julai 2026 (Sheria ya Fedha 2026 Kifungu 95). Hizi ni tarehe mbili tofauti. Cheti kina TIN, namba ya usajili, maelezo ya mauzo, thamani, kiwango na kiasi kilichozuiwa.
 - neighbour: Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali. Kiwango cha chini ni shilingi 275,702.83 kwa mwezi na cha juu ni shilingi 8,400,000 kwa mwezi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 28. `v22_4aea02c3f8b4`
 
@@ -366,7 +366,7 @@ topic vat, real-user wording; rows with 2, 2, 3 facts
 - neighbour: Shughuli ya 4 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Biashara ya saluni, isipokuwa ikiendeshwa hotelini au kwa madhumuni ya utalii.
 - neighbour: Kiwango cha chini cha VAT kwa kila kipande cha bidhaa za mtaji ili kustahili ahirisho ni kiasi gani? Ni TZS 10,000,000 za VAT inayolipwa kwa kila kipande cha bidhaa za mtaji zilizotengenezwa nchini (GN 448Y ya 2023, kanuni ya 5).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 29. `v22_56b6a44fbb99`
 
@@ -379,7 +379,7 @@ topic vat, real-user wording; rows with 2, 3, 1 facts
 - neighbour: NSSF inalipwa ndani ya MWEZI MMOJA baada ya mwisho wa mwezi wa mishahara — si tarehe 10. Ukichelewa, faini ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi.
 - neighbour: VAT ya zuio kwa bidhaa ni asilimia ngapi? Ni asilimia 3 ya thamani ya mauzo (ankara bila VAT), kuanzia tarehe 1 Julai 2025 (Sheria ya Fedha 2025, Sheria ya VAT). Kiwango cha kawaida cha VAT cha asilimia 18 kinagawanywa: wakala wa kuzuia anapeleka asilimia 3 TRA na muuzaji anapokea asilimia 15 iliyobaki.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 30. `v22_6f67cefd5815`
 
@@ -390,7 +390,7 @@ topic vat, formal wording; rows with 2 facts
 - **fact (marked):** Mauzo ya nje yanatozwa VAT kiasi gani? Asilimia 0 (zero-rated): bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano, na bidhaa zinazouzwa kwa mtalii au mgeni na muuzaji wa duty-free mwenye leseni, akiwa na ushahidi wa nyaraka kwamba zitaondolewa nchini (Sheria ya VAT).
 - neighbour: Kodi ya mapato kwa awamu (provisional tax, instalment) inalipwa lini? Kwa awamu 4: mwishoni mwa mwezi wa 3, 6, 9 na 12 wa mwaka wa mapato (Sheria ya Kodi ya Mapato).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 31. `v22_ce8222494de5`
 
@@ -402,7 +402,7 @@ topic vat, formal wording; rows with 2, 2 facts
 - neighbour: Hazina VAT: vitabu vya picha na vya kuchora au kupaka rangi vya watoto, ramani na chati za bahari, karatasi za maswali na za majibu ya mtihani, na chati na michoro ya kufundishia.
 - neighbour: Umri wa kustaafu wa NSSF ni miaka mingapi? Ni miaka 60. Kustaafu mapema kunawezekana kuanzia miaka 55 kwa mwanachama aliye ndani ya miaka 5 kabla ya umri wa pensheni na aliyelipa angalau michango 180 ya kila mwezi; hii ni kanuni ya jumla kwa wanachama wote. Pensheni ya kustaafu inahitaji angalau miezi 180 (miaka 15) ya michango (Sheria ya NSSF).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 32. `v22_e76f5cab6f25`
 
@@ -414,7 +414,7 @@ topic vat, real-user wording; rows with 2, 2 facts
 - neighbour: Mashine ya EFD inatuma taarifa za mauzo TRA yenyewe? Ndiyo: EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki, na mtumiaji lazima aiunganishe na mfumo. Wewe bado unatoa risiti kwa kila mauzo (TRA; Kanuni za Utawala wa Kodi).
 - neighbour: Fomu ya ombi la ahirisho la VAT kwa bidhaa za mtaji ni ipi? Ni fomu ITX.247.02.E (GN 448Y ya 2023, kanuni ya 4).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 33. `v22_212bbc168914`
 
@@ -426,7 +426,7 @@ topic vat, formal wording; rows with 2, 2 facts
 - neighbour: Ukichelewa kuwasilisha ritani ya VAT au kulipa VAT, unatozwa riba kwa kiwango cha kisheria na adhabu ya kila mwezi: asilimia 2.5 ya kodi iliyokadiriwa kwenye ritani ukitoa uliyokwisha kulipa, au shilingi 100,000 kwa mtu binafsi na shilingi 300,000 kwa kampuni, kutegemea kiasi kikubwa zaidi. Sheria ya VAT yenyewe haiweki kiwango cha adhabu: inatumia Sheria ya Usimamizi wa Kodi.
 - neighbour: Ada ya kubadilisha jina la kampuni ni kiasi gani? Ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 34. `v22_8ac967d817a4`
 
@@ -437,7 +437,7 @@ topic vat, formal wording; rows with 2, 1 facts
 - **fact (marked):** Kizingiti cha VAT kiliongezwa lini? Kizingiti cha usajili wa VAT kiliongezwa kutoka TZS 100,000,000 hadi TZS 200,000,000 kuanzia tarehe 1 Julai 2023 kwa GN 448Y ya 2023, iliyorekebisha kanuni ya 14 ya Kanuni za VAT (Jumla) za 2015. Vizingiti vya sasa ni TZS 200,000,000 kwa miezi 12 au TZS 100,000,000 kwa kipindi chochote cha miezi 6 (nusu ya kizingiti cha miezi 12).
 - neighbour: Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 35. `v22_e2d1227f77bf`
 
@@ -448,7 +448,7 @@ topic vat, real-user wording; rows with 2 facts
 - **fact (marked):** Mauzo yanayohesabiwa kwa kizingiti cha VAT ni yapi? Unahesabu thamani ya mauzo yote ya shughuli yako ya kiuchumi (yaliyofanywa au yatakayofanywa) pamoja na huduma ulizonunua kutoka nje ya nchi ambazo zingekuwa za kodi. Usihesabu mauzo yasiyokuwa ya kodi (yaliyosamehewa VAT), mauzo ya mali ya mtaji, mauzo ya biashara nzima inayoendelea, wala mauzo yaliyotokana na kuacha shughuli moja kwa moja (Sheria ya VAT).
 - neighbour: VAT ya zuio inakokotolewa kwa msingi gani? Msingi ni thamani ya mauzo (ankara bila VAT). Sheria ya Fedha 2025 Kifungu 124 inagawanya kiwango cha kawaida cha asilimia 18: wakala wa kuzuia anazuia asilimia 3 (bidhaa) au asilimia 6 (huduma) ya mauzo, na muuzaji anapokea asilimia 15 au asilimia 12 mtawalia (3 + 15 = 6 + 12 = 18).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 36. `v22_8591b19a8914`
 
@@ -460,7 +460,7 @@ topic vat, real-user wording; rows with 2, 2 facts
 - neighbour: Mkataba wa ajira: mwajiri lazima ampe mfanyakazi maelezo ya maandishi anapoanza kazi — jina, umri, anwani, jinsia, mahali alipoajiriwa, kazi atakayofanya, tarehe ya kuanza, aina na muda wa mkataba, mahali pa kazi, saa za kazi, malipo na faida (ELRA).
 - neighbour: Ni nani anastahili ahirisho la VAT kwa bidhaa za mtaji? Kamishna Mkuu anaidhinisha ombi ikiwa mwombaji anafanya shughuli za kiuchumi, mauzo yake ni au yanatarajiwa kuwa angalau asilimia 90 ya mauzo yanayotozwa kodi, anatunza kumbukumbu sahihi na kuwasilisha ritani za VAT, anatii wajibu wake chini ya sheria za kodi, na hakuna sababu za kukataa ombi. Asilimia 90 ni sharti la ustahiki kuhusu mchanganyiko wa biashara ya mwombaji, si asilimia ya VAT inayoahirishwa (Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 37. `v22_609f2f365502`
 
@@ -472,7 +472,7 @@ topic vat, real-user wording; rows with 2, 2 facts
 - neighbour: Kamishna Mkuu akinisajili VAT bila mimi kuomba, nitajulishwa lini? Kamishna Mkuu akimsajili VAT mtu aliyetakiwa kusajiliwa lakini hakuomba, mtu huyo anajulishwa ndani ya siku 14 tangu usajili. Muda wa mtu kuomba mwenyewe ni siku 30, ambao ni wajibu tofauti.
 - neighbour: Mtegemezi wa mfanyakazi aliyekufa kazini ni mtu aliyemtegemea kikamilifu au kwa sehemu wakati wa kifo chake: mke au mume aliyeoana naye kisheria, au mtu aliyeishi naye kama mume na mke ikiwa hakuna mke au mume wa ndoa; mtoto chini ya miaka 18; na mtoto wa zaidi ya miaka 18, mzazi, kaka, dada, babu, bibi au mjukuu. Anayeishi bila ndoa anahitaji uthibitisho wa serikali kwamba waliishi pamoja angalau miaka miwili.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 38. `v22_0ec5025eb29f`
 
@@ -484,7 +484,7 @@ topic vat, real-user wording; rows with 2, 2 facts
 - neighbour: Shughuli ya 12 iliyozuiwa kwa wasio raia chini ya GN 487A ni ipi? Huduma za clearing and forwarding.
 - neighbour: Maombi ya kurejeshewa VAT yawasilishwe ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi (au baada ya malipo ya ziada kufanywa). Kamishna ana siku 90 kutoa uamuzi kwa maandishi. VAT uliyolipa zaidi ya kiasi kwenye return pia hurejeshwa kwa ombi (Sheria ya VAT).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 39. `v22_2bb40aaeae4a`
 
@@ -495,7 +495,7 @@ topic wcf, formal wording; rows with 2, 1 facts
 - **fact (marked):** Ajali kazini, taarifa WCF ni ndani ya siku ngapi? Mfanyakazi amjulishe mwajiri ndani ya siku 2 za kazi; mwajiri aijulishe WCF ndani ya siku 7 (Kanuni: siku 7 za kazi) tangu apokee taarifa au ajue ajali -- si tangu tarehe ya ajali. Mfanyakazi anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi. Sheria inasema 'siku 7' tu: ripoti mapema (Sheria ya Fidia kwa Wafanyakazi; Kanuni za Fidia kwa Wafanyakazi, 2016).
 - neighbour: Mwajiri anayeanza biashara baada ya mwezi wa Februari anawasilisha taarifa za biashara yake kwa Mkurugenzi Mkuu wa WCF kwa Fomu WCR-2 ndani ya siku saba za kazi.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 40. `v22_34dd034c9904`
 
@@ -506,4 +506,4 @@ topic wcf, real-user wording; rows with 2 facts
 - **fact (marked):** Kila mwaka mwajiri anawasilisha kwa Mkurugenzi Mkuu wa WCF ritani ya mapato ya wafanyakazi (return of earnings, Fomu WCR-3) ifikapo tarehe 31 Machi, pamoja na taarifa ya mapato ya mwaka ya kila mfanyakazi.
 - neighbour: Mgeni anaweza kupata au kuhuisha leseni ya shughuli zilizozuiwa na GN 487A? Hapana: mamlaka za leseni hazitoi wala kuhuisha leseni kwa mgeni kwa shughuli yoyote kati ya 15 zilizozuiwa. Mgeni mwenye leseni halali ya shughuli hizo aliyonayo wakati Agizo linaanza kutumika anaendelea nayo hadi leseni hiyo itakapoisha (Agizo la Leseni za Biashara (Marufuku ya Shughuli za Biashara kwa Wasio Raia), 2025, GN 487A).
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)

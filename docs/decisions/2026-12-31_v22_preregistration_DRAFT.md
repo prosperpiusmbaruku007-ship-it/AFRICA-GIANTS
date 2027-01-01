@@ -38,7 +38,7 @@ All must hold. A result within one standard error of a bar is reported as such a
 
 ## 3b. Data decisions taken before training
 - **The index (founder with the advisor, 2027-01-01).** v22 trains on `scripts/v22_index_final.json`: the v21 index with new texts for `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. `OSHA_safety_officer_threshold` failed the search check and keeps its v21 text, by the fallback set before the run.
-- **Easy refusals leave (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **OPEN: the guardrails stopped it at 39.6% for 3 facts. No row has left; the founder decides** (`docs/review/v22_easy_abstains.md`).
+- **Easy refusals leave: DECIDED (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build and not changed: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **383 rows leave** (69 / 210 / 104), and refusals go from 20.9% to 17.6% of the writer rows. The shape check was taught the topics of the four changed facts, which it did not know; its limits did not change, and it has no flag (`docs/review/v22_easy_abstains.md`).
 
 ## 4. Training
 The recipe and the three stop rules of the v21 plan, section G, unchanged. The stop rules read the same fixed 150 rows of the v20 valid file.

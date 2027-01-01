@@ -1,3 +1,12 @@
+## 2027-01-01, fourth entry (v21 T1, branch v21-t1) -- v22: INDEX FROZEN WITH ITS VECTORS, 383 EASY REFUSALS REMOVED, SHAPE CHECK CLEAN. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** decide the self-harm reply for reports about another person (cards 10 and 59 of `batch_31.md` are held); send the smoke result when it ends.
+- **Advisor, now:** read `docs/review/v22_reads/batch_24.md` (3 rewritten replies).
+- **Vectors:** `eval/controls/v22/v22_vectors_2.json`, sha256 `ea76534c...`, matches. The index is frozen.
+- **Easy refusals, decided (choice 1):** the shape check now knows the four changed facts; limits and guardrails unchanged. 383 rows left, no flag.
+- **Verdicts:** batches 18-23 and 31-36: 498 ok, 2 BAD. reread_09-12: 117 ok. Batch 14, pairs 1 and 5: ok.
+- **The plan is gates only, no dates:** section 6 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. Earlier entries that name a day are history. The DEV author must not read this file.
+
 ## 2027-01-01, third entry (v21 T1, branch v21-t1) -- v22: FINAL INDEX TEXTS FROZEN, SHEETS REBUILT, THE REMOVAL OF EASY REFUSALS STOPPED BY ITS GUARDRAILS. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** send the file `v22_vectors_2.json` (sha256 `ea76534c...`): only its RELAY lines arrived. Decide the easy refusals (`docs/review/v22_easy_abstains.md`).

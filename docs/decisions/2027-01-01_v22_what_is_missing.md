@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated the same day, after VECTORS 2: section 7 holds the newest state and replaces sections 3 and 6.**
+**Updated the same day: sections 6 and 7 hold the newest state and replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -56,42 +56,25 @@ All numbers assume that every card still unread is ok. Each BAD card takes some 
 2. **The GPU plan (estimate from v21):** 2 epochs, 16 rows a step, about 1,970 steps at 36-41 s: 20-22 h, and about 2-4 h of loading, saving and evaluating. **23-27 h in 3 sessions.** The new per-shape losses add about 40 minutes; the smoke measures them. Stage 2 (about 7.5 h) does not fit in the same 30 h week.
 3. **The signature,** after 1 and 2.
 
-## 6. A realistic order
-Kaggle's weekly GPU quota resets on Saturday 00:00 UTC as far as we know; the founder sees the exact time on Kaggle.
-| day | founder | advisor | this session |
-|---|---|---|---|
-| Fri 1 Jan | VECTORS 2; the smoke | - | records both |
-| Sat 2 | signs 01-04, 09-13, 15-17; chooses A or B; starts the DEV session | reads 18-23 | final index, re-read sheets, dataset builder |
-| Sun 3 | reads 31-36 | reads 31-36, 14, the re-reads | training cell, sealed guard cell |
-| Mon 4 | signs the rest; runs the sealed guard (CPU) | checks the DEV set | build, audit, shape check, 30-row sample |
-| Tue 5 | approves the 30 rows; signs the pre-registration; **starts training** | - | pins the cell |
+## 6. The order: gates, no calendar date (founder with the advisor, 2027-01-01)
+Each step starts the moment the one before it passes. No day is planned.
 
-**Training cannot start in the first hours of the new quota:** 500 cards are unread and no DEV set exists. Tuesday 5 January is realistic if the reading keeps to the table. **The latest safe start is Wednesday 6 January,** so that three sessions end before the next reset.
-
-## 7. After VECTORS 2 (same day)
-**Index:** final, texts frozen (`scripts/v22_index_final.json`, text sha256 `b57119cd...`). Three texts were kept by the check, the OSHA text failed and stays as in v21. **The result file did not reach this session,** only its RELAY lines, so the vectors, the questions "to read" and the 4 training questions that lost their fact are still open.
-
-**Easy refusals:** choice A was taken, with guardrails. **They stop it: 431 rows are needed and 424 can go.** Nothing was removed. Numbers and two ways on: `docs/review/v22_easy_abstains.md`.
-
-**Sheets not signed:**
-| sheets | cards | state |
+| gate | state | who |
 |---|---|---|
-| 01-04, 09-13, 15-17 | 480 | read; the founder can sign now |
-| reread_01, 04, 05, 06, 07 | 98 | read, their texts did not change; the founder can sign now |
-| 14 | 40 | pairs 1 and 5 to read again (VAT, OSHA) |
-| reread_09 to 12 | 117 | to read: the VAT text changed |
-| osha_back_to_v21.md | 2 | the advisor: keep, rewrite or drop |
-| 18-23, 31-36 | 500 | new; the advisor first, the founder reads 31-36 himself |
+| 1. Smoke PASS | **waiting for its result** (`kaggle/RUN_V22_TRAIN_SMOKE.md`) | founder runs |
+| 2. Index freeze | **done**: texts `b57119cd...`, vectors `ea76534c...` | - |
+| 3. 383 easy refusals removed | **done**, shape check clean | - |
+| 4. Dataset build | waits for the last verdicts and the signatures | advisor, founder |
+| 5. Sealed overlap check (CPU) | after the build | founder runs |
+| 6. DEV pushed, reviewed, frozen | the DEV session has not pushed | DEV session, advisor |
+| 7. Pre-registration signed | needs the row count and the GPU plan | founder |
+| 8. Training cell | pinned last | founder runs |
 
-Sheets reread_02, 03 and 08 no longer exist: every card on them changed or went back to v21. The old verdicts are kept in `docs/v22_new_rows/reread_earlier.json`.
+## 7. After the second answer (same day)
+**Vectors:** the file's sha256 matches, and the 389 vectors rebuilt from it match the recorded full hash. The index is frozen.
 
-**Day by day** (start Tuesday 5 January, Wednesday 6 at the latest):
-| day | founder | advisor | this session |
-|---|---|---|---|
-| Fri 1 Jan | sends `v22_vectors_2.json`; decides the easy refusals; the smoke | - | final index, sheets (done) |
-| Sat 2 | signs the 578 cards that are read | 18-23 (210) | vectors, removal, dataset builder |
-| Sun 3 | 31-36 (290) after the advisor | 31-36 (290), 14, reread_09-12 (119), the 2 OSHA rows | training cell, sealed guard cell |
-| Mon 4 | signs the rest; runs the sealed guard (CPU) | the DEV set | build, audit, shape check, 30-row sample |
-| Tue 5 | approves the 30 rows; signs the pre-registration; **starts training** | - | pins the cell |
+**Easy refusals, DECIDED:** the check read v21's topic list by text, so it did not know the four changed facts. It now knows them. Its limits and the founder's guardrails did not change. 383 rows left; the shape check has no flag. Tables: `docs/review/v22_easy_abstains.md`.
 
-**Sunday is the tight day:** the advisor has about 410 cards. If it slips, training starts on Wednesday 6. The smoke result is not in yet.
+**Verdicts recorded:** 615 ok, 2 BAD (`docs/review/v22_reads/advisor_18-36_reread_09-12.md`). The rewritten replies are on `batch_24.md` (3 cards, to read).
+
+**HELD:** `batch_31.md` cards 10 and 59. The self-harm reply speaks to the person in danger. It does not tell somebody who reports ANOTHER person to get help now. The approved text was not changed: the founder decides.

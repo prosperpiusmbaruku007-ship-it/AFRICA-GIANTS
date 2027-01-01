@@ -1,0 +1,21 @@
+{
+ "_what": "Cards whose reply was replaced after a reading (founder with the advisor, 2027-01-01). `card`: a two-part card that stays BAD on its own sheet; every row of it gets the new reply. `v21`: a v21 row that shows the v21 OSHA text. All of them are read again on batch 24.",
+ "rows": [
+  {
+   "card": "v22_6fdd7077e231",
+   "answer": "Hulipwa kwa awamu mbili: ya kwanza, sawa na wastani wa mapato ya siku 28, kabla ya kujifungua; ya pili, sawa na siku 56, baada ya kujifungua. Dai lipelekwe ndani ya siku 84 tangu kujifungua."
+  },
+  {
+   "v21": "v21_c22032368c68",
+   "answer": "Kamati ya usalama inahitajika ukiwa na wawakilishi wa usalama na afya 2 au zaidi. Kiwandani ni mwakilishi 1 kwa kila wafanyakazi 50, dukani au ofisini 1 kwa kila 100."
+  },
+  {
+   "v21": "v21_e0fae8e7079e",
+   "answer": "Kamati ya usalama inahitajika ukiwa na wawakilishi wa usalama na afya 2 au zaidi. Ofisini ni mwakilishi 1 kwa kila wafanyakazi 100.",
+   "accepted": {
+    "check": "a yes/no question must open with the yes or the no",
+    "why": "the advisor chose this reply (2027-01-01); the answer depends on the number of representatives, so neither yes nor no is right alone"
+   }
+  }
+ ]
+}

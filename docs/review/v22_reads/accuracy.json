@@ -163,8 +163,8 @@
   },
   "pairs": {
    "rows": 160,
-   "read": 158,
-   "ok": 155,
+   "read": 160,
+   "ok": 157,
    "bad": 3,
    "signed": {
     "14": "",
@@ -192,15 +192,15 @@
   }
  },
  "new_rows": {
-  "read": 678,
+  "read": 680,
   "bad_dropped": 23,
-  "left": 655,
+  "left": 657,
   "plan": 662
  },
  "rereads": {
   "rows": 215,
-  "read": 98,
-  "ok": 98,
+  "read": 215,
+  "ok": 215,
   "bad": 0,
   "signed": {
    "reread_01": "",

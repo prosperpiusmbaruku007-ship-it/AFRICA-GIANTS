@@ -16,7 +16,7 @@ SIGNED:
 - **question B (must abstain, changed: what):** mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani
 - **fact 1:** (marked) Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa malipo ya kielektroniki ya mteja wa kawaida asiyesajiliwa VAT (kwa benki au mfumo wa malipo ulioidhinishwa), sheria inataja asilimia 16 kuanzia 1 Septemba 2025 (Sheria ya Fedha 2025), lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 2. `v22_fb705af23050`
 
@@ -56,7 +56,7 @@ VERDICT: ok (advisor, 2027-01-01)
 - **question B (must abstain, changed: who):** kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi
 - **fact 1:** (marked) Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-01)
 
 ### 6. `v22_46a3e952b8e4`
 

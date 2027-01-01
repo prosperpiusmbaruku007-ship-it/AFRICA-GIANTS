@@ -11,6 +11,7 @@ FLAGS
   DESIGN: ENGINE  the design asks the writer a calculation that production sends to an engine: change the design, never the training
   CANNOT SAY      no training row of the family says which kind it is (a row says so in `shape_kind`)
 MIN_ROWS and SHARE are planning numbers, not measured needs: a clean check says the shape is there, never that the model learned it.
+THE FACTS. Besides the facts it knew for v20, the check knows every text of the final v22 index (founder with the advisor, 2027-01-01). The limits did not change.
 LIMITS. A fact with no known topic counts as not same-topic. Routes are read for calculations only (founder's rule): other questions can reach an engine too and are not flagged."""
 import argparse
 import collections
@@ -110,6 +111,15 @@ def _topics():
     return kt, key, chk
 
 
+def final_index_topics():
+    """{text: topic} of the final v22 index. Before, a fact whose text was new since v20 had no topic here, and a refusal that shows it counted as showing no same-topic fact."""
+    _paths()
+    import v22_index_final as FI
+    import v22_rows as R
+    topic_of = R.context()["topic_of"]
+    return {t: topic_of[k] for k, t in zip(*FI.load_frozen()) if topic_of.get(k)}
+
+
 def training_shapes(path, two_part_ids=()):
     """one shape per training row of a checked family. `two_part_ids`: rows of a one-part family that were READ and ask two things, both answered."""
     with io.open(path, encoding="utf-8") as f:
@@ -120,6 +130,7 @@ def training_shapes(path, two_part_ids=()):
     if not any(r["kind"] == "answer" or r["v21_family"].startswith("SAFETY") for r in rows):
         return []
     kt, key, chk = _topics()
+    final = final_index_topics()
     import v21_new_writer as WW
     out = []
     for r in rows:
@@ -127,7 +138,7 @@ def training_shapes(path, two_part_ids=()):
         if r["kind"] == "answer":
             facts = r["facts"]
             if not reply["covers"]:
-                shape = {"family": "abstain_pair" if r.get("pair_id") else "abstain", "answering_facts": 0, "same_topic_fact": r["topic"] in [kt.get(key(x)) for x in facts], "route": "-"}
+                shape = {"family": "abstain_pair" if r.get("pair_id") else "abstain", "answering_facts": 0, "same_topic_fact": r["topic"] in [kt.get(key(x)) or final.get(x) for x in facts], "route": "-"}
             else:
                 if fam not in TRAIN_FAMILY:
                     raise CannotEvaluate("unknown answer family " + fam)
