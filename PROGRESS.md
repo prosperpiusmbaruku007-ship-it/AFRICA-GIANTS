@@ -1,3 +1,12 @@
+## 2027-01-01, second entry (v21 T1, branch v21-t1) -- v22: GPU SMOKE PINNED, THE MISSING ROWS WRITTEN (500 CARDS, 767 ROWS, UNREAD). NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** run `kaggle/RUN_V22_TRAIN_SMOKE.md` (GPU T4 x2, about 45-60 minutes) and `kaggle/RUN_V22_VECTORS_2.md` (running). Both revised texts are approved.
+- **To read, advisor first:** `docs/review/v22_reads/batch_18.md` to `batch_23.md` (210 two-part questions), `batch_31.md` to `batch_36.md` (290 safety messages).
+- **To sign now:** batches 01-04, 09-13, 15-17. 33 sheets are unsigned in all.
+- **Found:** same-topic abstains are 26-36% of the abstain rows; the shape check needs 41%. Recommended: remove 428 old easy abstain rows. The founder chooses.
+- **Blockers:** `python scripts/qwen17/v22_extra.py --blockers` (replaces the older list). Realistic start of training: Tuesday 5 January; latest safe: Wednesday 6.
+- Record: `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-01 (v21 T1, branch v21-t1) -- v22: ALL 680 NEW ROWS READ (657 LEFT), THE SEARCH CHECK FAILED ON TWO TEXTS. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** approve or change the two texts in `docs/review/v22_index_texts_revised.md`, then run `kaggle/RUN_V22_VECTORS_2.md` (CPU, no secret).

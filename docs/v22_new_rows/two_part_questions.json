@@ -1,0 +1,1265 @@
+{
+"_what": "Two-part questions that ONE fact answers in full (options row 3). [fact key, r real-user or f formal, question, reply]. Every value stands in the named fact.",
+"rows": [
+[
+"business_licence_penalty_trading_without",
+"r",
+"nafungua duka bila leseni ya halmashauri, faini ni kati ya ngapi na ngapi, na jela ni muda gani?",
+"Faini ni TZS 50,000 hadi 300,000 kwa biashara inayopewa leseni na halmashauri. Kifungo ni hadi miaka 2, au vyote viwili."
+],
+[
+"business_licence_penalty_within_21_days",
+"f",
+"Kosa la kufanya biashara bila leseni likitokea ndani ya siku 21 tangu leseni kuisha, faini ya juu ni ipi kwa biashara ya halmashauri na ipi kwa biashara ya kitaifa?",
+"Faini ya juu ni TZS 10,000 kwa biashara ya halmashauri na TZS 50,000 kwa biashara ya kitaifa au kimataifa, ukithibitisha hilo mahakamani."
+],
+[
+"business_licence_expiry_30_june",
+"r",
+"license ya biashara inakaa miezi mingapi, na naweza kulipia miaka mingapi kwa mkupuo?",
+"Leseni ni halali kwa miezi 12 tangu tarehe ilipotolewa. Unaweza kulipia ada ya hadi miaka 3 mfululizo."
+],
+[
+"council_service_levy_rate_current",
+"r",
+"service levy ya manispaa ni percent ngapi, na VAT inahesabiwa ndani ya mauzo hayo?",
+"Ni asilimia 0.25 ya mauzo. VAT haihesabiwi, wala ushuru wa bidhaa."
+],
+[
+"market_dues_no_national_amount",
+"r",
+"ushuru wa genge una bei moja nchi nzima? na nimuulize nani kiasi cha hapa kwetu?",
+"Hapana, hakuna kiwango kimoja cha kitaifa; kila halmashauri hupanga chake kwa sheria ndogo. Uliza meneja wa soko au ofisi ya mapato ya halmashauri yako."
+],
+[
+"business_licence_renewal_tax_clearance",
+"r",
+"kurenew leseni niambatanishe karatasi gani, na hiyo clearance inatoka ofisi ipi?",
+"Ambatanisha cheti cha tax clearance na ushahidi wa kulipa kodi ya mapato, au maelezo ya msamaha. Tax clearance inatoka TRA."
+],
+[
+"business_licence_display_inspection",
+"f",
+"Leseni ya biashara inawekwa wapi dukani, na afisa wa leseni ana haki ya kuingia kuiangalia?",
+"Iweke mahali panapoonekana wazi kwenye eneo la biashara. Ndiyo, afisa wa mamlaka ya leseni anaweza kuingia na kukuomba uionyeshe."
+],
+[
+"market_dues_exemptions",
+"r",
+"mama ntilie wa maandazi anatozwa ushuru wa soko? na mkulima anayeuza mazao yake je?",
+"Hapana, wote wawili hawatozwi: wauzaji wadogo wa vyakula vilivyopikwa kama maandazi, na wakulima wanaouza mazao yao mara kwa mara. Wakikudai, omba maelezo kwa maandishi."
+],
+[
+"business_licence_authority",
+"r",
+"leseni ya clearing and forwarding natoa wapi, na ya saluni ya kawaida mtaani wapi?",
+"Leseni ya clearing and forwarding ni ya kundi A na hutolewa na BRELA. Leseni ya kawaida, kundi B, hutolewa na halmashauri ya eneo lako."
+],
+[
+"business_licence_late_penalty",
+"r",
+"nimechelewa kuhuisha leseni miezi miwili, adhabu inaanza asilimia ngapi na inaongezeka vipi?",
+"Adhabu inaanza asilimia 25 ya ada isiyolipwa, pamoja na ada yenyewe. Inaongezeka kwa asilimia 2 kwa kila kipindi cha siku 30, au sehemu yake, kinachofuata."
+],
+[
+"council_pay_levies_channel",
+"f",
+"Halmashauri inaruhusiwa kupokea ushuru kwa njia ya kielektroniki, na nitajuaje njia rasmi ya kulipa?",
+"Ndiyo, inaruhusiwa kisheria kutumia mifumo ya kielektroniki. Njia ya kulipa inatofautiana, kwa hiyo uliza halmashauri yako njia rasmi na uombe risiti."
+],
+[
+"company_name_maintenance_fee",
+"r",
+"ada ya kutunza jina la kampuni BRELA ni bei gani, na ni ile ile ya kusajili kampuni?",
+"Ada ni TZS 50,000. Ni tofauti na ada ya kusajili kampuni, na pia na ada ya kubadilisha jina la kampuni."
+],
+[
+"brela_foreign_late_filing_penalty",
+"r",
+"sisi ni kampuni ya nje na annual return imechelewa, BRELA wanatoza ngapi kwa mwezi, na mwezi usiotimia nao unahesabiwa?",
+"Kampuni ya kigeni inatozwa TZS 70,000 kwa kila mwezi. Ndiyo, sehemu ya mwezi nayo inahesabiwa."
+],
+[
+"minimum_shareholders",
+"r",
+"kampuni binafsi inataka shareholders wangapi, na lazima wawe wafanyakazi wa kampuni?",
+"Wasiopungua 2, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo. Si lazima mwanahisa awe mfanyakazi wa kampuni."
+],
+[
+"minimum_directors",
+"r",
+"directors wa kampuni ya kawaida ni angalau wangapi, na director lazima awe staff?",
+"Angalau wawili, isipokuwa kampuni ya mwanahisa mmoja yenye dhima ndogo, ambayo ina mmoja. Si lazima mkurugenzi awe mfanyakazi wa kampuni."
+],
+[
+"brela_share_transfer_legal_effect",
+"r",
+"tumehamisha shares, BRELA tuwaambie ndani ya siku ngapi na tupeleke document gani?",
+"Mjulisheni Msajili wa BRELA ndani ya siku 28 tangu tarehe ya uhamisho. Ambatanisheni nakala ya cheti cha kibali cha kodi (tax clearance)."
+],
+[
+"company_private_company_meaning",
+"f",
+"Kampuni binafsi inakuwa na wanachama hadi wangapi, na umma unaweza kualikwa kununua hisa zake?",
+"Hadi wanachama 50, bila kuhesabu wafanyakazi wake. Hapana, katiba yake inakataza mwaliko wa umma kununua hisa au hati fungani."
+],
+[
+"brela_online_account",
+"r",
+"account ya BRELA mtandaoni mimi Mtanzania natumia kitambulisho gani, na partner wangu Mkenya atumie nini?",
+"Wewe unatumia namba ya NIDA. Mshirika wako asiye raia anatumia namba ya pasipoti. Wote mnahitaji pia barua pepe, namba ya simu na nywila."
+],
+[
+"industrial_licence_steps_documents",
+"f",
+"Ombi la leseni ya kiwanda BRELA linahitaji viambatisho gani, na malipo yanafanyika kwa njia gani?",
+"Viambatisho ni mchanganuo wa mradi, uthibitisho wa mahali kilipo kiwanda na fomu ya majumuisho. Malipo ni kwa simu au benki."
+],
+[
+"company_registration_online_steps",
+"r",
+"kusajili kampuni online naingia website ipi, na ombi linaanza kushughulikiwa lini?",
+"Ingia brela.go.tz au bos.brela.go.tz. Ombi linashughulikiwa baada ya malipo kupokelewa."
+],
+[
+"brela_pay_channel",
+"r",
+"naweza kulipia BRELA kwa M-Pesa? na kadi ya Visa inakubalika?",
+"Ndiyo, zote mbili zinakubalika kwenye mfumo wa BOS: mobile money kama M-Pesa, na kadi za Visa au Mastercard. Benki pia inakubalika."
+],
+[
+"company_registration_who_needs_what",
+"r",
+"kila shareholder anahitaji nini kusajili kampuni, na director anahitaji nini cha ziada?",
+"Kila mwanahisa anahitaji namba yake ya NIDA. Mkurugenzi anahitaji NIDA, au pasi ya kusafiria kwa raia wa kigeni, pamoja na TIN."
+],
+[
+"company_registration_who_needs_what",
+"f",
+"Viambatisho vya kusajili kampuni ni vipi, na mkurugenzi raia wa kigeni anatumia kitambulisho gani?",
+"Viambatisho ni katiba ya kampuni, fomu ya uadilifu na fomu ya majumuisho (consolidated form). Mkurugenzi raia wa kigeni anatumia pasi ya kusafiria, pamoja na TIN."
+],
+[
+"efd_transmits_to_tra_automatically",
+"r",
+"mashine ya EFD inatuma mauzo TRA yenyewe, na risiti bado natoa?",
+"Ndiyo, EFD hutuma taarifa za miamala TRA kiotomatiki ukishaiunganisha na mfumo. Risiti bado unatoa kwa kila mauzo."
+],
+[
+"elra_other_paid_leave",
+"r",
+"nimefiwa na kaka, napata likizo siku ngapi, na boss anaweza kudai ushahidi?",
+"Unapata likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36. Ndiyo, mwajiri anaweza kuomba uthibitisho wa tukio."
+],
+[
+"unfair_termination_six_month_rule",
+"f",
+"Mfanyakazi wa miezi minne analindwa dhidi ya kuachishwa kazi isivyo halali, na muda wa mikataba miwili kwa mwajiri yuleyule ukiwa chini ya miezi sita je?",
+"Hapana, ulinzi huo hautumiki kwa aliyefanya kazi chini ya miezi sita kwa mwajiri yuleyule. Hali ni hiyo hiyo hata kama ni kwa mikataba zaidi ya mmoja."
+],
+[
+"cma_referral_form_and_service",
+"r",
+"mgogoro napeleka CMA kwa fomu au barua, na yule boss lazima apate copy?",
+"Unapeleka kwa fomu iliyowekwa. Ndiyo, unapaswa kuonyesha kwamba nakala ya ombi imetumwa kwa upande mwingine."
+],
+[
+"working_hours_limits",
+"r",
+"kazi kwa wiki ni masaa mangapi ya kawaida, na kwa siku mwisho kabisa ni ngapi?",
+"Kawaida ni saa 45 kwa wiki, kwa siku 6. Mwisho kabisa ni saa 12 kwa siku kwa hali yoyote."
+],
+[
+"unfair_termination_employer_must_prove",
+"f",
+"Nani anathibitisha kwamba kuachishwa kazi kulikuwa halali, na asipothibitisha inakuwaje?",
+"Mwajiri ndiye anayepaswa kuthibitisha, kwa sababu ya kweli na ya haki na utaratibu wa haki. Asipothibitisha, kuachishwa kunahesabiwa si halali."
+],
+[
+"cma_non_attendance_consequences",
+"r",
+"nisipoenda kwenye kikao cha CMA na mimi ndiye nalalamika itakuwaje, na naweza kurudisha shauri?",
+"Msuluhishi anaweza kulifuta shauri. Linaweza kurejeshwa na CMA ukiomba kwa utaratibu na ukiwa na sababu nzuri ya kutohudhuria."
+],
+[
+"annual_leave_days",
+"r",
+"likizo ya mwaka ni siku ngapi, na sikukuu zikiangukia ndani zinahesabiwa?",
+"Ni angalau siku 28 mfululizo kwa kila mzunguko wa likizo. Ndiyo, sikukuu zilizo ndani zinahesabiwa."
+],
+[
+"annual_leave_days",
+"f",
+"Likizo ya mwaka ichukuliwe ndani ya muda gani baada ya mzunguko, na kwa ridhaa ya mfanyakazi muda unafika wapi?",
+"Ichukuliwe ndani ya miezi 6 baada ya mzunguko. Kwa ridhaa ya mfanyakazi na sababu ya kiutendaji, unafika miezi 12."
+],
+[
+"elra_paid_leave_six_months",
+"r",
+"nina miezi 4 tu kazini nastahili likizo ya kulipwa? na kibarua wa msimu je?",
+"Hapana, kwa huduma ya chini ya miezi 6 hakuna haki ya likizo yenye malipo. Mfanyakazi wa msimu ana haki hiyo."
+],
+[
+"maternity_leave_days",
+"r",
+"nikijifungua mapacha likizo ni siku ngapi, na notice nampa boss lini?",
+"Ni siku 100 zenye malipo ukizaa zaidi ya mtoto mmoja kwa pamoja. Toa notisi miezi 3 kabla ya tarehe ya kujifungua, pamoja na cheti cha daktari."
+],
+[
+"maternity_leave_days",
+"f",
+"Likizo ya uzazi ya mtoto mmoja ni siku ngapi, na mama anaweza kurudi kazini baada ya wiki ngapi?",
+"Ni siku 84 zenye malipo. Usifanye kazi wiki 6 baada ya kujifungua, isipokuwa daktari athibitishe."
+],
+[
+"unfair_termination_compensation",
+"r",
+"nimefukuzwa bila kufuata utaratibu fidia ni miezi mingapi, na ikiwa sababu yenyewe si halali?",
+"Kwa utaratibu usio sahihi ni malipo ya miezi 6 hadi 12. Kwa sababu isiyo halali ni miezi 12 hadi 18."
+],
+[
+"unfair_termination_compensation",
+"f",
+"Fidia ya kuachishwa kazi kwa ubaguzi ni ya miezi mingapi, na sababu na utaratibu vyote vikiwa na kasoro ni mingapi?",
+"Kwa ubaguzi au unyanyasaji ni miezi 12 hadi 24. Sababu na utaratibu vyote vikiwa na kasoro ni miezi 12 hadi 20."
+],
+[
+"cma_ex_parte_and_revision_time_limits",
+"f",
+"Nina muda gani kuomba shauri lililofutwa kwa kutohudhuria lirejeshwe, na muda gani kuomba tuzo yenye dosari itenguliwe?",
+"Shauri lililofutwa: ndani ya siku 14 tangu uamuzi. Tuzo yenye dosari: omba Mahakama ya Kazi ndani ya wiki sita tangu ulipopewa tuzo."
+],
+[
+"employment_particulars_required",
+"r",
+"staff mpya nampa maelezo ya kazi lini, na yawe ya mdomo au maandishi?",
+"Mpe anapoanza kazi, na yawe ya maandishi. Yaeleze mambo kama kazi atakayofanya, tarehe ya kuanza, saa za kazi na malipo."
+],
+[
+"maternity_leave_premature_birth",
+"f",
+"Mtoto akizaliwa kabla ya wakati, likizo ya ziada inaishia lini, na siku 84 za kawaida bado zipo?",
+"Likizo hiyo inaanzia tarehe ya kujifungua hadi wiki 40 za ujauzito zikamilike. Ndiyo, siku 84 za kawaida bado zipo, ndani ya mzunguko wa likizo."
+],
+[
+"deduction_trading_stock",
+"f",
+"Makato ya bidhaa za kuuza yanahesabiwaje kwa mwaka, na thamani ya mwisho ya hisa ni ipi?",
+"Ni thamani ya mwanzo ya hisa pamoja na ununuzi wa mwaka, ukitoa thamani ya mwisho. Thamani ya mwisho ni ndogo kati ya gharama na bei ya soko mwisho wa mwaka."
+],
+[
+"corporate_tax_rate",
+"r",
+"company tax ya kawaida ni percent ngapi, na iliyoorodheshwa DSE inalipa ngapi?",
+"Kampuni ya kawaida inalipa asilimia 30. Iliyoorodheshwa DSE yenye angalau asilimia 25 ya hisa kwa umma inalipa asilimia 25 kwa miaka mitatu tangu kuorodheshwa."
+],
+[
+"loss_carryforward_finance_act_2024",
+"f",
+"Ukomo wa kupunguza mapato kwa hasara unaanza baada ya miaka mingapi ya hasara, na ni asilimia ngapi ya mapato?",
+"Unaanza baada ya miaka 4 mfululizo ya hasara ya kodi. Ni asilimia 60 tu ya mapato ya mwaka wa 5 inayoweza kupunguzwa."
+],
+[
+"depreciation_initial_allowance_50_percent",
+"f",
+"Posho ya awali ya mashine ya kiwanda ni asilimia ngapi, na inatolewa kwa miaka mingapi?",
+"Ni asilimia 50 ya gharama halisi. Inatolewa kwa sehemu mbili sawa: mwaka mashine inapoongezwa na mwaka unaofuata."
+],
+[
+"minimum_turnover_tax",
+"r",
+"AMT kampuni inaanza kulipa ikipata hasara miaka mingapi, na shule inahusika?",
+"Inaanza kwa kampuni yenye hasara miaka mitatu mfululizo, asilimia 1 ya mauzo ya mwaka wa tatu. Hapana, haitumiki kwa kampuni za elimu."
+],
+[
+"severance_pay_income_tax",
+"r",
+"kiinua mgongo kinakatwa kodi, na ni kwa rate maalum?",
+"Ndiyo, kinakatwa: ni mapato ya ajira. Hakuna rate maalum; PAYE hukokotolewa kwa viwango vya kawaida vya mshahara kwa mkazi."
+],
+[
+"deduction_fiscal_receipt_required",
+"r",
+"gharama za supplier TRA wanataka ushahidi gani, na supplier wa nje asiye na ofisi hapa je?",
+"Wanataka risiti ya fiscal (EFD au VFD) kutoka kwa muuzaji. Muuzaji asiye mkazi asiye na ofisi ya kudumu Tanzania hahitaji risiti hiyo."
+],
+[
+"provisional_tax_instalments",
+"r",
+"provisional tax nalipa mara ngapi kwa mwaka, na awamu ya kwanza ni mwezi gani?",
+"Unalipa kwa awamu 4. Ya kwanza ni mwishoni mwa mwezi wa 3 wa mwaka wa mapato; zinazofuata ni mwezi wa 6, 9 na 12."
+],
+[
+"depreciation_efd_and_exploration_100_percent",
+"r",
+"sijasajiliwa VAT, mashine ya EFD inakatwa asilimia ngapi kwenye income tax, na iko class gani?",
+"Inakatwa kwa asilimia 100. Iko kundi la 8 la mali za kushuka thamani."
+],
+[
+"deduction_charitable_gifts_limit",
+"f",
+"Michango kwa taasisi ya hisani inakatwa hadi asilimia ngapi ya mapato, na mchango kwa Mfuko wa Elimu unakatwa pia?",
+"Inakatwa hadi asilimia 2 ya mapato ya biashara kabla ya makato hayo. Ndiyo, mchango kwa Mfuko wa Elimu pia unakatwa."
+],
+[
+"exempt_scholarship_gift_maintenance",
+"r",
+"scholarship ya mwanangu inatozwa income tax? na nyumba niliyorithi je?",
+"Hapana, ufadhili wa ada ya kusoma kwa muda wote hautozwi. Urithi nao hautozwi, isipokuwa pale sheria inapohitaji uingizwe kwenye mapato ya ajira, biashara au uwekezaji."
+],
+[
+"deduction_interest_when_allowed",
+"r",
+"riba ya mkopo wa bank niliotumia kununua stock inakatwa, na nikiutumia kujenga nyumba yangu je?",
+"Ndiyo, inakatwa ikiwa fedha zilitumika kuzalisha mapato ya biashara hiyo tu. Ukiutumia kwa nyumba yako binafsi haikatwi, kwa sababu haikuzalisha mapato ya biashara."
+],
+[
+"exempt_primary_cooperative",
+"f",
+"Chama cha msingi cha ushirika wa kilimo kinatozwa kodi ya mapato, na ukomo wa mauzo ni upi?",
+"Hapana, mapato yake hayatozwi ikiwa kimesajiliwa na kinafanya kazi tu katika shughuli zilizotajwa, kama kilimo. Ukomo ni mauzo ya mwaka yasiyozidi shilingi milioni 100."
+],
+[
+"gn605a_increment_range",
+"r",
+"mishahara ya GN 605A imepanda kwa kiasi gani kidogo kabisa, na kikubwa kabisa ni ngapi?",
+"Ongezeko dogo kabisa ni TZS 20,000 kwa mwezi. Kubwa kabisa ni TZS 195,000 kwa mwezi."
+],
+[
+"GN605A_sector_count",
+"r",
+"kima cha chini ni kimoja nchi nzima? na sekta ziko ngapi?",
+"Hapana, kila sekta ina kiwango chake. Sekta ni 16 kwenye GN 605A."
+],
+[
+"domestic_worker_minimum_wage",
+"r",
+"dada wa kazi anayelala kwao kima chake ni bei gani, na wa kwa mwanadiplomasia je?",
+"Asiyeishi nyumbani kwa mwajiri ni TZS 160,000 kwa mwezi. Anayeajiriwa na mwanadiplomasia au mfanyabiashara mkubwa ni TZS 328,000 kwa mwezi."
+],
+[
+"gn605a_average_increase",
+"f",
+"Wastani wa kima cha chini umepanda kwa asilimia ngapi, na sasa wastani ni kiasi gani?",
+"Umepanda kwa asilimia 33.4. Sasa wastani ni TZS 358,322 kwa mwezi, kutoka TZS 275,060."
+],
+[
+"gn605a_issuer",
+"f",
+"GN 605A ilitolewa na nani, na inaanza kutumika tarehe gani?",
+"Ilitolewa na Waziri anayehusika na masuala ya kazi, chini ya Sheria ya Taasisi za Kazi. Inaanza 1 Januari 2026."
+],
+[
+"GN605A_rate_range",
+"r",
+"mshahara wa chini kabisa kisheria ni upi, na sekta inayolipa kima kikubwa zaidi ni ipi?",
+"Wa chini kabisa ni TZS 80,000 kwa mwezi, kwa wafanyakazi wengine wa nyumbani. Kikubwa zaidi ni TZS 765,900, sekta ya nishati kwa kampuni za kimataifa."
+],
+[
+"gn487a_visa_revocation",
+"r",
+"mgeni akishtakiwa tu GN487A visa inafutwa, au mpaka ahukumiwe? na residence permit nayo inaenda?",
+"Hapana, tuhuma peke yake haitoshi; ni baada ya kuhukumiwa. Ndiyo, kibali cha ukazi nacho hufutwa pamoja na visa."
+],
+[
+"gn487a_marriage_no_exemption",
+"r",
+"mume wangu ni Mnigeria, ndoa yetu inamruhusu kuuza duka la rejareja, na inampa uraia?",
+"Hapana, ndoa haimpi msamaha wa GN487A, kwa hiyo hawezi kufanya biashara ya rejareja iliyozuiliwa. Ndoa pia haimpi uraia."
+],
+[
+"gn487a_prohibited_activity_1",
+"f",
+"GN 487A inamzuia mgeni kuuza kwa rejareja tu au na jumla pia, na supermarket imo?",
+"Inazuia uuzaji wa jumla na rejareja, vyote viwili. Supermarket haimo: imeondolewa, pamoja na maduka ya bidhaa maalum na vituo vya jumla vya wazalishaji wa ndani."
+],
+[
+"penalty_fine_tanzanian_citizen",
+"r",
+"nikimsaidia mgeni kuvunja GN 487A mimi napigwa fine ngapi, na yeye ngapi?",
+"Wewe raia ni TZS 5,000,000. Mgeni mwenyewe ni si chini ya TZS 10,000,000."
+],
+[
+"penalty_imprisonment_non_citizen",
+"f",
+"Mgeni anayevunja GN 487A hufungwa kwa muda gani, na nini kingine humpata?",
+"Kifungo hakizidi miezi 6, kama mbadala wa faini ya si chini ya TZS 10,000,000. Visa na kibali chake cha ukazi pia hufutwa."
+],
+[
+"gn487a_license_lending_is_facilitation",
+"r",
+"kumkodisha Mchina leseni yangu ni kosa? na mimi naadhibiwa kama nani?",
+"Ndiyo, ni kosa chini ya GN487A. Unaadhibiwa kama msaidizi wa mgeni."
+],
+[
+"penalty_imprisonment_tanzanian_citizen",
+"f",
+"Raia anayemsaidia mgeni kukiuka GN 487A anaweza kufungwa kwa muda gani, na faini mbadala ni kiasi gani?",
+"Kifungo hakizidi miezi 3. Faini ni TZS 5,000,000."
+],
+[
+"gn487a_prohibited_activity_14",
+"f",
+"Mgeni anaruhusiwa kumiliki mashine za kamari mtaani, na ndani ya kasino je?",
+"Hapana, umiliki au uendeshaji wa mashine za kamari umezuiwa kwa wasio raia. Ndani ya majengo ya kasino haujazuiwa."
+],
+[
+"nssf_retirement_special_lump_sum",
+"r",
+"nimefika 60 na michango haijafika miezi 180, nalipwa pension au nini, na kiasi kinapatikanaje?",
+"Hulipwi pensheni; unalipwa mkupuo maalum. Kwa mujibu wa NSSF ni jumla ya michango yako pamoja na riba."
+],
+[
+"nssf_employer_rate",
+"r",
+"NSSF boss anatoa percent ngapi mfukoni mwake, na mimi nakatwa ngapi?",
+"Mwajiri analipa asilimia 10 kutoka pesa zake mwenyewe. Wewe unakatwa asilimia 10 yako tofauti."
+],
+[
+"fine_limit",
+"f",
+"Faini ya juu kwa kosa la NSSF ni kiasi gani, na kifungo ni hadi miaka mingapi?",
+"Faini ya juu ni TZS 10,000,000. Kifungo ni hadi miaka miwili, au vyote viwili."
+],
+[
+"nssf_employer_registration_deadline",
+"r",
+"nimeanza kuajiri, NSSF nijisajili kama employer ndani ya muda gani, na muda unaanza kuhesabiwa lini?",
+"Ndani ya mwezi mmoja. Muda unaanza tarehe unapokuwa mwajiri anayechangia, si tarehe biashara iliposajiliwa."
+],
+[
+"nssf_payment_deadline",
+"r",
+"mchango wa NSSF wa mwezi huu mwisho lini, na nikichelewa penalty ngapi?",
+"Mwisho ni ndani ya mwezi mmoja baada ya mwisho wa mwezi wa mishahara. Ukichelewa, ni asilimia 5 ya kiasi kisicholipwa kwa kila mwezi au sehemu ya mwezi."
+],
+[
+"nssf_benefit_types",
+"r",
+"NSSF wanatoa fao la uzazi? na msaada wa mazishi upo?",
+"Ndiyo, yote mawili yapo: fao la uzazi na msaada wa mazishi."
+],
+[
+"duration_of_maternity_cash_benefit",
+"f",
+"Fao la uzazi la fedha la NSSF hulipwa kwa wiki ngapi, na kwa asilimia ngapi ya mapato?",
+"Hulipwa kwa wiki 12. Ni asilimia 100 ya wastani wa mapato ya kila siku."
+],
+[
+"nssf_unemployment_benefit",
+"r",
+"nimeacha kazi mwenyewe, fao la kukosa ajira NSSF nalipwa? na lazima uwe umechangia miezi mingapi?",
+"Hapana, aliyejiuzulu halipwi fao hilo. Michango inayohitajika ni angalau miezi 18."
+],
+[
+"nssf_maternity_claim_and_instalments",
+"f",
+"Fao la uzazi la NSSF hulipwa kwa awamu ngapi, na dai lipelekwe ndani ya siku ngapi tangu kujifungua?",
+"Hulipwa kwa awamu mbili: siku 28 kabla ya kujifungua na siku 56 baada ya kujifungua. Dai lipelekwe ndani ya siku 84 tangu kujifungua."
+],
+[
+"nssf_register_employees_without_delay",
+"r",
+"staff mpya namwandikisha NSSF ndani ya siku ngapi, na yeye anapewa nini?",
+"Sheria haitaji idadi ya siku; inasema bila kuchelewa. Kila mwanachama anapewa namba ya usajili."
+],
+[
+"nssf_retirement_age",
+"r",
+"kustaafu NSSF ni miaka mingapi, na naweza kuondoka mapema nikiwa na ngapi?",
+"Umri wa kustaafu ni miaka 60. Mapema inawezekana kuanzia miaka 55, ukiwa umelipa angalau michango 180 ya kila mwezi."
+],
+[
+"nssf_survivors_pension_duration",
+"f",
+"Mjane wa miaka 50 hulipwa pensheni ya NSSF hadi lini, na mtoto hulipwa hadi umri gani?",
+"Mjane wa miaka 45 au zaidi hulipwa maisha yote au hadi aolewe tena. Mtoto hulipwa hadi miaka 18, au hadi amalize elimu ya muda wote lakini si zaidi ya miaka 21; akiwa na ulemavu ni maisha yote."
+],
+[
+"osha_licence_renewal_frequency",
+"r",
+"compliance licence ya OSHA narenew kila baada ya muda gani, na kufanya kazi bila hiyo ni kosa?",
+"Kila mwaka, kwa kuwa hutolewa kila baada ya miezi 12. Ndiyo, kuendesha mahali pa kazi bila leseni ya utii ni kosa."
+],
+[
+"osha_registration_before_operations",
+"r",
+"karakana mpya nasajili OSHA kabla au baada ya kufungua, na kuna grace period?",
+"Kabla ya kuanza biashara. Hakuna muda wa siku baada ya kufungua."
+],
+[
+"small_headcount_still_register",
+"r",
+"nina mfanyakazi mmoja tu, OSHA bado inanihusu? na WCF je?",
+"Ndiyo, zote mbili. OSHA husajili maeneo yote ya kazi bila kikomo cha idadi, na WCF huanza tangu mfanyakazi wa kwanza."
+],
+[
+"paye_remittance_deadline",
+"r",
+"PAYE ya mwezi huu napeleka TRA mwisho tarehe ngapi, na nani anailipa, mimi employer au staff?",
+"Mwisho ni tarehe 7 ya mwezi unaofuata. Mwajiri ndiye anayelipa TRA PAYE aliyokata."
+],
+[
+"paye_nonresident_flat_rate",
+"f",
+"Mfanyakazi asiye mkazi hukatwa PAYE asilimia ngapi, na ngazi za wakazi zinamhusu?",
+"Hukatwa asilimia 15, kiwango kimoja. Hapana, ngazi za wakazi hazimhusu; hiyo ni kodi ya mwisho ya zuio."
+],
+[
+"paye_government_employee_allowances",
+"f",
+"Posho ya nyumba ya mtumishi wa Serikali inatozwa PAYE, na posho yake ya usafiri je?",
+"Hapana, zote mbili hazihesabiwi kwenye mapato ya ajira yanayotozwa PAYE kwa mfanyakazi wa Serikali."
+],
+[
+"paye_base_employment_income",
+"r",
+"bonus inaingia kwenye PAYE, na pesa ya kumrudishia staff nauli aliyotumia je?",
+"Ndiyo, bonasi inaingia kwenye mapato ya ajira. Malipo ya kurudisha gharama tu hayahesabiwi."
+],
+[
+"paye_employer_loan_benefit",
+"r",
+"mkopo niliompa staff wangu unatozwa kodi kama ni wa miezi 6, na kiasi kisizidi ngapi?",
+"Hapana, mkopo wa chini ya miezi 12 hauna faida inayotozwa. Jumla ya mikopo isizidi mshahara wa msingi wa miezi mitatu."
+],
+[
+"zanzibar_individual_income_tax_same_bands",
+"f",
+"Mfanyakazi wa Unguja analipa PAYE kwa viwango sawa na Bara, na mshahara usiotozwa ni hadi kiasi gani?",
+"Ndiyo, viwango vya kila mwezi ni vilevile. Hadi TZS 270,000 hakuna kodi."
+],
+[
+"paye_penalty_rate",
+"r",
+"nimechelewa PAYE mwezi mmoja, mimi sole trader natozwa ngapi, na company inatozwa ngapi?",
+"Ni kikubwa kati ya asilimia 2.5 ya kiasi kisicholipwa na TZS 100,000 kwa mtu binafsi, kwa kila mwezi. Kwa kampuni kiasi cha kulinganisha ni TZS 300,000."
+],
+[
+"sdl_base_includes_allowances",
+"r",
+"SDL napiga kwenye basic tu au na posho, na bonus nayo inaingia?",
+"Kwenye jumla ya mishahara ghafi, posho zote zikiwemo. Ndiyo, bonasi na kamisheni nazo zinaingia."
+],
+[
+"sdl_deemed_month_of_payment",
+"r",
+"mshahara wa December nimelipa January, SDL yake ni ya mwezi gani, na kwa nini?",
+"Ni SDL ya Januari. Malipo yanahesabiwa kwa mwezi ambao yamelipwa, hata kama kazi ni ya mwezi mwingine."
+],
+[
+"sdl_late_payment_consequence",
+"f",
+"Kampuni ikichelewa kuwasilisha ritani ya SDL hutozwa adhabu gani, na riba nayo ipo?",
+"Adhabu ya kila mwezi ni kikubwa kati ya asilimia 2.5 ya kodi iliyobaki na shilingi 300,000 kwa kampuni. Ndiyo, riba nayo ipo kwa kiwango cha kisheria."
+],
+[
+"sdl_exemption_categories",
+"r",
+"kanisa linalipa SDL? na ubalozi je?",
+"Hapana, zote mbili hazitozwi: taasisi za dini na balozi zimeorodheshwa kwenye msamaha."
+],
+[
+"SDL_source_law",
+"f",
+"SDL inakusanywa na nani, na inawahusu waajiri wenye wafanyakazi wangapi?",
+"Inakusanywa na TRA, chini ya Sheria ya Elimu na Mafunzo ya Ufundi Stadi (VET). Inawahusu waajiri wenye wafanyakazi 10 au zaidi Tanzania Bara."
+],
+[
+"tin_apply_duty_scope",
+"r",
+"naanza kazi ya kuajiriwa, TIN inanihusu? na niiombe ndani ya siku ngapi?",
+"Ndiyo, anayeanza ajira inayoweza kumfanya alipe kodi anaomba TIN. Omba ndani ya siku 15 tangu uanze."
+],
+[
+"stamp_duty_property_transfer",
+"f",
+"Ushuru wa stempu wa kuhamisha kiwanja kwa TZS 100,000 za kwanza ni asilimia ngapi, na kwa kinachozidi ni ngapi?",
+"Kwa TZS 100,000 za kwanza ni asilimia 0.5. Kwa kinachozidi ni asilimia 1."
+],
+[
+"trab_appeal_two_steps",
+"f",
+"Notisi ya rufaa kwa TRAB ipelekwe ndani ya siku ngapi, na rufaa yenyewe iwasilishwe ndani ya siku ngapi?",
+"Notisi ni ndani ya siku 30, kwa Kamishna Mkuu. Rufaa ni ndani ya siku 45, kwa Bodi; zote zinahesabiwa tangu ulipopokea uamuzi."
+],
+[
+"tax_interest_penalty_assessment_notice",
+"r",
+"TRA wakinipiga penalty wananiandikia barua, na inaonyesha namna ya kupinga?",
+"Ndiyo, unapewa taarifa ya maandishi yenye kiasi, hesabu, sababu na tarehe ya kulipa. Inaonyesha pia muda, mahali na njia ya kupinga."
+],
+[
+"tra_paye_sdl_monthly_return",
+"r",
+"return ya PAYE na SDL naingiza mfumo gani, na deadline ni tarehe ngapi?",
+"Ingiza kupitia IDRAS (Taxpayer Portal) ya TRA. Mwisho ni tarehe 7 ya mwezi unaofuata mwezi wa mishahara."
+],
+[
+"record_keeping_period",
+"r",
+"records za biashara nazitunza miaka mingapi, na naweza kuziweka kwa mhasibu wa Nairobi?",
+"Miaka 5, na zaidi ikiwa kuna pingamizi, ukaguzi au ombi la marejesho. Hapana, zihifadhiwe ndani ya Tanzania."
+],
+[
+"objection_deposit_requirement",
+"f",
+"Ninalipa kiasi gani ninapoweka pingamizi la kodi, na nilipe ndani ya siku ngapi?",
+"Kiasi kikubwa zaidi kati ya kodi isiyopingwa na theluthi moja ya kodi iliyokadiriwa. Lipa wakati wa kuwasilisha pingamizi, ndani ya siku 30."
+],
+[
+"late_return_penalty",
+"r",
+"nimechelewa return ya VAT, mimi binafsi adhabu ni sh ngapi kwa mwezi, na ingekuwa company?",
+"Mtu binafsi ni kikubwa kati ya asilimia 2.5 ya kodi iliyobaki na TZS 100,000 kwa kila mwezi. Kampuni ni kikubwa kati ya asilimia hiyo na TZS 300,000."
+],
+[
+"tax_refund_timing_interest",
+"r",
+"nimelipa tax zaidi, refund naomba ndani ya miaka mingapi, na TRA wanajibu ndani ya siku ngapi?",
+"Omba kwa maandishi ndani ya miaka mitatu tangu ulipolipa. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi."
+],
+[
+"tra_portal_login",
+"r",
+"username ya portal ya TRA ni nini, na nikisahau password inakuwaje?",
+"Jina la mtumiaji ni TIN yako. Ukisahau nywila unaiweka upya, na TRA inakutumia OTP kwenye simu yako."
+],
+[
+"BRELA_COSOTA_split",
+"r",
+"logo nasajili wapi, na wimbo wangu niusajili wapi?",
+"Logo ni alama ya biashara, inasajiliwa BRELA. Wimbo ni hakimiliki, unasimamiwa na COSOTA."
+],
+[
+"trademark_registration_steps",
+"f",
+"Alama ya biashara inasajiliwa kupitia tovuti gani, na malipo yanafanyika vipi?",
+"Kupitia brela.go.tz, kwenye akaunti yako ya BRELA. Malipo ni kwa simu au benki."
+],
+[
+"vat_apply_within_30_days",
+"r",
+"mauzo yamefika kizingiti cha VAT, naomba usajili ndani ya siku ngapi, na mhasibu wangu anaweza kuomba kwa niaba yangu?",
+"Omba ndani ya siku 30 tangu tarehe uliyotakiwa kusajiliwa. Ndiyo, mwakilishi wako anaweza kuomba kwa niaba yako."
+],
+[
+"input_vat_passenger_vehicle",
+"r",
+"VAT ya gari dogo la kampuni naidai, na ya chakula cha wageni hotelini je?",
+"Hapana, gari la abiria halidaiwi, isipokuwa biashara yako ni kuuza, kukodisha au kusafirisha abiria na gari ni la kazi hiyo. Burudani nayo haidaiwi."
+],
+[
+"vat_registration_notification_deadline_commissioner",
+"f",
+"TRA ikinisajili VAT bila mimi kuomba, nitajulishwa ndani ya siku ngapi, na muda wa kuomba mwenyewe ni upi?",
+"Utajulishwa ndani ya siku 14 tangu usajili. Muda wa kuomba mwenyewe ni siku 30."
+],
+[
+"vat_refund_deadline",
+"f",
+"Ombi la kurejeshewa VAT liwasilishwe ndani ya miaka mingapi, na Kamishna anaamua ndani ya siku ngapi?",
+"Ndani ya miaka 3 baada ya mwisho wa kipindi cha kodi. Kamishna ana siku 90 kutoa uamuzi kwa maandishi."
+],
+[
+"vat_withholding_remittance_deadline",
+"f",
+"VAT ya zuio inapelekwa TRA ndani ya siku ngapi, na taarifa yake inawasilishwa lini?",
+"Ndani ya siku 10 baada ya mwisho wa kila kipindi cha kodi. Taarifa yake nayo ni ndani ya siku 10 za mwezi unaofuata kipindi hicho."
+],
+[
+"vat_credit_sale_timing",
+"r",
+"mteja hajanilipa ila invoice nimetoa, VAT nadaiwa tayari? na return yake ni tarehe ngapi?",
+"Ndiyo, ukitoa invoice VAT inadaiwa hata mteja hajalipa. Return ni tarehe 20 ya mwezi unaofuata."
+],
+[
+"vat_withholding_goods",
+"r",
+"withholding VAT kwenye bidhaa ni percent ngapi, na supplier anabaki na ngapi kwenye ile 18?",
+"Ni asilimia 3 ya thamani ya mauzo bila VAT. Muuzaji anapokea asilimia 15 iliyobaki."
+],
+[
+"wcf_new_employer_registration",
+"r",
+"nimeajiri mtu wa kwanza, WCF nijisajili ndani ya siku ngapi na kwa form ipi?",
+"Ndani ya siku 30 za kalenda tangu umwajiri mfanyakazi wako wa kwanza. Tumia Fomu WCR-1."
+],
+[
+"wcf_temporary_disablement_duration",
+"f",
+"Malipo ya ulemavu wa muda ya WCF huendelea hadi miezi mingapi, na ulemavu wa siku mbili hulipwa?",
+"Hayazidi miezi 24. Hapana, ulemavu unaodumu siku tatu au chini haulipwi."
+],
+[
+"wcf_employer_pays_first_month",
+"r",
+"staff kaumia kazini, mwezi wa kwanza namlipa mimi, na WCF watanirudishia?",
+"Ndiyo, wewe mwajiri unalipa fidia ya mwezi wa kwanza tangu tarehe ya ajali. Baada ya hapo WCF inakurejeshea ulicholipa."
+],
+[
+"professional_service_fee_wht",
+"r",
+"nikimlipa lawyer wa hapa nakata withholding ngapi, na consultant wa nje ngapi?",
+"Mkazi ni asilimia 5. Asiye mkazi ni asilimia 15."
+],
+[
+"wht_director_fees",
+"f",
+"Ada ya mkurugenzi asiye wa muda wote inakatwa zuio la asilimia ngapi, na asiye mkazi ana kiwango tofauti?",
+"Inakatwa asilimia 15. Hapana, ni kiwango kimoja kwa wakazi na wasio wakazi."
+],
+[
+"rent_wht_rate",
+"r",
+"pango la duka nakata percent ngapi nikiwa withholding agent, na landlord asiye mkazi ni ngapi?",
+"Ni asilimia 10 ya pango. Kwa mwenye nyumba asiye mkazi ni asilimia 10 vilevile."
+],
+[
+"wht_agent_failure_to_withhold",
+"f",
+"Wakala asipozuia kodi ya zuio bado anailipa TRA, na anaweza kuidai kutoka kwa aliyelipwa?",
+"Ndiyo, analazimika kuilipa kama vile ameizuia. Ndiyo pia, anaweza kuidai kutoka kwa aliyelipwa."
+],
+[
+"business_licence_fee_national_schedule_local_collection",
+"r",
+"ada ya leseni inapangwa na halmashauri yenyewe? na wakinitoza zaidi ya iliyopangwa ni sawa?",
+"Hapana, ada imepangwa kitaifa chini ya Sheria ya Leseni za Biashara. Hapana pia, halmashauri hairuhusiwi kutoza zaidi ya hiyo."
+],
+[
+"business_licence_who_needs",
+"r",
+"nauza mahindi ya shamba langu, nahitaji leseni ya biashara? na leseni ya duka langu la mjini inafanya kazi mahali pengine?",
+"Hapana, kuuza mazao ya shamba lako mwenyewe hakuhitaji leseni hii. Hapana pia, leseni ni ya mahali palipotajwa kwenye leseni."
+],
+[
+"council_service_levy_who_pays_threshold",
+"f",
+"Mtu mwenye leseni huanza kulipa ushuru wa huduma kwa mauzo ya kiasi gani, na tawi la kampuni hulipa halmashauri ipi?",
+"Mauzo ya mwaka yakizidi TZS 4,000,000; kwa mfanyabiashara mmoja mmoja sheria inagongana, hivyo uliza halmashauri yako kwa maandishi. Tawi la kampuni hulipa kwa halmashauri ambako tawi lipo."
+],
+[
+"brela_search_name_before_registering",
+"r",
+"naweza kucheki jina la biashara online BRELA, na jina lisipotokea ndio liko wazi?",
+"Ndiyo, BRELA ina huduma ya Search kwenye mfumo wake. Jina lisipotokea bado linaweza kuwa limechukuliwa; BRELA huamua unapotuma maombi."
+],
+[
+"business_name_registration_steps",
+"f",
+"Jina la biashara linasajiliwa kwenye tovuti zipi za BRELA, na malipo yanafanyika kwa njia zipi?",
+"Linasajiliwa brela.go.tz au bos.brela.go.tz. Malipo ni kwa simu au benki."
+],
+[
+"business_name_who_can_register",
+"r",
+"kikundi chetu tunaweza kusajili jina la biashara tukiwa wengi kiasi gani, na umri wa chini ni miaka mingapi?",
+"Kikundi kisizidi watu 20. Umri wa chini ni miaka 18, na awe Mtanzania mwenye namba ya NIDA."
+],
+[
+"company_annual_return_deadline",
+"r",
+"annual return ya kampuni BRELA inaandaliwa mpaka tarehe gani, na nikichelewa siku ngapi ndio nahatarisha faini?",
+"Inatayarishwa hadi tarehe ya maadhimisho ya kuanzishwa kwa kampuni, kila mwaka. Ukichelewa zaidi ya siku 28 baada ya tarehe hiyo, kampuni na maafisa wake wanaweza kutozwa faini."
+],
+[
+"company_minimum_directors_and_members",
+"f",
+"Kampuni ikibaki na mwanachama mmoja kwa zaidi ya miezi sita, nani anawajibika kwa madeni, na kampuni ya mwanahisa mmoja inahitaji wakurugenzi wangapi?",
+"Mwanachama anayejua hilo anawajibika binafsi pamoja na kampuni kwa madeni ya kipindi hicho. Kampuni ya mwanahisa mmoja yenye dhima ndogo inahitaji mkurugenzi mmoja."
+],
+[
+"registration_certificate_processing_time",
+"r",
+"certificate ya kampuni inatoka baada ya siku ngapi, na wakitaka info za ziada wananiambia lini?",
+"Inatoka ndani ya siku tatu ikiwa taarifa ulizoingiza ni sahihi. Wakihitaji taarifa za ziada, unajulishwa ndani ya siku tatu."
+],
+[
+"tax_late_filing_penalty",
+"f",
+"Adhabu ya kuchelewa ritani kwa kampuni ni ipi, na ritani ya makadirio na ya mwisho zinahesabiwa pamoja?",
+"Kila mwezi ni kikubwa kati ya asilimia 2.5 ya kodi iliyobaki kwenye ritani na shilingi 300,000. Hapana, kila ritani inahesabiwa adhabu peke yake."
+],
+[
+"efd_approved_supplier_verification",
+"r",
+"EFD nainunua kwa nani, na nikinunua kwa muuzaji asiyeidhinishwa nini kinaweza kutokea?",
+"Nunua kwa muuzaji aliyeidhinishwa na TRA; orodha iko tra.go.tz/page/efd-vfd-suppliers. Kwa asiyeidhinishwa, mashine inaweza isiwashwe na TRA."
+],
+[
+"efd_device_not_transferable_and_visible",
+"r",
+"naweza kumuazima jirani mashine yangu ya EFD? na mashine yenyewe niiweke wapi dukani?",
+"Hapana, huruhusiwi kumpa mtu mwingine aitumie. Iweke mahali panapofikika na panapoonekana kwa urahisi na wateja."
+],
+[
+"efd_manual_receipt_particulars",
+"f",
+"Risiti ya mkono hutolewa na nani, na taarifa gani za mnunuzi ziandikwe?",
+"Hutolewa na waliotengwa na wajibu wa kutoa risiti ya mashine tu. Andika jina kamili na anwani ya mnunuzi."
+],
+[
+"efd_tra_closure_authority",
+"f",
+"Kosa la kutotoa risiti ya EFD lina faini ya juu ya kiasi gani, na kifungo ni hadi miaka mingapi?",
+"Faini haizidi TZS 4,000,000. Kifungo hakizidi miaka 3, au vyote viwili."
+],
+[
+"efd_wrong_entry_correction_20_days",
+"r",
+"nimepiga risiti ya EFD kimakosa, naripoti ndani ya siku ngapi, na mteja nimpe nini?",
+"Wasilisha kumbukumbu ya taarifa iliyokosewa kwa Kamishna Mkuu ndani ya siku 20. Mteja mpe risiti sahihi baada ya kuingiza taarifa sahihi."
+],
+[
+"cma_after_failed_mediation",
+"f",
+"Usuluhishi wa kufukuzwa kazi ukishindwa, napeleka mgogoro wapi, na ndani ya siku ngapi kwa arbitration?",
+"Unaupeleka kwenye usuluhishi wa kisheria (arbitration) au Mahakama ya Kazi. Kwa arbitration ni ndani ya siku 30 tangu usuluhishi kushindwa."
+],
+[
+"cma_arbitration_award_and_effect",
+"r",
+"uamuzi wa arbitrator unatoka baada ya siku ngapi, na gharama za kesi analipa aliyeshindwa?",
+"Unatoka ndani ya siku 30 baada ya kumaliza kusikiliza. Hapana, gharama hazitolewi isipokuwa mhusika alitenda kwa kuudhi au kwa nia mbaya."
+],
+[
+"cma_representation",
+"r",
+"CMA naweza kwenda na wakili? na nikiumwa siku ya kikao naweza kumtuma mtu?",
+"Ndiyo, wakili anaruhusiwa kukuwakilisha. Ndiyo, ukishindwa kwa sababu isiyozuilika unaweza kumteua mtu mwingine kwa maandishi."
+],
+[
+"elra_application_scope",
+"r",
+"sheria ya kazi ELRA inawahusu walimu wa serikali? na askari polisi je?",
+"Ndiyo, inawahusu watumishi wa umma wa Tanzania Bara. Polisi haiwahusu, lakini marufuku ya ajira ya watoto, kazi ya kulazimishwa na ubaguzi inatumika hata kwao."
+],
+[
+"elra_sick_leave",
+"r",
+"naumwa muda mrefu, sick leave ni siku ngapi, na zinalipwa full salary zote?",
+"Ni angalau siku 126 katika mzunguko wa miezi 36. Hapana, siku 63 za kwanza ni mshahara kamili na siku 63 za pili ni nusu."
+],
+[
+"elra_unpaid_leave",
+"r",
+"nataka kwenda kwetu bila mshahara, ruhusa hiyo mwisho siku ngapi, na inaweza kuongezwa?",
+"Isiyozidi siku 30, ukiomba kwa maandishi. Ndiyo, inaweza kuongezwa kwa makubaliano yenu wawili."
+],
+[
+"overtime_pay_rate",
+"r",
+"overtime inalipwa mara ngapi ya mshahara, na boss anaweza kunilazimisha?",
+"Angalau mara 1.5 ya mshahara wa msingi. Hapana, overtime ni kwa makubaliano tu."
+],
+[
+"retrenchment_no_agreement_route",
+"f",
+"Mashauriano ya kupunguza wafanyakazi yakishindikana yanapelekwa wapi, na mwajiri anaweza kuwapunguza wakati arbitration inaendelea?",
+"Yanapelekwa kwenye usuluhishi (mediation), na ukishindwa kwenye arbitration. Hapana, kupunguza hakuanzi kutekelezwa katika kipindi hicho."
+],
+[
+"severance_pay",
+"r",
+"severance inahesabiwa siku ngapi kwa kila mwaka, na inaishia miaka mingapi?",
+"Ni angalau mshahara wa msingi wa siku 7 kwa kila mwaka kamili. Inaishia miaka 10."
+],
+[
+"severance_pay",
+"f",
+"Mfanyakazi huanza kustahili severance baada ya muda gani, na aliyestaafu hulipwa?",
+"Baada ya kutimiza miezi 12 mfululizo na kuachishwa kazi. Hapana, hailipwi kwa aliyestaafu."
+],
+[
+"termination_notice_period",
+"r",
+"nalipwa kwa mwezi, notice ni siku ngapi, na boss anaweza kunilipa badala ya kunipa notice?",
+"Ni siku 28 baada ya mwezi wa kwanza wa kazi; ndani ya mwezi wa kwanza ni siku 7. Ndiyo, anaweza kulipa mshahara wa kipindi cha notisi badala yake."
+],
+[
+"termination_notice_period",
+"f",
+"Notisi ya kuachishwa kazi kwa mfanyakazi wa kila siku ni siku ngapi, na iandikwe nini ndani yake?",
+"Ni siku 4 baada ya mwezi wa kwanza, na siku 7 ndani ya mwezi wa kwanza. Iandikwe ikitaja sababu na tarehe."
+],
+[
+"termination_transport_to_recruitment_place",
+"r",
+"mkataba umeisha niko Mwanza na niliajiriwa Mbeya, boss anagharamia nauli? na mizigo yangu je?",
+"Ndiyo, mwajiri anakusafirisha hadi ulipoajiriwa, au analipia usafiri huo, au anakulipa posho ya usafiri. Mizigo yako nayo imo."
+],
+[
+"unfair_termination_reasons_not_fair",
+"r",
+"kufukuzwa kwa sababu ya mimba ni halali? na kwa sababu niko chama cha wafanyakazi?",
+"Hapana, zote mbili si sababu za haki za kumwachisha mfanyakazi: ujauzito na uanachama wa chama cha wafanyakazi."
+],
+[
+"unfair_termination_refuses_reinstate",
+"f",
+"Mwajiri akikataa amri ya kunirudisha kazini ananilipa fidia ya miezi mingapi, na mshahara wa muda niliokaa nje unalipwa?",
+"Fidia ni mshahara wa miezi 12. Ndiyo, analipa pia mshahara na stahili nyingine tangu tarehe ya kuachishwa hadi malipo ya mwisho."
+],
+[
+"corporate_income_tax_return",
+"r",
+"income tax return ya kampuni mwisho lini kwa mwaka wa kalenda, na CPA analazimika kwa mauzo gani?",
+"Mwisho ni 30 Juni ya mwaka unaofuata. CPA anahitajika mapato jumla yakizidi TZS 100,000,000."
+],
+[
+"deduction_not_allowed_list",
+"r",
+"fine niliyolipa TRA inapunguza kodi yangu? na hongo niliyotoa kupata tenda je?",
+"Hapana, zote mbili hazikatwi: faini zinazolipwa kwa serikali kwa kuvunja sheria, na rushwa."
+],
+[
+"individual_income_tax_return",
+"r",
+"return yangu ya income tax kama mtu binafsi mwisho lini, na mimi nina mshahara tu unaokatwa PAYE, najaza?",
+"Mwisho ni 30 Juni ya mwaka unaofuata. Hapana, mkazi mwenye mapato ya ajira tu ambayo PAYE inakatwa hahitajiki, isipokuwa TRA ikiomba."
+],
+[
+"GN605A_effective_date",
+"f",
+"GN 605A ilichapishwa lini, na agizo la mshahara la 2022 bado lina nguvu?",
+"Ilichapishwa tarehe 13 Oktoba 2025. Hapana, agizo la 2022 halina nguvu baada ya tarehe 31 Desemba 2025."
+],
+[
+"gn605a_underpayment_legal_consequences",
+"r",
+"nalipwa chini ya kima cha chini, naweza kudai tofauti? na boss akipuuza amri ya afisa kazi faini ni ngapi?",
+"Ndiyo, unaweza kudai tofauti mahakamani. Akikataa kutii amri halali ya afisa kazi, faini ni hadi TZS 10,000,000 au kifungo cha miezi 6, au vyote."
+],
+[
+"gn487a_full_legal_name",
+"f",
+"GN 487A inahusu nini, na GN 605A ni agizo lilelile?",
+"Inahusu marufuku ya shughuli za biashara kwa wasio raia, chini ya leseni za biashara. Hapana, GN 605A ni agizo la kima cha chini cha mshahara."
+],
+[
+"gn487a_licensing_authority_no_issue_renew",
+"r",
+"Mganda anaweza kurenew leseni ya shughuli iliyozuiwa GN487A? na leseni aliyonayo sasa inafutwa papo hapo?",
+"Hapana, mamlaka za leseni hazihuishi leseni kwa shughuli zilizozuiwa. Leseni halali aliyokuwa nayo Agizo lilipoanza inaendelea hadi itakapoisha."
+],
+[
+"gn487a_penalty_noncitizen",
+"r",
+"mgeni akikamatwa kwa GN487A fine inaanzia ngapi, na kuna maximum?",
+"Inaanzia TZS 10,000,000, si chini ya hapo, au kifungo kisichozidi miezi 6. Kiwango cha juu cha faini hakijatajwa."
+],
+[
+"gn487a_prohibited_activity_4",
+"r",
+"Mfilipino anaruhusiwa kufungua saluni mtaani, na ndani ya hoteli je?",
+"Hapana, biashara ya saluni imezuiwa kwa wasio raia. Ndani ya hoteli haijazuiwa, wala kwa madhumuni ya utalii."
+],
+[
+"gn487a_wholesale_retail_meaning",
+"f",
+"Katika leseni za biashara, tofauti ya jumla na rejareja ni ipi, na GN 487A inazuia ipi kwa mgeni?",
+"Jumla ni kumuuzia mfanyabiashara ili auze tena; rejareja ni kumuuzia mlaji moja kwa moja. GN 487A inazuia zote mbili, isipokuwa vighairi vilivyotajwa."
+],
+[
+"permit_class_c_categories",
+"r",
+"volunteer kutoka nje anaomba residence permit class C? na mfanyakazi wa kigeni niliyemwajiri je?",
+"Ndiyo, wajitolea wamo kwenye Class C. Hapana kwa mfanyakazi: Class C si ya wafanyakazi wa kigeni walioajiriwa."
+],
+[
+"nssf_calculation_example",
+"r",
+"watu 12 kila mmoja 600,000, NSSF jumla ni sh ngapi, na upande wangu employer kwa mtu mmoja ni ngapi?",
+"Jumla ni TZS 1,440,000 kwa mwezi. Upande wako kwa mfanyakazi mmoja ni TZS 60,000, yaani asilimia 10."
+],
+[
+"nssf_coverage_scope",
+"r",
+"mgeni niliyemwajiri huku Bara anaingia NSSF? na staff wa shirika la kimataifa Dar je?",
+"Ndiyo, wageni walioajiriwa Tanzania Bara wanahusika. Ndiyo pia, walioajiriwa na mashirika ya kimataifa yanayofanya kazi Tanzania Bara."
+],
+[
+"nssf_deducted_but_not_remitted_benefits",
+"r",
+"boss alinikata NSSF hakupeleka, mafao yangu yanaweza kuokolewa? na NSSF inaweza kumdai yeye?",
+"Ndiyo, Mkurugenzi Mkuu wa NSSF akiridhika anaweza kuhesabu michango hiyo kama imelipwa, yote au sehemu. Ndiyo, NSSF bado inaweza kumdai mwajiri kiasi hicho."
+],
+[
+"nssf_director_liability_unpaid_contributions",
+"f",
+"Mkurugenzi anaweza kuwajibika kwa michango ya NSSF isiyolipwa, na adhabu yake ni ipi?",
+"Ndiyo, ikiwa kosa lilitendwa kwa ufahamu, ushirikiano au uzembe wa mwenye udhibiti wa kampuni. Adhabu ni faini hadi TZS 10,000,000 au kifungo hadi miaka 2, au vyote."
+],
+[
+"OSHA_penalties",
+"r",
+"sijasajili OSHA, fine inaanzia ngapi mpaka ngapi, na jela ipo?",
+"Faini ni TZS 1,000,000 hadi TZS 5,000,000. Ndiyo, kifungo ni hadi miezi 12, au vyote viwili."
+],
+[
+"OSHA_penalties",
+"f",
+"Kuendelea na kosa la kufanya kazi bila leseni ya utii ya OSHA kunatozwa kiasi gani kwa siku, na kifungo cha juu ni miezi mingapi?",
+"Kosa linaloendelea ni faini ya hadi TZS 100,000 kwa kila siku. Kifungo cha juu ni miezi 12."
+],
+[
+"osha_vs_wcf_roles",
+"r",
+"staff akiumia OSHA ndio wanalipa fidia? na leseni ya utii inatolewa na nani?",
+"Hapana, fidia ya ajali na magonjwa ya kazini inalipwa na WCF. Leseni ya utii inatolewa na OSHA kila mwaka."
+],
+[
+"paye_bands_monthly_2025_26",
+"f",
+"PAYE haitozwi hadi mshahara wa kiasi gani, na kiwango cha juu kabisa ni asilimia ngapi?",
+"Haitozwi hadi TZS 270,000 kwa mwezi. Kiwango cha juu ni asilimia 30, kwa kinachozidi TZS 1,000,000."
+],
+[
+"paye_bands_with_examples",
+"r",
+"mshahara wa 800,000 PAYE yake ni sh ngapi, na uko ngazi gani?",
+"PAYE ni TZS 78,000 kwa mwezi, kwa mkazi. Uko ngazi ya TZS 760,001 hadi 1,000,000, yenye asilimia 25 ya kinachozidi 760,000."
+],
+[
+"sdl_calculation_example",
+"r",
+"staff 12 wa 600,000 kila mmoja, SDL jumla ngapi, na kwa mtu mmoja ngapi?",
+"Jumla ni TZS 252,000. Kwa mtu mmoja ni TZS 21,000, yaani asilimia 3.5 ya mshahara wake."
+],
+[
+"tax_currency_point_value",
+"f",
+"Katika faini za kodi sarafu (currency point) ni nini, na moja ina thamani gani?",
+"Ni kipimo cha adhabu na faini nyingi za kodi. Sarafu moja ni shilingi 20,000."
+],
+[
+"tax_late_payment_interest",
+"r",
+"TRA wakiniongezea muda wa kulipa riba inasimama? na nikienda mahakamani inasimama?",
+"Hapana, kuongezewa muda hakuondoi riba. Hapana pia, riba haisimami kwa sababu ya kesi mahakamani."
+],
+[
+"tax_late_payment_offence",
+"f",
+"Kuchelewa kulipa kodi ni kosa la jinai, na kodi inayozidi shilingi milioni moja ina faini ya kiasi gani?",
+"Ndiyo, ni kosa la jinai. Faini ni shilingi 500,000 hadi 2,000,000, au kifungo cha miezi mitatu hadi mwaka mmoja, au vyote viwili."
+],
+[
+"tax_no_records_penalty",
+"r",
+"sina vitabu vya mahesabu, TRA wananitoza ngapi kwa mwezi kama mtu binafsi, na company ngapi?",
+"Mtu binafsi anatozwa shilingi 20,000 kwa kila mwezi au sehemu ya mwezi. Kampuni inatozwa shilingi 200,000."
+],
+[
+"tax_provisional_underestimate_interest",
+"f",
+"Makadirio yangu ya kodi yakiwa chini ya asilimia ngapi ya kodi sahihi natozwa riba, na riba inaanza kuhesabiwa lini?",
+"Yakiwa chini ya asilimia 80 ya kodi sahihi. Riba inaanza tarehe ya awamu ya kwanza, hadi tarehe ya mwisho ya kuwasilisha ritani ya mwaka."
+],
+[
+"tin_apply_deadline",
+"r",
+"TRA wanatoa TIN baada ya siku ngapi, na naweza kuwa na TIN mbili?",
+"TRA inaweza kutoa TIN ndani ya siku 7 tangu uombe. Hapana, mtu ana TIN moja tu kwa kodi zote."
+],
+[
+"tra_company_return_filer",
+"r",
+"TIN ya kampuni mpya naipata wapi, na tax clearance inanisaidia nini?",
+"Namba ya usajili kutoka BRELA ndiyo TIN ya kampuni. Tax clearance inakuruhusu kupata leseni kutoka mamlaka nyingine za biashara."
+],
+[
+"tra_pay_instalments_extension",
+"r",
+"siwezi kulipa kodi yote, TRA wanaruhusu kulipa kidogo kidogo? na nikikosa awamu moja inakuwaje?",
+"Ndiyo, TRA inaruhusu kulipa kwa awamu. Ukikosa awamu yoyote, deni lote pamoja na riba linadaiwa mara moja."
+],
+[
+"tra_return_due_dates",
+"r",
+"return ya withholding mwisho tarehe ngapi, na ya VAT tarehe ngapi?",
+"Ya withholding ni tarehe 7 ya mwezi unaofuata. Ya VAT ni tarehe 20 ya mwezi unaofuata."
+],
+[
+"tra_tin_online_individual",
+"r",
+"kuomba TIN ya biashara yangu online natumia mfumo gani, na niambatanishe nini?",
+"Tumia Taxpayer Portal (IDRAS) ya TRA. Ambatanisha barua ya serikali za mitaa na mkataba wa pango la eneo la biashara, au hati miliki yake."
+],
+[
+"trademark_foreigners_and_companies",
+"f",
+"Mgeni anaweza kuomba alama ya biashara moja kwa moja BRELA, na kampuni hutumia kitambulisho cha nani kufungua akaunti?",
+"Hapana, anapitia wakala wa alama za biashara na huduma aliyepo nchini. Kampuni hutumia kitambulisho cha NIDA cha mmoja wa wafanyakazi wake."
+],
+[
+"trademark_registration_criteria_documents",
+"f",
+"Ombi la alama ya biashara linaambatishwa na nini, na mwakilishi huongeza fomu gani?",
+"Linaambatishwa picha au mchoro wa alama na fomu ya majumuisho. Mwakilishi huongeza fomu TM/SM 1."
+],
+[
+"VAT_withholding_base_disputed",
+"f",
+"VAT ya zuio inahesabiwa kwenye ankara yenye VAT au bila VAT, na muuzaji wa huduma hubaki na asilimia ngapi?",
+"Inahesabiwa kwenye thamani ya mauzo bila VAT. Muuzaji wa huduma anapokea asilimia 12."
+],
+[
+"vat_amend_return",
+"r",
+"nimekosea return ya VAT, naweza kuirekebisha ndani ya miaka mingapi, na TRA wanaamua ndani ya siku ngapi?",
+"Omba ndani ya miaka mitatu baada ya kipindi cha kodi cha ritani hiyo. Kamishna Mkuu anaamua ndani ya siku 90 tangu apokee ombi."
+],
+[
+"vat_change_notification_14_days",
+"r",
+"nimehamisha duka nimesajiliwa VAT, TRA niwajulishe ndani ya siku ngapi, na kwa simu inatosha?",
+"Wajulishe ndani ya siku 14 tangu mabadiliko. Hapana, taarifa inatolewa kwa maandishi kwa Kamishna Mkuu."
+],
+[
+"vat_deferment_limit_date",
+"f",
+"VAT ya bidhaa za mtaji zilizotengenezwa nchini inaweza kuahirishwa, na ahirisho hilo lina tarehe ya mwisho?",
+"Ndiyo, mtu aliyesajiliwa VAT anaomba idhini kwa Kamishna Mkuu. Hapana, ahirisho hili halina tarehe ya kikomo."
+],
+[
+"vat_education_services_exempt",
+"r",
+"ada ya chekechea ina VAT? na ya chuo kikuu je?",
+"Hapana, zote mbili zimesamehewa VAT, ikiwa taasisi imeidhinishwa na Waziri wa elimu."
+],
+[
+"vat_exempt_unprocessed_agricultural_produce",
+"r",
+"mayai yana VAT? na unga wa ngano je?",
+"Hapana, vyote viwili vimesamehewa VAT."
+],
+[
+"vat_exports_zero_rated",
+"f",
+"Bidhaa zinazouzwa nje ya nchi zina VAT ya asilimia ngapi, na duka la duty-free likimuuzia mtalii linahitaji ushahidi gani?",
+"Ni asilimia 0. Duka lenye leseni linahitaji ushahidi wa nyaraka kwamba bidhaa zitaondolewa nchini."
+],
+[
+"vat_late_payment_consequence",
+"f",
+"Adhabu ya kuchelewa VAT imewekwa na sheria ipi, na kampuni hutozwa kiasi gani kwa mwezi?",
+"Imewekwa na Sheria ya Usimamizi wa Kodi. Kampuni hutozwa kikubwa kati ya asilimia 2.5 ya kodi iliyobaki na shilingi 300,000."
+],
+[
+"vat_residential_property_exempt",
+"r",
+"kupangisha nyumba ya kuishi kuna VAT? na kuuza kiwanja kitupu je?",
+"Hapana, vyote viwili vimesamehewa VAT: upangishaji wa nyumba ya kuishi na uuzaji wa ardhi wazi."
+],
+[
+"vat_rolling_twelve_months_meaning",
+"f",
+"Mauzo ya miezi 12 kwa VAT huangaliwa mara ngapi, na mauzo ya mali ya mtaji yanahesabiwa?",
+"Huangaliwa kila mwezi, kwa miezi 12 iliyoishia mwishoni mwa mwezi uliopita. Hapana, mauzo ya mali ya mtaji hayahesabiwi."
+],
+[
+"vat_threshold_200m_july2024_increase",
+"f",
+"Kizingiti cha VAT cha miezi 12 ni kiasi gani, na cha miezi 6 ni kiasi gani?",
+"Cha miezi 12 ni TZS 200,000,000. Cha miezi 6 ni TZS 100,000,000."
+],
+[
+"vat_turnover_what_counts",
+"r",
+"nahesabu mauzo ya VAT, mauzo yaliyosamehewa VAT naweka? na nikiuza gari la biashara je?",
+"Hapana, mauzo yaliyosamehewa VAT hayahesabiwi. Hapana pia, mauzo ya mali ya mtaji hayahesabiwi."
+],
+[
+"vat_withholding_mixed_supply",
+"r",
+"ni contractor natoa vifaa na kazi, VAT ya zuio inagawanywa vipi, na rate ni zipi?",
+"Thamani inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma. Kiwango ni asilimia 3 kwa bidhaa na asilimia 6 kwa huduma."
+],
+[
+"vat_withholding_only_when_buyer_is_agent",
+"r",
+"mteja wangu ni kampuni ya kawaida si wakala, anazuia VAT yangu? na mimi namtoza ngapi?",
+"Hapana, kuzuia ni kwa wakala wa kuzuia VAT tu. Unamtoza VAT ya asilimia 18 kama kawaida."
+],
+[
+"vat_withholding_services",
+"r",
+"nimetoa huduma kwa taasisi ya serikali, VAT wanazuia percent ngapi, na mimi wananipa ngapi ya ile 18?",
+"Wanazuia asilimia 6 ya thamani ya mauzo bila VAT. Wewe unapokea asilimia 12 iliyobaki."
+],
+[
+"wcf_accident_reporting",
+"f",
+"Mfanyakazi aliyeumia amjulishe mwajiri ndani ya siku ngapi, na anaweza kuijulisha WCF mwenyewe?",
+"Ndani ya siku 2 za kazi. Ndiyo, anaweza kuijulisha WCF mwenyewe ndani ya siku 7 za kazi."
+],
+[
+"wcf_annual_return_of_earnings",
+"r",
+"return ya mapato ya staff kwa WCF mwisho lini, na form yake ni ipi?",
+"Mwisho ni tarehe 31 Machi kila mwaka. Fomu ni WCR-3."
+],
+[
+"wcf_assessment_non_payment_offence",
+"f",
+"Mwajiri ana siku ngapi kulipa tathmini ya WCF, na asipolipa faini ya juu ni kiasi gani?",
+"Ana siku 30 za kazi baada ya tarehe ya notisi ya tathmini. Akihukumiwa, faini haizidi shilingi milioni 50, au kifungo kisichozidi miaka 10, au vyote viwili."
+],
+[
+"wcf_contribution_base",
+"r",
+"WCF ni asilimia ngapi, na naweza kumkata mfanyakazi?",
+"Ni asilimia 0.5 ya mshahara wa msingi na posho zisizobadilika za kila mwezi, kwa mujibu wa WCF. Hapana, mwajiri haruhusiwi kumkata mfanyakazi."
+],
+[
+"wcf_earnings_basis",
+"f",
+"Hesabu ya fidia ya WCF inajumuisha thamani ya makazi aliyotoa mwajiri, na saa za ziada za hapa na pale je?",
+"Ndiyo, thamani ya makazi au chakula aliyotoa mwajiri imo. Hapana, saa za ziada zisizo za kawaida hazimo."
+],
+[
+"wcf_particulars_after_february",
+"r",
+"nimefungua biashara mwezi wa tano, taarifa WCF napeleka kwa form gani, na ndani ya siku ngapi?",
+"Kwa Fomu WCR-2, kwa Mkurugenzi Mkuu wa WCF. Ni ndani ya siku saba za kazi."
+],
+[
+"wcf_permanent_disablement_pension",
+"f",
+"Ulemavu wa kudumu wa asilimia 100 hulipwa asilimia ngapi ya mshahara, na kiwango cha juu kwa mwezi ni kipi?",
+"Hulipwa pensheni ya asilimia 70 ya mshahara wa mwezi wakati wa ajali. Kiwango cha juu ni shilingi 8,400,000 kwa mwezi."
+],
+[
+"wcf_report_accident_channel",
+"r",
+"ajali kazini naripoti WCF kwa fomu gani, na mfanyakazi anaweza kuniambia kwa mdomo tu?",
+"Tumia Fomu WCN-1. Ndiyo, mfanyakazi anaweza kumjulisha mwajiri kwa mdomo, kwa maandishi au kielektroniki."
+],
+[
+"wcf_temporary_disablement_pay",
+"r",
+"nimeumia kazini siwezi kufanya kazi, WCF wanalipa asilimia ngapi ya mshahara, na cha chini kabisa ni sh ngapi?",
+"Ni asilimia 70 ya mshahara wako wa mwezi wakati wa ajali. Cha chini ni shilingi 275,702.83 kwa mwezi."
+],
+[
+"dividend_withholding_rate",
+"f",
+"Gawio la kampuni iliyoorodheshwa DSE linakatwa asilimia ngapi, na la kampuni ya kawaida ngapi?",
+"La kampuni iliyoorodheshwa DSE ni asilimia 5. La kampuni nyingine ni asilimia 10, isipokuwa kampuni mkazi inayomiliki asilimia 25 au zaidi: asilimia 5."
+],
+[
+"sdl_deductible_for_income_tax",
+"r",
+"SDL niliyolipa inapunguza income tax ya biashara? na inahesabiwa kama nini?",
+"Ndiyo, SDL iliyotozwa na kulipwa inaondolewa kwenye hesabu ya kodi ya mapato. Inahesabiwa kama gharama ya biashara."
+],
+[
+"royalties_wht_rate",
+"r",
+"royalty za kitabu zinakatwa withholding ngapi, na za filamu ngapi?",
+"Mirabaha ya kawaida inakatwa asilimia 15. Ya filamu ni asilimia 10."
+]
+]
+}
