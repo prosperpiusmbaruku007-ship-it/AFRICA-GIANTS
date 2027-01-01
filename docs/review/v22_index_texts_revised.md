@@ -17,7 +17,7 @@ The approved texts of these two facts failed the search check of 2027-01-01. The
 - **failed on:** eval_055: the best result moved from this fact to `vat_insurance_exempt_kinds`.
 - **what changed:** The v21 words the question matches are back: "malipo ya kielektroniki", "mteja wa kawaida", "kuanzia 1 Septemba 2025". Same claims as the approved text, in fewer words. `vat_reduced_rates` keeps its approved sentence: its search is unchanged, and the two sentences say the same thing in different words.
 
-VERDICT: 
+VERDICT: APPROVED as written (founder with the advisor, 2027-01-01)
 
 ## `OSHA_safety_officer_threshold`
 
@@ -30,4 +30,4 @@ VERDICT:
 - **failed on:** eval_186, eval_190, eval_217: this fact became the best result. eval_216: it pushed out a correct fact, `osha_registration_threshold_b004`.
 - **what changed:** The v21 opening is back instead of a question, and so is "ni kuteua, si kuajiri mtu mpya", which a training question asks about. The 5-to-20 advice is one short sentence. Same claims as the approved text.
 
-VERDICT: 
+VERDICT: APPROVED as written (founder with the advisor, 2027-01-01)
