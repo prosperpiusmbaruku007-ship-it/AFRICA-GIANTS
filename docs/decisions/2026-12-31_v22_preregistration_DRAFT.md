@@ -36,6 +36,10 @@ All must hold. A result within one standard error of a bar is reported as such a
 - Every same-topic abstain row has a reader's verdict, and the auto-pick accuracy is recorded.
 - The R50 training gate exits 0.
 
+## 3b. Data decisions taken before training
+- **The index (founder with the advisor, 2027-01-01).** v22 trains on `scripts/v22_index_final.json`: the v21 index with new texts for `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. `OSHA_safety_officer_threshold` failed the search check and keeps its v21 text, by the fallback set before the run.
+- **Easy refusals leave (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **OPEN: the guardrails stopped it at 39.6% for 3 facts. No row has left; the founder decides** (`docs/review/v22_easy_abstains.md`).
+
 ## 4. Training
 The recipe and the three stop rules of the v21 plan, section G, unchanged. The stop rules read the same fixed 150 rows of the v20 valid file.
 **New, reported only:** `eval_loss` for each new shape on a v22 valid file (hard abstains at 1, 2 and 3 facts, minimal pairs, one-fact two-part questions without the line, each safety set). It is built from the training side. No rule reads it.

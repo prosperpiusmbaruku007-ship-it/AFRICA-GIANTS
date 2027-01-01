@@ -1,4 +1,4 @@
-# v22 re-read 08: group (c), rewritten after a BAD verdict (2 rows)
+# v22 re-read 09: group (c), rewritten after a BAD verdict (2 rows)
 
 Reader: **advisor first; the founder signs the verdict list**.
 
@@ -10,18 +10,18 @@ SIGNED:
 
 ## The new texts on this sheet
 
-- **NEW `vat_standard_rate`:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).
+- **NEW `vat_standard_rate`:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa malipo ya kielektroniki ya mteja wa kawaida asiyesajiliwa VAT (kwa benki au mfumo wa malipo ulioidhinishwa), sheria inataja asilimia 16 kuanzia 1 Septemba 2025 (Sheria ya Fedha 2025), lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.
 
-### 1. `v22r_84eb431c9a89`
+### 1. `v22r_f9f3bcede976`
 
 - **question:** oya, VAT ni 14 au 16 au 20?
 - **old reply:** Kiwango cha kawaida cha VAT Tanzania Bara ni asilimia 18.
 - **new reply:** Ni asilimia 18, kiwango cha kawaida cha VAT Tanzania Bara. Kiwango cha asilimia 16 kipo kwenye sheria tangu 1 Septemba 2025, kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.
 - fact 1: **NEW `vat_standard_rate`** (above)
 
-VERDICT: ok (advisor, 2027-01-01)
+VERDICT: 
 
-### 2. `v22r_e23898e6c945`
+### 2. `v22r_2eec0403cfb5`
 
 - **question:** contract yangu inakatishwa, notisi ni siku ngapi, na gharama za kunirudisha nilikotoka ni za nani
 - **old reply:** Notisi ni siku 28 kwa mfanyakazi wa kila mwezi, baada ya mwezi wa kwanza. Sina taarifa kuhusu usafiri wa kurudi.
@@ -30,4 +30,4 @@ VERDICT: ok (advisor, 2027-01-01)
 - fact 2: Notisi ya kuacha au kuachishwa kazi ni siku ngapi? Mwezi wa kwanza: siku 7. Baada ya hapo: siku 4 kwa mfanyakazi wa kila siku au kila wiki, siku 28 kwa wa kila mwezi. Mkataba unaweza kuweka muda mrefu zaidi ikiwa ni sawa kwa mwajiri na mfanyakazi. Notisi iandikwe ikitaja sababu na tarehe; mwajiri anaweza kulipa mshahara wa kipindi cha notisi badala yake (ELRA).
 - fact 3: Alama ya biashara au huduma (nembo) inasajiliwa BRELA ikiwa ni ya kipekee iliyobuniwa na mmiliki, haifanani na alama iliyosajiliwa na mtu mwingine katika daraja hilo, haielezei sifa ya bidhaa au huduma, na si kinyume cha sheria na maadili. Unaambatisha picha au mchoro wa alama, fomu ya majumuisho (consolidated form), na fomu TM/SM 1 ikiwa mwombaji ni mwakilishi.
 
-VERDICT: ok (advisor, 2027-01-01)
+VERDICT: 

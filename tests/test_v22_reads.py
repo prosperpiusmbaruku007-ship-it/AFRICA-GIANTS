@@ -18,6 +18,7 @@ import build_v22_reads as B  # noqa: E402
 import build_v22_valid as VA  # noqa: E402
 import rank_questions_v22 as Q  # noqa: E402
 import v22_index_draft as ID  # noqa: E402
+import v22_index_final as FI  # noqa: E402
 import build_v22_rereads as RR  # noqa: E402
 import v22_pair_shares as SH  # noqa: E402
 import v22_rows as R  # noqa: E402
@@ -367,9 +368,9 @@ def test_the_share_rule_stops_a_batch_whose_b_half_asks_for_fees_or_changes_one_
 def test_the_rereads_are_current_and_split_by_the_changed_claim(world):
     assert RR.main(["--check"]) == 0
     rows = [r for r in B.load_json(RR.ROWS)["rows"] if r["v22_group"] != "c"]                     # group c: the second rewrites, tests/test_v22_later.py
-    new = dict(zip(*ID.load_frozen()))
-    assert len(rows) == 248 == ID.rows_to_reread()[1] and collections.Counter(r["v22_group"] for r in rows) == {"a": 29, "b": 219}
-    oldt = {t for k, t in ID.v21_rows() if k in FIVE}
+    new = dict(zip(*FI.load_frozen()))
+    assert ID.rows_to_reread()[1] == 248 == len(rows) + 33 + 2 and collections.Counter(r["v22_group"] for r in rows) == {"a": 12, "b": 201}      # 33 show only the OSHA fact and are v21 rows again; 2 were BAD and come back as group c
+    oldt = {t for k, t in ID.v21_rows() if k in FI.NEW}
     for r in rows:
         assert not set(r["facts"]) & oldt and all(new[k] in r["facts"] for k in r["v22_changed"]) and r["messages"][1]["content"] == R.user_message(r["question"], r["facts"])
         was = world["by"][r["v22_from"]]
@@ -378,7 +379,7 @@ def test_the_rereads_are_current_and_split_by_the_changed_claim(world):
     assert not {r["v22_from"] for r in rows} & {r["v22_replaces"] for b in _hard().values() for r in b}
 
 
-@pytest.mark.parametrize("answer,claim", [("Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi", "single_osha_threshold"), ("Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda.", "manual_receipts_without_the_condition"),
+@pytest.mark.parametrize("answer,claim", [("Ukishatoa taarifa hiyo, unaweza kutumia risiti za mkono kwa muda.", "manual_receipts_without_the_condition"),
                                           ("workplaces zenye hazardous processes", "the_english_only_text"), ("VAT ni asilimia 16", "the_16_percent_rate"), ("SIYO 14%", "a_dropped_sentence")])
 def test_a_changed_claim_is_found_and_the_new_wording_is_not(answer, claim):
     assert claim in RR.changed_claim(answer)
@@ -386,7 +387,7 @@ def test_a_changed_claim_is_found_and_the_new_wording_is_not(answer, claim):
 
 
 def test_a_reread_without_its_rewrite_or_with_a_stray_one_is_refused(world):
-    old, new, w = dict(ID.v21_rows()), dict(zip(*ID.load_frozen())), B.load_json(RR.REWRITES)["answers"]
+    old, new, w = dict(ID.v21_rows()), dict(zip(*FI.load_frozen())), B.load_json(RR.REWRITES)["answers"]
     i = "v21_9617aef61611"
     row = [world["by"][i]]
     assert len(RR.build(row, old, new, {i: w[i]})) == 1

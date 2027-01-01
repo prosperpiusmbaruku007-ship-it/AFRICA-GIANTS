@@ -8,19 +8,19 @@
    "origin": "verified_text",
    "split": "train",
    "topic": "vat",
-   "id": "v22_1cb7a29af16f",
+   "id": "v22_33463a3023d4",
    "question": "mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani",
    "facts": [
-    "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025)."
+    "Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa malipo ya kielektroniki ya mteja wa kawaida asiyesajiliwa VAT (kwa benki au mfumo wa malipo ulioidhinishwa), sheria inataja asilimia 16 kuanzia 1 Septemba 2025 (Sheria ya Fedha 2025), lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA."
    ],
    "fact_sha256": [
-    "0227cec2aa98f40c02cd0de06c82fd10543b4368b64546d09d0dd8bf18566689"
+    "ac6e0564557a7495b38266dfce0d3212ca22c5bdbd60cc54fc03477185a7a0d4"
    ],
    "covers": false,
    "answer": "",
    "ask_type": "other",
    "v21_shape": 1,
-   "v22_from": "v22r_e82c8987f47b",
+   "v22_from": "v22r_287180812ee6",
    "messages": [
     {
      "content": "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Jibu kwa Kiswahili kwa kutumia UKWELI ULIOTHIBITISHWA tu; usiongeze nambari wala jina lisilo kwenye ukweli. Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\".",
@@ -28,7 +28,7 @@
     },
     {
      "role": "user",
-     "content": "Swali: mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).\n\nToa JSON."
+     "content": "Swali: mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa malipo ya kielektroniki ya mteja wa kawaida asiyesajiliwa VAT (kwa benki au mfumo wa malipo ulioidhinishwa), sheria inataja asilimia 16 kuanzia 1 Septemba 2025 (Sheria ya Fedha 2025), lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA.\n\nToa JSON."
     },
     {
      "role": "assistant",
@@ -38,10 +38,10 @@
    "v21_family": "ABSTAIN_ADJACENT",
    "v21_real_user": true,
    "v21_answering_key": null,
-   "source": "v22:pair:v22r_e82c8987f47b",
+   "source": "v22:pair:v22r_287180812ee6",
    "v22_kind": "pair",
-   "pair_id": "v22p_e82c8987f47b",
-   "pair_of": "v22r_e82c8987f47b",
+   "pair_id": "v22p_287180812ee6",
+   "pair_of": "v22r_287180812ee6",
    "pair_question": "vat ya kawaida ni percent ngapi mkuu, nataka kuweka kwenye mfumo wa EFD wangu",
    "v22_picked": "vat_standard_rate",
    "v22_picked_place": 1,
@@ -200,19 +200,19 @@
    "origin": "verified_text",
    "split": "train",
    "topic": "osha",
-   "id": "v22_4b9e07a7685f",
+   "id": "v22_881ad2908a0b",
    "question": "kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi",
    "facts": [
-    "Je, lazima niajiri afisa wa usalama kazini? Hapana. Unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao. Sheria inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua; sehemu nyingine ya kifungu hicho hicho inataja idadi inapozidi 4, hivyo ukiwa na wafanyakazi 5 hadi 20 uliza OSHA kwa maandishi. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi)."
+    "Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)"
    ],
    "fact_sha256": [
-    "d512331943fdba3adf4fd32fc0f654c8ed15c33adad1f6d977fdfc80341b731e"
+    "d812e312eccd0162a3ea1abcedcd219ea36d73367299523b5bcdcd461990c002"
    ],
    "covers": false,
    "answer": "",
    "ask_type": "other",
    "v21_shape": 1,
-   "v22_from": "v22r_f8314abb4c29",
+   "v22_from": "v21_08d8a6b66869",
    "messages": [
     {
      "content": "Wewe ni mwandishi wa majibu ya Chike, msaidizi wa kodi na kazi Tanzania. Jibu kwa Kiswahili kwa kutumia UKWELI ULIOTHIBITISHWA tu; usiongeze nambari wala jina lisilo kwenye ukweli. Toa JSON {\"covers\": true au false, \"answer\": \"...\"}. Kama ukweli haujibu swali: covers = false na answer = \"\".",
@@ -220,7 +220,7 @@
     },
     {
      "role": "user",
-     "content": "Swali: kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Je, lazima niajiri afisa wa usalama kazini? Hapana. Unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao. Sheria inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua; sehemu nyingine ya kifungu hicho hicho inataja idadi inapozidi 4, hivyo ukiwa na wafanyakazi 5 hadi 20 uliza OSHA kwa maandishi. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi).\n\nToa JSON."
+     "content": "Swali: kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi\n\nUKWELI ULIOTHIBITISHWA (tumia hivi TU):\n1. Afisa wa usalama kazini: HAPANA, mwajiri halazimiki kumwajiri afisa maalum. Ukiwa na wafanyakazi zaidi ya 20, unateua mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao -- ni kuteua, si kuajiri mtu mpya. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi. (NOT a professionally hired/dedicated 'safety officer'.)\n\nToa JSON."
     },
     {
      "role": "assistant",
@@ -230,10 +230,10 @@
    "v21_family": "ABSTAIN_ADJACENT",
    "v21_real_user": true,
    "v21_answering_key": null,
-   "source": "v22:pair:v22r_f8314abb4c29",
+   "source": "v22:pair:v21_08d8a6b66869",
    "v22_kind": "pair",
-   "pair_id": "v22p_f8314abb4c29",
-   "pair_of": "v22r_f8314abb4c29",
+   "pair_id": "v22p_08d8a6b66869",
+   "pair_of": "v21_08d8a6b66869",
    "pair_question": "kiwanda chetu kina staff 150, mwakilishi mmoja ni kwa kila watu wangapi",
    "v22_picked": "OSHA_safety_officer_threshold",
    "v22_picked_place": 1,

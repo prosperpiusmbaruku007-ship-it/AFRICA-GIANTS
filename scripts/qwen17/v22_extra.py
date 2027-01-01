@@ -14,8 +14,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
+for _p in (HERE, os.path.normpath(os.path.join(HERE, ".."))):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import v22_rows as R  # noqa: E402
 
 READS = os.path.join(R.REPO, "docs", "review", "v22_reads")
@@ -217,14 +218,18 @@ def usable_ids(reads=READS, out=R.OUT):
     return ids
 
 
-def planned_rows(reads=READS):
-    """the v22 training rows as they would be if every card still unread were ok. Rows read as BAD are out; existing safety rows get their kind."""
+def planned_rows(reads=READS, all_abstains=False):
+    """the v22 training rows as they would be if every card still unread were ok. Rows read as BAD are out, and so are the easy refusals the founder removed (v22_easy_abstains.py, which asks for `all_abstains`); existing safety rows get their kind."""
+    import v22_easy_abstains as EA
     import v22_train_smoke as S
     import v22_verdicts as V
     stay, v22, _ok = S.current_rows()
     bad = {x["id"] for b in [*(b for d in (V.HALVES, V.LATER) for bs in d.values() for b in bs), *V.reread_sheets(reads)] for x in V.tally([b], reads)[2]["bad_rows"]}
     kinds = _json(os.path.join(R.OUT, "safety_kinds.json"))["kinds"]
     out = [dict(r, shape_kind=kinds[r["id"]]) if r["id"] in kinds else r for r in stay + v22 if r["id"] not in bad]
+    gone = set() if all_abstains else EA.removed()
+    assert gone <= {i for r in out for i in (r["id"], r.get("v22_from"))}, "a removed refusal is not in the plan"
+    out = [r for r in out if not {r["id"], r["v22_from"] if r.get("v22_kind") == "reread" else r["id"]} & gone]
     for b in batches(reads):
         no = {i for e, v in state(b, reads)[0] if v.startswith("BAD") for i in e["rows"]}
         out += [r for r in _json(os.path.join(R.OUT, "batch_%02d.json" % b))["rows"] if r["id"] not in no]
@@ -246,7 +251,12 @@ def shapes_report():
 
 def freeze_blockers(reads=READS):
     import v22_verdicts as V
+    import v22_index_final as FI
     out = V.freeze_blockers(reads)
+    out += ["the final index: " + x for x in [FI.vectors_problem()] if x]
+    with io.open(os.path.join(reads, "osha_back_to_v21.md"), encoding="utf-8") as f:
+        open_ = len(re.findall(r"(?m)^VERDICT:[ \t]*$", f.read()))
+    out += ["osha_back_to_v21.md: %d rows wait for the advisor" % open_] if open_ else []
     for b in batches(reads):
         rows, signed = state(b, reads)
         if any(not re.match(r"ok\b|BAD: \S", v) for _e, v in rows):

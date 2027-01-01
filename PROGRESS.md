@@ -1,3 +1,12 @@
+## 2027-01-01, third entry (v21 T1, branch v21-t1) -- v22: FINAL INDEX TEXTS FROZEN, SHEETS REBUILT, THE REMOVAL OF EASY REFUSALS STOPPED BY ITS GUARDRAILS. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** send the file `v22_vectors_2.json` (sha256 `ea76534c...`): only its RELAY lines arrived. Decide the easy refusals (`docs/review/v22_easy_abstains.md`).
+- **Index:** `scripts/v22_index_final.json`, v21 with four new texts. `OSHA_safety_officer_threshold` failed the second search check (3 best results changed) and keeps its v21 text; its contradiction is on the new list `docs/v23_index_findings.md`.
+- **Sheets:** 33 rows are v21 rows again, 98 cards keep their verdict, 117 cards (116 VAT, 1 risk assessment) are read again (`reread_09` to `reread_12`), and pairs 1 and 5 of `batch_14.md`. Two OSHA rows wait for the advisor (`osha_back_to_v21.md`).
+- **Easy refusals:** 431 rows needed, 424 can go. None removed.
+- **The smoke** is running; its result is not in.
+- Record: section 7 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-01, second entry (v21 T1, branch v21-t1) -- v22: GPU SMOKE PINNED, THE MISSING ROWS WRITTEN (500 CARDS, 767 ROWS, UNREAD). NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_TRAIN_SMOKE.md` (GPU T4 x2, about 45-60 minutes) and `kaggle/RUN_V22_VECTORS_2.md` (running). Both revised texts are approved.

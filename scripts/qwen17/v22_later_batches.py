@@ -39,16 +39,16 @@ def hard(rows, table, ans_key, ctx, held_out, before):
 
 
 def reread_ok():
-    """the re-read rows with an ok verdict (new texts)"""
+    """the re-read rows (new texts) that no reader called BAD. One still unread may carry a pair: no freeze while a sheet is unread, and a BAD takes the row away, which stops the pair build"""
     import v22_verdicts as V
-    ok = {e["id"] for n in V.reread_sheets() for e, v in V.state(n)[0] if v.startswith("ok")}
+    ok = {e["id"] for n in V.reread_sheets() for e, v in V.state(n)[0] if not v.startswith("BAD")}
     return [r for r in _json(os.path.join(R.OUT, "rereads.json"))["rows"] if r["id"] in ok]
 
 
 def texts(ctx):
-    """{shown text: key}: the v21 texts and the five new ones"""
-    import v22_index_draft as ID
-    return {**ctx["by_text"], **{t: k for k, t in zip(*ID.load_frozen())}}
+    """{shown text: key}: the v21 texts and the four new ones of the final index"""
+    import v22_index_final as FI
+    return {**ctx["by_text"], **{t: k for k, t in zip(*FI.load_frozen())}}
 
 
 def answered_rows(rows, by_text):

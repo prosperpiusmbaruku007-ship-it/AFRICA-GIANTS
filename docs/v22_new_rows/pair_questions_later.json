@@ -2,7 +2,7 @@
  "_what": "the unanswered halves of pair batches 14-17, written by hand 2026-12-31: the answered half's question changed in ONE thing (change: who, what, when or where) so that no shown fact answers it; order follows pair_halves_later.json",
  "questions": {
   "14": {
-   "v22r_e82c8987f47b": {
+   "v22r_287180812ee6": {
     "change": "what",
     "question": "mkuu, VAT ya kawaida kwenye mfumo wa EFD wangu inawekwa kundi la herufi gani"
    },
@@ -18,7 +18,7 @@
     "change": "what",
     "question": "bill ya umeme na soda ya dukani vina ushuru wa bidhaa (excise) wa asilimia ngapi"
    },
-   "v22r_f8314abb4c29": {
+   "v21_08d8a6b66869": {
     "change": "who",
     "question": "kiwanda chetu kina staff 150, nesi wa kiwandani anatakiwa awepo kwa kila watu wangapi"
    },

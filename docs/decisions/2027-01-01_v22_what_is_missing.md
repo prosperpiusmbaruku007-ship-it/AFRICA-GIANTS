@@ -1,5 +1,7 @@
 # v22: what is missing before the freeze
 
+**Updated the same day, after VECTORS 2: section 7 holds the newest state and replaces sections 3 and 6.**
+
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
 
@@ -65,3 +67,31 @@ Kaggle's weekly GPU quota resets on Saturday 00:00 UTC as far as we know; the fo
 | Tue 5 | approves the 30 rows; signs the pre-registration; **starts training** | - | pins the cell |
 
 **Training cannot start in the first hours of the new quota:** 500 cards are unread and no DEV set exists. Tuesday 5 January is realistic if the reading keeps to the table. **The latest safe start is Wednesday 6 January,** so that three sessions end before the next reset.
+
+## 7. After VECTORS 2 (same day)
+**Index:** final, texts frozen (`scripts/v22_index_final.json`, text sha256 `b57119cd...`). Three texts were kept by the check, the OSHA text failed and stays as in v21. **The result file did not reach this session,** only its RELAY lines, so the vectors, the questions "to read" and the 4 training questions that lost their fact are still open.
+
+**Easy refusals:** choice A was taken, with guardrails. **They stop it: 431 rows are needed and 424 can go.** Nothing was removed. Numbers and two ways on: `docs/review/v22_easy_abstains.md`.
+
+**Sheets not signed:**
+| sheets | cards | state |
+|---|---|---|
+| 01-04, 09-13, 15-17 | 480 | read; the founder can sign now |
+| reread_01, 04, 05, 06, 07 | 98 | read, their texts did not change; the founder can sign now |
+| 14 | 40 | pairs 1 and 5 to read again (VAT, OSHA) |
+| reread_09 to 12 | 117 | to read: the VAT text changed |
+| osha_back_to_v21.md | 2 | the advisor: keep, rewrite or drop |
+| 18-23, 31-36 | 500 | new; the advisor first, the founder reads 31-36 himself |
+
+Sheets reread_02, 03 and 08 no longer exist: every card on them changed or went back to v21. The old verdicts are kept in `docs/v22_new_rows/reread_earlier.json`.
+
+**Day by day** (start Tuesday 5 January, Wednesday 6 at the latest):
+| day | founder | advisor | this session |
+|---|---|---|---|
+| Fri 1 Jan | sends `v22_vectors_2.json`; decides the easy refusals; the smoke | - | final index, sheets (done) |
+| Sat 2 | signs the 578 cards that are read | 18-23 (210) | vectors, removal, dataset builder |
+| Sun 3 | 31-36 (290) after the advisor | 31-36 (290), 14, reread_09-12 (119), the 2 OSHA rows | training cell, sealed guard cell |
+| Mon 4 | signs the rest; runs the sealed guard (CPU) | the DEV set | build, audit, shape check, 30-row sample |
+| Tue 5 | approves the 30 rows; signs the pre-registration; **starts training** | - | pins the cell |
+
+**Sunday is the tight day:** the advisor has about 410 cards. If it slips, training starts on Wednesday 6. The smoke result is not in yet.

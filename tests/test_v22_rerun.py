@@ -44,18 +44,20 @@ def test_a_bad_on_the_answered_half_is_read_as_bad():
 
 def test_every_new_row_is_read_and_23_are_dropped():
     a = V.accuracy()
-    assert a["new_rows"] == {"read": 680, "bad_dropped": 23, "left": 657, "plan": 662}
+    wait = {(b, n) for b in range(1, 18) for n, (_e, v) in enumerate(V.state(b)[0], 1) if not v}
+    assert wait <= {(14, 1), (14, 5)}, "only the two pairs that follow the final index may be unread"
+    assert a["new_rows"]["read"] == 680 - len(wait) and a["new_rows"]["bad_dropped"] >= 23 and a["new_rows"]["left"] == a["new_rows"]["read"] - a["new_rows"]["bad_dropped"]
     want = {(7, 8), (9, 29), (10, 11), (11, 24), (12, 34), (13, 24), (14, 19), (16, 16), (17, 14)}
     for b in range(7, 18):
         bad = {(b, n) for n, (_e, v) in enumerate(V.state(b)[0], 1) if v.startswith("BAD")}
-        assert bad - {(7, 7), (7, 10), (8, 36)} == {x for x in want if x[0] == b}
+        assert bad - {(7, 7), (7, 10), (8, 36), (14, 1), (14, 5)} == {x for x in want if x[0] == b}
 
 
 def test_the_freeze_is_blocked_by_an_unsigned_sheet_and_by_a_missing_or_failed_search_check(tmp_path):
     left = V.freeze_blockers(rerun=str(tmp_path / "none.json"))
-    assert "the second search check is not done" in left and not [x for x in left if "not read" in x]
+    assert "the second search check is not done" in left
     unsigned = {("batch_%02d" % b) for b in range(1, 18) if not V.state(b)[1]} | {b for b in V.reread_sheets() if not V.state(b)[1]}
-    assert {x.split(":")[0] for x in left if "not signed" in x} == unsigned
+    assert {x.split(":")[0] for x in left if "not signed" in x or "not read" in x} == unsigned
     for body, blocked in (('{"final_bar": {"zero": false}}', True), ('{"STOPPED": true}', True), ('{"final_bar": {"zero": true}}', False)):
         p = tmp_path / "r.json"
         p.write_text(body, encoding="utf-8")

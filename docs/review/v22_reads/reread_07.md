@@ -1,4 +1,4 @@
-# v22 re-read 07: group (b), the reply is unchanged, confirm it (19 rows)
+# v22 re-read 07: group (b), the reply is unchanged, confirm it (14 rows)
 
 Reader: **advisor first; the founder signs the verdict list**.
 
@@ -10,53 +10,10 @@ SIGNED:
 
 ## The new texts on this sheet
 
-- **NEW `OSHA_safety_officer_threshold`:** Je, lazima niajiri afisa wa usalama kazini? Hapana. Unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao. Sheria inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua; sehemu nyingine ya kifungu hicho hicho inataja idadi inapozidi 4, hivyo ukiwa na wafanyakazi 5 hadi 20 uliza OSHA kwa maandishi. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **NEW `risk_assessment_frequency`:** Tathmini ya hatari kazini (risk assessment) inafanywa mara ngapi? Angalau mara moja kwa mwaka, au wakati mwingine wowote inapohitajika, kwa kiwanda au sehemu ya kazi yenye shughuli, vifaa au kemikali hatarishi zinazoweza kudhuru afya za watu au kuharibu sana mali au mazingira; si lazima kwa kila sehemu ya kazi. Inafanywa na mamlaka ya ukaguzi iliyoidhinishwa, na mwajiri anaonyesha ushahidi wake kwa mkaguzi akiombwa (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **NEW `efd_device_failure_steps`:** EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Kamishna Mkuu akikubali sababu ya hitilafu, unaweza kuruhusiwa kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 
-### 1. `v22r_bb70bec7e97c`
-
-- **question:** Ugonjwa ulinifanya nichelewe kulipa; Kamishna anaweza kunifutia riba?
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-- fact 2: Mwajiri analipa michango ya WCF kwa njia ya mtandao kupitia portal.wcf.go.tz baada ya kupata kumbukumbu namba ya malipo (control number). Kanuni zinaruhusu malipo kupitia akaunti ya benki, wakala, taasisi ya fedha au njia nyingine ya malipo inayodhibitiwa na Benki Kuu. Michango ya mwezi inalipwa ndani ya mwezi mmoja baada ya mwisho wa mwezi husika; mwajiri anaweza kuchagua kulipa mwaka mzima, nusu mwaka au robo mwaka mwanzoni mwa kipindi, akimjulisha Mkurugenzi Mkuu kwa maandishi kabla.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 2. `v22r_caf17660a7b2`
-
-- **question:** patent ya China inalinda miaka mingapi, nataka kuingiza stock ya product yangu huko
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 3. `v22r_6d772c6edef5`
-
-- **question:** Kiwango cha ushuru wa soko nchini ni kipi?
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 4. `v22r_81ee61b56396`
-
-- **question:** wanahisa wamehamisha hisa kwenye kampuni yetu, tunatakiwa kuripoti BRELA kabla ya lini na nini cha kuambatanisha?
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 5. `v22r_b3d207444f7d`
-
-- **question:** india trademark ya chai yetu ni rupee ngapi, supplier wa Kolkata anataka logo
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-- fact 2: Gharama ya kununua gari la barabarani lisilo la kibiashara inayozidi shilingi milioni 30 haitambuliwi kwa kukokotoa kushuka thamani; ziada hiyo haikatwi.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 6. `v22r_b9e2e6da8894`
+### 1. `v22r_b9e2e6da8894`
 
 - **question:** kampuni ikihamisha hisa isipomjulisha msajili kwa wakati inakuwaje
 - **reply:** ABSTAIN
@@ -65,7 +22,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 7. `v22r_41889731e5a8`
+### 2. `v22r_41889731e5a8`
 
 - **question:** nimemfichia mchina biashara kwa license yangu, nikikutwa naweza kufungwa miezi mingapi
 - **reply:** ABSTAIN
@@ -75,7 +32,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 8. `v22r_2ac0264405ad`
+### 3. `v22r_2ac0264405ad`
 
 - **question:** council wanataka niwape tax clearance kabla ya kuhuisha license, ni sahihi
 - **reply:** ABSTAIN
@@ -85,7 +42,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 9. `v22r_d78559379d7c`
+### 4. `v22r_d78559379d7c`
 
 - **question:** oya mzee, nikichelewa kujisajili VAT napigwa faini gani?
 - **reply:** ABSTAIN
@@ -95,7 +52,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 10. `v22r_70497876a17e`
+### 5. `v22r_70497876a17e`
 
 - **question:** tumeungana na rafiki kuanza biashara, tunasajili wapi na vipi?
 - **reply:** ABSTAIN
@@ -104,7 +61,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 11. `v22r_e261523393ad`
+### 6. `v22r_e261523393ad`
 
 - **question:** nimefungua tawi Morogoro, license ya Dar inafanya kazi huko, shop ni ya spea
 - **reply:** ABSTAIN
@@ -113,7 +70,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 12. `v22r_cf76fd584b20`
+### 7. `v22r_cf76fd584b20`
 
 - **question:** PAYE niliyokata napeleka TRA siku gani?
 - **reply:** ABSTAIN
@@ -123,7 +80,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 13. `v22r_25b880e73c8c`
+### 8. `v22r_25b880e73c8c`
 
 - **question:** Amri ya mishahara ya 2022 bado inafaa kutumika kwenye mikataba yetu?
 - **reply:** ABSTAIN
@@ -131,7 +88,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 14. `v22r_366160784602`
+### 9. `v22r_366160784602`
 
 - **question:** mshkaji, SDL inalipwa siku gani ya mwezi?
 - **reply:** ABSTAIN
@@ -141,7 +98,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 15. `v22r_973415e18c06`
+### 10. `v22r_973415e18c06`
 
 - **question:** claim ya ajali ya 2024 bado inapokelewa WCF, employer hakuniambia chochote
 - **reply:** ABSTAIN
@@ -150,7 +107,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 16. `v22r_09c294391ed9`
+### 11. `v22r_09c294391ed9`
 
 - **question:** Ni wauzaji gani walioondolewa kwenye ushuru wa soko wa halmashauri?
 - **reply:** ABSTAIN
@@ -160,7 +117,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 17. `v22r_c13fafd1703f`
+### 12. `v22r_c13fafd1703f`
 
 - **question:** ajali ya kazini zanzibar inaripotiwa kwa taasisi gani, staff kaumia Fumba
 - **reply:** ABSTAIN
@@ -169,7 +126,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 18. `v22r_1c40d9ca72c6`
+### 13. `v22r_1c40d9ca72c6`
 
 - **question:** dispute ya bill ya hospitali kati ya employer na WCF inaamuliwa na nani
 - **reply:** ABSTAIN
@@ -178,7 +135,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 19. `v22r_bcf16ed114d6`
+### 14. `v22r_bcf16ed114d6`
 
 - **question:** Mzazi wangu alikuwa raia na mimi nimezaliwa nje, bado nahesabika mgeni kwenye biashara?
 - **reply:** ABSTAIN

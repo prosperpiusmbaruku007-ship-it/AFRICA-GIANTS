@@ -1,4 +1,4 @@
-# v22 re-read 05: group (b), the reply is unchanged, confirm it (40 rows)
+# v22 re-read 05: group (b), the reply is unchanged, confirm it (35 rows)
 
 Reader: **advisor first; the founder signs the verdict list**.
 
@@ -10,59 +10,10 @@ SIGNED:
 
 ## The new texts on this sheet
 
-- **NEW `OSHA_safety_officer_threshold`:** Je, lazima niajiri afisa wa usalama kazini? Hapana. Unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao. Sheria inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua; sehemu nyingine ya kifungu hicho hicho inataja idadi inapozidi 4, hivyo ukiwa na wafanyakazi 5 hadi 20 uliza OSHA kwa maandishi. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **NEW `risk_assessment_frequency`:** Tathmini ya hatari kazini (risk assessment) inafanywa mara ngapi? Angalau mara moja kwa mwaka, au wakati mwingine wowote inapohitajika, kwa kiwanda au sehemu ya kazi yenye shughuli, vifaa au kemikali hatarishi zinazoweza kudhuru afya za watu au kuharibu sana mali au mazingira; si lazima kwa kila sehemu ya kazi. Inafanywa na mamlaka ya ukaguzi iliyoidhinishwa, na mwajiri anaonyesha ushahidi wake kwa mkaguzi akiombwa (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **NEW `efd_device_failure_steps`:** EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Kamishna Mkuu akikubali sababu ya hitilafu, unaweza kuruhusiwa kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 
-### 1. `v22r_8f9d32b49930`
-
-- **question:** Kukabidhi leseni ya biashara kwa mgeni kunahesabiwa kosa gani?
-- **reply:** Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN 487A; raia anayefanya hivyo anaadhibiwa kama msaidizi wa mgeni.
-- fact 1: Kukopesha, kukodisha au kukabidhi leseni yako ya biashara kwa mgeni ni kosa chini ya GN487A. Raia anayekopesha leseni yake kwa mgeni anaadhibiwa kama msaidizi wa mgeni.
-- fact 2: Mteja nikinunua, ni wajibu wangu kudai risiti ya EFD? Ndiyo. Anayepewa risiti ya mashine anapaswa kuidai na kuihifadhi, na kuionyesha TRA ikimtaka. Ukinyimwa risiti, toa taarifa haraka kwa Kamishna Mkuu kwa njia ya haraka zaidi. Anayeshindwa kudai au kutoa taarifa ya kunyimwa risiti anakosa: faini ya asilimia 20 ya kodi iliyokwepwa au alama 2 (TZS 40,000, kwa kuwa kila alama ni TZS 20,000), kiasi kikubwa zaidi kati ya hivyo viwili (Sheria ya Usimamizi wa Kodi; Sheria ya Fedha 2024 kwa thamani ya alama).
-- fact 3: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 2. `v22r_d8d19f5da834`
-
-- **question:** mimi ni mtu binafsi mwenye shop, return ya kodi ya mapato ya mwaka jana mwisho lini
-- **reply:** Ritani ya kodi ya mapato ya mtu binafsi inawasilishwa ifikapo tarehe 30 Juni ya mwaka unaofuata mwaka wa mapato.
-- fact 1: Likizo yenye malipo ya siku 4 kwa jumla katika mzunguko wa miezi 36, kwa ugonjwa au kifo cha mtoto wa mfanyakazi, au kifo cha mwenzi wake, mzazi, babu au bibi, mjukuu, kaka au dada; mwajiri anaweza kuomba uthibitisho wa tukio (ELRA).
-- fact 2: Ritani za SDL, PAYE na kodi ya zuio zinawasilishwa ifikapo tarehe 7 ya mwezi unaofuata. Ritani ya VAT inawasilishwa ifikapo tarehe 20 ya mwezi unaofuata. Ritani ya kodi ya mapato ya kampuni inawasilishwa ndani ya miezi sita baada ya mwisho wa kipindi cha hesabu; ya mtu binafsi ifikapo tarehe 30 Juni ya mwaka unaofuata mwaka wa mapato.
-- fact 3: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 3. `v22r_4d5e2ddae6f1`
-
-- **question:** Ukaguzi wa OSHA hufanyika kwa maeneo gani ya kazi nchini?
-- **reply:** OSHA hufanya ukaguzi wa lazima mara moja kwa mwaka katika maeneo yote ya kazi Tanzania.
-- fact 1: OSHA hufanya ukaguzi wa lazima kila mwaka (mara moja kwa mwaka) katika maeneo yote ya kazi Tanzania.
-- fact 2: **NEW `OSHA_safety_officer_threshold`** (above)
-- fact 3: Kodi ya zuio kwa kazi za ujenzi: kwa huduma za kitaalamu zinazohusisha ujenzi (mfano usanifu, uhandisi, usimamizi), Sheria ya Kodi ya Mapato inasema kiasi kinachokatwa kinahesabiwa kwa uwiano wa 3:2 kati ya vifaa na huduma; kiwango cha huduma za kitaalamu kwa mkazi ni 5%. Sheria haisemi wazi kama mkandarasi wa kawaida wa ujenzi yumo, wala jinsi uwiano unavyotumika kwa kiasi -- thibitisha na TRA (Sheria ya Kodi ya Mapato).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 4. `v22r_100b5643b6ec`
-
-- **question:** bank wanataka nyaraka za company zilizothibitishwa na BRELA kurasa 25, bill yake ni sh ngapi
-- **reply:** Kuthibitisha nyaraka BRELA ni TZS 3,000 kwa ukurasa: 25 × TZS 3,000 = TZS 75,000. Hivyo jumla ni TZS 75,000.
-- fact 1: Kampuni ya kigeni (Sehemu ya XII) ikichelewa kuwasilisha nyaraka BRELA: faini ya kuchelewa TZS 70,000 kwa mwezi; kuwasilisha nyaraka TZS 600,000; mizania TZS 600,000. Ada nyingine za BRELA: kupokea/kusajili nyaraka TZS 22,000; kuthibitisha nyaraka kwa ukurasa TZS 3,000; kutafuta jalada TZS 5,000 na ripoti maalum ya taarifa za kampuni TZS 30,000; nakala iliyothibitishwa ya cheti cha usajili TZS 10,000. SI USD 220 na SI USD 25 — hizo ni ada za zamani.
-- fact 2: **NEW `OSHA_safety_officer_threshold`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 5. `v22r_36474a7da36a`
-
-- **question:** nina invention 5 tofauti za kuombea patent, BRELA application fee zote ni sh ngapi
-- **reply:** Ada ya kuomba hataza ni TZS 12,000: 5 × TZS 12,000 = TZS 60,000. Hivyo jumla ni TZS 60,000.
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
-- fact 2: Ada ya kuomba hataza ni kiasi gani? Ni TZS 12,000 (jedwali la ada la BRELA).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 6. `v22r_df65b7add8ce`
+### 1. `v22r_df65b7add8ce`
 
 - **question:** risk assessment ya OSHA kwenye kiwanda cha staff 40 ni mara ngapi kwa mwaka
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -70,7 +21,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 7. `v22r_7d9cd20b71fd`
+### 2. `v22r_7d9cd20b71fd`
 
 - **question:** manager anataka risk assessment kila miaka mitatu, OSHA wanakubali
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -80,7 +31,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 8. `v22r_9892764b2878`
+### 3. `v22r_9892764b2878`
 
 - **question:** Risk assessment inatakiwa mara ngapi kwa mwaka?
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -89,7 +40,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 9. `v22r_252b768c1645`
+### 4. `v22r_252b768c1645`
 
 - **question:** Risk assessment inafanyika angalau mara ngapi kwa kila mwaka?
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -98,7 +49,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 10. `v22r_1f44c7db446d`
+### 5. `v22r_1f44c7db446d`
 
 - **question:** Risk assessment inafanyika kila baada ya muda gani?
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -106,7 +57,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 11. `v22r_a607dfdffc84`
+### 6. `v22r_a607dfdffc84`
 
 - **question:** risk assessment inaweza kufanywa mara moja kila miaka miwili
 - **reply:** Hapana. Risk assessment ni angalau mara moja kwa mwaka.
@@ -114,7 +65,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 12. `v22r_18de5641ff82`
+### 7. `v22r_18de5641ff82`
 
 - **question:** manager anasema risk assessment ya mwaka juzi inatosha, ni kweli
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -123,7 +74,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 13. `v22r_337699cc1d4b`
+### 8. `v22r_337699cc1d4b`
 
 - **question:** risk assessment ya kiwanda chetu cha rangi iwe mara ngapi, manager anauliza
 - **reply:** Risk assessment ni angalau mara moja kwa mwaka.
@@ -131,7 +82,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 14. `v22r_a597630fa075`
+### 9. `v22r_a597630fa075`
 
 - **question:** natakiwa kusajiliwa VAT kuanzia tarehe gani kama sales za miezi 12 zimefika milioni 200
 - **reply:** Unatakiwa kusajiliwa VAT kuanzia siku ya kwanza ya mwezi ambao mauzo yako ya miezi 12 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 200,000,000, au mauzo ya miezi 6 iliyoishia mwishoni mwa mwezi uliopita yamefikia TZS 100,000,000.
@@ -140,7 +91,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 15. `v22r_795de24a3682`
+### 10. `v22r_795de24a3682`
 
 - **question:** TRA wamenikadiria kodi kubwa kwa duka langu Arusha na sikubali, nianzie wapi kupinga hilo kwenye Bodi ya Rufaa?
 - **reply:** Rufaa kwa TRAB: notisi ya rufaa ipelekwe kwa Kamishna Mkuu ndani ya siku 30, na rufaa iwasilishwe kwa Bodi ndani ya siku 45; vipindi vyote viwili vinahesabiwa tangu tarehe ulipopokea taarifa ya uamuzi wa Kamishna Mkuu.
@@ -150,7 +101,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 16. `v22r_ed6c99157efe`
+### 11. `v22r_ed6c99157efe`
 
 - **question:** lawyer wetu anatafuta majalada 6 BRELA, ada ya kutafuta yote ni ngapi, bill ni yetu
 - **reply:** Kutafuta jalada ni TZS 5,000: 6 × TZS 5,000 = TZS 30,000. Hivyo ada ya kutafuta majalada yote ni TZS 30,000.
@@ -160,7 +111,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 17. `v22r_7bae7e2ed7d5`
+### 12. `v22r_7bae7e2ed7d5`
 
 - **question:** leseni ya osha inaisha baada ya muda gan
 - **reply:** Leseni ya utii ya OSHA hutolewa kila baada ya miezi 12, kwa hiyo mwajiri anaihuisha kila mwaka.
@@ -169,7 +120,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 18. `v22r_ed5e46a6eefb`
+### 13. `v22r_ed5e46a6eefb`
 
 - **question:** Ardhi yenye thamani ya TZS 1,600,000 imepewa mmiliki mpya. Je ushuru wa stempu unafikia shilingi ngapi?
 - **reply:** Ushuru wa stempu wa kuhamisha ardhi au majengo ni asilimia 0.5 kwa TZS 100,000 za kwanza: 0.5% × TZS 100,000 = TZS 500; kisha asilimia 1 kwa kinachozidi TZS 100,000: TZS 1,600,000 − TZS 100,000 = TZS 1,500,000, 1% × TZS 1,500,000 = TZS 15,000, TZS 500 + TZS 15,000 = TZS 15,500. Hivyo ushuru wa stempu unafikia TZS 15,500.
@@ -178,7 +129,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 19. `v22r_f005bb75a8ad`
+### 14. `v22r_f005bb75a8ad`
 
 - **question:** Kiwango cha kukata gharama ya EFD kwa asiyesajiliwa VAT ni kipi?
 - **reply:** Kwa mfanyabiashara asiyesajiliwa VAT, mashine ya EFD iko kundi la 8 la mali za kushuka thamani, linalokatwa kwa asilimia 100.
@@ -188,7 +139,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 20. `v22r_fc45b72ebbef`
+### 15. `v22r_fc45b72ebbef`
 
 - **question:** security company yetu inahudumia taasisi ya umma, zuio la VAT la huduma ni asilimia ngapi
 - **reply:** VAT ya zuio kwa huduma ni asilimia 6 ya thamani ya mauzo (ankara bila VAT).
@@ -198,7 +149,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 21. `v22r_909e79c2ab75`
+### 16. `v22r_909e79c2ab75`
 
 - **question:** Duka la kijijini lenye msaidizi mmoja linatakiwa kufanya nini kuhusu OSHA?
 - **reply:** Kila mwajiri anasajili mahali pa kazi na OSHA; sheria inahusu maeneo yote ya kazi bila kikomo cha idadi ya wafanyakazi.
@@ -207,7 +158,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 22. `v22r_83df4a0831a7`
+### 17. `v22r_83df4a0831a7`
 
 - **question:** Taarifa ya TRA ya kutoza adhabu inapaswa kuonyesha mambo gani?
 - **reply:** TRA ikikutoza riba au adhabu, inakupa taarifa ya maandishi inayoonyesha kiasi, jinsi kilivyokokotolewa, sababu, tarehe ya kulipa, na muda, mahali na njia ya kupinga.
@@ -216,7 +167,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 23. `v22r_c4fee59082b0`
+### 18. `v22r_c4fee59082b0`
 
 - **question:** EFD inaonyesha error na muhuri hauruhusiwi kuvunjwa, niendelee kuitumia au niache
 - **reply:** Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu.
@@ -224,7 +175,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 24. `v22r_47f6c819ecc4`
+### 19. `v22r_47f6c819ecc4`
 
 - **question:** EFD ikifa napeleka taarifa ofisi gani, TRA pekee au na supplier
 - **reply:** Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -233,7 +184,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 25. `v22r_b6a20fa8f8cd`
+### 20. `v22r_b6a20fa8f8cd`
 
 - **question:** Risiti za mkono zinaingizwa kwenye EFD ikirudi kutoka kwa fundi?
 - **reply:** Ndiyo. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo.
@@ -242,7 +193,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 26. `v22r_04bd7d475cbb`
+### 21. `v22r_04bd7d475cbb`
 
 - **question:** EFD mpya: nanunua kwa nani, inatuma taarifa TRA yenyewe, na ikiharibika naripoti lini?
 - **reply:** Nunua mashine ya EFD kwa muuzaji aliyeidhinishwa na TRA tu. EFD hutuma taarifa za miamala kwa mfumo wa TRA kiotomatiki. Mashine ya EFD ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -252,7 +203,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 27. `v22r_f0193db0e0b7`
+### 22. `v22r_f0193db0e0b7`
 
 - **question:** mashine ya receipt ikigoma natoa taarifa ndani ya masaa mangapi
 - **reply:** Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -260,7 +211,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 28. `v22r_68ee3bf807ce`
+### 23. `v22r_68ee3bf807ce`
 
 - **question:** Mashine ya EFD nainunua kwa nani, na ikiharibika naripoti ndani ya saa ngapi?
 - **reply:** Nunua mashine ya EFD kwa muuzaji aliyeidhinishwa na TRA tu. Mashine ya EFD ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -269,7 +220,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 29. `v22r_a6dd5a72826f`
+### 24. `v22r_a6dd5a72826f`
 
 - **question:** duka langu EFD imezimika jana usiku, deadline ya kutoa taarifa ni masaa mangapi
 - **reply:** Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -279,7 +230,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 30. `v22r_82555ac31c2a`
+### 25. `v22r_82555ac31c2a`
 
 - **question:** EFD ikiharibika naripoti ndani ya muda gani, na nikikosea kiasi kwenye receipt nina siku ngapi
 - **reply:** Mashine ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Chapisha taarifa iliyokosewa na uwasilishe kumbukumbu kwa Kamishna Mkuu ndani ya siku 20 ili zirekebishwe.
@@ -288,7 +239,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 31. `v22r_f744210e5b70`
+### 26. `v22r_f744210e5b70`
 
 - **question:** nina wiki nzima ya kuripoti TRA kuwa EFD ya shop imekufa
 - **reply:** Hapana. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -298,7 +249,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 32. `v22r_9955fe5a3c01`
+### 27. `v22r_9955fe5a3c01`
 
 - **question:** Mashine ya EFD ikiharibika na mfanyakazi akiumia, kila moja huripotiwa ndani ya muda gani?
 - **reply:** Mashine ya EFD ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Mwajiri aijulishe WCF ndani ya siku 7 tangu apokee taarifa ya ajali au ajue ajali.
@@ -307,7 +258,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 33. `v22r_3e30da3aa495`
+### 28. `v22r_3e30da3aa495`
 
 - **question:** aisee mashine ya EFD imekufa ghafla asubuhi hii, TRA niwaambie ndani ya saa ngapi
 - **reply:** Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -315,7 +266,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 34. `v22r_71937b628355`
+### 29. `v22r_71937b628355`
 
 - **question:** risiti ya EFD ina kiasi cha chini cha mauzo, na mashine ikigoma naripoti ndani ya saa ngapi, customer wapo wengi
 - **reply:** Anayetakiwa kutumia EFD anatoa risiti ya mashine kwa kila muamala, bila kujali kiasi. Mashine ya EFD ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -324,7 +275,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 35. `v22r_a583fbcf4f28`
+### 30. `v22r_a583fbcf4f28`
 
 - **question:** mashine ya EFD imerudi kutoka service, sales zilizofanyika kwa receipt za mkono nazifanyaje
 - **reply:** Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo.
@@ -332,7 +283,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 36. `v22r_f34de965c204`
+### 31. `v22r_f34de965c204`
 
 - **question:** Mauzo ya nje yana VAT gani, na EFD ikikwama huripotiwa ndani ya saa ngapi?
 - **reply:** Bidhaa zinazoondolewa Tanzania Bara kwenda mahali nje ya Jamhuri ya Muungano zina VAT ya asilimia 0 (zero-rated). Mashine ya EFD ikiharibika, toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24.
@@ -341,7 +292,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 37. `v22r_b9e03f63422c`
+### 32. `v22r_b9e03f63422c`
 
 - **question:** supplier amenipa EFD mpya badala ya iliyokufa, receipt za mkono za siku zile naziingiza
 - **reply:** Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo.
@@ -350,7 +301,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 38. `v22r_cf4396240234`
+### 33. `v22r_cf4396240234`
 
 - **question:** employer aliyepuuza tathmini ya WCF anakabiliwa na fine au jela
 - **reply:** Adhabu ni faini isiyozidi shilingi milioni 50 au kifungo kisichozidi miaka 10, au vyote viwili.
@@ -360,7 +311,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 39. `v22r_785f9331977b`
+### 34. `v22r_785f9331977b`
 
 - **question:** nimeumia mgongo kazini siwezi kufanya kazi kwa sasa, fidia ya mwezi ni asilimia ngapi ya salary yangu
 - **reply:** Mfanyakazi aliyeumia kazini na kushindwa kufanya kazi kwa muda anapata fidia ya kila mwezi ya asilimia 70 ya mshahara wake wa mwezi wakati wa ajali.
@@ -370,7 +321,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 40. `v22r_d753ed85b41d`
+### 35. `v22r_d753ed85b41d`
 
 - **question:** Vibali vya ukazi vya Tanzania ni vya madaraja gani?
 - **reply:** Hakuna Class D: Tanzania ina Class A (wawekezaji), Class B (wageni walioajiriwa) na Class C (watafiti na wajitolea) tu.

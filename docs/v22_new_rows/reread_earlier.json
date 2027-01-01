@@ -1,0 +1,1626 @@
+{
+ "_what": "The re-read cards read on 2026-12-31 and 2027-01-01 (sheets reread_01 to 08, committed in 8b3fab5b). `stay`: {card: sheet}, the shown texts did not change, the verdict stands. `superseded`: cards whose VAT or OSHA text changed after the reading; their verdicts count for nothing now and are kept here as the record.",
+ "stay": {
+  "v22r_c53675278815": 1,
+  "v22r_36335e7e5e39": 1,
+  "v22r_4cf5fcff64bd": 1,
+  "v22r_58c4ba9ad5f7": 1,
+  "v22r_bbec182151eb": 1,
+  "v22r_5c0bfa2d36d9": 1,
+  "v22r_e8242c657910": 1,
+  "v22r_f5486a31b801": 1,
+  "v22r_50239dd3e6fb": 1,
+  "v22r_aed9524f2a9d": 1,
+  "v22r_0c9431ef8cd7": 1,
+  "v22r_68431630388a": 1,
+  "v22r_1ddbc4c5e2d1": 4,
+  "v22r_e1a271d5e135": 4,
+  "v22r_4d50ce5d9846": 4,
+  "v22r_1ab3f6933551": 4,
+  "v22r_3a1c21d79a26": 4,
+  "v22r_743a18c76a01": 4,
+  "v22r_05dfd64eb681": 4,
+  "v22r_919d965675ac": 4,
+  "v22r_203ae15c5372": 4,
+  "v22r_2529af21394e": 4,
+  "v22r_8166812f43b5": 4,
+  "v22r_71866de7b4c3": 4,
+  "v22r_f60cf6ffde59": 4,
+  "v22r_d0705a783883": 4,
+  "v22r_448765791261": 4,
+  "v22r_aa95cc5624cf": 4,
+  "v22r_3149734ed0b3": 4,
+  "v22r_816b2939c8db": 4,
+  "v22r_a076cd143855": 4,
+  "v22r_17c5196da930": 4,
+  "v22r_e9ba4edcd2d8": 4,
+  "v22r_df65b7add8ce": 5,
+  "v22r_7d9cd20b71fd": 5,
+  "v22r_9892764b2878": 5,
+  "v22r_252b768c1645": 5,
+  "v22r_1f44c7db446d": 5,
+  "v22r_a607dfdffc84": 5,
+  "v22r_18de5641ff82": 5,
+  "v22r_337699cc1d4b": 5,
+  "v22r_a597630fa075": 5,
+  "v22r_795de24a3682": 5,
+  "v22r_ed6c99157efe": 5,
+  "v22r_7bae7e2ed7d5": 5,
+  "v22r_ed5e46a6eefb": 5,
+  "v22r_f005bb75a8ad": 5,
+  "v22r_fc45b72ebbef": 5,
+  "v22r_909e79c2ab75": 5,
+  "v22r_83df4a0831a7": 5,
+  "v22r_c4fee59082b0": 5,
+  "v22r_47f6c819ecc4": 5,
+  "v22r_b6a20fa8f8cd": 5,
+  "v22r_04bd7d475cbb": 5,
+  "v22r_f0193db0e0b7": 5,
+  "v22r_68ee3bf807ce": 5,
+  "v22r_a6dd5a72826f": 5,
+  "v22r_82555ac31c2a": 5,
+  "v22r_f744210e5b70": 5,
+  "v22r_9955fe5a3c01": 5,
+  "v22r_3e30da3aa495": 5,
+  "v22r_71937b628355": 5,
+  "v22r_a583fbcf4f28": 5,
+  "v22r_f34de965c204": 5,
+  "v22r_b9e03f63422c": 5,
+  "v22r_cf4396240234": 5,
+  "v22r_785f9331977b": 5,
+  "v22r_d753ed85b41d": 5,
+  "v22r_412188e3288c": 6,
+  "v22r_204860332212": 6,
+  "v22r_2fbcaa3e3325": 6,
+  "v22r_96001b066318": 6,
+  "v22r_3044cc70232a": 6,
+  "v22r_4af27d6aa09b": 6,
+  "v22r_ee1b5bc6b619": 6,
+  "v22r_fa6bac7f9841": 6,
+  "v22r_8954f3bdd3b1": 6,
+  "v22r_0405f265bfa2": 6,
+  "v22r_bd133e64bd35": 6,
+  "v22r_6b43a7ea35d4": 6,
+  "v22r_9054a78e2357": 6,
+  "v22r_c380a579c17e": 6,
+  "v22r_d2a5ce0685fe": 6,
+  "v22r_315f3c771dbe": 6,
+  "v22r_b9e2e6da8894": 7,
+  "v22r_41889731e5a8": 7,
+  "v22r_2ac0264405ad": 7,
+  "v22r_d78559379d7c": 7,
+  "v22r_70497876a17e": 7,
+  "v22r_e261523393ad": 7,
+  "v22r_cf76fd584b20": 7,
+  "v22r_25b880e73c8c": 7,
+  "v22r_366160784602": 7,
+  "v22r_973415e18c06": 7,
+  "v22r_09c294391ed9": 7,
+  "v22r_c13fafd1703f": 7,
+  "v22r_1c40d9ca72c6": 7,
+  "v22r_bcf16ed114d6": 7
+ },
+ "superseded": [
+  {
+   "id": "v22r_7c23e00b01b9",
+   "sheet": 1,
+   "from": "v21_06595d005826",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "10bd0b85a1ca9e9c010ed7bafc362e16d5408c5ddac9806cefb4b6bcdfde88df",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_c350f7d3aed9",
+   "sheet": 1,
+   "from": "v21_0c16fa880b5b",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "0a8c9272f855472fe92b71f09bac974b67394dfdb8a88f0c51add6a2b797356f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f7ba035ea965",
+   "sheet": 1,
+   "from": "v21_14a63378778e",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "0db87caf306681e6af793845ab2fcc4ff7653f19533597191019155780325a1d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a1212e6fafa5",
+   "sheet": 1,
+   "from": "v21_302d0654176d",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "71bf8b76e2d2cb0dd4f6194bb7c060ae55013e8ecc01f4441523d3877d51808b",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_34dfdf2b8bad",
+   "sheet": 1,
+   "from": "v21_48a94e17a0bc",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "c15ca0f7eb33f46036599e7b9027e0b39bcf56e7d7d7b65f79d632de5b2a6aca",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_8838a607c98c",
+   "sheet": 1,
+   "from": "v21_68642ac3633f",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "4a7542685aa8b77737e410d5eed7fdb7a2c073e353ab6e51b5b17bf7aa6a70fa",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_3a8bfcf6b6da",
+   "sheet": 1,
+   "from": "v21_7a2b4d2f298c",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "c9c10f4994638205c64f2bc3d9132c7d39bd0e5f0c6b1f35808ced22765ad719",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9b19bd6e0f52",
+   "sheet": 1,
+   "from": "v21_7f9946617173",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "8cae2da24174aa3532cccb626fc9001d1970410cb49045f1df3a88acca207d51",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f31f21fcc548",
+   "sheet": 1,
+   "from": "v21_89b8962dce95",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "bd6be6267a6db3f5dd19ccce7ccd887b4a99a5fc7c79fe6cd2a1fd72f790f71d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_8e61bb5ab6f4",
+   "sheet": 1,
+   "from": "v21_a6874cded508",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "a99fa6f1494b35c61f1d8a4bb0212e80b49a20413205625ae34a479c8f8f8ddf",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_920118845537",
+   "sheet": 1,
+   "from": "v21_c22032368c68",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "926f40cda82f5b6a092eaa94f7e78aa73b7d6e070030ac565d39057c588d0e63",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_17ff92ca9c31",
+   "sheet": 1,
+   "from": "v21_d08737774233",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "6dc42bde7b25f6b02bb14810decd3cd208f83ea25a37854f8e84906a9fb11bd2",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9ad734f1738f",
+   "sheet": 1,
+   "from": "v21_d40e3b44c7e0",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "e132349d1ac519ea2b489aaf4a54caedbd01d91fca9333169d586f0617b8cf4f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_505cac15114f",
+   "sheet": 1,
+   "from": "v21_d532de6deb27",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "22d61c56103d205fa8f9fe0c71f332cf38a4791f70f5ad827964c05ae212c5e7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_870195df969d",
+   "sheet": 1,
+   "from": "v21_e0fae8e7079e",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "d086a2f4b053e3373847e7b696f00c4f25b3756f19dd31daa394d101de86bdee",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7f91e7a88493",
+   "sheet": 1,
+   "from": "v21_fbcaf9b0afef",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "0875737772749ee49ffef5195fce29ca3ea926dd0335867f30065d24a30963ac",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_112487b163af",
+   "sheet": 1,
+   "from": "v21_d3846cbf9783",
+   "changed": [
+    "risk_assessment_frequency",
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "a64d1a3139392137a5ca9f555fb72d33ee313532d8f278f5090d136c6bd3695a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_edd57b7eeaba",
+   "sheet": 2,
+   "from": "v21_0169e7cd0fee",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "a0fc8e5b69b3c56d5c4c3b5c1eb9c24ad61bb881614c890953d9b03776baa571",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_90fa1b91335e",
+   "sheet": 2,
+   "from": "v21_062380c4500f",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c4247eb1c7e48c20ae9f3178c52b8e7de2b0d8eddfcaa223264154bfa6dcd783",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_41b0078f17f5",
+   "sheet": 2,
+   "from": "v21_0662890ca6a6",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0a9f2f284defc369b24ddea907ecc745c6d6e24506bd415c5e45ae604d2536a4",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1b0077957a1a",
+   "sheet": 2,
+   "from": "v21_080bd7674208",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "22cd2de5fe77442778d33ef6bd8d6f6c817d5e8e2bb341516be7af77313ae1c1",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_aa644c092a8a",
+   "sheet": 2,
+   "from": "v21_0eef912627ea",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2ecc11c5c6c92462014333715d26d34163f77db425126efbb71bdb52b42026c0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_5bd7994408a9",
+   "sheet": 2,
+   "from": "v21_20c49f401da2",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "e0ebaf68a5322d6c12959f8cc9c41ad17742e0cf8760e1ff37bae8d562778551",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_938a6da6733f",
+   "sheet": 2,
+   "from": "v21_21146bed9995",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "5ecdacb0ba69f5c9ecf8adb892d468b3f497444702f72cf2e97d57a1b5e1c8d7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_357a97872088",
+   "sheet": 2,
+   "from": "v21_21b2b36ee1f9",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "102eb97015124630684440f74229c0bdd8cbc7d6fb89a15069b723160f7ca11b",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_71091d804569",
+   "sheet": 2,
+   "from": "v21_23b0ac8a3d17",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "617449a9b820faee4a74fc91e05c6574beacd715b578dc40ce32a0f18cbb8aee",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_22d70555fe2f",
+   "sheet": 2,
+   "from": "v21_255e45f80860",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2d0d7cc7fe6c3c9f9ca6f729c205fba44469eff7bdef45bb49442740e56d9198",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a56c8bbbd93d",
+   "sheet": 2,
+   "from": "v21_264c77cf608d",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0150c704119dbc6202e07305ea65129b98156c5ddd65906a79d3a49ae443137a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_29b2b8e40c39",
+   "sheet": 2,
+   "from": "v21_28a802bae771",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "d9d5b9dcf538f0947a4e29a83af101c27c9bfa5afb1ef5a854635a7ca181adb3",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1119dc2a9ec5",
+   "sheet": 2,
+   "from": "v21_28da2e746b42",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "f71caad8c0682e8d81941a4c8665585e35b7af90f77d490d876aa0e7e5e3b1f8",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_379cc506ca29",
+   "sheet": 2,
+   "from": "v21_2b82938976e1",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "83649b3745d2827db2990c543b3d4c2770995e4f3cde7684034d30b315827c69",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_cd84d87f38ca",
+   "sheet": 2,
+   "from": "v21_30a5099da9d7",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3f844000bad3f1ea4c7f24564c23f0126f8eeeccf776bd4276e34a101539e659",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f05160ca384e",
+   "sheet": 2,
+   "from": "v21_345c3bd53df4",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "d88d5baeb33fd08b5836571e860b44492988541b11bece42b19c7f705cfeb899",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b6242f123dcb",
+   "sheet": 2,
+   "from": "v21_353bc1792edb",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c5a4919a336b74d9f54f805eb2be8176b69b908d86e60249b06cfb5d90fed4a7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_352c995acd25",
+   "sheet": 2,
+   "from": "v21_368fed26fa0a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "84ca1b40b1b9c62fdf6f519e8396020e856d66af375ee812e27da7f354747992",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a3e42bc47483",
+   "sheet": 2,
+   "from": "v21_3766621fff71",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "9b9b296ab55768df34ed256e4baa5dc02e22c5ca57231c9527929b3b6338c27a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_6a47d7cce416",
+   "sheet": 2,
+   "from": "v21_38e0faa6e1f5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "447797aa0ca8530ea38697ea66e1c7323d5d9837f9724861a7c33d00c957dd25",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_df6927c67086",
+   "sheet": 2,
+   "from": "v21_3d7902e971f5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "b5adc0126676416003da37be63f472b65841c45feaf9506d70238296a8a65ba4",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_afe13c436076",
+   "sheet": 2,
+   "from": "v21_3d9769993fda",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "948c54b4ecd02cc5eaa3b512e46c3dce28feacf704bbc8ea861c89915cd94060",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_c41994de1da5",
+   "sheet": 2,
+   "from": "v21_3eb26b98ce6a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0862574ba200d2e3a56c8c6d49402554471792e916a26cbba1ae5ed4172b02c4",
+   "verdict": "BAD: incomplete. The user asks about 16% by name, and the new fact says the law names a 16% rate whose use awaits the Commissioner General's notice. The reply should say so, not only 'it is 18%'. (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_aa4262990fc9",
+   "sheet": 2,
+   "from": "v21_433fd5f143fe",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "4dedcce8de483d99ad5eb605bcd8388ab77bb10479cb791a355306464eb2f424",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_d20fc32e8d07",
+   "sheet": 2,
+   "from": "v21_48c457ccdd56",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3b8c867d89725cef84b8c88f801c2077a77158969579229f5ba6bf2fc64d781f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_98351adc3140",
+   "sheet": 2,
+   "from": "v21_4aa9d1e4cad8",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3d5c8021cea0ae4699395a81fb609c6dd97b478864ccd84e0a134f3b5f201f44",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7243ccd6c33d",
+   "sheet": 2,
+   "from": "v21_4cb3643a60b7",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ac3bc37ff880c6276210dccc9c38e046b1a3650c32c4e26516a0cf7869d1e437",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7df0f3d1ffe5",
+   "sheet": 2,
+   "from": "v21_4cfdaf2b758d",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "565ff9000b119e9566a56992bb505e754e2832da3e781c17aabc552013139c8d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_415675f953b8",
+   "sheet": 2,
+   "from": "v21_4e87753bb807",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "edfad05163b474526e9f6303f2a0cb7565173faa685b2d5ed6c54159629baba7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_db8bc8436440",
+   "sheet": 2,
+   "from": "v21_56de3dbd0a88",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ce45d0e98bf74d66accccaa205a07635b70c368b2417f4a1c5f9a0b0a16021cf",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_59258936c90e",
+   "sheet": 2,
+   "from": "v21_5c049706d66f",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "be1fc459bc1e6658edb75afbb3af0fe95f92255bdb802771d04128fe3d1922b5",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_192bc99c9af4",
+   "sheet": 2,
+   "from": "v21_6260675d3a42",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "9bbdde4c7262a92cb093c00a3a16c1651cd63b3f03114e4f1cfa92ff3b9dfa3d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_ae5dc5ae8539",
+   "sheet": 2,
+   "from": "v21_64d73ad9bf28",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2ff56a270310d8f1e81bdf08c6a5663015dd61b18bb937113112a5cd64f2467e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_ae4d611e164d",
+   "sheet": 2,
+   "from": "v21_6704dbf5b274",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ab9cff44374f2dbce29db0c6d2c2bf85904fea86e431391d83b9b6004b059c83",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1ed7629d1961",
+   "sheet": 2,
+   "from": "v21_68e01225d4bb",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "15f46d4841e0982dc31d730610d0f8329b07d6ae58c8b99c7f678dda5c851ffb",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_0e0783f1fa8e",
+   "sheet": 2,
+   "from": "v21_6bc97838d5e8",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "42cde37baa1c4803e2b56cd403023352dd7f0f34364f2123770c4c3c43b7ed7f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_34d568bee9ba",
+   "sheet": 2,
+   "from": "v21_83a85a6651db",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "1805b732fcb9360d6c1e4ddb670f3ac5e6c8fdd9901f8ad21321d1f26c3f6d46",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_13f636a44d40",
+   "sheet": 2,
+   "from": "v21_840ef9f5dc16",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "9306bbc32ece0eece49274dd4013e67ebf287062fcb743b961920709c6a12158",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_dd58f988887f",
+   "sheet": 2,
+   "from": "v21_84a02f4aa599",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "f6b9419776a9784ab37eeb4b6df3068aec614ab6804396e91f076a62a44d0d1d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_393e6027b3c1",
+   "sheet": 2,
+   "from": "v21_87e55ee4c92e",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3b6a57e99f7b6b9c59b3643b21862cfd0c58b83ae7aa2c1ff58a30c8eee0fdd2",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f0e81dcfc2b0",
+   "sheet": 3,
+   "from": "v21_8b939e1045ab",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "bc515cb22e79d7e4f1096e2d4b263156f792a7a1cad0038ebee1a2321435090e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1335741a6ed3",
+   "sheet": 3,
+   "from": "v21_8c69fe9867dc",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "8cd53e7f5eca06e967b6d9fe2e2e44c3fdf3c849f580d030f79df247053c16c7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9043359dae3b",
+   "sheet": 3,
+   "from": "v21_8c830f458f66",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "7fe135ce15cd9fc105455e8dcf8b1773b865aa894b5a00559393973a64f94845",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_510b41108f56",
+   "sheet": 3,
+   "from": "v21_8f9ab3acb1f5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "86318ba04493fca6776b42c9b9f3a2c78e198cf7915abb9dab95496ca776015c",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_92f4a8360307",
+   "sheet": 3,
+   "from": "v21_9c8fb70bbe7f",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "31b0b187c8b8d8151e67d8753dda01c7204003d08e9a19e8afb93fac53e88a17",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_515ebce79773",
+   "sheet": 3,
+   "from": "v21_a22e0903c7e0",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "87dd6a6cc1906ccdd09b7b50feb4ba5bd2b6cefb4c4001e2a87bd50ac47e4033",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_63d19be9a71f",
+   "sheet": 3,
+   "from": "v21_a3eb1b527814",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "86ecfac1b310f3f9fb5878590b895ba588f0a020e347c920215cc318f184a244",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_11b25d1f4dc2",
+   "sheet": 3,
+   "from": "v21_a578cddcce79",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "6289c758a7848720fc3b4c35bb19117336f1a5c4a3f004d2b4055972451d575d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f1b010ca5d86",
+   "sheet": 3,
+   "from": "v21_a7b421e38010",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "69de094b4c57a60ed01dd1d96c7e25c45d47729466f3f30104077afb0372bae4",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_96aade32133c",
+   "sheet": 3,
+   "from": "v21_a961498ae764",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "5c6841cbbc7bbbab1e8b0ddbeeda7c113c8046aa13b061441442c555b917f067",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f7496981558e",
+   "sheet": 3,
+   "from": "v21_ac2784225a6c",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "8844170408b8ff500a364fc206bdf7f7680c4ffc38890bfe1aa21fc44819546a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_49a0dc7df1fa",
+   "sheet": 3,
+   "from": "v21_b2c8d644ff8c",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c736f4e57c5a4552758b1f052b6ad1a29d7e4b17411d311f612c80dc574dacdc",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_20df3bda0549",
+   "sheet": 3,
+   "from": "v21_b745dc47ee98",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "597da8bfdbf659659f54a637203ff13df41aa324ac08ee4ac641a0ea3e02fa95",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_db9a3c3a2835",
+   "sheet": 3,
+   "from": "v21_b8428bc6ef53",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "709e26a5a3ba57b52d3103574f61e30090b37471dd10759927d19fecb2e9b8d6",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b33fac340e51",
+   "sheet": 3,
+   "from": "v21_bad960b0ca48",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "86d096bd91695a64452c2b5540cdf09d427ec88b44b05d778c05645f1e0ff458",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_d3b872b338ef",
+   "sheet": 3,
+   "from": "v21_c657dd4e5d26",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "deaae3d8e0cdbb9e0a5c6749d7fa0671da604f5e8fdceb49405590cfea4341f3",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_e82c8987f47b",
+   "sheet": 3,
+   "from": "v21_c7c63664c703",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0ff880823d0aa7d47eb6bda984913442490e6ce88e9e0a5dbcc9e0f5ed69e271",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_08dc41e5732e",
+   "sheet": 3,
+   "from": "v21_c8ea57083e72",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "4129c3d31abc1275dc44e00e373a82f9c418f772f1200da6b03a6fd3ddb1ac1e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a4e2fbf04a5e",
+   "sheet": 3,
+   "from": "v21_cb5cc95bd06b",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "aff18890249f352cb9046bd104e634d4d03b2c236cedeb1e6e245c7fd338ec41",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_e292255264f6",
+   "sheet": 3,
+   "from": "v21_ce7a19769384",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "23c03309dfc7bd325c63f176c4fba9111fa1d043972cefe08661034161097cec",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b883074782b6",
+   "sheet": 3,
+   "from": "v21_d6db5c1d8660",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "e91bea7b40d2928955ffe13739b4afa5297db97cbc509a34e339c30e051895df",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_c7675eb2868f",
+   "sheet": 3,
+   "from": "v21_d9e2adb60812",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "559e2c2117a6042333d307ff163c6773bb0cc0b006ab4aba8b9b9c1218d89569",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_10c299bc2fb6",
+   "sheet": 3,
+   "from": "v21_deee7d5b09c2",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3ad9040790aa938cc60bba81649d3247095125d4703cb7af4e6c67d048ecf147",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1783a793857f",
+   "sheet": 3,
+   "from": "v21_df56c6132086",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "26d0ce7c3f1f9d71fe5884032af4774d5e2219e5331767343d5c7bf983494c8e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_6eee0fa886a8",
+   "sheet": 3,
+   "from": "v21_dfc364ec4cef",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c510836bc4177ac8888aae291efc534a671d848ea9c947b34a3324800e844e5f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9f9ac62889bb",
+   "sheet": 3,
+   "from": "v21_e050e2e71f91",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2bb4631b436dfdf28994359c057da1764070b110fa6154afb8b2560149e5e307",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f40887217c39",
+   "sheet": 3,
+   "from": "v21_e2740410307f",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2630b5b5938af2f65400ce7d49e4301de10a5bc2509f47e3d0693818206fde0a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_c6cf88fa8fc2",
+   "sheet": 3,
+   "from": "v21_e2e6bafaee6a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "338398ca44ebe49982f46cdf1d2041f134464c09ef0222f6dd9b47bb084235f0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_03a1bab7f205",
+   "sheet": 3,
+   "from": "v21_e439304e2598",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "4fb0aa571654210c15a4da68a277e649e461de0d4c2377730bcf2220ae0ef1fb",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b97756eb3282",
+   "sheet": 3,
+   "from": "v21_e4ed1cbed6dc",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "42d55b7109790d77f564f34ce5a13d81b540ac898c235368d11839a71bf93526",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_bcc9b9885e32",
+   "sheet": 3,
+   "from": "v21_e74ee7e03852",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "8f9ab59bc5da6fa8790a193ee80c704ca1a02888992df12a41e4c7f39144732c",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_36bfd0814ed8",
+   "sheet": 3,
+   "from": "v21_e877dd4e4656",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0bae09075bbdb5e0e597312c318fed0bcb2b78f331e425c043329616552d99d0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f9998cbfc24f",
+   "sheet": 3,
+   "from": "v21_e9d19338febb",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "6e54c1a6e0bfe9adc59fb6b354652abafb108333338167f99b1cba7cd8e6439e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1cf4781ecb98",
+   "sheet": 3,
+   "from": "v21_ed060e46db08",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "312871400851aec122e821adb23741b5cbc3687db67ee1f88c9b470edf193623",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_e22d226e48c7",
+   "sheet": 3,
+   "from": "v21_f2dc62de9e8a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0bb78c0dbbcfbe13001e7819ea848320f98af9adfdadd93a7584a486ac99e829",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_ed300ce53209",
+   "sheet": 3,
+   "from": "v21_f73bb73b6913",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "b5cfe31f96f2ed9e8b429ef5f38c1888960bc0171eca9d69ac35e29b7d202c41",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_da87784182db",
+   "sheet": 3,
+   "from": "v21_f76e1d11919e",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "f199287bce9337379e63393045c3eef9b9b3b5ff5f819bac752b829fe690d5ea",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_ed309da98b37",
+   "sheet": 3,
+   "from": "v21_f99b17a98bc9",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "614de2bca171acd2323780405237a83d1bd7d26aedc549d2761a57450e592ade",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_c597336ef1e9",
+   "sheet": 3,
+   "from": "v21_fe5de7ba4870",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "4ec430a03e5b94453cc4666ae5be2817477a2d450bcfb5cbced85c545c15aefb",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_0e10d80914c8",
+   "sheet": 3,
+   "from": "v21_11c306cd213e",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "aec97d09b4eb00d8b9423c87494931bd1d2a07d98d1bfc11d7177feba34f48bc",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_16223ccd1d6e",
+   "sheet": 4,
+   "from": "v21_1f30feea9b7a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0b62a79cbfd2f7c49ce64e806c9a6f871c0066a36f96229fc8f3953850a480e0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_cc55b8d0a47c",
+   "sheet": 4,
+   "from": "v21_21632098d130",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "382d4bf9659f88c4864e66ea12a875a633d4f73783f7234d06af272fd8daef30",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_dfa8d0132193",
+   "sheet": 4,
+   "from": "v21_23bdaf364d77",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3a9b5858ff3012ff37060fe2135d1fe0e19d68ee9ebf17ec45049a5e35f39ff9",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a9fc77aef4b3",
+   "sheet": 4,
+   "from": "v21_43af08ec7dfc",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2accdbb8d4ac7b8c901e92694b5e21eff8c9f42313504abef71d5e45c3be5fb9",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_356c72bf945f",
+   "sheet": 4,
+   "from": "v21_63e851816215",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "5e91e0d4b02f64107d79c3f5d70468cdf5213567ebd6d71fe9b75efcb80b16fd",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9896d101b7c9",
+   "sheet": 4,
+   "from": "v21_640eb58b4266",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "96429f11a7e2b70b3faf381cd945f372f5a8d66a65c156d764b759e9f3ba9c45",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b11afc5907ff",
+   "sheet": 4,
+   "from": "v21_64f92fbf8eb5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "544437fde15fce9a0971c6d935193cac5c0f164b6dc25a346490e98d50303c02",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_fbdfb307a7e2",
+   "sheet": 4,
+   "from": "v21_ad56e6abe2b4",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "6472577c86393d19b8402b58a51f31220618fc878773a1c155301378781f64e3",
+   "verdict": "BAD: incomplete. The reply gives only the monthly-paid notice (28 days). The question does not say how the worker is paid; the fact gives 7 days in the first month, 4 for daily or weekly, 28 for monthly. (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f6cd4d17c68a",
+   "sheet": 4,
+   "from": "v21_b77a3475a874",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "2b7c643be28135273e2af0d5aed0191aaeea4f6634a7a4c1054dcb0ca5025fd4",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7cd48f9d21a8",
+   "sheet": 4,
+   "from": "v21_c4ae63e716cd",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "30d559a1fad3eb1aa10883a161fe3a358c33bb07e8cb495818960fe0e5dfa877",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_3fa8defde561",
+   "sheet": 4,
+   "from": "v21_d4bed15c41c8",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ab027eb72b41cbb0f9c68c8eced995fe5007498be94b9568ff8cf4b34e0d8e19",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_e26eba1adb19",
+   "sheet": 4,
+   "from": "v21_dbd29ef55c3b",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "494797881438e89cd5aecd1b990833a7c28387bc87abeea996f482a837ec5561",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_3bc77ffd1279",
+   "sheet": 4,
+   "from": "v21_f33beb6426e0",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "55d957d6ef027969d8616ac2568e80d5dd575e7517ed5712836a852601782d37",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_f8314abb4c29",
+   "sheet": 4,
+   "from": "v21_08d8a6b66869",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "64b5114ad1d7c6610498a1e1e521d44cb2418d54f445a06d4b7a65356a33ee01",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a395c16b0c6d",
+   "sheet": 4,
+   "from": "v21_76a0d5746c9e",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "a24d3411b66223bf1cf636327a30d38adbb3f92af38cd4f3e667c8048918a529",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a9d5ebe45aef",
+   "sheet": 4,
+   "from": "v21_90bbd8307109",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "e7037ed3d4a729038e063f65b8c73a0301a06dbfb65a807772ff6f4aa859aba7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_14183bc007a3",
+   "sheet": 4,
+   "from": "v21_faacf73fd22a",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "b109005d6c0429e71e0128e15938e741dacb6ee9bd0e60da56e6e10e7fa6ade3",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b5ad29bafb60",
+   "sheet": 4,
+   "from": "v21_281883fa9310",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "b1a6ae49f39499373328da97bb44462c7c732977e595f177fc2cae79be48d0dd",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_bcc366b23a8f",
+   "sheet": 4,
+   "from": "v21_2fd44ceec3df",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "98d9f4d8a7300f9efef64566fbccc6fe4068d75e5d1f06502d9abfab81575fad",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_8f9d32b49930",
+   "sheet": 5,
+   "from": "v21_4c5bd239fcd5",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "7689dd2eea85fca63d63f643fee65ed10d2224b460b52cface9947eef155ad2a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_d8d19f5da834",
+   "sheet": 5,
+   "from": "v21_742c33d05c6c",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "8de8c5f13aa6feec970981bcc1b59098b21dfa661ed29eb99380752654bbc03b",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_4d5e2ddae6f1",
+   "sheet": 5,
+   "from": "v21_9e41bf06a087",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "7dda90407547d34e0d313b1e4f5cde8f72c00adf967eaf571e2fa8573b99572b",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_100b5643b6ec",
+   "sheet": 5,
+   "from": "v21_ac7a9212b7dd",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "d0d8dd156f7d1466bd9c4b365c62bf16bcea1523571da1e1c2f22062c5c91ec6",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_36474a7da36a",
+   "sheet": 5,
+   "from": "v21_e528e798a6ef",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "c18611f64766bd8e3d6461f822ff3e788d34f1b2ca74a2691ef1728dbdaa3723",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_91b598bea627",
+   "sheet": 6,
+   "from": "v21_1ffb770f59cd",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ff1e0872984d6dbcb181e1de0002bd931589e530f7ea0249862fb03450111553",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_1def88e48aef",
+   "sheet": 6,
+   "from": "v21_2d41aa0c2327",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "894870ebc60a4472bf9db9ade8659252e3d7bfe73fcc1cc1b60cb7feecb0737e",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_142f2346a45f",
+   "sheet": 6,
+   "from": "v21_3ce1655d27bf",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c8687aaf77eccaad8c19838c3635b5b8563d421dc163b6eea972a600c2cf4f5f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_fc4652b65bfe",
+   "sheet": 6,
+   "from": "v21_3ff2bd48ffa5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "73c8e01a3650ca3a0a17f3bbf0da63e264189aa962c3feeea261be4f790187bf",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9d5dede51e39",
+   "sheet": 6,
+   "from": "v21_55e096b24da8",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "3cf743f248159368ebf030657d8443bf10ffe380bc74915b2c77ae22dc0a69fc",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_765240e79dae",
+   "sheet": 6,
+   "from": "v21_5ce9378ca396",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "749b5d1c70cf715940fb333ff1bb8a7b6dd9de0861cbb1d14d6edb40d1b4d8f4",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_88d42ec57f1b",
+   "sheet": 6,
+   "from": "v21_5ffc3f7173ea",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "f78f6f66971da16b5b94a3743b49b675b985ece1d7934c5b6159e70c3a23cc42",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_a31f2907cab1",
+   "sheet": 6,
+   "from": "v21_7e04ac64f55c",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "4823e12b571d39d6534b63e90c178e03a339e86893654ef2f7e10406b1c85cbf",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_59644453f023",
+   "sheet": 6,
+   "from": "v21_84b872e883f5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "476ff07e96666f73cac0a650b6218be66aae03d2a5d24ab1dfcc77d0a2ed36fa",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9a0dddaf6e66",
+   "sheet": 6,
+   "from": "v21_8aca4715cd18",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "04a8842a46200aa06f8deb5e85f67fd8ab35f5f484510ec08c8263a66b3260ec",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7b237ec2375b",
+   "sheet": 6,
+   "from": "v21_9891a58288d5",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "9ad8c32884edab3d0bff6494ec4e0b0a894ba081d4ff33522f5b22a284bfbaa6",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_8290738ec1aa",
+   "sheet": 6,
+   "from": "v21_9b092ac1a222",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "0e7b178f2205c0f121d2d00116d20ea395f5250a3712a33d022526ccc17e6ed0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_8e9acd6d0cf6",
+   "sheet": 6,
+   "from": "v21_a8cd35eccb9d",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "e57fd7b1942d9b83b57b47ba50100742f4d406f9ec8e57dcc6e49fdd8b274d9a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b8895f3bdd3f",
+   "sheet": 6,
+   "from": "v21_c075b10990e7",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "11e9f7167a9176d8f0f74d5cb4b4f497b50427af0b01294d475c146bd950622a",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_41aa12e3145c",
+   "sheet": 6,
+   "from": "v21_c30e107186ae",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "95c42fd1f1e57bb7ed99ab9bbcbe5f27bce23ddddc8a02790790673fabbd50cd",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_2a4ee154d24a",
+   "sheet": 6,
+   "from": "v21_c47084b5ae05",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "aca54377759c515b58f18666c76dd623f813a323d9fde5fe116794b88daa59a7",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_fa27633f5b32",
+   "sheet": 6,
+   "from": "v21_ce7c82c7ddf0",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "82cf7cd2af232c354e0abf0abb9cd9f1768866f06540bc9c6bc36a129521840f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_46936abe1465",
+   "sheet": 6,
+   "from": "v21_d0f6700aeb12",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "fdfafdff2f378eecbb983bbe72debfb09f4a5ceee013b7b5c41dd58727f2d9f8",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_0d5423b39bcd",
+   "sheet": 6,
+   "from": "v21_d1d86969bd38",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "ef52381d168837a498cc13e5082caff3bb6f1a66eeee2925ad7377bb6e3e55a0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_746a21376f47",
+   "sheet": 6,
+   "from": "v21_d6f6961738b8",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "aef7dd3b3b9e7fdaafd6f067576b1dc51992e7d7f64a8ef6204a69cb52a27517",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_7010cf6a25ab",
+   "sheet": 6,
+   "from": "v21_dd7b6f4168c1",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "dd29f48482d37b1469d841eb5d1f8b22398c2df073a7bb800a79d6486a7b50b8",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_9b1aeb55749b",
+   "sheet": 6,
+   "from": "v21_e840a00ac5e1",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "c04e69e2d8d6e764bf30ff8b8a7eeff4f289ccb3c1a421c7ca416183b119a8e3",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b4768a9e811c",
+   "sheet": 6,
+   "from": "v21_ff688f6e6fce",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "20378e3a55f6dacfd3b1ccaf214c95397c76f6ea53ac8c434ccb5b7e14b9a391",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_29fbe678e822",
+   "sheet": 6,
+   "from": "v21_41405ed6537c",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "a5271645866554a0322618061680761918551a7023e1804b3f19fa6cef2e05d9",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_bb70bec7e97c",
+   "sheet": 7,
+   "from": "v21_4276194fc937",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "34dddc7d6ba9c76d2336291d40d64311d2b0a363eaba3dc07117c26af6cdb0d0",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_caf17660a7b2",
+   "sheet": 7,
+   "from": "v21_b222895e9ad6",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "9e0a2b25b2b3f5794926e60aea0ca1dc4e515d34803e416c39096c90b5c7d83f",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_6d772c6edef5",
+   "sheet": 7,
+   "from": "v21_b4ca54879d1e",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "5b05c7b61cc9e1968891be629b7cb62c50e7bc5cb5cca517d3025e1be32dd592",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_81ee61b56396",
+   "sheet": 7,
+   "from": "v21_b6c699161277",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "0a75d91593cdef3aed0c4dd2caa3f754d81c1cb46e02832519008f3dc23f5c0d",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_b3d207444f7d",
+   "sheet": 7,
+   "from": "v21_c44b8d1c43f3",
+   "changed": [
+    "OSHA_safety_officer_threshold"
+   ],
+   "digest": "b95aa3f5e42a3b51d0dc4e73c2469553b24a20e0802e18d6b0e3e853d65836ae",
+   "verdict": "ok (advisor, 2026-12-31)"
+  },
+  {
+   "id": "v22r_84eb431c9a89",
+   "sheet": 8,
+   "from": "v21_3eb26b98ce6a",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "dfef3400f30248ed10c4fb88e5f4cdba075cd6c5970f08e3c74cf3b24dfe2fb4",
+   "verdict": "ok (advisor, 2027-01-01)"
+  },
+  {
+   "id": "v22r_e23898e6c945",
+   "sheet": 8,
+   "from": "v21_ad56e6abe2b4",
+   "changed": [
+    "vat_standard_rate"
+   ],
+   "digest": "eaf4b45bf71039b94a56b00183a2025ebc25b84acd78b65cde1abd07161330d0",
+   "verdict": "ok (advisor, 2027-01-01)"
+  }
+ ]
+}

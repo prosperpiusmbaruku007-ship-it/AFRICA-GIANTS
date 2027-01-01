@@ -163,8 +163,8 @@
   },
   "pairs": {
    "rows": 160,
-   "read": 160,
-   "ok": 157,
+   "read": 158,
+   "ok": 155,
    "bad": 3,
    "signed": {
     "14": "",
@@ -192,37 +192,27 @@
   }
  },
  "new_rows": {
-  "read": 680,
+  "read": 678,
   "bad_dropped": 23,
-  "left": 657,
+  "left": 655,
   "plan": 662
  },
  "rereads": {
-  "rows": 250,
-  "read": 250,
-  "ok": 248,
-  "bad": 2,
+  "rows": 215,
+  "read": 98,
+  "ok": 98,
+  "bad": 0,
   "signed": {
    "reread_01": "",
-   "reread_02": "",
-   "reread_03": "",
    "reread_04": "",
    "reread_05": "",
    "reread_06": "",
    "reread_07": "",
-   "reread_08": ""
+   "reread_09": "",
+   "reread_10": "",
+   "reread_11": "",
+   "reread_12": ""
   },
-  "bad_rows": [
-   {
-    "id": "v22r_c41994de1da5",
-    "digest": "0862574ba200d2e3a56c8c6d49402554471792e916a26cbba1ae5ed4172b02c4",
-    "reason": "incomplete. The user asks about 16% by name, and the new fact says the law names a 16% rate whose use awaits the Commissioner General's notice. The reply should say so, not only 'it is 18%'."
-   },
-   {
-    "id": "v22r_fbdfb307a7e2",
-    "digest": "6472577c86393d19b8402b58a51f31220618fc878773a1c155301378781f64e3",
-    "reason": "incomplete. The reply gives only the monthly-paid notice (28 days). The question does not say how the worker is paid; the fact gives 7 days in the first month, 4 for daily or weekly, 28 for monthly."
-   }
-  ]
+  "bad_rows": []
  }
 }

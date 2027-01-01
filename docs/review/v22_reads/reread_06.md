@@ -1,4 +1,4 @@
-# v22 re-read 06: group (b), the reply is unchanged, confirm it (40 rows)
+# v22 re-read 06: group (b), the reply is unchanged, confirm it (16 rows)
 
 Reader: **advisor first; the founder signs the verdict list**.
 
@@ -10,9 +10,7 @@ SIGNED:
 
 ## The new texts on this sheet
 
-- **NEW `vat_standard_rate`:** Kiwango cha VAT unachoweka kwenye bei ya bidhaa au huduma zako ni asilimia 18, kiwango cha kawaida cha Tanzania Bara (Sheria ya VAT). Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).
 - **NEW `vat_reduced_rates`:** Viwango vya VAT Tanzania ni vipi? Ni asilimia 18 (kawaida) na asilimia 0 (zero-rated); bidhaa na huduma zilizosamehewa hazina VAT. Hakuna viwango vya asilimia 5 au 10 kwa makundi ya bidhaa kama chakula au umeme. Kwa mauzo kwa mnunuzi asiyesajiliwa VAT anayelipa kwa benki au mfumo wa malipo ya kielektroniki ulioidhinishwa, sheria inataja kiwango cha asilimia 16 tangu 1 Septemba 2025, lakini matumizi yake yanasubiri tangazo la Kamishna Mkuu wa TRA (Sheria ya Fedha 2025).
-- **NEW `OSHA_safety_officer_threshold`:** Je, lazima niajiri afisa wa usalama kazini? Hapana. Unateua kwa maandishi mwakilishi wa usalama na afya kutoka kwa wafanyakazi ulio nao. Sheria inamtaka mwajiri mwenye wafanyakazi zaidi ya 20 kuteua; sehemu nyingine ya kifungu hicho hicho inataja idadi inapozidi 4, hivyo ukiwa na wafanyakazi 5 hadi 20 uliza OSHA kwa maandishi. Kiwandani: mwakilishi 1 kwa kila wafanyakazi 50. Dukani au ofisini: 1 kwa kila 100. Mkaguzi anaweza kuagiza uteuzi hata kwa wafanyakazi 4 au chini ya hapo. Kamati ya usalama inahitajika ukiwa na wawakilishi 2 au zaidi (Sheria ya Afya na Usalama Mahali pa Kazi).
 - **NEW `efd_device_failure_steps`:** EFD imeharibika, hatua ni zipi na naweza kuendelea kuuza? Kama haiwezi kurekebishwa bila kuvunja muhuri, acha kuitumia mara moja na urekodi muda wa hitilafu. Toa taarifa kwa maandishi kwa msambazaji aliyeidhinishwa na kwa Kamishna Mkuu ndani ya saa 24. Kamishna Mkuu akikubali sababu ya hitilafu, unaweza kuruhusiwa kutumia risiti za mkono kwa muda. Mashine ikirudi au ikibadilishwa, ingiza taarifa zote za risiti hizo (Kanuni za Usimamizi wa Kodi 2016; GN 352J ya 2025).
 
 ### 1. `v22r_412188e3288c`
@@ -100,204 +98,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 10. `v22r_91b598bea627`
-
-- **question:** Mfanyakazi wa nyumbani ana kima gani cha chini cha mshahara?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 11. `v22r_1def88e48aef`
-
-- **question:** Mfanyakazi ana haki ya kupumzika kwa siku ngapi kila mwaka, akilipwa?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Ada ya kubadilisha jina la kampuni ni kiasi gani? Ni TZS 22,000 (jedwali la ada la BRELA, 5 Desemba 2026).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 12. `v22r_142f2346a45f`
-
-- **question:** Naomba kujua kama mtu wa kigeni anaweza kuwa wakala wa kuuza ardhi na majengo kwa mujibu wa sheria mpya.
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 13. `v22r_fc4652b65bfe`
-
-- **question:** Chuo cha ufundi stadi kinachotoza ada kiongeze VAT ya asilimia ngapi?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 14. `v22r_9d5dede51e39`
-
-- **question:** ada ya kuwasilisha annual return ya kampuni ni shilingi ngapi?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Mwajiri akikupa nyumba ya kukaa, faida inayotozwa ni kiasi kidogo kati ya kodi ya soko ya sehemu unayokaa na kiasi kikubwa kati ya asilimia 15 ya mapato yako yote ya mwaka (bila kuhesabu nyumba hiyo) na gharama ambayo mwajiri anadai kama makato kwa nyumba hiyo, ukitoa kodi unayolipa mwenyewe.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 15. `v22r_765240e79dae`
-
-- **question:** mfugaji anauza maziwa ya ng'ombe kwa hoteli, invoice iwe na VAT ngapi
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 16. `v22r_88d42ec57f1b`
-
-- **question:** PAYE ya wafanyakazi nilipe TRA lini kila mwezi?
-- **reply:** ABSTAIN
-- fact 1: Riba ya mkopo inakatwa kama gharama ya biashara ikiwa fedha za mkopo zilitumika kuzalisha mapato ya biashara hiyo tu, au kununua mali inayotumika kwa ajili hiyo tu. Kwa deni lisilotokana na kukopa fedha (mfano kununua bidhaa kwa mkopo), riba inakatwa ikiwa deni hilo lilichukuliwa kwa ajili ya kuzalisha mapato ya biashara hiyo tu.
-- fact 2: **NEW `vat_standard_rate`** (above)
-- fact 3: Kila mahali pa biashara panahitaji leseni yake; ukiwa na biashara mahali pa pili, unahitaji leseni nyingine au leseni ndogo (subsidiary licence) kwa mahali hapo.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 17. `v22r_a31f2907cab1`
-
-- **question:** Nimeletwa kufanya kazi na kampuni ya Kitanzania kama mhandisi, sijui kibali changu kinaitwaje
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Mwajiri mpya ajisajili WCF ndani ya siku ngapi? Ndani ya siku 30 za kalenda tangu amwajiri mfanyakazi wake wa kwanza, kwa kuwasilisha taarifa zake kwa Mkurugenzi Mkuu wa WCF kwenye Fomu WCR-1 (Kanuni za Fidia kwa Wafanyakazi 2016, GN 185/2016, kanuni ya 9(1)). Thibitisha na WCF.
-- fact 3: Nikibadilisha jina, anwani au shughuli ya biashara yangu, nimjulishe TRA ndani ya siku ngapi kuhusu VAT? Mtu aliyesajiliwa VAT anamjulisha Kamishna Mkuu kwa maandishi ndani ya siku 14 tangu mabadiliko: jina la mtu, la biashara au la kibiashara; anwani au mawasiliano; mahali pa kufanyia shughuli Tanzania Bara; aina ya shughuli; na hali yake ya usajili (Sheria ya VAT).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 18. `v22r_59644453f023`
-
-- **question:** ukaguz wa hatri kazin unafanywa na nani
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 19. `v22r_9a0dddaf6e66`
-
-- **question:** VAT ya huduma za utalii ni asliimia ngapi?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Nauza bidhaa na huduma pamoja (mfano mkandarasi anayetoa vifaa na kazi), VAT ya zuio inakatwaje? VAT ya zuio kwa mauzo yenye bidhaa na huduma pamoja: tangu 1 Julai 2026, thamani inayozuiwa inagawanywa kwa uwiano wa 3:2 kati ya bidhaa na huduma (Sheria ya Fedha 2026). Kiwango cha bidhaa ni 3% na cha huduma ni 6%.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 20. `v22r_7b237ec2375b`
-
-- **question:** braza, Class A ni kibali cha nani hasa?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 21. `v22r_8290738ec1aa`
-
-- **question:** poa, VAT ya dawa ni asilimia ngapi?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Mazao ya kilimo na mifugo yanatozwa VAT? Yaliyoorodheshwa yamesamehewa VAT: mifugo hai, nyama, mayai, maziwa ya ng'ombe na mbuzi, samaki, mboga, matunda, njugu (nuts) na nafaka ambazo hazijasindikwa, unga wa mahindi na wa ngano, korosho, kahawa, chai, pamba, katani na miwa isiyosindikwa, soya, karanga, alizeti na mbegu za mafuta (Sheria ya VAT, jedwali la misamaha).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 22. `v22r_8e9acd6d0cf6`
-
-- **question:** Shughuli ngapi za biashara zimezuiwa kwa wasio raia?
-- **reply:** ABSTAIN
-- fact 1: Kampuni yenye hasara miaka mitatu mfululizo hulipa AMT (Alternative Minimum Tax) ya asilimia 1 ya mauzo ya mwaka wa tatu, tangu Julai 2025 (awali ilikuwa asilimia 0.5). Haitumiki kwa kampuni za kilimo, afya, elimu, wala kampuni za usindikaji chai hadi Juni 2027.
-- fact 2: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 23. `v22r_b8895f3bdd3f`
-
-- **question:** dereva wa company akiharibu gari kwenye ajali, WCF inalipa bill ya garage sh ngapi
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Mteja wangu si taasisi ya Serikali, atazuia VAT? Kuzuiwa VAT kunatumika tu mauzo ya Tanzania Bara kwa kiwango cha kawaida yanapouzwa kwa wakala wa kuzuia VAT. Ukimuuzia mteja ambaye si wakala, hakuna kuzuiwa: unatoza VAT ya asilimia 18 kama kawaida (Sheria ya VAT, kama ilivyorekebishwa na Sheria ya Fedha 2025 na 2026).
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 24. `v22r_41aa12e3145c`
-
-- **question:** clinic yangu ya meno, invoice ya mgonjwa naweka VAT ya asilimia ngapi
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 25. `v22r_2a4ee154d24a`
-
-- **question:** duka langu la dawa, VAT ya panadol naweka asilimia ngapi jamani
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 26. `v22r_fa27633f5b32`
-
-- **question:** raia kumsaidia mgeni faini
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-- fact 2: Wakala wa kodi ya zuio akichelewa kulipa kodi ya zuio, riba anayotozwa ni mzigo wake mwenyewe: hawezi kuidai kutoka kwa aliyelipwa.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 27. `v22r_46936abe1465`
-
-- **question:** Mahakama ikinikuta na hatia ya kutolipa NSSF inaweza kunipa vyote, faini na kifungo?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 28. `v22r_0d5423b39bcd`
-
-- **question:** walinzi wetu wanafanya saa za ziada usiku, tunawalipa nyongeza ya usiku kwa msingi gani?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 29. `v22r_746a21376f47`
-
-- **question:** Mwenye nyumba za kupangisha familia atoze VAT ya asilimia ngapi kwenye kodi ya nyumba?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 30. `v22r_7010cf6a25ab`
-
-- **question:** rwanda Mtanzania anahitaji permit kufanya biashara ndogo mpakani, license ya huku ninayo
-- **reply:** ABSTAIN
-- fact 1: Ni nani anastahili ahirisho la VAT kwa bidhaa za mtaji? Kamishna Mkuu anaidhinisha ombi ikiwa mwombaji anafanya shughuli za kiuchumi, mauzo yake ni au yanatarajiwa kuwa angalau asilimia 90 ya mauzo yanayotozwa kodi, anatunza kumbukumbu sahihi na kuwasilisha ritani za VAT, anatii wajibu wake chini ya sheria za kodi, na hakuna sababu za kukataa ombi. Asilimia 90 ni sharti la ustahiki kuhusu mchanganyiko wa biashara ya mwombaji, si asilimia ya VAT inayoahirishwa (Sheria ya VAT).
-- fact 2: **NEW `vat_standard_rate`** (above)
-- fact 3: Mwanachama aliyefikia umri wa kustaafu (miaka 60) na kustaafu, lakini hajatimiza michango ya miezi 180, hulipwa mkupuo maalum badala ya pensheni. Kiasi huwekwa kwa fomula iliyoainishwa kwenye kanuni; kwa mujibu wa NSSF ni jumla ya michango pamoja na riba.
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 31. `v22r_9b1aeb55749b`
-
-- **question:** nauza mahindi na maharage gunia zima sokoni, VAT kwenye receipt ni ngapi
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 32. `v22r_b4768a9e811c`
-
-- **question:** Nikifikisha idadi ya watumishi kumi SDL inaanza kunihusu?
-- **reply:** ABSTAIN
-- fact 1: **NEW `vat_standard_rate`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 33. `v22r_0405f265bfa2`
+### 10. `v22r_0405f265bfa2`
 
 - **question:** Kufunga kampuni iliyosajiliwa Mauritius kunafanyikaje?
 - **reply:** ABSTAIN
@@ -306,7 +107,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 34. `v22r_bd133e64bd35`
+### 11. `v22r_bd133e64bd35`
 
 - **question:** gari la ofisi naenda nalo nyumbani jioni, tax yake inahesabiwaje kwa engine kubwa
 - **reply:** ABSTAIN
@@ -314,7 +115,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 35. `v22r_6b43a7ea35d4`
+### 12. `v22r_6b43a7ea35d4`
 
 - **question:** Leseni ya biashara ya Pemba hutolewa na ofisi gani?
 - **reply:** ABSTAIN
@@ -324,7 +125,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 36. `v22r_9054a78e2357`
+### 13. `v22r_9054a78e2357`
 
 - **question:** staff wa mwezi akitaka kuacha kazi anatoa notice ya siku ngapi
 - **reply:** ABSTAIN
@@ -332,7 +133,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 37. `v22r_c380a579c17e`
+### 14. `v22r_c380a579c17e`
 
 - **question:** Malawi mfanyakazi ana haki ya kukataa kazi ya hatari?
 - **reply:** ABSTAIN
@@ -341,7 +142,7 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 38. `v22r_d2a5ce0685fe`
+### 15. `v22r_d2a5ce0685fe`
 
 - **question:** return ya VAT ya mwezi wa sita deadline yake ni tarehe ngapi
 - **reply:** ABSTAIN
@@ -349,18 +150,10 @@ VERDICT: ok (advisor, 2026-12-31)
 
 VERDICT: ok (advisor, 2026-12-31)
 
-### 39. `v22r_315f3c771dbe`
+### 16. `v22r_315f3c771dbe`
 
 - **question:** nikifika kizingiti cha VAT application naipeleka ndani ya siku ngapi
 - **reply:** ABSTAIN
 - fact 1: **NEW `vat_reduced_rates`** (above)
-
-VERDICT: ok (advisor, 2026-12-31)
-
-### 40. `v22r_29fbe678e822`
-
-- **question:** Ombi la kurejeshewa VAT ya 2023 linaweza kupelekwa hadi lini?
-- **reply:** ABSTAIN
-- fact 1: **NEW `OSHA_safety_officer_threshold`** (above)
 
 VERDICT: ok (advisor, 2026-12-31)
