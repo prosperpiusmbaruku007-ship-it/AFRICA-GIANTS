@@ -1,0 +1,10 @@
+{
+ "adapter_revision": "",
+ "adapter_weights_sha256": "",
+ "dataset_sha256": "f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd",
+ "dev_verdict": "",
+ "tier2_artifact_sha256": "",
+ "tier2_hf_commit": "",
+ "tier2_tau": null,
+ "train_jsonl_sha256": "ce17c59078d7c601499365c7b0e2c086c13be6468fbf283159a2d914eaf08880"
+}

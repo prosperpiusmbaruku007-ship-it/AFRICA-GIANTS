@@ -1,0 +1,13 @@
+{
+ "dev_check": "",
+ "dev_pins": {
+  "adapter_revision": "",
+  "adapter_weights_sha256": "",
+  "dataset_sha256": "f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd",
+  "dev_frozen_sha256": "7141aa62b4664fc9c9febf9b447c615adc62540b407b457846be9eb66018ece3",
+  "second_shape_sha256": ""
+ },
+ "reads": {},
+ "second_shape": "",
+ "w5": ""
+}

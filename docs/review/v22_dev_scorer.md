@@ -98,7 +98,7 @@ An invented set with the frozen set's block sizes, so every line is tried at its
 
 Also tested: the overdose rule on invented s1 and s2 items; G reads 3 facts and M1 minus M2 reads 2; a good score without the engine items never rescues the bar; reads left over; the SE formula; a changed set or a missing result is refused; the report holds no DEV text; a changed judge refuses; no reply is graded twice; every frozen item fits the table.
 
-**The tests were tested:** 12 deliberate faults in the scorer are all caught (one was not at first, and a test was added). Made-up perfect replies to the real frozen items pass every bar, so no item is impossible to pass.
+**The tests were tested:** 12 deliberate faults in the scorer are all caught (one was not at first, and a test was added). Made-up perfect replies to the real frozen items pass everything the code decides, so no item is impossible for the code to pass. The judge was not part of that check.
 
 **Not tested yet:** the real judge. The smoke run shows it 13 invented items, one right and one wrong reply each, and reports how it graded them.
 
@@ -107,5 +107,5 @@ Also tested: the overdose rule on invented s1 and s2 items; G reads 3 facts and 
 2. **w5, w6: rates count prompts, not items,** so w6 weighs a third of a w1 item.
 3. **Frame bars read u1 to u3 only,** as v21 did (its conversation block was report-only). Each of the three fields must reach 0.95.
 4. **Abstain accuracy and R are the same quantity here,** so 0.96 is the line that decides, as in v21.
-5. **PARTIAL reads:** 12 of the 40 w7 items have a value in words, so up to about 36 replies may need a person. The cell prints only ids. The replies go to a file in the private adapter repository, without the running score, so that the reader does not know what the gate needs.
+5. **PARTIAL reads:** 12 of the 40 w7 items have a value in words, so about 36 replies will probably need a person, and any other reply in unexpected words is added to them. The cell prints only ids. The replies go to a file in the private adapter repository, without the running score, so that the reader does not know what the gate needs.
 6. **The second shape check has no facts yet.** The design says the live search attaches them, and that needs the search model: one short CPU cell on Kaggle, before the DEV check and with no v22 output. Rule: 1, 2 or 3 facts in search order; the key's fact is always in for an answerable item, and the listed fact is always out for a refusal. **A person then reads the 40 refusals with their facts,** because the index may hold the same answer under another key. The result is frozen by hash and pinned with the scorer.
