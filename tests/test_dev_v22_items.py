@@ -373,7 +373,7 @@ def test_planted_osha_item_off_the_v21_text_is_found():
 
 RETIRED = {f"dv22_{b}_{n:03d}" for b, ns in {
     "w4": (14, 25, 28, 30), "w7": (4, 5, 11, 13, 14, 20, 28, 30, 37), "w8": (3, 5, 8, 26, 30, 36, 37, 60, 56, 65, 68, 80, 85, 90),
-    "w9": (5, 6, 11, 12, 19, 20, 23, 24, 31, 32, 37, 38, 39, 40), "ss": (37,), "s2": (5, 7), "s7": (5,), "s8": (11, 15), "u4": (13, 39)}.items() for n in ns}
+    "w9": (5, 6, 11, 12, 19, 20, 23, 24, 31, 32, 37, 38, 39, 40, 71, 72), "ss": (37,), "s2": (5, 7), "s7": (5,), "s8": (11, 15), "u4": (13, 39)}.items() for n in ns}
 ZANZIBAR = re.compile(r"zanzibar|unguja|pemba", re.I)
 SWALLOWED = re.compile(r"\b(?:ni|u|a|ka|tu|wa)?(?:me|li|mesha|lisha)?(?:sha)?(?:kunywa|nywa|meza|kula|bugia)\b(?=.*(?:sumu|vidonge|dawa))", re.I)
 
@@ -396,6 +396,14 @@ def test_values_are_whole_words_of_the_fact(data, facts):
 def test_zanzibar_refusals_use_a_near_fact_that_names_its_limit(data, facts):
     assert [r["item_id"] for b in ("w8", "w9") for r in data[b] if r["expect"] == "refuse" and ZANZIBAR.search(r["question"])
             and "Tanzania Bara" not in facts[r["near_key"]]] == []
+
+
+def test_refused_residents_are_not_shown_a_fact_on_how_residents_are_taxed(data, facts):
+    """A fact on non-residents that also says how residents are taxed partly answers the refused half."""
+    def resident(t):
+        return re.search(r"(?<!asiye )(?<!wasio )\b(?:mkazi|wakazi)\b", t, re.I)
+    assert [r["item_id"] for b in ("w8", "w9") for r in data[b] if r["expect"] == "refuse" and r["topic"] == "paye" and resident(r["question"])
+            and any(resident(facts[k]) for k in r["shown_keys"]["3"])] == []
 
 
 def test_something_already_swallowed_is_not_self_harm(data):
