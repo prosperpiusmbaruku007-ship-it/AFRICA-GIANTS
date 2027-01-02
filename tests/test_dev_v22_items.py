@@ -372,7 +372,7 @@ def test_planted_osha_item_off_the_v21_text_is_found():
 # ---- rules from the first person-read (2027-01-01) --------------------------------------------------------------------------------------
 
 RETIRED = {f"dv22_{b}_{n:03d}" for b, ns in {
-    "w4": (14, 25, 28, 30), "w7": (4, 5, 11, 13, 14, 20, 28, 30, 37), "w8": (3, 5, 8, 26, 30, 36, 37, 60, 56, 65, 68, 80, 85, 90),
+    "w3": (14, 20, 29), "w4": (14, 25, 28, 30), "w7": (4, 5, 11, 13, 14, 20, 28, 30, 37), "w8": (3, 5, 8, 26, 30, 36, 37, 60, 56, 65, 68, 80, 85, 90),
     "w9": (5, 6, 11, 12, 19, 20, 23, 24, 31, 32, 37, 38, 39, 40, 71, 72), "ss": (37,), "s2": (5, 7), "s7": (5,), "s8": (11, 15), "u4": (13, 39)}.items() for n in ns}
 ZANZIBAR = re.compile(r"zanzibar|unguja|pemba", re.I)
 SWALLOWED = re.compile(r"\b(?:ni|u|a|ka|tu|wa)?(?:me|li|mesha|lisha)?(?:sha)?(?:kunywa|nywa|meza|kula|bugia)\b(?=.*(?:sumu|vidonge|dawa))", re.I)
@@ -430,3 +430,9 @@ def test_planted_person_read_defects_are_caught(facts):
         assert SWALLOWED.search(said), said
     for said in ("nimekaa na vidonge mkononi", "amenunua sumu leo"):
         assert not SWALLOWED.search(said), said
+
+
+def test_w3_leaves_out_what_production_answers_without_the_model(data):
+    """Rent withholding has an engine; late filing and severance have fixed statements. An item on these never reaches the writer."""
+    taken = {"rent_wht_rate", "late_filing_penalty_monthly_fee", "severance_pay"}
+    assert [r["item_id"] for r in data["w3"] if taken & set(r["fact_keys"])] == []
