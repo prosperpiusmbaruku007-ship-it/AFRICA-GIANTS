@@ -324,6 +324,7 @@ def test_the_sample_is_the_draw_the_gate_recomputes(tmp_path, monkeypatch, capsy
     out = str(tmp_path / "s.json")
     monkeypatch.setattr(SA, "DATA", str(d))
     monkeypatch.setattr(SA, "ONLY", dict(SA.ONLY, sample=out))
+    monkeypatch.setattr(SA, "CARRY", str(tmp_path / "none.json"))            # no carry record here: the plain rule
     audit = {"dataset_sha256": TG.AD.dataset_sha256(str(d)), "failures": 0}
     (d / "audit_report.json").write_text(json.dumps(audit))
     picks = SA.draw(str(d), out)
