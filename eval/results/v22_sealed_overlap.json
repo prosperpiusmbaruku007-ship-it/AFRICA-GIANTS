@@ -1,0 +1,10 @@
+{
+ "hits": [],
+ "pin": "2714c1c1dd94e9f725042c397091ef0c29a037fb",
+ "questions_checked": 15231,
+ "questions_sha256": "e5edc3cf5b7201d9e883dd4da3a971fdde282583d16248b93802a91e173849e4",
+ "rule": "word-set Jaccard >= 0.7 or a shared run of 8 words",
+ "sealed_items": 400,
+ "status": "ok",
+ "what": "v22 training questions against the sealed v21 set"
+}

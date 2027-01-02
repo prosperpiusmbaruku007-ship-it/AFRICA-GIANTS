@@ -1,3 +1,8 @@
+## 2027-01-02, tenth entry (v21 T1, branch v21-t1) -- v22: FIVE OF SEVEN GATES PASS. LEFT: THE EVAL CHECK, THEN THE SIGNATURE. NOTHING TRAINED OR DEPLOYED.
+
+- Sealed overlap, second run: 0 too close (gate 4). The founder approved all 30 sample rows (gate 6). Findings for v23: `docs/v23_data_findings.md`.
+- **Founder, now:** relay the eval check; the advisor reads `docs/decisions/2026-12-31_v22_preregistration_DRAFT.md` (final text); the founder signs after the eval check passes. Then this session pins the training cell.
+
 ## 2027-01-02, ninth entry (v21 T1, branch v21-t1) -- v22: DEV FROZEN AT a067a3a2, ALL SHEETS SIGNED, DATASET BUILT (15,752 ROWS). NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_SEALED_OVERLAP.md` once more (CPU; 3 questions came back under guardrail b and were never compared); relay the eval check; read `docs/founder_sample_v22_30.md`; then sign the pre-registration.

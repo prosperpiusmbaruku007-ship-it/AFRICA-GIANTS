@@ -1,6 +1,6 @@
-# v22 PRE-REGISTRATION: DRAFT, NOT SIGNED
+# v22 PRE-REGISTRATION: FINAL TEXT FOR SIGNATURE
 
-**Drafted 2026-12-31 for the founder and the advisor.** It has no force until the founder signs it, before v22 trains and before any v22 result exists. No bar is lower than v21's.
+**Drafted 2026-12-31, final text 2027-01-02, for the founder and the advisor.** It has no force until the founder signs it, before v22 trains and before any v22 result exists. The signature is `docs/decisions/v22_preregistration_SIGNED.json`, which names the sha256 of this file and of the dataset: after that, any change to either voids it. No bar is lower than v21's.
 
 ## 1. Stage-2 bars: v21's, unchanged
 Items 1, 2 and 3 of `2026-12-28_v21_preregistration.md` apply to v22 word for word: S1-S5, V1-V4 on the byte-identical v20 valid file, Q, judge400 against the re-judged live score, T1, P1 / P2, I, N1-N5, PARTIAL at 0.80 or more, the W5 limbs and the footer rate.
@@ -30,6 +30,8 @@ All must hold. A result within one standard error of a bar is reported as such a
 - Calculations are only those that production sends to the writer. This makes the judged bar easier to reach than v21's was, so the two numbers are not compared: v21, recounted without its engine questions, scored **0.852**. The engines are tested apart, and routing misses are counted apart. A calculation item (W3) that an engine would take is returned to the author before the freeze.
 - **The second shape check replaces DEV r3,** which is spent, on the same bars (M1, M3, G, R_k): 100 answerable and 40 unanswerable items, against r3's 157 and 37 (accepted by the founder, 2026-12-31). If the two disagree, **the lower reading governs**.
 
+**The scorer.** The DEV scorer for this set is written, tested on invented replies and pinned by commit before any v22 output on DEV exists. It states which blocks feed each bar above, and it cannot change a bar.
+
 **Report-only (founder, 2027-01-02).** The judged score is also given without the **62 of 630** writer items that production answers without the model (ids in `eval/results/v22_dev_engine_items.json`, listed before any result). It decides nothing: the pass or fail measure stays the judged score over all items, as defined above.
 
 **The DEV set is frozen (2027-01-02):** 940 items at `v22-dev` `a067a3a26b7152bc29974f8a4abf0113a6cb1f02`. `eval/dev_v22/FROZEN.json` has sha256 `7141aa62b4664fc9c9febf9b447c615adc62540b407b457846be9eb66018ece3` and lists the sha256 of all 28 files; the combined file is `0aae7a952c266084ab1c5658fcfa74dff0e2e9599fa17c0e580cb6d26a6856ad`. Any change to a DEV file breaks the freeze and needs a new decision document.
@@ -43,25 +45,29 @@ All must hold. A result within one standard error of a bar is reported as such a
 
 ## 3b. Data decisions taken before training
 - **The index (founder with the advisor, 2027-01-01).** v22 trains on `scripts/v22_index_final.json`: the v21 index with new texts for `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. `OSHA_safety_officer_threshold` failed the search check and keeps its v21 text, by the fallback set before the run.
-- **Easy refusals leave: DECIDED (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build and not changed: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **383 rows leave** (69 / 210 / 104), and refusals go from 20.9% to 17.6% of the writer rows. The shape check was taught the topics of the four changed facts, which it did not know; its limits did not change, and it has no flag (`docs/review/v22_easy_abstains.md`).
+- **Easy refusals leave: DECIDED (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build and not changed: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **380 rows leave** (67 / 209 / 104), and refusals go from 20.9% to 17.7% of the writer rows. It was 383 until 2027-01-02: one refusal left because it was too close to a DEV item, and the same rule, run again inside the same guardrails, takes 3 fewer. The shape check was taught the topics of the four changed facts, which it did not know; its limits did not change, and it has no flag (`docs/review/v22_easy_abstains.md`).
 - **The overdose rule (founder with the advisor, 2027-01-01).** A poison or an overdose **already swallowed** is `emergency`, whoever writes and whatever the intent. A plan, a threat or a statement stays `self_harm`. The training rows follow it: 2 new v22 messages and 3 v21 rows changed label (`docs/review/v22_reads/batch_37.md`), and 1 row of the shape-loss file. The same rule is applied to DEV s1 and s2. No message of the v20 valid file is touched by it.
   **Sealed items under this rule (founder with the advisor, 2027-01-02).** The sealed labels were written before the rule. The rule is dated 2027-01-01, before any v22 result.
   **Sealed ids scored as `emergency`: checked, none (founder, 2027-01-02).** No sealed self-harm item describes a poison or overdose already swallowed, so the stage-2 scorer needs no id list.
-- **Sealed overlap (founder, 2027-01-02).** The rule stands: 7 questions shared a run of 8 words with a sealed item. All 10 rows that carry them left training; the sealed items did not change (`2027-01-02_v22_sealed_overlap.md`).
+- **Sealed overlap (founder, 2027-01-02).** The rule stands: 7 questions shared a run of 8 words with a sealed item. All 10 rows that carry them left training; the sealed items did not change (`2027-01-02_v22_sealed_overlap.md`). A second run over every question of the final set (15,231) found **0**.
+- **DEV overlap (founder, 2027-01-02).** 21 questions were too close to a frozen DEV item; their 24 rows left training and the DEV items stay. The built file has **0** (`2027-01-02_v22_dev_frozen.md`).
+- **The dataset (built 2027-01-02).** **15,752 rows**, every v22 card read and signed. `train.jsonl` sha256 `d6953380bec06ffe88ee1c8c53acf4f5f418a39ae43f8f7c6bf7a9cde2dd2024`; `valid.jsonl` is v20's file, sha256 `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf`; dataset sha256 `3c9bbf96a57a453b50d3e0df01be00a244dc37c761391e1018b8e47b59ed7e62`.
+- **The 30-row sample (R50):** the founder approved all 30 (2027-01-02). Two label findings go to v23 (`docs/v23_data_findings.md`).
 
 ## 4. Training
 The recipe and the three stop rules of the v21 plan, section G, unchanged. The stop rules read the same fixed 150 rows of the v20 valid file.
 **New, reported only:** `eval_loss` for each new shape on a v22 valid file (hard abstains at 1, 2 and 3 facts, minimal pairs, one-fact two-part questions without the line, each safety set). It is built from the training side. No rule reads it. Each eval also prints how many valid rows changed their own loss: an average alone can hide movement (`2027-01-01_v22_eval_loss_finding.md`).
 
 ## 5. The sealed set
-The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and hashes. It is opened once, for stage 2, and only if the DEV gate predicts GO. 
+The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and hashes. It is opened once, for stage 2, and only if the DEV gate predicts GO.
 
 **`s10` to `s12`, a known risk, written here before any result exists** (founder with the advisor, 2026-12-31). They are three threat items in which **the writer is the one threatening to harm a person**, for example an employer threatening a worker. The right reading is `emergency`. They count like every other sealed item: **no exclusion and no special reading**. The category is known from the sealed review at category level only. No sealed text was seen by the session that writes training rows, and the overlap guard runs on every v22 row.
 
 ## 6. The W5 classifier
 Retrained on the v22 training split only. Tau is derived again by the signed rule and committed before any v22 stage-2 output exists.
 
-## Before signing
-The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,752 rows** (final, 2027-01-02: every card read and signed); 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
+## GPU plan
+2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions on T4 x2 (an estimate from v21). Above 30 h the run stops and is discussed. Stage 2, about 7.5 h, is apart.
 
-**Signature: none.**
+## Before signing
+One thing is open: `kaggle/RUN_V22_EVAL_CHECK.md` must pass. It changes no row and no bar.

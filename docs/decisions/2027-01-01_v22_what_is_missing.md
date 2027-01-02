@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated 2027-01-02: section 12 is the newest. Sections 6 to 12 replace sections 2 to 4.**
+**Updated 2027-01-02: section 13 is the newest. Sections 6 to 13 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -121,3 +121,6 @@ The founder: "all 36 sheets and v22_check_reads.md ARE READ". Recorded as the si
 4. **Report-only number** for the 62 items answered without the model: in the pre-registration draft.
 5. **When to send the supportive line:** left for the v2 amendment, with the third-person reply.
 6. **Left before training:** the sealed cell, the eval check, the 30 rows, the founder's signature on the pre-registration.
+
+## 13. 2027-01-02, sixth answer: two things left
+Sealed overlap, second run: 0 too close, gate 4 passed. 30-row sample: all approved, gate 6 passed (`docs/v23_data_findings.md` holds what goes to v23). **Left: the eval check (gate 1), then the founder's signature on the pre-registration (gate 7), then the training cell is pinned.**
