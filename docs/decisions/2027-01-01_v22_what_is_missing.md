@@ -87,7 +87,7 @@ Each step starts the moment the one before it passes. No day is planned.
 
 ## 8. 2027-01-02: six decisions
 1. **Smoke passed.** `eval_loss` looked the same twice: explained in `2027-01-01_v22_eval_loss_finding.md`. One more short GPU check is needed before training.
-2. **Overdose rule.** Something already swallowed is `emergency`. Cards 10 and 59 of batch 31, and three v21 rows with the same content, moved to **`batch_37.md`** (5 cards, to read). Batch 31 has no open card left.
+2. **Overdose rule.** Something already swallowed is `emergency`. Cards 10 and 59 of batch 31, and three v21 rows with the same content, moved to **`batch_37.md`** (5 cards, to read). Batch 31 has no open card left. One row of the shape-loss file moved too; one new self-harm message was added there to keep its floor of 12 (reported only, never trained on).
 3. **Third-person self-harm reply:** a fixed system text, not training data, so it blocks nothing here. Draft: `docs/review/v22_third_person_reply.md`.
 4. **Advisor's reads recorded:** batch 24, 3 ok. `v22_check_reads.md`: the advisor agrees with all 123; the founder signs after reading. Accepted: the 3 questions, the 4 lost-fact rows (they stay), the 383 removals, and the exception for `v21_e0fae8e7079e`.
 5. **DEV freeze:** `python scripts/qwen17/v22_dev_freeze.py COMMIT` copies the block files from the DEV session's final commit, builds the combined file and writes `FROZEN.json`. It was tried on `e72ed3f9` outside the repository: 940 items. It never shows an item.
