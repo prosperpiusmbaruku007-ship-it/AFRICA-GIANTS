@@ -12,8 +12,10 @@
 
 Any later build breaks point 3 and needs a new decision. Tests: `test_the_approval_carries_when_only_a_signed_row_changed`, `test_the_approval_does_not_carry_past_anything_else`.
 
-**Status: not in force yet.** The approved text of row 15 fails two checks of the build:
-- **A17** (the reply's words are not the fact's: singular for plural). A signed reading may set this aside.
-- **A12** (a question with two parts must keep the fact sentence that answers it). **No signature may set this aside.**
+**In force, 2027-01-02.** New build: dataset `f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd`, train `ce17c59078d7c601499365c7b0e2c086c13be6468fbf283159a2d914eaf08880`.
 
-So row 15 waits for a text that passes. The verdicts and the carry record are written with that build.
+**Row 15.** The first approved text failed two checks of the build: A17 (singular for plural; a signature may set it aside) and A12 (the reply must keep the fact sentence that answers; no signature may). The advisor approved and the founder signed a text in the fact's own words (sheet 25, card 2). It passes with nothing set aside.
+
+**The real diff against train `9a0cd241`:** 15,752 rows in both, the same ids in the same order, the same questions. One line differs. In it the prompt is the same; the reply changes, and so do the record fields of the row (source, origin, sheet, card), which are not trained on.
+
+**Record:** `docs/founder_sample_v22_30_carried.json`; the 30 verdicts in `docs/founder_sample_v22_30.json`.

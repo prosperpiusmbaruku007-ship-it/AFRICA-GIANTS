@@ -1,3 +1,8 @@
+## 2027-01-02, fourteenth entry (v21 T1, branch v21-t1) -- v22: FINAL BUILD `f9adb31c...`, SIX OF SEVEN GATES PASS. LEFT: THE SIGNATURE, THEN THE TRAINING CELL IS PINNED. NOTHING TRAINED OR DEPLOYED.
+
+- Row 15 has the signed text; it is the only change from `57078d0f...`, and the 30 approvals carry (`docs/decisions/2027-01-02_v22_sample_carried.md`).
+- **Founder, now:** the advisor checks the pre-registration; then sign it by its sha256.
+
 ## 2027-01-02, thirteenth entry (v21 T1, branch v21-t1) -- v22: ROW 15 WAITS FOR A TEXT THAT PASSES THE BUILD. THE CARRIED-SAMPLE GATE IS BUILT. NOTHING TRAINED OR DEPLOYED.
 
 - The approved reply for `v21_9e92b8aadf24` fails checks A12 and A17, so the build refused it. A near wording passes 17 of 17 gates in a dry run and changes one line of the train file.

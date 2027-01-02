@@ -130,3 +130,6 @@ Eight labels and one reply are repaired on sheets 25 and 26. The set of 15,231 q
 
 ## 15. 2027-01-02, eighth answer: final build
 Sheets 25 (one reply) and 26 (26 labels) are read by the advisor and signed by the founder. **Built: 15,752 rows, dataset sha256 `57078d0fba1106fcde7d9effc847b3dc94c716ca929da0f66f1c97553be96419`,** 17 of 17 gates, 0 shape flags, the same 15,231 questions, 0 near DEV. **Left:** the founder's reading of the new 30 rows (`docs/founder_sample_v22_30.md`), then the signature on the pre-registration, then the training cell is pinned.
+
+## 16. 2027-01-02, ninth answer: row 15 repaired, 30 approvals carried
+Build `f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd`. **Left: the signature on the pre-registration, then the training cell is pinned.**
