@@ -226,3 +226,12 @@ def test_a_label_that_is_already_right_is_refused():
     right = next(r["id"] for r in rows if r["kind"] == "understand" and json.loads(r["messages"][-1]["content"])["ask_type"] == "deadline_when")
     with pytest.raises(ValueError):
         X.label_cards({"to": {"task": "deadline", "ask_type": "deadline_when"}, "v21": [right]}, rows)
+
+
+def test_a_rewritten_row_may_keep_its_id_and_its_card_is_still_read():
+    """founder, 2027-01-02: one changed line between two builds. The card has a v22 id, which the sheet parser knows."""
+    rows = R.read_train()[0]
+    x = {"v21": "v21_e0fae8e7079e", "answer": "Kamati ya usalama inahitajika ukiwa na wawakilishi wa usalama na afya 2 au zaidi.", "accepted": X._json(X.REWRITTEN)["rows"][2]["accepted"]}
+    (kept,), (new,) = (X.rewritten_cards([dict(x, keep_id=k)], [], rows, R.context()) for k in (True, False))
+    assert kept["rows"][0]["id"] == x["v21"] == kept["rows"][0]["v22_rewrites"] and new["rows"][0]["id"] == new["id"] == kept["id"]
+    assert V.cards(X.two_part_sheet(25, [kept]))[1][0] == kept["id"] == kept["rows"][0]["v22_card"]

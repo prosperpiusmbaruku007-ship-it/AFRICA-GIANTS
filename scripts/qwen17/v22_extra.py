@@ -108,9 +108,10 @@ def rewritten_cards(items, cards, v21, ctx):
         for r in rows:
             extra = {"v22_kind": "rewritten", "v22_place": r.get("v22_place") or place, **({"v22_rewrites": r["id"]} if "v21" in x else {"v22_supersedes": r["id"]})}
             new.append(dict(r, **extra, id=r["id"] if x.get("keep_id") else "v22_" + R.sha("rewritten" + r["id"] + a)[:12], answer=a, messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps({"covers": True, "answer": a}, ensure_ascii=False))]))
+        card = "v22_" + R.sha("rewritten" + rows[0]["id"] + a)[:12]             # the card has its own id even where its row keeps the old one
         for r in new:
-            r["v22_card"] = new[0]["id"]
-        out.append({"id": new[0]["id"], "key": key, "question": rows[0]["question"], "answer": a, "rows": new})
+            r["v22_card"] = card
+        out.append({"id": card, "key": key, "question": rows[0]["question"], "answer": a, "rows": new})
     return out
 
 
