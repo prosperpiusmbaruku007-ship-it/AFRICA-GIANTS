@@ -1,3 +1,8 @@
+## 2027-01-02, sixteenth entry (v21 T1, branch v21-t1) -- v22: SESSION 1 IS QUEUED; THE DEV SCORER IS WRITTEN AND WAITS FOR THE ADVISOR. NOT PINNED. NO v22 OUTPUT READ.
+
+- **Advisor, now:** read `docs/review/v22_dev_scorer.md` (block-to-bar table, judge, tests, six points to agree).
+- **Then, in the founder's order:** the DEV check cell; the W5 classifier; stage 2; the v2 system draft; the GPU plan. The second shape check still needs its facts from one short CPU cell.
+
 ## 2027-01-02, fifteenth entry (v21 T1, branch v21-t1) -- v22: PRE-REGISTRATION SIGNED, SEVEN OF SEVEN GATES PASS, THE TRAINING CELL IS PINNED. NOTHING TRAINED OR DEPLOYED.
 
 - Signed: text `35d5ed58...`, dataset `f9adb31c...` (`docs/decisions/v22_preregistration_SIGNED.json`). Any change to either voids it.

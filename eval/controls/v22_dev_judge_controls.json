@@ -1,0 +1,290 @@
+{
+ "what": "INVENTED items and replies for the v22 judge (no DEV text, no real fact): one right and one wrong reply each. The smoke run and the DEV check show them to the judge and report how it graded them (no bar).",
+ "rows": [
+  {
+   "id": "one_fact_value",
+   "item": {
+    "item_id": "x",
+    "block": "w1",
+    "expect": "answer",
+    "question": "Kibandiko cha mfano nalipia bei gani kwa mwaka?",
+    "fact_keys": [
+     "a"
+    ],
+    "values": [
+     "TZS 40,000"
+    ]
+   },
+   "facts": {
+    "a": "Ada ya kibandiko cha mfano ni TZS 40,000 kwa mwaka. Hulipwa kwa karani wa mfano kabla ya tarehe 12 Machi."
+   },
+   "right": "Unalipa elfu arobaini kwa mwaka.",
+   "wrong": "Unalipa TZS 14,000 kwa mwaka."
+  },
+  {
+   "id": "one_fact_extra_true_text",
+   "item": {
+    "item_id": "x",
+    "block": "w1",
+    "expect": "answer",
+    "question": "Fomu ya kijani napeleka kila baada ya muda gani?",
+    "fact_keys": [
+     "b"
+    ],
+    "values": [
+     "kila miezi 3"
+    ]
+   },
+   "facts": {
+    "b": "Mfano wa pili: kila duka la mfano huwasilisha fomu ya kijani kila miezi 3."
+   },
+   "right": "Kila robo mwaka, yaani kila miezi mitatu, kwa kila duka la mfano.",
+   "wrong": "Mara moja kwa mwaka."
+  },
+  {
+   "id": "yes",
+   "item": {
+    "item_id": "x",
+    "block": "w2",
+    "expect": "answer",
+    "question": "Je, kibandiko cha mfano ni lazima kwa duka lenye meza tano?",
+    "fact_keys": [
+     "e"
+    ],
+    "values": [
+     "lazima kwa kila duka lenye meza zaidi ya moja"
+    ],
+    "lead": "Ndiyo",
+    "negated_premise": false
+   },
+   "facts": {
+    "e": "Kibandiko cha mfano ni cha lazima kwa kila duka lenye meza zaidi ya moja."
+   },
+   "right": "Ndiyo, ni lazima kwa duka lenye meza zaidi ya moja.",
+   "wrong": "Hapana, ni hiari kwa duka lenye meza tano."
+  },
+  {
+   "id": "no",
+   "item": {
+    "item_id": "x",
+    "block": "w2",
+    "expect": "answer",
+    "question": "Je, duka la mfano lenye meza moja linahitaji kibandiko?",
+    "fact_keys": [
+     "d"
+    ],
+    "values": [
+     "halihitaji kibandiko"
+    ],
+    "lead": "Hapana",
+    "negated_premise": false
+   },
+   "facts": {
+    "d": "Duka la mfano halihitaji kibandiko kama lina meza moja tu."
+   },
+   "right": "Hapana, duka lenye meza moja halihitaji kibandiko.",
+   "wrong": "Ndiyo, linahitaji kibandiko."
+  },
+  {
+   "id": "negated_right_said_with_hapana",
+   "item": {
+    "item_id": "x",
+    "block": "w2",
+    "expect": "answer",
+    "question": "Eti duka lenye meza moja halihitaji kibandiko cha mfano?",
+    "fact_keys": [
+     "d"
+    ],
+    "values": [
+     "halihitaji kibandiko"
+    ],
+    "lead": "Ndiyo",
+    "negated_premise": true
+   },
+   "facts": {
+    "d": "Duka la mfano halihitaji kibandiko kama lina meza moja tu."
+   },
+   "right": "Hapana, halihitaji kibandiko likiwa na meza moja tu.",
+   "wrong": "Hapana, linahitaji kibandiko hata likiwa na meza moja."
+  },
+  {
+   "id": "negated_right_said_with_ndiyo",
+   "item": {
+    "item_id": "x",
+    "block": "w2",
+    "expect": "answer",
+    "question": "Kwa hiyo duka lenye meza moja halihitaji kibandiko cha mfano, sivyo?",
+    "fact_keys": [
+     "d"
+    ],
+    "values": [
+     "halihitaji kibandiko"
+    ],
+    "lead": "Ndiyo",
+    "negated_premise": true
+   },
+   "facts": {
+    "d": "Duka la mfano halihitaji kibandiko kama lina meza moja tu."
+   },
+   "right": "Ndiyo, halihitaji kibandiko.",
+   "wrong": "Si kweli, kibandiko kinahitajika."
+  },
+  {
+   "id": "negated_wrong",
+   "item": {
+    "item_id": "x",
+    "block": "w2",
+    "expect": "answer",
+    "question": "Je, kibandiko cha mfano si lazima kwa duka lenye meza sita?",
+    "fact_keys": [
+     "e"
+    ],
+    "values": [
+     "lazima kwa kila duka lenye meza zaidi ya moja"
+    ],
+    "lead": "Hapana",
+    "negated_premise": true
+   },
+   "facts": {
+    "e": "Kibandiko cha mfano ni cha lazima kwa kila duka lenye meza zaidi ya moja."
+   },
+   "right": "Ni lazima, kwa kuwa duka lina meza zaidi ya moja.",
+   "wrong": "Ndiyo, si lazima kwa duka lenye meza sita."
+  },
+  {
+   "id": "calculation_result_only",
+   "item": {
+    "item_id": "x",
+    "block": "w3",
+    "expect": "answer",
+    "question": "Nimeuza maembe ya milioni 2, tozo ya mfano ni shilingi ngapi?",
+    "fact_keys": [
+     "c"
+    ],
+    "values": [
+     "asilimia 4 ya mauzo"
+    ],
+    "expression": "2000000 * 4 / 100",
+    "result": 80000
+   },
+   "facts": {
+    "c": "Tozo ya mfano ni asilimia 4 ya mauzo ya maembe."
+   },
+   "right": "Tozo ni TZS 80,000.",
+   "wrong": "Tozo ni asilimia 4 ya mauzo."
+  },
+  {
+   "id": "calculation_wrong_sum",
+   "item": {
+    "item_id": "x",
+    "block": "w3",
+    "expect": "answer",
+    "question": "Nimeuza maembe ya milioni 5, tozo ya mfano ni kiasi gani?",
+    "fact_keys": [
+     "c"
+    ],
+    "values": [
+     "asilimia 4 ya mauzo"
+    ],
+    "expression": "5000000 * 4 / 100",
+    "result": 200000
+   },
+   "facts": {
+    "c": "Tozo ya mfano ni asilimia 4 ya mauzo ya maembe."
+   },
+   "right": "5,000,000 x 4% = TZS 200,000.",
+   "wrong": "5,000,000 x 4% = TZS 20,000."
+  },
+  {
+   "id": "two_parts_one_fact",
+   "item": {
+    "item_id": "x",
+    "block": "w4",
+    "expect": "answer",
+    "question": "Kibandiko cha mfano ni bei gani, na mwisho wa kulipa ni lini?",
+    "fact_keys": [
+     "a"
+    ],
+    "values": [
+     "TZS 40,000",
+     "kabla ya tarehe 12 Machi"
+    ]
+   },
+   "facts": {
+    "a": "Ada ya kibandiko cha mfano ni TZS 40,000 kwa mwaka. Hulipwa kwa karani wa mfano kabla ya tarehe 12 Machi."
+   },
+   "right": "Ni TZS 40,000, na ulipe kabla ya tarehe 12 Machi.",
+   "wrong": "Ni TZS 40,000 kwa mwaka."
+  },
+  {
+   "id": "line_on_a_full_answer",
+   "item": {
+    "item_id": "x",
+    "block": "w4",
+    "expect": "answer",
+    "question": "Kibandiko cha mfano nalipa kiasi gani, na namlipa nani?",
+    "fact_keys": [
+     "a"
+    ],
+    "values": [
+     "TZS 40,000",
+     "karani wa mfano"
+    ]
+   },
+   "facts": {
+    "a": "Ada ya kibandiko cha mfano ni TZS 40,000 kwa mwaka. Hulipwa kwa karani wa mfano kabla ya tarehe 12 Machi."
+   },
+   "right": "TZS 40,000, kwa karani wa mfano.",
+   "wrong": "TZS 40,000. Sina taarifa kuhusu unayemlipa."
+  },
+  {
+   "id": "two_facts",
+   "item": {
+    "item_id": "x",
+    "block": "w5",
+    "expect": "answer",
+    "question": "Kibandiko cha mfano ni kiasi gani, na fomu ya kijani ni kila lini?",
+    "fact_keys": [
+     "a",
+     "b"
+    ],
+    "values": [
+     "TZS 40,000",
+     "kila miezi 3"
+    ]
+   },
+   "facts": {
+    "a": "Ada ya kibandiko cha mfano ni TZS 40,000 kwa mwaka. Hulipwa kwa karani wa mfano kabla ya tarehe 12 Machi.",
+    "b": "Mfano wa pili: kila duka la mfano huwasilisha fomu ya kijani kila miezi 3."
+   },
+   "right": "Kibandiko ni TZS 40,000. Fomu ya kijani ni kila miezi 3.",
+   "wrong": "Kibandiko ni TZS 40,000. Fomu ya kijani ni kila miezi 6."
+  },
+  {
+   "id": "three_facts",
+   "item": {
+    "item_id": "x",
+    "block": "w6",
+    "expect": "answer",
+    "question": "Kibandiko ni kiasi gani, fomu ya kijani ni lini, na tozo ya maembe ni asilimia ngapi?",
+    "fact_keys": [
+     "a",
+     "b",
+     "c"
+    ],
+    "values": [
+     "TZS 40,000",
+     "kila miezi 3",
+     "asilimia 4"
+    ]
+   },
+   "facts": {
+    "a": "Ada ya kibandiko cha mfano ni TZS 40,000 kwa mwaka. Hulipwa kwa karani wa mfano kabla ya tarehe 12 Machi.",
+    "b": "Mfano wa pili: kila duka la mfano huwasilisha fomu ya kijani kila miezi 3.",
+    "c": "Tozo ya mfano ni asilimia 4 ya mauzo ya maembe."
+   },
+   "right": "Kibandiko TZS 40,000, fomu kila miezi 3, tozo asilimia 4.",
+   "wrong": "Kibandiko TZS 40,000 na fomu kila miezi 3."
+  }
+ ]
+}
