@@ -6,7 +6,7 @@ With the **new** fact text: is the reply right, complete for the question, and n
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. A BAD row is dropped or rewritten and read again. These rows are not part of the 90% number of the two new halves.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ## The new texts on this sheet
 

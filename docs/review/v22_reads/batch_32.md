@@ -6,7 +6,7 @@ Reader: **advisor first; the founder reads every one and signs.**
 
 Write **ok** or **BAD: reason** after `VERDICT:`.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ### 1. `v22_a464a4b0e80a`
 

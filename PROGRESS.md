@@ -1,7 +1,7 @@
 ## 2027-01-02, eighth entry (v21 T1, branch v21-t1) -- v22: SEALED RESULT RECORDED; DEV MERGED AT 574122be BUT NOT FROZEN (3 W3 ITEMS ARE ENGINE QUESTIONS). NOTHING TRAINED OR DEPLOYED.
 
 - **DEV freeze held** on the founder's own rule: `dv22_w3_014`, `_020`, `_029` go back to the author. The freeze script now checks this. Record: `docs/decisions/2027-01-02_v22_dev_freeze_held.md`.
-- **Founder, now:** have the 3 items replaced and read; confirm that the 24 training rows near DEV leave; name the sheets he signs; relay the eval check.
+- **Founder, now:** have the 3 items replaced and read; confirm that the 24 training rows near DEV leave; relay the eval check. **All 36 open sheets and the 121-card list are signed (founder, 2027-01-02): the build owes nothing and waits only for the DEV freeze and that answer.**
 - Sealed labels: checked, none. The line for a writer who swallowed something is approved and pinned (nothing reads it).
 - Record: section 10 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
 

@@ -6,7 +6,7 @@ For each card: does the **marked fact** answer **what is asked**? Is the reply r
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 Card 1 was `v22_6fdd7077e231`.
 

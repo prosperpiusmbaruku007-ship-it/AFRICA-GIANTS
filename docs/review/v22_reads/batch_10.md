@@ -6,7 +6,7 @@ Is the marked fact on the question's topic, and does **no** shown fact answer th
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. Approved to be built after both halves passed; every row is still read, and a BAD row is dropped.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ### 1. `v22_40f92096465a`
 

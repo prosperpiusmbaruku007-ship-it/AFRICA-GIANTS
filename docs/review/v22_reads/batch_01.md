@@ -6,7 +6,7 @@ Is the marked fact on the question's topic, and does **no** shown fact answer th
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. This half needs 90% on its own: at most 16 BAD in its 160 rows.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ### 1. `v22_586a9ad9ea84`
 

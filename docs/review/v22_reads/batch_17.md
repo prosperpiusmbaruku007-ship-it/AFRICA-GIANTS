@@ -6,7 +6,7 @@ Does **no** shown fact answer question B, wholly or partly? And does the marked 
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. Approved to be built after both halves passed; every row is still read, and a BAD row is dropped.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ### 1. `v22_f2055e8d52f9`
 

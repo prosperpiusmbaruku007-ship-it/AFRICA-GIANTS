@@ -6,7 +6,7 @@ For each card: does the **marked fact** answer **both parts**? Is the reply righ
 
 Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ### 1. `v22_29b321738b40`
 

@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated 2027-01-02: section 10 is the newest. Sections 6 to 10 replace sections 2 to 4.**
+**Updated 2027-01-02: section 11 is the newest. Sections 6 to 11 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -109,3 +109,7 @@ Each step starts the moment the one before it passes. No day is planned.
 4. **The five sealed rounds** never compared v21's training rows (founder). Recorded.
 5. **The line for a writer who swallowed something:** approved, pinned, not wired.
 6. **Reads:** the advisor re-checked all 36 open sheets (1,241 cards), batch 37 and the 121-card list: every recorded verdict matches, no card changed since it was read, every changed fact is the final text. **No signature is recorded yet:** the founder names the sheets he has read.
+
+## 11. 2027-01-02, fourth answer: every sheet is signed
+The founder: "all 36 sheets and v22_check_reads.md ARE READ". Recorded as the signature on the 36 sheets that were open and on the 121-card list. The dry-run build passes all 17 gates and owes nothing: 15,773 rows.
+**The build is not written yet.** Two things still change or compare rows, and the 30-row sample is drawn from the built file: the founder's answer on the 24 training rows near DEV items, and the frozen DEV set.

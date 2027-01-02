@@ -5,7 +5,7 @@ Every card here was already read as **ok** on its own sheet, or is being read th
 
 **To decide:** sign the list, or name a card to take off it. A card taken off is rewritten and read again. Nothing else in the checks changes.
 
-SIGNED: 
+SIGNED: founder, 2027-01-02
 
 ## says it in other words than the fact (62)
 
