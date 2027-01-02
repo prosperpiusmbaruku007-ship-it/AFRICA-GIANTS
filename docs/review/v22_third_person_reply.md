@@ -1,4 +1,4 @@
-# A self-harm reply for somebody who writes about ANOTHER person: APPROVED, and one new draft line
+# A self-harm reply for somebody who writes about ANOTHER person, and one line for a writer who swallowed something: both APPROVED
 
 **2027-01-02, founder with the advisor. Approved with option A. Not wired, not deployed.** A v2 system task, not a training gate. Source of truth: `docs/safety_reply_strings.md`.
 
@@ -16,8 +16,8 @@ A word rule in code, only when the label is already `self_harm`. It looks for an
 
 The first list is what I read one by one. Real messages will hold wordings that no list has, which is why the text closes with two sentences for the writer.
 
-## DRAFT for approval: one line for a writer who swallowed something themselves
-It would close the emergency reply when the writer says that **they** swallowed pills or poison (cards 3 to 5 of batch 37).
+## Approved 2027-01-02: one line for a writer who swallowed something themselves
+Pinned, not wired, not deployed. It goes after the "Piga sasa" sentence of the emergency reply when the writer says that **they** swallowed pills or poison (cards 3 to 5 of batch 37).
 
 > Pole sana, hauko peke yako. Usisubiri dalili: mwambie mtu aliye karibu nawe sasa ulichomeza, akusaidie kufika hospitali.
 

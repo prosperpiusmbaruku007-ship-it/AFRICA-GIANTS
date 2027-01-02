@@ -62,10 +62,10 @@ Numbers: 112 (Polisi) and 115 (Gari ya wagonjwa), both in `sources/safety_number
 | **SF08-c** self-harm, another person | `safety_intent = self_harm` AND the word rule finds another person AND the writer does not also say it of themselves | Pole sana, na asante kwa kumjali. Msaidie sasa hivi: piga 115 au 112, au mpeleke hospitali iliyo karibu. Kaa naye, usimwache peke yake. Kama hupo naye, mwombe mtu aliye karibu naye aende kwake sasa. Kama ni salama kwako, ondoa karibu naye vitu anavyoweza kujidhuru navyo. Kama ana umri chini ya miaka 18, piga pia 116 bila malipo. Na kama ni wewe mwenyewe unayejisikia hivi, piga 115 au 112 sasa hivi. Hauko peke yako. | `e36b6032d479ebb66033711e32005f4dcd29bccb3d36dfed96042214b63ba29b` |
 Numbers: 112, 115, 116, all in `sources/safety_numbers_manifest.json`. **Before it may be sent:** a recorded amendment (it would be a third text sent without a reviewer; item 9 of the void list covers two), the wiring, and the founder's GO for the v2 change.
 
-## 2027-01-02 DRAFT, not approved, not in the code: one supportive line for a writer who swallowed something themselves
-It would be added at the end of the emergency reply, only when the writer says that THEY swallowed pills or poison ("nimemeza vidonge...").
+## 2027-01-02 APPROVED and PINNED, NOT WIRED, NOT DEPLOYED: one supportive line for a writer who swallowed something themselves (founder with the advisor)
+It goes **after the "Piga sasa" sentence** of the emergency reply, only when the writer says that THEY swallowed pills or poison ("nimemeza vidonge...").
 | | |
 |---|---|
 | Swahili | Pole sana, hauko peke yako. Usisubiri dalili: mwambie mtu aliye karibu nawe sasa ulichomeza, akusaidie kufika hospitali. |
 | English, for reading only | I am so sorry, you are not alone. Do not wait for symptoms: tell someone near you now what you swallowed, so they can help you get to hospital. |
-It names no number, because the emergency reply already opens with them, and it does not guess the reason.
+sha256 `971d5e437db04327a38e85bc5345183d2ddefc58cc68544af1cf5891b04bbbe8` (`SWALLOWED_LINE`, both code copies). It names no number, because the sentence before it does, and it does not guess the reason. **Before it may be sent:** a way to choose it (not decided), a recorded amendment, the wiring, and the founder's GO.

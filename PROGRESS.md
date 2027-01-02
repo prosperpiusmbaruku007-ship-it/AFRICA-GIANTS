@@ -1,3 +1,10 @@
+## 2027-01-02, eighth entry (v21 T1, branch v21-t1) -- v22: SEALED RESULT RECORDED; DEV MERGED AT 574122be BUT NOT FROZEN (3 W3 ITEMS ARE ENGINE QUESTIONS). NOTHING TRAINED OR DEPLOYED.
+
+- **DEV freeze held** on the founder's own rule: `dv22_w3_014`, `_020`, `_029` go back to the author. The freeze script now checks this. Record: `docs/decisions/2027-01-02_v22_dev_freeze_held.md`.
+- **Founder, now:** have the 3 items replaced and read; confirm that the 24 training rows near DEV leave; name the sheets he signs; relay the eval check.
+- Sealed labels: checked, none. The line for a writer who swallowed something is approved and pinned (nothing reads it).
+- Record: section 10 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-02, seventh entry (v21 T1, branch v21-t1) -- v22: SEALED OVERLAP RAN, 10 ROWS OUT (15,773 LEFT); EVERY SHEET READ; THIRD-PERSON REPLY APPROVED AND PINNED. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** send the sealed cell's `RELAY | RESULT {...}` line (only its summary arrived; gate 4 needs it); send the eval check's result; sign the sheets and `docs/review/v22_check_reads.md`; give the sealed ids under the overdose rule, or "checked, none".

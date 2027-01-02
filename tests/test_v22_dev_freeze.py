@@ -80,3 +80,13 @@ def test_a_file_that_is_not_in_the_commit_stops_it(tmp_path):
     (d / "old.jsonl").write_text(item("q"))
     with pytest.raises(SystemExit, match="old.jsonl"):
         D.freeze("HEAD", repo_with(tmp_path, GOOD), str(tmp_path / "out"))
+
+
+def test_a_calculation_item_an_engine_answers_goes_back_to_the_author(tmp_path):
+    """founder, 2026-12-31: before the freeze. Only W3 is asked; the same question elsewhere, and a calculation the writer does, both pass."""
+    rent = {"item_id": "x1", "block": "w3", "question": "Nalipa pango la ofisi TZS 500,000 kwa mwezi, kodi ya zuio ya pango ni kiasi gani?"}
+    vat = {"item_id": "x2", "block": "w3", "question": "Bei ya bidhaa ni TZS 200,000 kabla ya VAT, jumla na VAT ni kiasi gani?"}
+    assert D.engine_answers([rent, vat, dict(rent, item_id="x3", block="w1")]) == ["x1"]
+    with pytest.raises(SystemExit, match="back to the author.*x1") as e:
+        D.freeze("HEAD", repo_with(tmp_path, dict(GOOD, **{"w3.jsonl": json.dumps(rent) + "\n"})), str(tmp_path / "out"))
+    assert "pango" not in str(e.value) and not os.path.exists(str(tmp_path / "out"))

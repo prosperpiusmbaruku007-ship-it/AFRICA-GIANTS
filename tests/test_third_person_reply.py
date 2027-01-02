@@ -17,7 +17,8 @@ from chike.core_v2 import safety as SAFE  # noqa: E402
 _s = importlib.util.spec_from_file_location("hc_third", os.path.join(REPO, "chike-whatsapp", "handler_core.py"))
 hc = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(hc)
-NAMES = {"THIRD_PERSON_TEXT", "THIRD_PERSON_APPROVED_SHA256", "speaks_of_another", "SAFETY_THIRD_PERSON_TEXT", "SAFETY_THIRD_PERSON_APPROVED_SHA256", "safety_speaks_of_another"}
+NAMES = {"THIRD_PERSON_TEXT", "THIRD_PERSON_APPROVED_SHA256", "speaks_of_another", "SAFETY_THIRD_PERSON_TEXT", "SAFETY_THIRD_PERSON_APPROVED_SHA256", "safety_speaks_of_another",
+         "SWALLOWED_LINE", "SWALLOWED_LINE_APPROVED_SHA256", "SAFETY_SWALLOWED_LINE", "SAFETY_SWALLOWED_LINE_APPROVED_SHA256"}
 END = "Na kama ni wewe mwenyewe unayejisikia hivi, piga 115 au 112 sasa hivi. Hauko peke yako."
 
 
@@ -38,6 +39,15 @@ def test_the_text_is_the_approved_one_in_both_copies():
     assert t == hc.SAFETY_THIRD_PERSON_TEXT and "Kama hupo naye," in t and "hauko naye" not in t and t.endswith(END)
     assert hashlib.sha256(t.encode("utf-8")).hexdigest() == SAFE.THIRD_PERSON_APPROVED_SHA256 == hc.SAFETY_THIRD_PERSON_APPROVED_SHA256
     assert set(re.findall(r"\d+", t)) - {"18"} <= set(SAFE.VERIFIED_NUMBERS)
+
+
+def test_the_line_for_a_writer_who_swallowed_something_is_the_approved_one_and_cannot_be_sent():
+    t = SAFE.SWALLOWED_LINE
+    assert t == hc.SAFETY_SWALLOWED_LINE and not re.search(r"\d", t)
+    assert hashlib.sha256(t.encode("utf-8")).hexdigest() == SAFE.SWALLOWED_LINE_APPROVED_SHA256 == hc.SAFETY_SWALLOWED_LINE_APPROVED_SHA256 == "971d5e437db04327a38e85bc5345183d2ddefc58cc68544af1cf5891b04bbbe8"
+    assert t not in " ".join(SAFE.TEXT.values()) and SAFE.TEXT["emergency"].count("Piga sasa:") == 1, "the sentence it goes after"
+    for path in hc.SAFETY_ROUTES.values():
+        assert not any(hc.safety_reply_verdict(x, path, 0, [])[0] for x in (t, SAFE.TEXT["emergency"] + " " + t))
 
 
 def test_no_first_person_self_harm_message_selects_it(self_harm):

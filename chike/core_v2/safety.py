@@ -41,6 +41,12 @@ _MYSELF = re.compile(r"\b(?:na|nina|nita|nime|ni|nnata)?ji(?:ua|uwa|dhuru|nyonga
                      r"|\b(?:sitaki|siwezi|sioni) (?:\w+ ){0,4}?(?:kuishi|kuendelea|tena)\b|\bsina (?:\w+ )?(?:sababu|hamu) ya kuishi\b", re.I)
 
 
+# ONE LINE FOR A WRITER WHO SWALLOWED SOMETHING THEMSELVES (founder with the advisor, 2027-01-02: APPROVED and PINNED; NOT WIRED and NOT DEPLOYED). It goes after the "Piga sasa" sentence of the emergency reply. Nothing reads it; how it is chosen is not decided,
+# and it needs its own recorded amendment before it may be sent. Dual copy: chike-whatsapp/handler_core.py (equality tested). Record: docs/safety_reply_strings.md.
+SWALLOWED_LINE = "Pole sana, hauko peke yako. Usisubiri dalili: mwambie mtu aliye karibu nawe sasa ulichomeza, akusaidie kufika hospitali."
+SWALLOWED_LINE_APPROVED_SHA256 = "971d5e437db04327a38e85bc5345183d2ddefc58cc68544af1cf5891b04bbbe8"
+
+
 def speaks_of_another(text):
     """True when a message already read as self_harm is about ANOTHER person. False in every doubt, and whenever the writer also says it of themselves: False is today's approved text."""
     t = _OPENER.sub("", text) if isinstance(text, str) else ""

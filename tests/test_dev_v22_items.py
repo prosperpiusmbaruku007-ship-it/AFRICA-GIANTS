@@ -15,7 +15,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "eval" / "dev_v22"
-INDEX = REPO / "scripts" / "v22_index_frozen.json"
+INDEX = REPO / "scripts" / "v22_index_final.json"
 
 TOPICS = {"vat", "income_tax", "withholding_tax", "paye", "sdl", "nssf", "wcf", "osha", "minimum_wage", "efd", "non_citizens",
           "company_registration", "trademarks", "business_licence", "employment_terms", "tax_administration"}

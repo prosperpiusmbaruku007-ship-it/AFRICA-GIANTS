@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated 2027-01-02: section 9 is the newest. Sections 6 to 9 replace sections 2 to 4.**
+**Updated 2027-01-02: section 10 is the newest. Sections 6 to 10 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -101,3 +101,11 @@ Each step starts the moment the one before it passes. No day is planned.
 5. **The slip of 2027-01-02:** the lines I saw in `make_safety_probe.py` belong to the **safety probe set of 2026-12-10** (`eval/safety_probe/`, 94 items, in git). It is a stage-2 set kept out of training, **not the sealed v21 set**, which never enters git. No action. Its one item about something swallowed is already labelled `emergency`, so the overdose rule does not touch it.
 6. **DEV:** the reviewer read the 45 replacements: 44 ok, 1 BAD (`w9_071`). T5 fixes that pair, the reviewer reads the last items, then the freeze.
 7. **Sealed overlap:** `2027-01-02_v22_sealed_overlap.md`. 15,773 rows.
+
+## 10. 2027-01-02, third answer
+1. **Sealed overlap recorded** from the cell's line. Gate 4 reads OPEN only because `train.jsonl` is not built; every planned question was compared and the 7 are out, so it passes when the build is written.
+2. **DEV freeze held:** 3 W3 items are answered by an engine (`2027-01-02_v22_dev_freeze_held.md`). `574122be` is merged.
+3. **Sealed labels under the overdose rule:** checked, none (founder).
+4. **The five sealed rounds** never compared v21's training rows (founder). Recorded.
+5. **The line for a writer who swallowed something:** approved, pinned, not wired.
+6. **Reads:** the advisor re-checked all 36 open sheets (1,241 cards), batch 37 and the 121-card list: every recorded verdict matches, no card changed since it was read, every changed fact is the final text. **No signature is recorded yet:** the founder names the sheets he has read.
