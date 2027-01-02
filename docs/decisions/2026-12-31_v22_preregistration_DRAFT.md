@@ -71,3 +71,5 @@ Retrained on the v22 training split only. Tau is derived again by the signed rul
 
 ## Before signing
 One thing is open: `kaggle/RUN_V22_EVAL_CHECK.md` must pass. It changes no row and no bar.
+
+**Signature: none.** None is ever written in this file; it is given only in `docs/decisions/v22_preregistration_SIGNED.json`.
