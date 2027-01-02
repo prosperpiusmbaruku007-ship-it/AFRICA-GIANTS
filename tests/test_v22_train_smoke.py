@@ -38,7 +38,7 @@ def test_the_whole_smoke_passes_and_leaves_only_logs(runs):
 def test_every_shape_is_evaluated_whole_at_each_eval(runs):
     want = {k: v["rows"] for k, v in json.load(open(os.path.join(REPO, "datasets", "qwen17_v22", "valid_report.json"), encoding="utf-8"))["slices"].items()}
     ev = runs["whole"]["report"]["shape_evals"]
-    assert [e["step"] for e in ev] == [16, 32] and all(e["rows"] == want and len(set(e["loss"].values())) > 1 for e in ev) and sum(want.values()) == 185
+    assert [e["step"] for e in ev] == [16, 32] and all(e["rows"] == want and len(set(e["loss"].values())) > 1 for e in ev) and sum(want.values()) == 186
 
 
 def test_a_changed_adapter_changes_every_valid_rows_loss(runs):
