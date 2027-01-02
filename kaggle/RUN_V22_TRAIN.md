@@ -38,7 +38,7 @@ It writes only to the private repository `prospAprospA007/africa-giants-adapter-
 ## What is still open
 The cell appears here when these seven have passed. `python scripts/qwen17/v22_gates.py` shows each one.
 
-1. smoke PASS. Next: founder: kaggle/RUN_V22_TRAIN_SMOKE.md
+1. smoke PASS and the eval check. Next: founder: kaggle/RUN_V22_EVAL_CHECK.md
 2. index freeze. Next: this session
 3. dataset build (383 refusals out, sheets signed). Next: advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)
 4. sealed overlap check. Next: founder: kaggle/RUN_V22_SEALED_OVERLAP.md

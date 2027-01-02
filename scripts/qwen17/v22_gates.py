@@ -14,8 +14,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 DATASET = "datasets/qwen17_v22"
-DEV_FROZEN = "eval/dev_v22/FROZEN.json"                                 # {"files": {path: sha256}}, as v21's
+DEV_FROZEN = "eval/dev_v22/FROZEN.json"                                 # written by v22_dev_freeze.py
 SMOKE = "eval/results/v22_train_smoke.json"                             # the founder's relay of the smoke, as recorded here
+EVAL_CHECK = "eval/results/v22_eval_check.json"                        # the relay of kaggle/RUN_V22_EVAL_CHECK.md
 SEALED = "eval/results/v22_sealed_overlap.json"                         # the relay of kaggle/RUN_V22_SEALED_OVERLAP.md
 DEV_OVERLAP = "eval/results/v22_dev_overlap.json"                       # v22_gates.py --record-dev-overlap
 PREREG = "docs/decisions/v22_preregistration_SIGNED.json"               # {"signed_by": "founder", "date", "file", "sha256", "dataset_sha256"}
@@ -45,9 +46,13 @@ def dataset_sha(repo=None):
 
 # ---- each gate: repo -> "" when it passes, else what is missing. A missing file raises FileNotFoundError, which reads "not there yet" ----------------------------------------------------------
 def smoke(repo=None):
-    d = _json(SMOKE, repo)                                              # v22_train_smoke.json, the file the smoke wrote
-    bad = [k for k, v in (d.get("checks") or {}).items() if v is not True]
-    return "" if d.get("pass") is True and len(d.get("checks") or {}) == 10 and not bad else "the smoke did not pass: %s" % (bad or "incomplete")
+    """both files as the cells wrote them: the smoke, and the short check that the valid eval reads the adapter."""
+    for path, least, name in ((SMOKE, 10, "the smoke"), (EVAL_CHECK, 9, "the eval check")):
+        d = _json(path, repo)
+        got = d.get("checks") or {}
+        if d.get("pass") is not True or len(got) < least or not all(v is True for v in got.values()):
+            return "%s did not pass: %s" % (name, [k for k, v in got.items() if v is not True] or "incomplete")
+    return ""
 
 
 def index(repo=None):
@@ -78,10 +83,10 @@ def sealed(repo=None):
 
 
 def dev(repo=None):
-    d = _json(DEV_FROZEN, repo)
-    bad = [p for p, s in d["files"].items() if not os.path.exists(_p(p, repo)) or _sha(p, repo) != s]
-    if bad or not d["files"]:
-        return "the frozen DEV files changed: %s" % bad
+    import v22_dev_freeze as DF
+    bad = DF.problem(repo or REPO)
+    if bad:
+        return bad
     x = _json(DEV_OVERLAP, repo)
     return "" if x["dataset_sha256"] == dataset_sha(repo) and x["dev_frozen_sha256"] == _sha(DEV_FROZEN, repo) and x["hits"] == 0 and x["questions_checked"] > 10000 else "the rows were not compared with this DEV set, or some are too close"
 
@@ -100,7 +105,7 @@ def r50(repo=None):
     return "" if rc.returncode == 0 else "the R50 gate exited %d: %s" % (rc.returncode, " ".join(re.findall(r"(?m)^  - (.*)$", rc.stdout))[:300])
 
 
-GATES = [("1. smoke PASS", smoke, "founder: kaggle/RUN_V22_TRAIN_SMOKE.md"), ("2. index freeze", index, "this session"), ("3. dataset build (383 refusals out, sheets signed)", dataset, "advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)"),
+GATES = [("1. smoke PASS and the eval check", smoke, "founder: kaggle/RUN_V22_EVAL_CHECK.md"), ("2. index freeze", index, "this session"), ("3. dataset build (383 refusals out, sheets signed)", dataset, "advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)"),
          ("4. sealed overlap check", sealed, "founder: kaggle/RUN_V22_SEALED_OVERLAP.md"), ("5. DEV pushed, reviewed, frozen, compared", dev, "the DEV session, then the advisor"),
          ("6. founder's 30-row sample (R50)", r50, "founder: docs/founder_sample_v22_30.md"), ("7. pre-registration signed", prereg, "founder")]
 

@@ -126,9 +126,24 @@ def shape_evals(work):
     return [json.loads(ln) for ln in open(p, encoding="utf-8")] if os.path.exists(p) else []
 
 
+def valid_rows(work):
+    """{step: the loss of every valid row, both GPUs together}"""
+    out = {}
+    for f in sorted(f for f in os.listdir(work) if f.startswith("v22_valid_rows_rank")):
+        for r in R._rows(os.path.join(work, f)):
+            out[r["step"]] = out.get(r["step"], []) + r["rows"]
+    return out
+
+
+def moved(rows, least=1e-4):
+    """how many valid rows changed their own loss between steps 16 and 32; -1 when the two evals are not both there, or not of the same rows."""
+    a, b = rows.get(16, []), rows.get(32, [])
+    return sum(abs(x - y) > least for x, y in zip(a, b)) if a and len(a) == len(b) else -1
+
+
 def checks(work, resumed_at, first, stopped, latest_before, log, want_rows):
     """every claim of the smoke, each from a file the run wrote. `first` and `stopped` are the two on-disk hubs."""
-    a, b, ev = set(first.files()), set(stopped.files()), shape_evals(work)
+    a, b, ev, vr = set(first.files()), set(stopped.files()), shape_evals(work), valid_rows(work)
     num = lambda v: isinstance(v, float) and v == v and abs(v) != float("inf")     # noqa: E731
     marker = json.load(open(stopped._p(R.MARKER), encoding="utf-8")) if R.MARKER in b else {}
     try:
@@ -139,6 +154,8 @@ def checks(work, resumed_at, first, stopped, latest_before, log, want_rows):
     mem = [json.load(open(os.path.join(work, f), encoding="utf-8")) for f in sorted(os.listdir(work)) if f.startswith("v22_memory_")]
     return {
         "per-shape eval_loss at steps 16 and 32, all nine slices, every row": [e["step"] for e in ev] == [16, 32] and all(e["rows"] == want_rows and set(e["loss"]) == set(want_rows) and all(map(num, e["loss"].values())) for e in ev),
+        "eval_loss differs between step 16 and step 32": [e["step"] for e in ev] == [16, 32] and ev[0]["eval_loss"] != ev[1]["eval_loss"],
+        "more than half of the valid rows changed their own loss": 2 * moved(vr) > len(vr.get(16, [])),
         "a fresh launch resumed from step %d" % PAUSE: resumed_at == PAUSE and "SESSION LIMIT at step %d" % PAUSE in log,
         "the optimizer came back too": "RESUME: optimizer state loaded" in log and "optimizer starts FRESH" not in log,
         "the resumed run finished all 32 steps": R.FINAL + "/training_manifest.json" in a and json.load(open(os.path.join(first._p(R.FINAL), "training_manifest.json"), encoding="utf-8"))["global_steps"] == 32,
@@ -178,7 +195,7 @@ def run(pin, work, start, token, bf16, go=launch):
     for p in (tmp, data):
         shutil.rmtree(p, ignore_errors=True)
     for f in os.listdir(work):
-        if f in (SHAPE_LOG, LOG, POOL_REPORT, OUT) or f.startswith("v22_memory_"):
+        if f in (SHAPE_LOG, LOG, POOL_REPORT, OUT) or f.startswith(("v22_memory_", "v22_valid_rows_")):
             os.remove(os.path.join(work, f))                             # an earlier try's lines must not pass for this run's
     counts = smoke_data(data)
     print("RELAY | rows: " + " | ".join("%s %s" % (k, v) for k, v in counts.items()), flush=True)
@@ -201,7 +218,7 @@ def run(pin, work, start, token, bf16, go=launch):
         print("RELAY | v22 smoke check: %-75s %s" % (k, "ok" if v else "FAILED"))
     minutes = (time.time() - start) / 60.0
     pool = json.load(open(os.path.join(work, POOL_REPORT), encoding="utf-8"))
-    rep = {"what": "v22 training smoke; not a training run, adapter deleted, nothing uploaded", "pin": pin, "pass": all(got.values()), "checks": got, "rows": counts, "pool": pool, "shape_evals": shape_evals(work), "stop_rules": {k: list(v) for k, v in planted_rules().items()}, "minutes": round(minutes, 1)}
+    rep = {"what": "v22 training smoke; not a training run, adapter deleted, nothing uploaded", "pin": pin, "pass": all(got.values()), "checks": got, "rows": counts, "pool": pool, "shape_evals": shape_evals(work), "valid_rows": valid_rows(work), "stop_rules": {k: list(v) for k, v in planted_rules().items()}, "minutes": round(minutes, 1)}
     with open(os.path.join(work, OUT), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rep, indent=1) + "\n")
     fresh()

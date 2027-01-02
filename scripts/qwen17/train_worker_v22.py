@@ -25,11 +25,34 @@ def by_shape(rows):
     return out
 
 
+VALID_ROWS = "v22_valid_rows_rank%d.jsonl"                               # {step, eval_loss, rows: the loss of each valid row this process evaluated, in order}
+
+
+def row_moves(before, after, least=1e-4):
+    """(rows whose own loss went up, down, the largest change) between two evals of the same rows."""
+    d = [b - a for a, b in zip(before, after, strict=True)]
+    return sum(x > least for x in d), sum(x < -least for x in d), max(map(abs, d), default=0.0)
+
+
 def make_callback(hub):
     class V22Callback(type(W.make_callback(hub))):
         shapes = None                                                    # {slice: ListDataset}
 
+        def valid_rows(self, step, loss, rows):
+            """the average can stand still while its rows move, so the rows are kept and compared with the eval before."""
+            p = os.path.join(CFG["out_dir"], VALID_ROWS % B.rank_info()[0])
+            if os.path.exists(p):
+                with open(p, encoding="utf-8") as f:
+                    old = json.loads(f.readlines()[-1])
+                if old["step"] < step and len(old["rows"]) == len(rows):
+                    up, down, top = row_moves(old["rows"], rows)
+                    say("valid rows since step %d: of the %d on this GPU %d went up, %d down, largest change %.4f%s" % (old["step"], len(rows), up, down, top, "" if up + down else " | NONE MOVED: the eval is not reading the adapter. Tell the founder"))
+            with open(p, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"step": step, "eval_loss": loss, "rows": rows}) + "\n")
+
         def on_evaluate(self, args, state, control, metrics=None, **kw):
+            if metrics and "eval_loss" in metrics:
+                self.valid_rows(state.global_step, metrics["eval_loss"], list(self.trainer.row_losses))      # before the nested evaluations below
             super().on_evaluate(args, state, control, metrics=metrics, **kw)
             if not metrics or "eval_loss" not in metrics or not self.shapes:
                 return                                                   # the evaluations below re-enter this hook with their own prefix
@@ -52,6 +75,15 @@ def make_trainer_class():
                 self.bad_loss = True
                 return loss * float("nan")
             return loss
+
+        def evaluate(self, *a, **kw):
+            self.row_losses = []
+            return super().evaluate(*a, **kw)
+
+        def prediction_step(self, *a, **kw):
+            out = super().prediction_step(*a, **kw)
+            self.row_losses.append(float(out[0]))                        # one row per batch
+            return out
     return V22Trainer
 
 

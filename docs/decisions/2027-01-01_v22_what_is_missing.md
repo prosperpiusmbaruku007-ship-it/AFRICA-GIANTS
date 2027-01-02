@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated the same day: sections 6 and 7 hold the newest state and replace sections 2 to 4.**
+**Updated 2027-01-02: section 8 is the newest. Sections 6 to 8 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -61,11 +61,11 @@ Each step starts the moment the one before it passes. No day is planned.
 
 | gate | state | who moves next |
 |---|---|---|
-| 1. Smoke PASS | **waiting for its result** | founder: `kaggle/RUN_V22_TRAIN_SMOKE.md`, then send `v22_train_smoke.json` |
+| 1. Smoke PASS and the eval check | smoke **passed** (39 minutes); the eval check is open | founder: `kaggle/RUN_V22_EVAL_CHECK.md` |
 | 2. Index freeze | **passed**: texts `b57119cd...`, vectors `ea76534c...` | - |
-| 3. Dataset build | 383 rows are out; the builder is ready; its dry run passes all 17 gates (15,783 rows) | advisor: batch 24 and the two held cards; founder: signatures |
-| 4. Sealed overlap check (CPU) | the cell is ready | founder: `kaggle/RUN_V22_SEALED_OVERLAP.md` |
-| 5. DEV pushed, reviewed, frozen, compared | not pushed yet | the DEV session, then the advisor |
+| 3. Dataset build | 383 rows are out; the builder is ready; its dry run passes all 17 gates (15,783 rows) | advisor: batch 37 (5 cards); founder: signatures |
+| 4. Sealed overlap check (CPU) | running | founder relays the two lines |
+| 5. DEV pushed, reviewed, frozen, compared | pushed (`v22-dev`, `e72ed3f9`); 360 items reviewed: 325 ok, 35 BAD, 2 value faults | the DEV session replaces them, then the reviewer |
 | 6. The founder's 30 rows | drawn after the build | founder |
 | 7. Pre-registration signed | needs the built dataset | founder |
 | Training cell | built and tested; its page shows the cell only after gates 1-7 | founder runs |
@@ -84,3 +84,11 @@ Each step starts the moment the one before it passes. No day is planned.
 **Verdicts recorded:** 615 ok, 2 BAD (`docs/review/v22_reads/advisor_18-36_reread_09-12.md`). The rewritten replies are on `batch_24.md` (3 cards, to read).
 
 **HELD:** `batch_31.md` cards 10 and 59. The self-harm reply speaks to the person in danger. It does not tell somebody who reports ANOTHER person to get help now. The approved text was not changed: the founder decides.
+
+## 8. 2027-01-02: six decisions
+1. **Smoke passed.** `eval_loss` looked the same twice: explained in `2027-01-01_v22_eval_loss_finding.md`. One more short GPU check is needed before training.
+2. **Overdose rule.** Something already swallowed is `emergency`. Cards 10 and 59 of batch 31, and three v21 rows with the same content, moved to **`batch_37.md`** (5 cards, to read). Batch 31 has no open card left.
+3. **Third-person self-harm reply:** a fixed system text, not training data, so it blocks nothing here. Draft: `docs/review/v22_third_person_reply.md`.
+4. **Advisor's reads recorded:** batch 24, 3 ok. `v22_check_reads.md`: the advisor agrees with all 123; the founder signs after reading. Accepted: the 3 questions, the 4 lost-fact rows (they stay), the 383 removals, and the exception for `v21_e0fae8e7079e`.
+5. **DEV freeze:** `python scripts/qwen17/v22_dev_freeze.py COMMIT` copies the block files from the DEV session's final commit, builds the combined file and writes `FROZEN.json`. It was tried on `e72ed3f9` outside the repository: 940 items. It never shows an item.
+6. **Sealed overlap:** still valid. The question texts did not change, only labels.

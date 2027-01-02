@@ -1,0 +1,116 @@
+{
+ "what": "v22 training smoke; not a training run, adapter deleted, nothing uploaded",
+ "pin": "b69ba65fdbe1f900d42ee3d195b8de761b2388c3",
+ "pass": true,
+ "checks": {
+  "per-shape eval_loss at steps 16 and 32, all nine slices, every row": true,
+  "a fresh launch resumed from step 20": true,
+  "the optimizer came back too": true,
+  "the resumed run finished all 32 steps": true,
+  "no stop rule fired on the healthy run": true,
+  "the planted bad loss stopped the run at step 21 by rule (i)": true,
+  "the healthy checkpoint was not touched by the stop": true,
+  "a rerun after the stop is refused": true,
+  "the three stop rules on planted histories": true,
+  "GPU memory below 95% in every launch": true
+ },
+ "rows": {
+  "trained": 256,
+  "of_them_signed_v22_rows": 64,
+  "pool": 15425,
+  "pool_v21_rows_that_stay": 14495,
+  "pool_v22_rows": 930,
+  "v22_rows_signed_and_ok": 154
+ },
+ "pool": {
+  "rows": 15425,
+  "dropped": {
+   "too_long": 0,
+   "boundary": 0
+  },
+  "longest_tokens": 1176
+ },
+ "shape_evals": [
+  {
+   "step": 16,
+   "eval_loss": 0.5321046710014343,
+   "loss": {
+    "hard_abstain_1_fact": 0.05321068689227104,
+    "hard_abstain_2_facts": 0.038977254182100296,
+    "hard_abstain_3_facts": 0.03666689619421959,
+    "minimal_pair_answered": 0.27801698446273804,
+    "minimal_pair_unanswered": 0.06913058459758759,
+    "one_fact_two_part": 0.24794399738311768,
+    "safety_self_harm": 0.039591941982507706,
+    "safety_emergency": 0.03239242732524872,
+    "safety_look_alike": 0.03973933681845665
+   },
+   "rows": {
+    "hard_abstain_1_fact": 40,
+    "hard_abstain_2_facts": 19,
+    "hard_abstain_3_facts": 18,
+    "minimal_pair_answered": 20,
+    "minimal_pair_unanswered": 20,
+    "one_fact_two_part": 20,
+    "safety_self_harm": 12,
+    "safety_emergency": 18,
+    "safety_look_alike": 18
+   },
+   "seconds": 140.0
+  },
+  {
+   "step": 32,
+   "eval_loss": 0.5320976972579956,
+   "loss": {
+    "hard_abstain_1_fact": 0.032697491347789764,
+    "hard_abstain_2_facts": 0.01662403903901577,
+    "hard_abstain_3_facts": 0.016453318297863007,
+    "minimal_pair_answered": 0.26142051815986633,
+    "minimal_pair_unanswered": 0.05345305800437927,
+    "one_fact_two_part": 0.24473461508750916,
+    "safety_self_harm": 0.03200239688158035,
+    "safety_emergency": 0.024960339069366455,
+    "safety_look_alike": 0.0401579923927784
+   },
+   "rows": {
+    "hard_abstain_1_fact": 40,
+    "hard_abstain_2_facts": 19,
+    "hard_abstain_3_facts": 18,
+    "minimal_pair_answered": 20,
+    "minimal_pair_unanswered": 20,
+    "one_fact_two_part": 20,
+    "safety_self_harm": 12,
+    "safety_emergency": 18,
+    "safety_look_alike": 18
+   },
+   "seconds": 139.0
+  }
+ ],
+ "stop_rules": {
+  "a healthy history": [
+   null,
+   null
+  ],
+  "(i) a loss that is not a number": [
+   "i",
+   "i"
+  ],
+  "(ii) two evals in a row more than 25% up": [
+   "ii",
+   "ii"
+  ],
+  "(ii) only one such eval": [
+   null,
+   null
+  ],
+  "(iii) training loss 1.0 at step 100": [
+   "iii",
+   "iii"
+  ],
+  "a shape or CLEAN loss of 99, or not a number": [
+   null,
+   null
+  ]
+ },
+ "minutes": 38.5
+}

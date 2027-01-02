@@ -31,8 +31,8 @@ def runs(tmp_path_factory):
 
 def test_the_whole_smoke_passes_and_leaves_only_logs(runs):
     r = runs["whole"]
-    assert r["exit"] is None and r["report"]["pass"] and all(r["report"]["checks"].values()) and len(r["report"]["checks"]) == 10
-    assert not [f for f in r["left"] if not (f.startswith("v22_memory_") or f in (S.LOG, S.OUT, S.SHAPE_LOG, S.POOL_REPORT))], "no adapter, checkpoint or row is left on the disk"
+    assert r["exit"] is None and r["report"]["pass"] and all(r["report"]["checks"].values()) and len(r["report"]["checks"]) == 12
+    assert not [f for f in r["left"] if not (f.startswith(("v22_memory_", "v22_valid_rows_")) or f in (S.LOG, S.OUT, S.SHAPE_LOG, S.POOL_REPORT))], "no adapter, checkpoint or row is left on the disk"
 
 
 def test_every_shape_is_evaluated_whole_at_each_eval(runs):
@@ -41,10 +41,21 @@ def test_every_shape_is_evaluated_whole_at_each_eval(runs):
     assert [e["step"] for e in ev] == [16, 32] and all(e["rows"] == want and len(set(e["loss"].values())) > 1 for e in ev) and sum(want.values()) == 185
 
 
+def test_a_changed_adapter_changes_every_valid_rows_loss(runs):
+    rows = runs["whole"]["report"]["valid_rows"]
+    assert set(rows) == {"16", "32"} and len(rows["16"]) == len(rows["32"]) == 8 and all(a != b for a, b in zip(rows["16"], rows["32"]))
+    assert [pytest.approx(sum(rows[s]) / 8, abs=1e-5) for s in ("16", "32")] == [e["eval_loss"] for e in runs["whole"]["report"]["shape_evals"]], "the average is made of these rows"
+
+
+@pytest.mark.parametrize("rows, want", [({16: [1, 2], 32: [1, 2]}, 0), ({16: [1, 2], 32: [2, 1]}, 2), ({16: [1, 2]}, -1), ({16: [1, 2], 32: [1]}, -1), ({}, -1)])
+def test_rows_that_cancel_out_count_as_moved_and_a_dead_eval_does_not(rows, want):
+    assert S.moved(rows) == want
+
+
 def test_without_the_planted_fault_the_smoke_fails_on_the_stop_checks(runs):
     r = runs["no_plant"]
     bad = [k for k, v in r["report"]["checks"].items() if not v]
-    assert "SMOKE FAIL" in r["exit"] and set(FAULT) < set(bad) and len(bad) == 4
+    assert "SMOKE FAIL" in r["exit"] and set(FAULT) < set(bad) and len(bad) == 6, "the run goes on past the stop, so step 32 is measured twice: the two valid-row checks refuse that too"
 
 
 def test_the_planted_histories_cover_each_rule_both_ways():

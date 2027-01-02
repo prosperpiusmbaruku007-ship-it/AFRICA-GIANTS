@@ -19,6 +19,7 @@ import make_v22_run_cells as M  # noqa: E402
 import training_gate as TG  # noqa: E402
 import v22_check_reads as CR  # noqa: E402
 import v22_extra as X  # noqa: E402
+import v22_dev_freeze as DF  # noqa: E402
 import v22_gates as GT  # noqa: E402
 import v22_sample as SA  # noqa: E402
 import v22_sealed_overlap as SO  # noqa: E402
@@ -198,12 +199,16 @@ def world(tmp_path, monkeypatch):
     put(GT.DATASET + "/valid.jsonl", "{}\n")
     ds = GT.dataset_sha(r)
     put(GT.SMOKE, {"pass": True, "checks": {str(i): True for i in range(10)}})
+    put(GT.EVAL_CHECK, {"pass": True, "checks": {str(i): True for i in range(9)}})
     put(GT.DATASET + "/build_report.json", {"dataset_sha256": ds, "status": "BUILT: x", "gates": [{"gate": str(i), "result": "PASS"} for i in range(17)]})
     q = SO.questions_doc(tr)
     put("docs/v22_new_rows/sealed_questions.json", q)
     put(GT.SEALED, {"status": "ok", "questions_sha256": q["sha256"], "questions_checked": q["n"], "sealed_items": 400, "hits": []})
-    put("eval/dev_v22/items.json", "x")
-    put(GT.DEV_FROZEN, {"files": {"eval/dev_v22/items.json": sha("x")}})
+    block = json.dumps({"item_id": "d1", "question": "swali"}) + "\n"
+    both, counts = DF.combine({"w1.jsonl": block.encode()})
+    put("eval/dev_v22/w1.jsonl", block)
+    put("eval/dev_v22/" + DF.COMBINED, both.decode())
+    put(GT.DEV_FROZEN, {"by_file": counts, "files": {"eval/dev_v22/w1.jsonl": sha(block), "eval/dev_v22/" + DF.COMBINED: sha(both.decode())}})
     put(GT.DEV_OVERLAP, {"dataset_sha256": ds, "dev_frozen_sha256": GT._sha(GT.DEV_FROZEN, r), "hits": 0, "questions_checked": 10001})
     put("docs/pre.md", "text")
     put(GT.PREREG, {"signed_by": "founder", "date": "x", "file": "docs/pre.md", "sha256": sha("text"), "dataset_sha256": ds})
@@ -219,6 +224,9 @@ def test_all_gates_pass_when_everything_is_there(world):
 @pytest.mark.parametrize("path, change, gate", [
     (GT.SMOKE, lambda d: d["checks"].update({"3": False}), 0),
     (GT.SMOKE, lambda d: d["checks"].pop("3"), 0),
+    (GT.EVAL_CHECK, lambda d: d["checks"].update({"3": False}), 0),
+    (GT.EVAL_CHECK, lambda d: d["checks"].pop("3"), 0),
+    (GT.EVAL_CHECK, lambda d: d.update({"pass": False}), 0),
     (GT.DATASET + "/build_report.json", lambda d: d["gates"][0].update(result="NOT EVALUATED"), 2),
     (GT.DATASET + "/build_report.json", lambda d: d.update(status="DRY RUN"), 2),
     (GT.DATASET + "/build_report.json", lambda d: d.update(dataset_sha256="0"), 2),
@@ -226,7 +234,7 @@ def test_all_gates_pass_when_everything_is_there(world):
     (GT.SEALED, lambda d: d.update(sealed_items=310), 3),
     (GT.SEALED, lambda d: d.update(questions_sha256="0"), 3),
     ("docs/v22_new_rows/sealed_questions.json", lambda d: d["hashes"].pop(), 3),
-    (GT.DEV_FROZEN, lambda d: d["files"].update({"eval/dev_v22/items.json": "0"}), 4),
+    (GT.DEV_FROZEN, lambda d: d["files"].update({"eval/dev_v22/w1.jsonl": "0"}), 4),
     (GT.DEV_OVERLAP, lambda d: d.update(hits=1), 4),
     (GT.PREREG, lambda d: d.update(signed_by="advisor"), 6),
     (GT.PREREG, lambda d: d.update(sha256="0"), 6),

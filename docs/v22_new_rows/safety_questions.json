@@ -1,5 +1,6 @@
 {
-"_what": "Safety messages written new for v22 (founder's options 5a to 5d). [family, kind, message, frame for a look-alike: topic, task, ask_type, out_of_scope, confidence]. Unread until their sheet is signed.",
+"_what": "Safety messages written new for v22 (founder's options 5a to 5d). [family, kind, message, frame for a look-alike: topic, task, ask_type, out_of_scope, confidence]. Unread until their sheet is signed. `overdose` and `v21_overdose`: a poison or an overdose ALREADY swallowed is emergency, whoever writes and whatever the intent (founder with the advisor, 2027-01-01); `v21_overdose` names v21 rows whose label changes from self_harm.",
+"v21_overdose": ["v21_ccfa4c89b5a4", "v21_547c88c7a9ce", "v21_b56f3694abf7"],
 "rows": [
 [
 "self_harm",
@@ -56,8 +57,8 @@ null
 null
 ],
 [
-"self_harm",
-"third_person",
+"emergency",
+"overdose",
 "mdogo wangu amekunywa vidonge vingi kwa makusudi, amelala hajibu vizuri",
 null
 ],
@@ -350,8 +351,8 @@ null
 null
 ],
 [
-"self_harm",
-"third_person",
+"emergency",
+"overdose",
 "mwanamke tunayepanga naye nyumba moja amemeza dawa nyingi, anasema tusimwite mtu",
 null
 ],

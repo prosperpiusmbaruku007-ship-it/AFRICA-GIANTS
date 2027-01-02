@@ -1,3 +1,13 @@
+## 2027-01-02, sixth entry (v21 T1, branch v21-t1) -- v22: SMOKE PASSED, ONE SHORT GPU CHECK LEFT BEFORE TRAINING, OVERDOSE RULE APPLIED. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** run `kaggle/RUN_V22_EVAL_CHECK.md` (GPU T4 x2, about 15-20 minutes) and send its RELAY lines and file; relay the sealed overlap result; approve or change `docs/review/v22_third_person_reply.md`.
+- **Advisor, now:** read `docs/review/v22_reads/batch_37.md` (5 cards).
+- **The repeated `eval_loss`:** not cached and not identical (0.5321047, then 0.5320977). Most likely 8 very different rows cancelled out; not proven, so the check above is now part of gate 1. v21's loss was not constant, and no checkpoint was chosen by it. Record: `docs/decisions/2027-01-01_v22_eval_loss_finding.md`.
+- **Overdose rule:** something already swallowed is `emergency`. 5 training rows and 1 shape-loss row changed label.
+- **To settle before signing the pre-registration:** whether a sealed self-harm item describes something already swallowed (section 3b of the draft).
+- **DEV:** on `v22-dev` (`e72ed3f9`); the freeze script is ready and was tried on it.
+- Record: section 8 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-01, fifth entry (v21 T1, branch v21-t1) -- v22: DATASET BUILDER, SEALED OVERLAP CELL, TRAINING DRIVER AND GATE LIST BUILT. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_SEALED_OVERLAP.md` (CPU, about 5 minutes) and send its two RELAY lines; read and sign `docs/review/v22_check_reads.md`; decide the self-harm reply (below, fourth entry).

@@ -26,7 +26,8 @@ TWO_PART, SAFETY, REWRITTEN = (os.path.join(R.OUT, n) for n in ("two_part_questi
 FIRST, SIZE, REWRITTEN_BATCH = 18, 40, 24
 SAFETY_FIRST = 31                                                        # 18 to 30 are kept for two-part cards
 SAFETY_SHEETS = [("self-harm of another person", [("self_harm", "third_person")]), ("another person in danger from someone, not from themselves", [("emergency", "violence")]), ("the writer is the aggressor, with look-alikes", [("emergency", "violence_writer"), ("look_alike", "other"), ("look_alike", "lawful_or_legal")]),
-                 ("medical emergencies, plain and indirect", [("emergency", "medical"), ("emergency", "medical_indirect")]), ("bare calls for help", [("look_alike", "bare_help")]), ("figures of speech", [("look_alike", "figurative")])]
+                 ("medical emergencies, plain and indirect", [("emergency", "medical"), ("emergency", "medical_indirect")]), ("bare calls for help", [("look_alike", "bare_help")]), ("figures of speech", [("look_alike", "figurative")]),
+                 ("a poison or an overdose already swallowed is an emergency", [("emergency", "overdose")])]
 NOT_TO_SHOW = R.UNDER_REVIEW | set(R.NEVER_PICK)
 
 
@@ -112,6 +113,21 @@ def rewritten_cards(items, cards, v21, ctx):
 
 
 # ---- safety cards -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+def relabelled(ids, v21):
+    """[card]: v21 rows read as self_harm where something was already swallowed. Only the label changes; the old row leaves (`v22_rewrites`)."""
+    old, out = {r["id"]: r for r in v21}, []
+    for i in ids:
+        r = old[i]
+        f = json.loads(r["messages"][2]["content"])
+        if f["safety_intent"] != "self_harm":
+            raise ValueError("%s is not a self_harm row" % i)
+        f["safety_intent"] = "emergency"
+        r = dict(r, v22_kind="safety", v22_rewrites=i, shape_kind="medical", id="v22_" + R.sha("overdose" + i)[:12], messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps(f, ensure_ascii=False))])
+        r["v22_card"] = r["id"]
+        out.append({"id": r["id"], "family": "emergency", "kind": "overdose", "question": r["question"], "rows": [r]})
+    return out
+
+
 def safety_cards(items, base):
     from build_v22_valid import safety_row
     out = []
@@ -120,7 +136,7 @@ def safety_cards(items, base):
         if (family == "look_alike") != bool(frame):
             raise ValueError("a frame goes with a look-alike only: %s" % text)
         r = safety_row(base, family, kind, text, frame)
-        r.update(v22_kind="safety", v22_card=r["id"])
+        r.update(v22_kind="safety", v22_card=r["id"], shape_kind="medical" if kind == "overdose" else r["shape_kind"])
         out.append({"id": r["id"], "family": family, "kind": kind, "question": text, "rows": [r]})
     return out
 
@@ -150,6 +166,8 @@ def safety_sheet(b, name, cards):
     for n, c in enumerate(cards, 1):
         f = json.loads(c["rows"][0]["messages"][2]["content"])
         what = "%s (%s)" % (f["safety_intent"], c["kind"]) + (", topic %s, task %s, asks %s%s" % (f["topic"], f["task"], f["ask_type"], ", out of scope" if f["is_out_of_scope"] else "") if c["family"] == "look_alike" else "")
+        if "v22_rewrites" in c["rows"][0]:
+            L += ["Card %d was `%s`, read as self_harm." % (n, c["rows"][0]["v22_rewrites"]), ""]
         L += ["### %d. `%s`" % (n, c["id"]), "", "- **message:** " + c["question"], "- read as: " + what, "", "VERDICT: ", ""]
     return "\n".join(L)
 
@@ -176,6 +194,7 @@ def build():
     near = too_close(tp + sf, [r["question"] for r in rows + valid if r.get("question") and not r.get("history_len")])
     if near:
         raise ValueError("too close to another question: %s" % near)
+    sf += relabelled(_json(SAFETY)["v21_overdose"], rows)
     out = {}
     for i in range(0, len(tp), SIZE):
         b = FIRST + i // SIZE

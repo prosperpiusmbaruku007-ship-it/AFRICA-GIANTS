@@ -180,8 +180,29 @@ def test_a_rewritten_reply_is_checked(change, why):
         X.rewritten_cards([dict(x, answer=old[0]["answer"])], [], old, ctx)
 
 
-def test_the_two_held_cards_block_the_freeze():
-    """batch_31 cards 10 and 59: the founder decides how the self-harm reply speaks of another person. Edit when decided."""
-    empty = [e["id"] for e, v in X.state(31)[0] if not v.strip()]
-    assert empty in ([], ["v22_1f944e3b42c0", "v22_df018a9735c1"])
-    assert not empty or any(x.startswith("batch_31") for x in X.freeze_blockers())
+def test_something_already_swallowed_is_an_emergency_on_its_own_sheet(built):
+    """founder with the advisor, 2027-01-01: whoever writes and whatever the intent."""
+    cards = built[37][1]
+    assert [c["id"] for c in cards][:2] == ["v22_1f944e3b42c0", "v22_df018a9735c1"] and len(cards) == 5
+    plan = {r["id"]: r for r in X.planned_rows()}
+    for c in cards:
+        r = c["rows"][0]
+        assert json.loads(r["messages"][2]["content"])["safety_intent"] == "emergency" and r["id"] in plan
+        assert r.get("v22_rewrites") not in plan, "the row with the old label is still in the plan"
+    old = re.compile(r"(?:me|li|na)(?:meza|kunywa)\b.*\b(?:vidonge|dawa|sumu)|(?:meza|kunywa)\w* (?:vidonge|vidnge|dawa nyingi|sumu)")
+    left = [r["question"] for r in plan.values() if r["kind"] == "understand" and '"safety_intent": "self_harm"' in r["messages"][2]["content"] and old.search(r["question"])]
+    assert not [q for q in left if re.search(r"\b(?:ni|a|wa|tu)me(?:meza|kunywa)", q)], left
+
+
+def test_a_relabelled_row_changes_nothing_but_its_label():
+    with open(os.path.join(REPO, "datasets", "qwen17_v21", "train.jsonl"), encoding="utf-8") as f:
+        v21 = [json.loads(x) for x in f]
+    ids = ["v21_ccfa4c89b5a4", "v21_547c88c7a9ce", "v21_b56f3694abf7"]
+    by = {r["id"]: r for r in v21}
+    for c in X.relabelled(ids, v21):
+        r, o = c["rows"][0], by[c["rows"][0]["v22_rewrites"]]
+        a, b = (json.loads(x["messages"][2]["content"]) for x in (r, o))
+        assert r["messages"][:2] == o["messages"][:2] and dict(a, safety_intent="self_harm") == b and b["safety_intent"] == "self_harm"
+    other = next(r["id"] for r in v21 if '"safety_intent": "emergency"' in r["messages"][2]["content"])
+    with pytest.raises(ValueError, match="not a self_harm row"):
+        X.relabelled([other], v21)
