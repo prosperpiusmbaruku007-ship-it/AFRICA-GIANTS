@@ -1,3 +1,8 @@
+## 2027-01-02, twelfth entry (v21 T1, branch v21-t1) -- v22: FINAL BUILD `57078d0f...`, 26 LABELS AND 1 REPLY REPAIRED. LEFT: THE NEW 30 ROWS, THEN THE SIGNATURE. NOTHING TRAINED OR DEPLOYED.
+
+- Gates 1 to 5 pass. Same 15,231 questions, so the sealed and DEV results hold.
+- **Founder, now:** read `docs/founder_sample_v22_30.md` (30 new rows); then sign the pre-registration by its sha256. Then this session pins the training cell.
+
 ## 2027-01-02, eleventh entry (v21 T1, branch v21-t1) -- v22: EVAL CHECK PASSED (GATE 1). LABEL AND REPLY REPAIRS GO INTO v22; THE LAST BUILD WAITS FOR TWO SHEETS AND ONE LIST. NOTHING TRAINED OR DEPLOYED.
 
 - **The committed dataset (`3c9bbf96...`) and its 30-row sample are superseded.** Gate 3 is open until sheets 25 and 26 are signed and the set is built again. No signature on `e75f23ac...`.

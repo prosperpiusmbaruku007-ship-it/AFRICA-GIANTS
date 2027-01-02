@@ -2,10 +2,10 @@
  "what": "the assembled v22 set (scripts/qwen17/build_v22_dataset.py)",
  "status": "BUILT: the 30-row sample, the DEV comparison and training_gate.py are still owed",
  "rows": 15752,
- "train_sha256": "d6953380bec06ffe88ee1c8c53acf4f5f418a39ae43f8f7c6bf7a9cde2dd2024",
+ "train_sha256": "9a0cd2419520530c72b6daee2c35c4ec376ef5325a993ae3697a26cbc263950e",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "valid": "datasets/qwen17_v20/valid.jsonl byte for byte",
- "dataset_sha256": "3c9bbf96a57a453b50d3e0df01be00a244dc37c761391e1018b8e47b59ed7e62",
+ "dataset_sha256": "57078d0fba1106fcde7d9effc847b3dc94c716ca929da0f66f1c97553be96419",
  "checks_set_aside_by_a_signed_reading": [
   "v22_015e0c46f09c A17_reply_claims_grounded_in_shown_facts",
   "v22_02de7490a8ea A10_qualifier_honoured",
@@ -357,13 +357,13 @@
   {
    "gate": "MAX_SEQ 2560",
    "result": "PASS",
-   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 497.8, total 7841854",
+   "measured": "0 rows dropped (over 2560 tokens); longest kept 1176, mean 497.8, total 7841784",
    "problems": []
   },
   {
    "gate": "rows, ids, v21 rows unchanged",
    "result": "PASS",
-   "measured": "15752 rows: hard_abstain 346, pair 311, reread 204, rewritten 2, safety 290, two_part 468, v21 14131",
+   "measured": "15752 rows: hard_abstain 346, label 26, pair 311, reread 204, rewritten 3, safety 290, two_part 468, v21 14104",
    "problems": []
   },
   {
@@ -405,7 +405,7 @@
   {
    "gate": "audit of the v22 rows",
    "result": "PASS",
-   "measured": "0 failures over 1621 rows; 344 row checks set aside by a signed reading",
+   "measured": "0 failures over 1648 rows; 344 row checks set aside by a signed reading",
    "problems": []
   },
   {
@@ -429,7 +429,7 @@
   {
    "gate": "VAT exempt-goods scan",
    "result": "PASS",
-   "measured": "1621 v22 rows scanned, 2 candidates, all read",
+   "measured": "1648 v22 rows scanned, 2 candidates, all read",
    "problems": []
   },
   {

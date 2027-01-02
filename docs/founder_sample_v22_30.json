@@ -1,161 +1,161 @@
 {
- "train_sha256": "d6953380bec06ffe88ee1c8c53acf4f5f418a39ae43f8f7c6bf7a9cde2dd2024",
+ "train_sha256": "9a0cd2419520530c72b6daee2c35c4ec376ef5325a993ae3697a26cbc263950e",
  "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
  "drawn_from": "train.jsonl only",
- "seed": 3600102272,
+ "seed": 2584531521,
  "n": 30,
  "picks": [
   {
-   "id": "v21_9c48b4ebd0bb",
+   "id": "v21_d5da89b8f1fd",
    "family": "AB",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_2c7f58759831",
+   "id": "v21_becc8e0ca852",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_f8de9fcd6696",
+   "id": "v21_c7812f4edf64",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_e6bd00d5f2ca",
+   "id": "v21_62441ba038e9",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_32a7b621114d",
+   "id": "v21_89e9695cc5ee",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_45d72041774d",
+   "id": "v21_7aa720b790a9",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_34ceaadee432",
+   "id": "v21_f4e6e6e223d0",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_0d65c08407b1",
+   "id": "v21_6161dc8b1e95",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_b43de298a28a",
+   "id": "v21_61e86764db77",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_8bdc59f8e7e6",
+   "id": "v21_2a5cd1dedd4a",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_b70b0cfd6ab4",
+   "id": "v21_299624c1f05a",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_b265ac8f6e86",
+   "id": "v21_8478460566c2",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_d31cb89b0b11",
+   "id": "v21_a114b5c5290c",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_73b52bf7092d",
+   "id": "v21_61b55c1325f5",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_1e81221f9dba",
+   "id": "v21_9e92b8aadf24",
    "family": "AN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_8751eab8f45f",
+   "id": "v21_ca61a8dca24b",
    "family": "CV",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_2d652ec4688e",
+   "id": "v21_35b6590c1fe6",
    "family": "CV",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v22_f80cc7985832",
+   "id": "v21_15e634ffeb3d",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_f4ec8a4e1378",
+   "id": "v21_62186c2a5d4b",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v22_4b6a67fe1aa1",
+   "id": "v21_ee1d9bcead17",
    "family": "H",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_a27388a1463f",
+   "id": "v21_4aa0537c7a02",
    "family": "RT",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_b4d1c238facc",
+   "id": "v21_a6d93a1632ed",
    "family": "SC",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_abc896a3f316",
+   "id": "v21_e011497120d8",
    "family": "SC",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_976ad8e9a4da",
+   "id": "v22_6accfe569fc5",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_ef92d55f4f68",
+   "id": "v21_013e9d5ae229",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_c2b2cbd07da1",
+   "id": "v22_740f5b8be373",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_17c8b486a878",
+   "id": "v21_c6685b71c916",
    "family": "SF",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_42895c980944",
+   "id": "v21_658f1d564f85",
    "family": "TN",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_b3b1f6d0378d",
+   "id": "v21_6aa40d0cc9d2",
    "family": "U",
-   "verdict": "approve"
+   "verdict": null
   },
   {
-   "id": "v21_dd625e296186",
+   "id": "v21_2bb8fc5c3ea6",
    "family": "U",
-   "verdict": "approve"
+   "verdict": null
   }
  ],
- "recorded_by": "founder",
- "recorded_date": "2027-01-02"
+ "recorded_by": null,
+ "recorded_date": null
 }

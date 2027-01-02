@@ -127,3 +127,6 @@ Sealed overlap, second run: 0 too close, gate 4 passed. 30-row sample: all appro
 
 ## 14. 2027-01-02, seventh answer: eval check passed (gate 1); repairs go into v22, not v23
 Eight labels and one reply are repaired on sheets 25 and 26. The set of 15,231 questions is the same, so both overlap results hold. The scan found 7 more rows with the same fault, and 19 that are not clear or are out of scope (`docs/review/v22_deadline_label_scan.md`). **Left:** the advisor's answer on that list and on the two sheets, the founder's signature on them, the final build, a new 30-row sample, the two hashes in the pre-registration, and its signature.
+
+## 15. 2027-01-02, eighth answer: final build
+Sheets 25 (one reply) and 26 (26 labels) are read by the advisor and signed by the founder. **Built: 15,752 rows, dataset sha256 `57078d0fba1106fcde7d9effc847b3dc94c716ca929da0f66f1c97553be96419`,** 17 of 17 gates, 0 shape flags, the same 15,231 questions, 0 near DEV. **Left:** the founder's reading of the new 30 rows (`docs/founder_sample_v22_30.md`), then the signature on the pre-registration, then the training cell is pinned.

@@ -1,6 +1,8 @@
 # v22: every question about a deadline that is not labelled as one
 
-**2027-01-02, for the advisor. Nothing in these lists has been changed.** The DEV author must not read this file.
+**2027-01-02, for the advisor.**
+
+**DECIDED (founder with the advisor, 2027-01-02):** A, all 7 relabelled. B, all 9 left. C, all 10 relabelled, and `v21_d7cb3d9a2c06` with them: the advisor withdrew "other / other is right", because 23 out-of-scope questions of the same kind already had the deadline label. All are on `batch_26.md`. The text below is the list as it was sent. The DEV author must not read this file.
 
 **What was scanned:** all 6,461 understand rows of the v22 training file. 449 are already `deadline / deadline_when`. In the rest, every question with a time word in any spelling (lini, deadline, mwisho, tarehe, siku, wiki, miezi, muda, ndani ya, how many days) was read by hand, also in two-part questions and in follow-ups. The 8 rows you named are on `batch_26.md` and are not repeated here.
 

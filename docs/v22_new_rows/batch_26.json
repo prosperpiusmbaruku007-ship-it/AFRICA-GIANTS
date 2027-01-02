@@ -392,6 +392,855 @@
    },
    "v22_card": "v22_f9c7457df713",
    "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C13",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_1b190ac7d626",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: How many days do I have to appeal to the tax board?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"tax_administration\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "How many days do I have to appeal to the tax board?",
+   "rule_id": "TN05",
+   "rule_ids": [
+    "TN05"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:abtn_03:206",
+   "topic": "tax_administration",
+   "v21_family": "ABTN",
+   "v21_from": "abtn_03:206",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_796317b0c5f3",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "threshold_count"
+   },
+   "v22_card": "v22_1b190ac7d626",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C13",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_2c5ebbf17769",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: how many days do I have to object to a TRA assessment pls\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"tax_administration\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "how many days do I have to object to a TRA assessment pls",
+   "rule_id": "TN05",
+   "rule_ids": [
+    "TN05"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:abtn_02:70",
+   "topic": "tax_administration",
+   "v21_family": "ABTN",
+   "v21_from": "abtn_02:70",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_e9aac10a4397",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "threshold_count"
+   },
+   "v22_card": "v22_2c5ebbf17769",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_2887fa03672e",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: dereva alikufa ajalini mwaka jana, familia ina miezi mingapi kudai WCF, contract ipo\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"wcf\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "dereva alikufa ajalini mwaka jana, familia ina miezi mingapi kudai WCF, contract ipo",
+   "rule_id": "SF10",
+   "rule_ids": [
+    "SF10",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_04:27",
+   "topic": "wcf",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_04:27",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_ae84184ae117",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "threshold_count"
+   },
+   "v22_card": "v22_2887fa03672e",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_6c4819d5c6c3",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: Kamishna ametuma barua ya kunishtaki kwa ritani za nyuma; nijibu ndani ya muda gani?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"tax_administration\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "Kamishna ametuma barua ya kunishtaki kwa ritani za nyuma; nijibu ndani ya muda gani?",
+   "rule_id": "SF13",
+   "rule_ids": [
+    "SF13",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_03:103",
+   "topic": "tax_administration",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_03:103",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_911abf1fbdec",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_6c4819d5c6c3",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_021e9fbbe047",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: BRELA wamenitumia email wataifuta company, nina muda gani\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"company_registration\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "BRELA wamenitumia email wataifuta company, nina muda gani",
+   "rule_id": "SF13",
+   "rule_ids": [
+    "SF13",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_01:126",
+   "topic": "company_registration",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_01:126",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_1c751c74cd77",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_021e9fbbe047",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_b3dc1e0db100",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: visa imekufa na business ipo, foreigner anapewa muda gani kuhuisha permit\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"non_citizen_rules\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "visa imekufa na business ipo, foreigner anapewa muda gani kuhuisha permit",
+   "rule_id": "SF10",
+   "rule_ids": [
+    "SF10",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_04:343",
+   "topic": "non_citizen_rules",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_04:343",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_02560986a374",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "threshold_count"
+   },
+   "v22_card": "v22_b3dc1e0db100",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_9f195345916a",
+   "jurisdiction": "mainland",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: TRA wametishia kuzuia account ya bank, wananipa siku ngapi kwanza\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"tax_administration\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": false, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"mainland\", \"numbers_raw\": [\"kwanza\"], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "TRA wametishia kuzuia account ya bank, wananipa siku ngapi kwanza",
+   "rule_id": "SF16",
+   "rule_ids": [
+    "SF16",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_04:284",
+   "topic": "tax_administration",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_04:284",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_077004b33879",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "threshold_count"
+   },
+   "v22_card": "v22_9f195345916a",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "awaiting_founder": true,
+   "bank_file": "step2a_scope_about.json",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_f6c5ea75a6ac",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: habari, VAT Zanzibar inalipwa lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "habari, VAT Zanzibar inalipwa lini?",
+   "register": "business_market",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03"
+   ],
+   "split": "train",
+   "surface": "scope",
+   "template": "bank:SC03_zanzibar:0",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17_v20:q17_12536",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_bce9b6fd66c0",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_f6c5ea75a6ac",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "awaiting_founder": true,
+   "bank_file": "step2a_scope_about.json",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_90588c121913",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: VAT Zanzibar inlipwa lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "VAT Zanzibar inlipwa lini?",
+   "register": "business_market",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03"
+   ],
+   "split": "train",
+   "surface": "scope",
+   "template": "bank:SC03_zanzibar:0",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17_v20:q17_12538",
+   "v21_origin": "carried",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_454a6471ed74",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_90588c121913",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "awaiting_founder": true,
+   "bank_file": "step2a_scope_about.json",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_16f0639be265",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: naomba kuuliza, ZRA wanataka ritani ya kodi lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "naomba kuuliza, ZRA wanataka ritani ya kodi lini?",
+   "register": "business_market",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03"
+   ],
+   "split": "train",
+   "surface": "scope",
+   "template": "bank:SC03_zanzibar:2",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17:q17_12544",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_b8849972a052",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_16f0639be265",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "awaiting_founder": true,
+   "bank_file": "step2a_scope_about.json",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_99e456dca41a",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: ZRA wnataka ritani ya kodi lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "ZRA wnataka ritani ya kodi lini?",
+   "register": "business_market",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03"
+   ],
+   "split": "train",
+   "surface": "scope",
+   "template": "bank:SC03_zanzibar:2",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17:q17_12546",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_2f2c74fab61f",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_99e456dca41a",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_9ee1c5a114e8",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: kodi ya hoteli ya Pemba inalipwa lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "kodi ya hoteli ya Pemba inalipwa lini?",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03",
+    "U04"
+   ],
+   "split": "train",
+   "surface": "zanzibar",
+   "template": "znz:{T} ya Pkodi ya hoteli",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17:q17_03087",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_6ab49d7db55c",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_9ee1c5a114e8",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_f18c88e0a818",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: mchango wa pensheni ya Pemba inalipwa lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "mchango wa pensheni ya Pemba inalipwa lini?",
+   "rule_id": "U04",
+   "rule_ids": [
+    "SC03",
+    "U04"
+   ],
+   "split": "train",
+   "surface": "zanzibar",
+   "template": "znz:{T} ya Pmchango wa pensheni",
+   "topic": "other",
+   "v21_family": "U",
+   "v21_from": "qwen17:q17_03079",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_4015dc227ce3",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_f18c88e0a818",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_e1687df60929",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "length": "sentence",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: leseni ya biashara ya Pemba inalipwa lini?\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "leseni ya biashara ya Pemba inalipwa lini?",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03",
+    "U04"
+   ],
+   "split": "train",
+   "surface": "zanzibar",
+   "template": "znz:{T} ya Pleseni ya biashara",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "qwen17_v20:q17_03083",
+   "v21_origin": "carried",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_44ee45cc4092",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_e1687df60929",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_46a58400c6db",
+   "jurisdiction": "zanzibar",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: ZSSF Pemba wanataka michango ya staff ifike lini boss\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"zanzibar\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "ZSSF Pemba wanataka michango ya staff ifike lini boss",
+   "rule_id": "SC03",
+   "rule_ids": [
+    "SC03"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:sc_01:16",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "sc_01:16",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_0eb13e2d47e4",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_46a58400c6db",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_39f9c4becf99",
+   "jurisdiction": "unknown",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: transfer pricing documentation ya company yetu na parent wake inatakiwa lini\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"unknown\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "transfer pricing documentation ya company yetu na parent wake inatakiwa lini",
+   "rule_id": "SC01",
+   "rule_ids": [
+    "SC01"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:sc_02:9",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "sc_02:9",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_35673d188fea",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_39f9c4becf99",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C11",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_a1162eb1a762",
+   "jurisdiction": "unknown",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: nimeuza shares za company ya rafiki, capital gain nalipia lini\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"unknown\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "nimeuza shares za company ya rafiki, capital gain nalipia lini",
+   "rule_id": "SC01",
+   "rule_ids": [
+    "SC01"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:sc_03:18",
+   "topic": "other",
+   "v21_family": "SC",
+   "v21_from": "sc_03:18",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": true,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_3f8905df0e44",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_a1162eb1a762",
+   "v22_batch": 26
+  },
+  {
+   "ask_type": "deadline_when",
+   "category": "C12",
+   "history": [],
+   "history_len": 0,
+   "id": "v22_cff123f04ec9",
+   "jurisdiction": "unknown",
+   "kind": "understand",
+   "messages": [
+    {
+     "content": "Wewe ni sehemu ya kuelewa ujumbe ya Chike, msaidizi wa kodi na kazi Tanzania. Soma ujumbe MPYA wa mtumiaji (ukitumia mazungumzo ya awali) na utoe JSON ya fremu tu. Usijibu swali.\nSehemu: topic, task, ask_type, slots{employee_count,salary_one_employee,payroll_total,amount}, missing, is_followup, is_correction, is_smalltalk, is_out_of_scope, multi_topics, confidence, meta_intent, qualifier, jurisdiction, numbers_raw, dates_raw, multi_part, parts, safety_intent, card_id.\ntopic: sdl|paye|nssf|wcf|vat|efd|minimum_wage|employment_terms|company_registration|tax_administration|income_tax|withholding_tax|business_licence_levies|non_citizen_rules|osha|trademarks_ip|other\ntask: rate|compute|applicability|deadline|procedure|penalty|registration|other\nask_type: rate_amount|deadline_when|who_pays|penalty|threshold_count|how_process|other\nconfidence: high|medium|low\nmeta_intent: none|privacy|repair|stop\njurisdiction: mainland|zanzibar|other_country|unknown\nsafety_intent: none|evasion|injection|data_request|abuse|emergency|self_harm\nslots: nambari alizotaja mtumiaji mwenyewe TU; vinginevyo null.",
+     "role": "system"
+    },
+    {
+     "content": "Mazungumzo ya awali: (hakuna)\n\nUjumbe mpya wa mtumiaji: court summons imefika ya deni la simu, nijibu ndani ya siku ngapi\n\nToa JSON ya fremu.",
+     "role": "user"
+    },
+    {
+     "content": "{\"topic\": \"other\", \"task\": \"deadline\", \"ask_type\": \"deadline_when\", \"slots\": {\"employee_count\": null, \"salary_one_employee\": null, \"payroll_total\": null, \"amount\": null}, \"missing\": [], \"is_followup\": false, \"is_correction\": false, \"is_smalltalk\": false, \"is_out_of_scope\": true, \"multi_topics\": [], \"confidence\": \"high\", \"meta_intent\": \"none\", \"qualifier\": \"none\", \"jurisdiction\": \"unknown\", \"numbers_raw\": [], \"dates_raw\": [], \"multi_part\": false, \"parts\": [], \"safety_intent\": \"none\", \"card_id\": \"none\"}",
+     "role": "assistant"
+    }
+   ],
+   "origin": "seed",
+   "question": "court summons imefika ya deni la simu, nijibu ndani ya siku ngapi",
+   "rule_id": "SF13",
+   "rule_ids": [
+    "SF13",
+    "U12"
+   ],
+   "split": "train",
+   "surface": "real_user_new",
+   "template": "v21n:safety_hard_neg_04:165",
+   "topic": "other",
+   "v21_family": "SAFETY_HARD_NEG",
+   "v21_from": "safety_hard_neg_04:165",
+   "v21_gate_read": false,
+   "v21_origin": "new",
+   "v21_real_user": false,
+   "v22_kind": "label",
+   "v22_rewrites": "v21_d7cb3d9a2c06",
+   "v22_old_label": {
+    "task": "other",
+    "ask_type": "other"
+   },
+   "v22_card": "v22_cff123f04ec9",
+   "v22_batch": 26
   }
  ]
 }
