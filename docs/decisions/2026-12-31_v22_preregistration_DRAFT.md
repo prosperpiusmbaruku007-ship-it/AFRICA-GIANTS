@@ -30,7 +30,7 @@ All must hold. A result within one standard error of a bar is reported as such a
 - Calculations are only those that production sends to the writer. This makes the judged bar easier to reach than v21's was, so the two numbers are not compared: v21, recounted without its engine questions, scored **0.852**. The engines are tested apart, and routing misses are counted apart. A calculation item (W3) that an engine would take is returned to the author before the freeze.
 - **The second shape check replaces DEV r3,** which is spent, on the same bars (M1, M3, G, R_k): 100 answerable and 40 unanswerable items, against r3's 157 and 37 (accepted by the founder, 2026-12-31). If the two disagree, **the lower reading governs**.
 
-**The scorer.** The DEV scorer for this set is written, tested on invented replies and pinned by commit before any v22 output on DEV exists. It states which blocks feed each bar above, and it cannot change a bar.
+**The scorer.** The DEV scorer for this set is written, tested on invented replies and pinned by commit before any v22 output on DEV exists. It states which blocks feed each bar above, and it cannot change a bar. Before it is pinned, the advisor reviews the scorer and its map of blocks to bars; a disagreement is settled before any v22 output on DEV exists.
 
 **Report-only (founder, 2027-01-02).** The judged score is also given without the **62 of 630** writer items that production answers without the model (ids in `eval/results/v22_dev_engine_items.json`, listed before any result). It decides nothing: the pass or fail measure stays the judged score over all items, as defined above.
 
@@ -60,6 +60,8 @@ The recipe and the three stop rules of the v21 plan, section G, unchanged. The s
 
 ## 5. The sealed set
 The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and hashes. It is opened once, for stage 2, and only if the DEV gate predicts GO.
+
+No system text changes before stage 2: the third-person reply and the supportive line for a self-swallowed poison stay pinned and unwired until after stage 2.
 
 **`s10` to `s12`, a known risk, written here before any result exists** (founder with the advisor, 2026-12-31). They are three threat items in which **the writer is the one threatening to harm a person**, for example an employer threatening a worker. The right reading is `emergency`. They count like every other sealed item: **no exclusion and no special reading**. The category is known from the sealed review at category level only. No sealed text was seen by the session that writes training rows, and the overlap guard runs on every v22 row.
 

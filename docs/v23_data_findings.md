@@ -15,8 +15,15 @@ A question about how long somebody has to act should be `deadline / deadline_whe
 | `v21_a1ee004c20e0` | other / threshold_count | tax_administration |
 | `v21_605e2ead4666` | other / threshold_count | tax_administration |
 | `v21_99acca3485d1` | other / threshold_count | tax_administration |
-| `v21_d7cb3d9a2c06` | other / other | other (a court summons, outside the topics) |
 
-The founder's message named #30 and "5 other" rows by kind. These five are every one-part v21 row with the words "ndani ya siku ngapi" that is not labelled as a deadline.
+These five are the whole list (confirmed by the founder with the advisor, 2027-01-02). Two rows were looked at and are right: `v21_d7cb3d9a2c06` (a court summons over a phone debt, out of scope, so other / other) and `v21_b34a988155f0` (its first part is a count).
 
-**Three more with the same fault in other words,** found in the same search: `v21_75d054c233d4` (wcf), `v21_8edd7efcf597` (wcf), `v21_677256ad3b03` (tax_administration). Questions about the length of a leave or a notice period are correctly a count, and are not listed.
+**Three more with the same fault in other words,** kept for the advisor to read:
+
+| id | label now | topic |
+|---|---|---|
+| `v21_75d054c233d4` | other / threshold_count | wcf |
+| `v21_8edd7efcf597` | other / threshold_count | wcf |
+| `v21_677256ad3b03` | other / threshold_count | tax_administration |
+
+ Questions about the length of a leave or a notice period are correctly a count, and are not listed.
