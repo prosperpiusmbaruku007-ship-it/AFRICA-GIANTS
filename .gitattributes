@@ -54,3 +54,6 @@ docs/review/v21_dev_full_review.md text eol=lf
 eval/v21_pins/*.py text eol=lf
 # the frozen v22 DEV set is hashed file by file (eval/dev_v22/FROZEN.json)
 eval/dev_v22/* text eol=lf
+# the built v22 set is hashed on its exact bytes; the 30-row sample is drawn from that hash
+datasets/qwen17_v22/*.jsonl text eol=lf
+datasets/qwen17_v22/*.json text eol=lf

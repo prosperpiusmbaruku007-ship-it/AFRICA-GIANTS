@@ -30,6 +30,10 @@ All must hold. A result within one standard error of a bar is reported as such a
 - Calculations are only those that production sends to the writer. This makes the judged bar easier to reach than v21's was, so the two numbers are not compared: v21, recounted without its engine questions, scored **0.852**. The engines are tested apart, and routing misses are counted apart. A calculation item (W3) that an engine would take is returned to the author before the freeze.
 - **The second shape check replaces DEV r3,** which is spent, on the same bars (M1, M3, G, R_k): 100 answerable and 40 unanswerable items, against r3's 157 and 37 (accepted by the founder, 2026-12-31). If the two disagree, **the lower reading governs**.
 
+**Report-only (founder, 2027-01-02).** The judged score is also given without the **62 of 630** writer items that production answers without the model (ids in `eval/results/v22_dev_engine_items.json`, listed before any result). It decides nothing: the pass or fail measure stays the judged score over all items, as defined above.
+
+**The DEV set is frozen (2027-01-02):** 940 items at `v22-dev` `a067a3a26b7152bc29974f8a4abf0113a6cb1f02`. `eval/dev_v22/FROZEN.json` has sha256 `7141aa62b4664fc9c9febf9b447c615adc62540b407b457846be9eb66018ece3` and lists the sha256 of all 28 files; the combined file is `0aae7a952c266084ab1c5658fcfa74dff0e2e9599fa17c0e580cb6d26a6856ad`. Any change to a DEV file breaks the freeze and needs a new decision document.
+
 ## 3. Before training may start
 - The shape check exits 0 against `scripts/qwen17/shape_specs/dev_v22.json`.
 - The new DEV set is frozen by hash, and the overlap guards have run on every v22 row against it, v21 DEV, r3 and the sealed v21 set.
@@ -58,6 +62,6 @@ The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and has
 Retrained on the v22 training split only. Tau is derived again by the signed rule and committed before any v22 stage-2 output exists.
 
 ## Before signing
-The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,773 rows** if every card still unread is ok; 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
+The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,752 rows** (final, 2027-01-02: every card read and signed); 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
 
 **Signature: none.**

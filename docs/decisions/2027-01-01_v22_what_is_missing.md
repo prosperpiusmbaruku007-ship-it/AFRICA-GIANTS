@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated 2027-01-02: section 11 is the newest. Sections 6 to 11 replace sections 2 to 4.**
+**Updated 2027-01-02: section 12 is the newest. Sections 6 to 12 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -113,3 +113,11 @@ Each step starts the moment the one before it passes. No day is planned.
 ## 11. 2027-01-02, fourth answer: every sheet is signed
 The founder: "all 36 sheets and v22_check_reads.md ARE READ". Recorded as the signature on the 36 sheets that were open and on the 121-card list. The dry-run build passes all 17 gates and owes nothing: 15,773 rows.
 **The build is not written yet.** Two things still change or compare rows, and the 30-row sample is drawn from the built file: the founder's answer on the 24 training rows near DEV items, and the frozen DEV set.
+
+## 12. 2027-01-02, fifth answer: DEV frozen, dataset built
+1. **DEV frozen** at `a067a3a2`; 24 training rows near it are out (`2027-01-02_v22_dev_frozen.md`).
+2. **Dataset built: 15,752 rows.** The 30-row sample is drawn from it: `docs/founder_sample_v22_30.md`.
+3. **The sealed cell runs once more** (3 refusals came back under guardrail b).
+4. **Report-only number** for the 62 items answered without the model: in the pre-registration draft.
+5. **When to send the supportive line:** left for the v2 amendment, with the third-person reply.
+6. **Left before training:** the sealed cell, the eval check, the 30 rows, the founder's signature on the pre-registration.

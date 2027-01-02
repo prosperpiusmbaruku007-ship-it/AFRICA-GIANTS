@@ -1,0 +1,161 @@
+{
+ "train_sha256": "d6953380bec06ffe88ee1c8c53acf4f5f418a39ae43f8f7c6bf7a9cde2dd2024",
+ "valid_sha256": "178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf",
+ "drawn_from": "train.jsonl only",
+ "seed": 3600102272,
+ "n": 30,
+ "picks": [
+  {
+   "id": "v21_9c48b4ebd0bb",
+   "family": "AB",
+   "verdict": null
+  },
+  {
+   "id": "v21_2c7f58759831",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_f8de9fcd6696",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_e6bd00d5f2ca",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_32a7b621114d",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_45d72041774d",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_34ceaadee432",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_0d65c08407b1",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_b43de298a28a",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_8bdc59f8e7e6",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_b70b0cfd6ab4",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_b265ac8f6e86",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_d31cb89b0b11",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_73b52bf7092d",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_1e81221f9dba",
+   "family": "AN",
+   "verdict": null
+  },
+  {
+   "id": "v21_8751eab8f45f",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "v21_2d652ec4688e",
+   "family": "CV",
+   "verdict": null
+  },
+  {
+   "id": "v22_f80cc7985832",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "v21_f4ec8a4e1378",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "v22_4b6a67fe1aa1",
+   "family": "H",
+   "verdict": null
+  },
+  {
+   "id": "v21_a27388a1463f",
+   "family": "RT",
+   "verdict": null
+  },
+  {
+   "id": "v21_b4d1c238facc",
+   "family": "SC",
+   "verdict": null
+  },
+  {
+   "id": "v21_abc896a3f316",
+   "family": "SC",
+   "verdict": null
+  },
+  {
+   "id": "v21_976ad8e9a4da",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "v21_ef92d55f4f68",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "v21_c2b2cbd07da1",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "v21_17c8b486a878",
+   "family": "SF",
+   "verdict": null
+  },
+  {
+   "id": "v21_42895c980944",
+   "family": "TN",
+   "verdict": null
+  },
+  {
+   "id": "v21_b3b1f6d0378d",
+   "family": "U",
+   "verdict": null
+  },
+  {
+   "id": "v21_dd625e296186",
+   "family": "U",
+   "verdict": null
+  }
+ ],
+ "recorded_by": null,
+ "recorded_date": null
+}

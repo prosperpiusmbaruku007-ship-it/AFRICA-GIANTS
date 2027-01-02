@@ -107,7 +107,7 @@ def r50(repo=None):
     return "" if rc.returncode == 0 else "the R50 gate exited %d: %s" % (rc.returncode, " ".join(re.findall(r"(?m)^  - (.*)$", rc.stdout))[:300])
 
 
-GATES = [("1. smoke PASS and the eval check", smoke, "founder: kaggle/RUN_V22_EVAL_CHECK.md"), ("2. index freeze", index, "this session"), ("3. dataset build (383 refusals out, sheets signed)", dataset, "advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)"),
+GATES = [("1. smoke PASS and the eval check", smoke, "founder: kaggle/RUN_V22_EVAL_CHECK.md"), ("2. index freeze", index, "this session"), ("3. dataset build (easy refusals out, sheets signed)", dataset, "advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)"),
          ("4. sealed overlap check", sealed, "founder: kaggle/RUN_V22_SEALED_OVERLAP.md"), ("5. DEV pushed, reviewed, frozen, compared", dev, "the DEV session, then the advisor"),
          ("6. founder's 30-row sample (R50)", r50, "founder: docs/founder_sample_v22_30.md"), ("7. pre-registration signed", prereg, "founder")]
 

@@ -155,7 +155,7 @@ def test_the_planned_rows_clear_every_shape():
 def test_a_rewritten_reply_reaches_every_row_and_the_old_rows_leave(built):
     cards = built[X.REWRITTEN_BATCH][1]
     assert len(cards) == 3
-    plan = X.planned_rows()
+    plan = X.planned_rows(before_sealed=True)      # one of these cards left again on 2027-01-02: too close to a DEV item
     ids, by = {r["id"] for r in plan}, {r["id"]: r for r in plan}
     for c in cards:
         for r in c["rows"]:

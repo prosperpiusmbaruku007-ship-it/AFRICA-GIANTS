@@ -68,4 +68,4 @@ It goes **after the "Piga sasa" sentence** of the emergency reply, only when the
 |---|---|
 | Swahili | Pole sana, hauko peke yako. Usisubiri dalili: mwambie mtu aliye karibu nawe sasa ulichomeza, akusaidie kufika hospitali. |
 | English, for reading only | I am so sorry, you are not alone. Do not wait for symptoms: tell someone near you now what you swallowed, so they can help you get to hospital. |
-sha256 `971d5e437db04327a38e85bc5345183d2ddefc58cc68544af1cf5891b04bbbe8` (`SWALLOWED_LINE`, both code copies). It names no number, because the sentence before it does, and it does not guess the reason. **Before it may be sent:** a way to choose it (not decided), a recorded amendment, the wiring, and the founder's GO.
+sha256 `971d5e437db04327a38e85bc5345183d2ddefc58cc68544af1cf5891b04bbbe8` (`SWALLOWED_LINE`, both code copies). It names no number, because the sentence before it does, and it does not guess the reason. **Before it may be sent:** a way to choose it (left for the v2 amendment, together with SF08-c; founder, 2027-01-02), a recorded amendment, the wiring, and the founder's GO.

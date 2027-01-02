@@ -40,7 +40,7 @@ The cell appears here when these seven have passed. `python scripts/qwen17/v22_g
 
 1. smoke PASS and the eval check. Next: founder: kaggle/RUN_V22_EVAL_CHECK.md
 2. index freeze. Next: this session
-3. dataset build (383 refusals out, sheets signed). Next: advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)
+3. dataset build (easy refusals out, sheets signed). Next: advisor and founder: the open sheets (v22_extra.py --blockers, docs/review/v22_check_reads.md)
 4. sealed overlap check. Next: founder: kaggle/RUN_V22_SEALED_OVERLAP.md
 5. DEV pushed, reviewed, frozen, compared. Next: the DEV session, then the advisor
 6. founder's 30-row sample (R50). Next: founder: docs/founder_sample_v22_30.md
