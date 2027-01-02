@@ -22,7 +22,7 @@ OUT = os.path.join(READS, "accuracy.json")
 HALVES = {"hard_abstains": (1, 2, 3, 4), "pairs": (5, 6, 7, 8)}
 LATER = {"hard_abstains": (9, 10, 11, 12, 13), "pairs": (14, 15, 16, 17)}      # pre-approved after the two halves passed; still read row by row
 BAR = 0.90
-CARD = re.compile(r"(?ms)^### (\d+)\. `(v22r?_\w+)`$(.*?)^VERDICT:[ \t]*(.*?)$")
+CARD = re.compile(r"(?ms)^### (\d+)\. `(v2[12]r?_\w+)`$(.*?)^VERDICT:[ \t]*(.*?)$")
 
 
 def _read(p):

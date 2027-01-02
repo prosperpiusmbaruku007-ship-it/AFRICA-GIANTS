@@ -1,3 +1,9 @@
+## 2027-01-02, thirteenth entry (v21 T1, branch v21-t1) -- v22: ROW 15 WAITS FOR A TEXT THAT PASSES THE BUILD. THE CARRIED-SAMPLE GATE IS BUILT. NOTHING TRAINED OR DEPLOYED.
+
+- The approved reply for `v21_9e92b8aadf24` fails checks A12 and A17, so the build refused it. A near wording passes 17 of 17 gates in a dry run and changes one line of the train file.
+- The 30 approvals will carry to that build: `docs/decisions/2027-01-02_v22_sample_carried.md`. `57078d0f...` stays the committed build until then, and must not be signed.
+- **Founder, now:** choose the text of row 15.
+
 ## 2027-01-02, twelfth entry (v21 T1, branch v21-t1) -- v22: FINAL BUILD `57078d0f...`, 26 LABELS AND 1 REPLY REPAIRED. LEFT: THE NEW 30 ROWS, THEN THE SIGNATURE. NOTHING TRAINED OR DEPLOYED.
 
 - Gates 1 to 5 pass. Same 15,231 questions, so the sealed and DEV results hold.

@@ -107,7 +107,7 @@ def rewritten_cards(items, cards, v21, ctx):
             raise ValueError("%s: %s" % (x, "; ".join(bad)))
         for r in rows:
             extra = {"v22_kind": "rewritten", "v22_place": r.get("v22_place") or place, **({"v22_rewrites": r["id"]} if "v21" in x else {"v22_supersedes": r["id"]})}
-            new.append(dict(r, **extra, id="v22_" + R.sha("rewritten" + r["id"] + a)[:12], answer=a, messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps({"covers": True, "answer": a}, ensure_ascii=False))]))
+            new.append(dict(r, **extra, id=r["id"] if x.get("keep_id") else "v22_" + R.sha("rewritten" + r["id"] + a)[:12], answer=a, messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps({"covers": True, "answer": a}, ensure_ascii=False))]))
         for r in new:
             r["v22_card"] = new[0]["id"]
         out.append({"id": new[0]["id"], "key": key, "question": rows[0]["question"], "answer": a, "rows": new})
@@ -312,7 +312,7 @@ def planned_rows(reads=READS, all_abstains=False, before_sealed=False):
         no = {i for e, v in state(b, reads)[0] if v.startswith("BAD") for i in e["rows"]}
         out += [r for r in _json(os.path.join(R.OUT, "batch_%02d.json" % b))["rows"] if r["id"] not in no]
     left = {r["v22_rewrites"] for r in out if "v22_rewrites" in r}           # the v21 row with the old reply
-    out = [r for r in out if r["id"] not in left]
+    out = [r for r in out if r["id"] not in left or r.get("v22_rewrites") == r["id"]]      # a rewritten row may keep its id
     assert len({r["id"] for r in out}) == len(out), "a row id repeats"
     return out if before_sealed else without_sealed(out, {**_json(SEALED_OUT)["questions"], **_json(DEV_OUT)["questions"]})
 

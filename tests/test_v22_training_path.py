@@ -402,3 +402,73 @@ def test_the_signature_on_the_card_list_holds_only_while_no_card_is_new_or_chang
     a, b = {"card": "a", "digest": "1", "rows": ["a"]}, {"card": "b", "digest": "2", "rows": ["b"]}
     assert CR.still_signed([a, b], [a]) and CR.still_signed([a, b], [a, b])
     assert not CR.still_signed([a], [a, b]) and not CR.still_signed([a, b], [dict(a, digest="9")]) and not CR.still_signed([a, b], [dict(a, rows=["a", "c"])])
+
+
+# ---- a sample carried to one later build (founder with the advisor, 2027-01-02)
+@pytest.fixture()
+def carry(tmp_path, monkeypatch):
+    """a build with 200 rows, the founder's 30 approvals, and a later build in which row r007 has another reply, as on its signed sheet."""
+    import shutil
+    d = tmp_path / "qwen17_v22"
+    d.mkdir()
+    fams, out = ["AN01", "H01", "SF08", "U01"], str(tmp_path / "s.json")
+    rows = [row("r%03d" % i, rule_id=fams[i % 4]) for i in range(200)]
+
+    def put(rs):
+        with open(d / "train.jsonl", "w", encoding="utf-8", newline="") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rs)
+        sha = TG.AD.dataset_sha256(str(d))
+        (d / "audit_report.json").write_text(json.dumps({"dataset_sha256": sha, "failures": 0}))
+        return sha
+    shutil.copy(D.B21.V20_VALID, d / "valid.jsonl")
+    for k, v in (("DATA", str(d)), ("ONLY", dict(SA.ONLY, sample=out)), ("CARRY", str(tmp_path / "carry.json"))):
+        monkeypatch.setattr(SA, k, v)
+    was = put(rows)
+    train = TG.file_sha256(str(d / "train.jsonl"))
+    SA.record({i: "approve" for i, _f in SA.draw(str(d), out)}, out, "x")
+    new = json.loads(json.dumps(rows[7]))
+    new["messages"][-1]["content"] = json.dumps({"covers": True, "answer": "jibu jipya"})
+    signed = {"r007": new}
+    monkeypatch.setattr(SA, "signed_rows", lambda: signed)
+    later = rows[:7] + [new] + rows[8:]
+
+    def later_build(rs, **over):
+        rec = {"approved_by": "founder", "date": "x", "from_dataset_sha256": was, "from_train_sha256": train, "to_dataset_sha256": put(rs), "old_lines": {"r007": json.dumps(rows[7]) + "\n"}}
+        SA.write(dict(rec, **over), SA.CARRY)
+        return SA.gate()
+    return later_build, later, rows, signed, d
+
+
+def test_the_approval_carries_when_only_a_signed_row_changed(carry, capsys):
+    later_build, later, _rows, _signed, _d = carry
+    assert later_build(later) == 0 and "carried" in capsys.readouterr().out and "qwen17_v22" not in TG.TRAIN_ONLY
+
+
+def test_the_approval_does_not_carry_past_anything_else(carry, capsys):
+    later_build, later, rows, signed, d = carry
+    other = json.loads(json.dumps(rows[9]))
+    other["messages"][-1]["content"] = "{}"
+    cases = [(later[:9] + [other] + later[10:], {}, "more changed"), (later[:-1], {}, "more changed"), (later + [row("r999")], {}, "more changed"), ([later[1], later[0]] + later[2:], {}, "more changed"),
+             (later, {"to_dataset_sha256": "0"}, "another build"), (later, {"approved_by": "advisor"}, "not the founder's"), (later, {"old_lines": {}}, "more changed")]
+    for rs, over, why in cases:
+        assert later_build(rs, **over) == 1 and why in capsys.readouterr().out, why
+    two = {"r007": json.dumps(rows[7]) + "\n", "r009": json.dumps(rows[9]) + "\n"}
+    assert later_build(later[:9] + [other] + later[10:], old_lines=two) == 1 and "r009 changed and is not the row of a signed sheet" in capsys.readouterr().out, "naming the row is not signing it"
+    signed["r007"]["messages"][0]["content"] += " x"
+    assert later_build(rows[:7] + [signed["r007"]] + rows[8:]) == 1 and "more than its reply" in capsys.readouterr().out
+    signed.clear()
+    assert later_build(later) == 1 and "not the row of a signed sheet" in capsys.readouterr().out
+
+
+def test_a_carried_sample_still_needs_the_audit_the_verdicts_and_a_readable_record(carry, capsys):
+    later_build, later, _rows, _signed, d = carry
+    assert later_build(later) == 0
+    (d / "audit_report.json").write_text(json.dumps({"dataset_sha256": TG.AD.dataset_sha256(str(d)), "failures": 1}))
+    assert SA.gate() == 1 and "audit: 1 failure" in capsys.readouterr().out
+    s = json.load(open(SA.ONLY["sample"], encoding="utf-8"))
+    s["picks"][0]["verdict"] = None
+    SA.write(s, SA.ONLY["sample"])
+    assert later_build(later) == 1 and "awaiting the founder" in capsys.readouterr().out
+    with open(SA.CARRY, "w", encoding="utf-8") as f:
+        f.write("{")
+    assert SA.gate() == 2, "not readable is never a pass"
