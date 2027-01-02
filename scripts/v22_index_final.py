@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """THE FINAL v22 INDEX (founder, 2027-01-01, after VECTORS 2): the frozen v21 index with new texts for FOUR facts.
     python scripts/v22_index_final.py --freeze [--check]      # writes scripts/v22_index_final.json once; a frozen file is never rewritten
-OSHA_safety_officer_threshold failed the search check twice and keeps its v21 text: the fallback set before the run. Its problem is on the v23 list (docs/v23_index_findings.md).
+OSHA_safety_officer_threshold failed the search check twice and keeps its v21 text: the fallback set before the run. Its problem is an open question about the source (docs/osha_s11_open_question.md).
 Texts and passages are pinned here by hash. The vectors are in the founder's file, named by its sha256: `vectors_problem()` says what is wrong with it, or that it is not in the repo.
 scripts/v22_index_frozen.json (five texts, 2026-12-31) stays as the record of what the first check measured. NOT a served index: nothing live reads it."""
 import io

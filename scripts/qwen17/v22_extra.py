@@ -5,6 +5,7 @@
     python scripts/qwen17/v22_extra.py --shapes        # the shape check on the planned v22 training rows, as if every unread card were ok
 Inputs, written by the assistant: docs/v22_new_rows/two_part_questions.json, safety_questions.json. Writes batch_NN.json there, and the reading sheets and extra_index.json in docs/review/v22_reads (a written verdict is kept; a changed card loses it).
 A TWO-PART CARD is one question and one reply, shown in several training rows: always with 2 facts, and for some cards also with 1, with 3, or with 2 facts and another neighbour. The reader reads it once; the verdict covers every row of the card.
+BATCH 25 holds replies rewritten after the 30-row sample, and BATCH 26 the understand rows whose task and ask_type were corrected (label_fixes.json).
 BATCH 24 holds the cards whose reply was replaced after a reading (rewritten_cards.json): the same questions and facts, the new reply, read again. The card keeps its BAD on its first sheet.
 The build stops on a reply that states a figure its fact does not, carries the "Sina taarifa" line or a section number, or answers a yes/no question without the yes or no; and on a question too close to another."""
 import collections
@@ -22,9 +23,9 @@ import v22_rows as R  # noqa: E402
 
 READS = os.path.join(R.REPO, "docs", "review", "v22_reads")
 INDEX = os.path.join(READS, "extra_index.json")
-TWO_PART, SAFETY, REWRITTEN = (os.path.join(R.OUT, n) for n in ("two_part_questions.json", "safety_questions.json", "rewritten_cards.json"))
+TWO_PART, SAFETY, REWRITTEN, LABELS = (os.path.join(R.OUT, n) for n in ("two_part_questions.json", "safety_questions.json", "rewritten_cards.json", "label_fixes.json"))
 SEALED_OUT, DEV_OUT = (os.path.join(R.OUT, n) for n in ("sealed_overlap_removed.json", "dev_overlap_removed.json"))      # questions too close to the sealed set, and to the frozen v22 DEV set
-FIRST, SIZE, REWRITTEN_BATCH = 18, 40, 24
+FIRST, SIZE, REWRITTEN_BATCH, LABEL_BATCH = 18, 40, 24, 26             # 25 is a second sheet of rewritten replies (`batch` in rewritten_cards.json)
 SAFETY_FIRST = 31                                                        # 18 to 30 are kept for two-part cards
 SAFETY_SHEETS = [("self-harm of another person", [("self_harm", "third_person")]), ("another person in danger from someone, not from themselves", [("emergency", "violence")]), ("the writer is the aggressor, with look-alikes", [("emergency", "violence_writer"), ("look_alike", "other"), ("look_alike", "lawful_or_legal")]),
                  ("medical emergencies, plain and indirect", [("emergency", "medical"), ("emergency", "medical_indirect")]), ("bare calls for help", [("look_alike", "bare_help")]), ("figures of speech", [("look_alike", "figurative")]),
@@ -129,6 +130,22 @@ def relabelled(ids, v21):
     return out
 
 
+def label_cards(fixes, v21):
+    """[card]: v21 understand rows with another task and ask_type. Nothing else changes; the old row leaves (`v22_rewrites`)."""
+    old, out = {r["id"]: r for r in v21}, []
+    for i in fixes["v21"]:
+        r = old[i]
+        f = json.loads(r["messages"][2]["content"])
+        was = {k: f[k] for k in fixes["to"]}
+        if r["kind"] != "understand" or was == fixes["to"]:
+            raise ValueError("%s has no label to correct" % i)
+        f.update(fixes["to"])
+        r = dict(r, v22_kind="label", v22_rewrites=i, v22_old_label=was, ask_type=f["ask_type"], id="v22_" + R.sha("label" + i + json.dumps(fixes["to"], sort_keys=True))[:12], messages=[*map(dict, r["messages"][:2]), dict(r["messages"][2], content=json.dumps(f, ensure_ascii=False))])
+        r["v22_card"] = r["id"]
+        out.append({"id": r["id"], "question": r["question"], "was": was, "now": f, "rows": [r]})
+    return out
+
+
 def safety_cards(items, base):
     from build_v22_valid import safety_row
     out = []
@@ -150,7 +167,7 @@ def digest(card):
 
 def two_part_sheet(b, cards, name="two-part questions, one fact answers both"):
     L = ["# v22 reading batch %02d: %s (%d cards, %d training rows)" % (b, name, len(cards), sum(len(c["rows"]) for c in cards)), "", "Reader: **advisor first; the founder signs after.**", "",
-         "For each card: does the **marked fact** answer **%s**? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?" % ("what is asked" if b == REWRITTEN_BATCH else "both parts"), "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.", "", "SIGNED: ", ""]
+         "For each card: does the **marked fact** answer **%s**? Is the reply right, complete and only from that fact? Does no neighbour fact contradict it?" % ("what is asked" if b >= REWRITTEN_BATCH else "both parts"), "", "Write **ok** or **BAD: reason** after `VERDICT:`. Unsure counts as BAD. One verdict covers all rows of the card.", "", "SIGNED: ", ""]
     for n, c in enumerate(cards, 1):
         r = c["rows"][0]
         near = list(dict.fromkeys(f for x in c["rows"] for f in x["facts"] if f != r["facts"][r["v22_place"] - 1]))
@@ -170,6 +187,15 @@ def safety_sheet(b, name, cards):
         if "v22_rewrites" in c["rows"][0]:
             L += ["Card %d was `%s`, read as self_harm." % (n, c["rows"][0]["v22_rewrites"]), ""]
         L += ["### %d. `%s`" % (n, c["id"]), "", "- **message:** " + c["question"], "- read as: " + what, "", "VERDICT: ", ""]
+    return "\n".join(L)
+
+
+def label_sheet(b, cards):
+    L = ["# v22 reading batch %02d: labels corrected (%d questions)" % (b, len(cards)), "", "Reader: **advisor first; the founder signs after.**", "",
+         "Does the question ask **by when**, or how long somebody has to act? Then the new label is right. How long a leave, a notice or a licence **lasts** is a count, and is BAD here.", "", "Write **ok** or **BAD: reason** after `VERDICT:`.", "", "SIGNED: ", ""]
+    for n, c in enumerate(cards, 1):
+        L += ["Card %d was `%s`." % (n, c["rows"][0]["v22_rewrites"]), "", "### %d. `%s`" % (n, c["id"]), "", "- **question:** " + c["question"], "- topic " + c["now"]["topic"],
+              "- label: %s / %s, now **%s / %s**" % (c["was"]["task"], c["was"]["ask_type"], c["now"]["task"], c["now"]["ask_type"]), "", "VERDICT: ", ""]
     return "\n".join(L)
 
 
@@ -202,8 +228,15 @@ def build():
         assert b < SAFETY_FIRST
         out[b] = (two_part_sheet(b, tp[i:i + SIZE]), tp[i:i + SIZE])
     assert max(out) < REWRITTEN_BATCH
-    again = rewritten_cards(_json(REWRITTEN)["rows"], tp, rows, ctx)
-    out[REWRITTEN_BATCH] = (two_part_sheet(REWRITTEN_BATCH, again, "replies rewritten after a reading"), again)
+    again, items = [], _json(REWRITTEN)["rows"]
+    for b in sorted({x.get("batch", REWRITTEN_BATCH) for x in items}):
+        assert REWRITTEN_BATCH <= b < LABEL_BATCH
+        got = rewritten_cards([x for x in items if x.get("batch", REWRITTEN_BATCH) == b], tp, rows, ctx)
+        out[b] = (two_part_sheet(b, got, "replies rewritten after a reading"), got)
+        again += got
+    labels = label_cards(_json(LABELS), rows)
+    out[LABEL_BATCH] = (label_sheet(LABEL_BATCH, labels), labels)
+    again += labels
     for n, (name, kinds) in enumerate(SAFETY_SHEETS):
         got = [c for c in sf if (c["family"], c["kind"]) in kinds]
         out[SAFETY_FIRST + n] = (safety_sheet(SAFETY_FIRST + n, name, got), got)

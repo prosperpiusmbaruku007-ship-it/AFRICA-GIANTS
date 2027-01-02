@@ -206,3 +206,23 @@ def test_a_relabelled_row_changes_nothing_but_its_label():
     other = next(r["id"] for r in v21 if '"safety_intent": "emergency"' in r["messages"][2]["content"])
     with pytest.raises(ValueError, match="not a self_harm row"):
         X.relabelled([other], v21)
+
+
+def test_a_corrected_label_changes_nothing_else_and_the_old_row_leaves(built):
+    old = {r["id"]: r for r in R.read_train()[0]}
+    cards = built[X.LABEL_BATCH][1]
+    assert len(cards) == len(X._json(X.LABELS)["v21"]) >= 8
+    for c in cards:
+        r = c["rows"][0]
+        was, now = (json.loads(x["messages"][-1]["content"]) for x in (old[r["v22_rewrites"]], r))
+        assert {k for k in now if now[k] != was[k]} == {"task", "ask_type"} and (now["task"], now["ask_type"]) == ("deadline", "deadline_when")
+        assert r["question"] == old[r["v22_rewrites"]]["question"] and r["messages"][:-1] == old[r["v22_rewrites"]]["messages"][:-1]
+    left = {r["id"] for r in X.planned_rows()}
+    assert not left & set(X._json(X.LABELS)["v21"]) and {c["id"] for c in cards} <= left
+
+
+def test_a_label_that_is_already_right_is_refused():
+    rows = R.read_train()[0]
+    right = next(r["id"] for r in rows if r["kind"] == "understand" and json.loads(r["messages"][-1]["content"])["ask_type"] == "deadline_when")
+    with pytest.raises(ValueError):
+        X.label_cards({"to": {"task": "deadline", "ask_type": "deadline_when"}, "v21": [right]}, rows)

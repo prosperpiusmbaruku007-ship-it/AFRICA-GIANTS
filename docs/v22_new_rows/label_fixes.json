@@ -1,0 +1,17 @@
+{
+ "_what": "v21 understand rows whose task and ask_type are corrected (founder with the advisor, 2027-01-02): a question about how long somebody has to act is a deadline, not a count. Nothing else in the row changes; the old row leaves.",
+ "to": {
+  "task": "deadline",
+  "ask_type": "deadline_when"
+ },
+ "v21": [
+  "v21_dd625e296186",
+  "v21_7462265f35ed",
+  "v21_a1ee004c20e0",
+  "v21_605e2ead4666",
+  "v21_99acca3485d1",
+  "v21_75d054c233d4",
+  "v21_8edd7efcf597",
+  "v21_677256ad3b03"
+ ]
+}

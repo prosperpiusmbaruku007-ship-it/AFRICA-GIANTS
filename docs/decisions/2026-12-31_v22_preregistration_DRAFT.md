@@ -51,11 +51,15 @@ All must hold. A result within one standard error of a bar is reported as such a
   **Sealed ids scored as `emergency`: checked, none (founder, 2027-01-02).** No sealed self-harm item describes a poison or overdose already swallowed, so the stage-2 scorer needs no id list.
 - **Sealed overlap (founder, 2027-01-02).** The rule stands: 7 questions shared a run of 8 words with a sealed item. All 10 rows that carry them left training; the sealed items did not change (`2027-01-02_v22_sealed_overlap.md`). A second run over every question of the final set (15,231) found **0**.
 - **DEV overlap (founder, 2027-01-02).** 21 questions were too close to a frozen DEV item; their 24 rows left training and the DEV items stay. The built file has **0** (`2027-01-02_v22_dev_frozen.md`).
-- **The dataset (built 2027-01-02).** **15,752 rows**, every v22 card read and signed. `train.jsonl` sha256 `d6953380bec06ffe88ee1c8c53acf4f5f418a39ae43f8f7c6bf7a9cde2dd2024`; `valid.jsonl` is v20's file, sha256 `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf`; dataset sha256 `3c9bbf96a57a453b50d3e0df01be00a244dc37c761391e1018b8e47b59ed7e62`.
-- **The 30-row sample (R50):** the founder approved all 30 (2027-01-02). Two label findings go to v23 (`docs/v23_data_findings.md`).
+- **Repairs made in v22 after the first 30-row sample (founder with the advisor, 2027-01-02).** Eight understand rows that ask how long somebody has to act were labelled as a count and are now `deadline / deadline_when` (`docs/review/v22_reads/batch_26.md`). One reply that opened with another leave now opens with the 4 days asked (`docs/review/v22_reads/batch_25.md`). No question changed, so both overlap results above still hold.
+- **The dataset.** **15,752 rows**, every v22 card read and signed. `train.jsonl` sha256 `TO BE WRITTEN AFTER THE FINAL BUILD`; `valid.jsonl` is v20's file, sha256 `178dd4d799f13f29c1d5bfd6d3bea12d3bc9f5b9438337be880113e41079f6cf`; dataset sha256 `TO BE WRITTEN AFTER THE FINAL BUILD`.
+- **The 30-row sample (R50):** drawn again from the final build. The first sample, of the build before the repairs, was approved in full and is void. TO BE WRITTEN: the founder's result.
 
 ## 4. Training
 The recipe and the three stop rules of the v21 plan, section G, unchanged. The stop rules read the same fixed 150 rows of the v20 valid file.
+
+The adapter judged on DEV is the final one after 2 epochs, as in v21's plan. The epoch-1 checkpoint is mirrored and never read on DEV (that would be tuning on DEV). v21's eval_loss rose from 0.3183 at epoch 1 to 0.3595 at the end, inside stop rule (ii); this is reported, not a selection rule.
+
 **New, reported only:** `eval_loss` for each new shape on a v22 valid file (hard abstains at 1, 2 and 3 facts, minimal pairs, one-fact two-part questions without the line, each safety set). It is built from the training side. No rule reads it. Each eval also prints how many valid rows changed their own loss: an average alone can hide movement (`2027-01-01_v22_eval_loss_finding.md`).
 
 ## 5. The sealed set
@@ -72,6 +76,6 @@ Retrained on the v22 training split only. Tau is derived again by the signed rul
 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions on T4 x2 (an estimate from v21). Above 30 h the run stops and is discussed. Stage 2, about 7.5 h, is apart.
 
 ## Before signing
-One thing is open: `kaggle/RUN_V22_EVAL_CHECK.md` must pass. It changes no row and no bar.
+The eval check passed (`eval/results/v22_eval_check.json`, 2027-01-02). Open: the final build, its two hashes above, and the founder's reading of its 30 rows. **This text is not ready to sign while a "TO BE WRITTEN" stands in it.**
 
 **Signature: none.** None is ever written in this file; it is given only in `docs/decisions/v22_preregistration_SIGNED.json`.

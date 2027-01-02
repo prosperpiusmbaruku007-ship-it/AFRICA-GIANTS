@@ -65,6 +65,10 @@ def dataset(repo=None):
     d = _json(DATASET + "/build_report.json", repo)
     if d["dataset_sha256"] != dataset_sha(repo):
         return "the build report is of another dataset"
+    import v22_extra as X
+    unread = [b for b in X.batches(_p("docs/review/v22_reads", repo)) if not X.state(b, _p("docs/review/v22_reads", repo))[1].startswith("founder")]
+    if unread:
+        return "a card was added after this build: sheets %s are not signed" % unread
     bad = [g["gate"] for g in d["gates"] if g["result"] != "PASS"]
     return "gates not passed: %s" % bad if bad or len(d["gates"]) < 15 or not str(d.get("status")).startswith("BUILT") else ""
 

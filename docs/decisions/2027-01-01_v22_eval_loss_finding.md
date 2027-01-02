@@ -29,3 +29,14 @@ Eval only, about 15 to 20 minutes of GPU (estimate), nothing trained or uploaded
 **v21's `eval_loss` was not constant:** 0.31764 at step 900 (its lowest), 0.37344 at step 1100, 0.35953 at the end. v21 chose no checkpoint by loss: it took the final adapter, by plan. So nothing changes for v21.
 
 v22 does the same. Only stop rule (ii) reads `eval_loss`: 25% above its lowest at two evals in a row, after step 300.
+
+## Result, 2027-01-02: PASS, and what it proves
+`eval/results/v22_eval_check.json`: 9 of 9 checks, 12.5 minutes, nothing trained or uploaded.
+
+| eval_loss with v21's adapters | no adapter | epoch 1 | final | final again |
+|---|---|---|---|---|
+| 150 valid rows | 0.8084 | 0.3183 | 0.3595 | 0.3595 |
+| the smoke's 8 rows | 1.0838 | 0.3970 | 0.5042 | 0.5042 |
+
+- **Proven:** the eval path reads the adapter. All 150 rows, and all 8, moved between epoch 1 and the end.
+- **Not reproduced:** the smoke's repeated 0.5321. On the same 8 rows v21's adapters give 0.5042 and 0.3970. So **why the smoke printed the same number twice stays unexplained.** It is harmless: the loss of each row is now kept and watched at every eval.

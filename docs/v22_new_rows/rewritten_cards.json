@@ -1,5 +1,5 @@
 {
- "_what": "Cards whose reply was replaced after a reading (founder with the advisor, 2027-01-01). `card`: a two-part card that stays BAD on its own sheet; every row of it gets the new reply. `v21`: a v21 row that shows the v21 OSHA text. All of them are read again on batch 24.",
+ "_what": "Cards whose reply was replaced after a reading (founder with the advisor, 2027-01-01). `card`: a two-part card that stays BAD on its own sheet; every row of it gets the new reply. `v21`: a v21 row that shows the v21 OSHA text. All of them are read again on batch 24. Rows with `batch` 25: found while the founder read the 30-row sample (2027-01-02).",
  "rows": [
   {
    "card": "v22_6fdd7077e231",
@@ -16,6 +16,11 @@
     "check": "a yes/no question must open with the yes or the no",
     "why": "the advisor chose this reply (2027-01-01); the answer depends on the number of representatives, so neither yes nor no is right alone"
    }
+  },
+  {
+   "batch": 25,
+   "v21": "v21_8bdc59f8e7e6",
+   "answer": "Ni siku 4 zenye malipo, kwa kifo cha mtoto wako (ELRA; Sheria ya Marekebisho ya Sheria za Kazi, 2025)."
   }
  ]
 }

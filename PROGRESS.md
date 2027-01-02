@@ -1,3 +1,9 @@
+## 2027-01-02, eleventh entry (v21 T1, branch v21-t1) -- v22: EVAL CHECK PASSED (GATE 1). LABEL AND REPLY REPAIRS GO INTO v22; THE LAST BUILD WAITS FOR TWO SHEETS AND ONE LIST. NOTHING TRAINED OR DEPLOYED.
+
+- **The committed dataset (`3c9bbf96...`) and its 30-row sample are superseded.** Gate 3 is open until sheets 25 and 26 are signed and the set is built again. No signature on `e75f23ac...`.
+- **Founder, now:** the advisor reads `docs/review/v22_reads/batch_25.md`, `batch_26.md` and `docs/review/v22_deadline_label_scan.md`; then the founder signs the two sheets. Then this session builds, draws 30 new rows and writes the hashes into the pre-registration.
+- The questions are the same 15,231, so the sealed and DEV overlap results hold.
+
 ## 2027-01-02, tenth entry (v21 T1, branch v21-t1) -- v22: FIVE OF SEVEN GATES PASS. LEFT: THE EVAL CHECK, THEN THE SIGNATURE. NOTHING TRAINED OR DEPLOYED.
 
 - Sealed overlap, second run: 0 too close (gate 4). The founder approved all 30 sample rows (gate 6). Findings for v23: `docs/v23_data_findings.md`.
@@ -53,7 +59,7 @@
 ## 2027-01-01, third entry (v21 T1, branch v21-t1) -- v22: FINAL INDEX TEXTS FROZEN, SHEETS REBUILT, THE REMOVAL OF EASY REFUSALS STOPPED BY ITS GUARDRAILS. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** send the file `v22_vectors_2.json` (sha256 `ea76534c...`): only its RELAY lines arrived. Decide the easy refusals (`docs/review/v22_easy_abstains.md`).
-- **Index:** `scripts/v22_index_final.json`, v21 with four new texts. `OSHA_safety_officer_threshold` failed the second search check (3 best results changed) and keeps its v21 text; its contradiction is on the new list `docs/v23_index_findings.md`.
+- **Index:** `scripts/v22_index_final.json`, v21 with four new texts. `OSHA_safety_officer_threshold` failed the second search check (3 best results changed) and keeps its v21 text; its contradiction is on the new list `docs/osha_s11_open_question.md`.
 - **Sheets:** 33 rows are v21 rows again, 98 cards keep their verdict, 117 cards (116 VAT, 1 risk assessment) are read again (`reread_09` to `reread_12`), and pairs 1 and 5 of `batch_14.md`. Two OSHA rows wait for the advisor (`osha_back_to_v21.md`).
 - **Easy refusals:** 431 rows needed, 424 can go. None removed.
 - **The smoke** is running; its result is not in.

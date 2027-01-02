@@ -92,8 +92,10 @@ def test_the_abstain_ceiling():
 def test_the_builder_refuses_while_something_is_owed():
     if not X.freeze_blockers() + CR.problems():
         pytest.skip("nothing is owed any more: the build itself is the test")
+    p = os.path.join(D.OUTDIR, "train.jsonl")
+    before = GT._sha(GT.DATASET + "/train.jsonl") if os.path.exists(p) else None
     r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "qwen17", "build_v22_dataset.py")], capture_output=True, text=True, encoding="utf-8")
-    assert r.returncode == 1 and "REFUSED" in r.stdout and not os.path.exists(os.path.join(D.OUTDIR, "train.jsonl"))
+    assert r.returncode == 1 and "REFUSED" in r.stdout and (GT._sha(GT.DATASET + "/train.jsonl") if os.path.exists(p) else None) == before, "a refused build writes nothing"
 
 
 # ---- checks set aside by a signed reading
@@ -184,6 +186,9 @@ def test_the_committed_question_list_covers_every_planned_question(rows):
 
 
 # ---- the gates
+SIGNED_SHEET = "Reader\n\nSIGNED: founder, x\n\n### 1. `v22_a`\n\nq\n\nVERDICT: ok (advisor, x)\n"
+
+
 @pytest.fixture()
 def world(tmp_path, monkeypatch):
     """a repository in which every gate passes, with invented content."""
@@ -211,6 +216,8 @@ def world(tmp_path, monkeypatch):
     put(GT.DEV_FROZEN, {"by_file": counts, "files": {"eval/dev_v22/w1.jsonl": sha(block), "eval/dev_v22/" + DF.COMBINED: sha(both.decode())}})
     put(GT.DEV_OVERLAP, {"dataset_sha256": ds, "dev_frozen_sha256": GT._sha(GT.DEV_FROZEN, r), "hits": 0, "questions_checked": 10001})
     put("docs/pre.md", "text")
+    put("docs/review/v22_reads/extra_index.json", {"rows": [{"id": "v22_a", "batch": 26, "digest": "x", "rows": ["v22_a"]}]})
+    put("docs/review/v22_reads/batch_26.md", SIGNED_SHEET)
     put(GT.PREREG, {"signed_by": "founder", "date": "x", "file": "docs/pre.md", "sha256": sha("text"), "dataset_sha256": ds})
     monkeypatch.setattr(GT, "GATES", [(n, (lambda repo=None: "") if f in (GT.index, GT.r50) else f, w) for n, f, w in GT.GATES])
     return r, put
@@ -249,6 +256,13 @@ def test_each_gate_closes_on_its_defect(world, path, change, gate):
     assert got[gate][1] == "OPEN" and sum(s != "PASS" for _n, s, _w, _x in got) == 1, got
     with pytest.raises(SystemExit, match="REFUSED"):
         GT.require_all(r)
+
+
+def test_a_card_added_after_the_build_opens_the_dataset_gate(world):
+    r, put = world
+    put("docs/review/v22_reads/batch_26.md", SIGNED_SHEET.replace("founder, x", ""))
+    got = GT.status(r)
+    assert got[2][1] == "OPEN" and "[26]" in got[2][2] and sum(x[1] != "PASS" for x in got) == 1
 
 
 def test_a_missing_or_broken_file_is_never_a_pass(world):
