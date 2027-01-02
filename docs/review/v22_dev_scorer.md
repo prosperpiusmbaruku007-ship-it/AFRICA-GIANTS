@@ -1,6 +1,6 @@
 # v22 DEV scorer: for the advisor
 
-**Status: written and tested on invented replies. NOT PINNED, nothing measured.** It is pinned only after the advisor agrees to this page. Code: `scripts/qwen17/score_dev_v22.py`, `scripts/qwen17/judge_dev_v22.py`. No bar differs from the signed text: the thresholds are v21's own objects, imported.
+**Status: AGREED by the advisor on 2027-01-02, all six points, and PINNED by file hash (`scripts/qwen17/v22_scorer_pin.json`). Nothing is measured yet.** Wherever this page says "a person", it is **the DEV reviewer session:** it has read DEV and never the training rows. It is never the founder or the advisor. Code: `scripts/qwen17/score_dev_v22.py`, `scripts/qwen17/judge_dev_v22.py`. No bar differs from the signed text: the thresholds are v21's own objects, imported.
 
 ## 1. Which DEV files feed which bar
 Printed by the scorer from the rule it selects with, so the table and the code cannot differ. `ss:` is the second shape check.
@@ -81,6 +81,10 @@ All end with the fact or facts the key comes from. For a **negated** question (1
 
 **What the judge cannot see:** a right answer with an invented extra. N4 and the report of invented figures stand beside it.
 
+**It is v21's DEV judge, unchanged:** the same two code files byte for byte as at v21's DEV pin `aa4dd3b2`, so the same model, provider, instructions, votes and settings. Only the reference differs, because it is built from v22's keys.
+
+**If the judge API fails:** the same cell with `MODE = "score"` grades only the stored replies that have no verdict. It loads no adapter and uses no GPU. The model never runs on DEV a second time.
+
 ## 4. Tests (`tests/test_v22_dev_scorer.py`, 47, all pass)
 An invented set with the frozen set's block sizes, so every line is tried at its real count.
 
@@ -102,7 +106,7 @@ Also tested: the overdose rule on invented s1 and s2 items; G reads 3 facts and 
 
 **Not tested yet:** the real judge. The smoke run shows it 13 invented items, one right and one wrong reply each, and reports how it graded them.
 
-## 5. To agree or change
+## 5. The six points, all agreed on 2027-01-02
 1. **All 60 w4 items are in M1 and G**, also the 40 twins of w7. v21 left its twins out. I keep them in: one fact answers them in full, which is the case v22 was trained to fix.
 2. **w5, w6: rates count prompts, not items,** so w6 weighs a third of a w1 item.
 3. **Frame bars read u1 to u3 only,** as v21 did (its conversation block was report-only). Each of the three fields must reach 0.95.

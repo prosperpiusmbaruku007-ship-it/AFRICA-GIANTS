@@ -1,0 +1,18 @@
+{
+ "agreed": "the advisor, 2027-01-02, all six points of docs/review/v22_dev_scorer.md",
+ "files": {
+  "chike/judge.py": "070cf514a9212e802c0216d76751fd184363534f4dd334d2c5571ddb26bbcc67",
+  "chike/swahili_numbers.py": "5e3ad5eacc645da910dd2e2ab165ef07a61f293bb96179b8b7a178dd2816de36",
+  "chike/worked_equation.py": "b5693894e7c27f0fdce27ab25143c3c5ce6b4268dec4df8a18af91dfbfc03145",
+  "eval/controls/v22_dev_judge_controls.json": "d180d1699cb114bb036761fb76371b2bc07f1e22da8e6325ae1d2ef6aa9f77cf",
+  "eval/results/v22_dev_engine_items.json": "85769f4ccf713aed7972bdd183f3acacbbae8ddd0af4c48d4c01fc53c850b4c0",
+  "scripts/check_locked_facts.py": "b5acd93ecfd6b7d4f876e2bf50cc19d857f615d3292c43bd8034435a7f02f6b4",
+  "scripts/locked_facts.json": "c54761c2169a4b3d7736fef8d0d8ffb2dc1d2e82e799088d27ed832322a797bc",
+  "scripts/qwen17/eval_scoring.py": "a0d5d2a60f70b13d81f47a6fc4809c12765c21af2c027a9e2620a98d1b5ead92",
+  "scripts/qwen17/eval_scoring_v21.py": "76b1066c011aad3dc81f3ba8ac5c7622ce92221c9d4405160a496ef6885eeb86",
+  "scripts/qwen17/judge_dev_v22.py": "13d20caa72ed2417c47918e0c6a91263cf074be06586a057ee748a5287b737d6",
+  "scripts/qwen17/judge_v21.py": "43b76780db1cef982e092f090ab4cf3ec484becb398ae534e5b50b8f6e88fd38",
+  "scripts/qwen17/score_dev_v21.py": "31ddba335f67ec9137919870f1f6c59de74839be3cfa75d64d5cbebc336c10c7",
+  "scripts/qwen17/score_dev_v22.py": "91f6012768e8f43dec66c7cb9d99b264915bc52d31c3b3d120403012b94b95cb"
+ }
+}

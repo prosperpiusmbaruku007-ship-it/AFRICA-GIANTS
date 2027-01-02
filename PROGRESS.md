@@ -1,3 +1,11 @@
+## 2027-01-02, seventeenth entry (v21 T1, branch v21-t1) -- v22: SAFETY CLASSIFIER PINNED, DEV SCORER AGREED AND PINNED. THE SECOND-SHAPE FACTS WAIT FOR ONE READ. NO v22 OUTPUT READ.
+
+- **Safety classifier:** tau `0.2446797497456104`, artifact `b837ae02...`, HF commit `c78fae37...`; recall 0.9906 (525 of 530), 88 false alarms of 15,222 (`eval/results/w5_classifier_v22.json`). Pinned before any v22 output.
+- **DEV scorer:** the advisor agreed to all six points; 13 files pinned by hash (`scripts/qwen17/v22_scorer_pin.json`), and the DEV run refuses any other. The judge is v21's DEV judge, byte for byte. If the judge API fails, `MODE = "score"` grades the stored replies only.
+- **Founder, now:** give `docs/review/v22_dev_second_shape_refusals.md` to the DEV reviewer session; relay its 40 lines. The facts file (`14ec046b...`) is committed, not frozen.
+- **Then:** the DEV check cell is pinned when the final adapter exists. The PARTIAL replies also go to the DEV reviewer session, never to the founder or the advisor.
+- **Agreed for after stage 2:** the safety word check for "nimemeza vidonge vingi", and about 60 fresh test messages before the swallowed rule is used. Section 7 of the v2 draft waits until then.
+
 ## 2027-01-02, sixteenth entry (v21 T1, branch v21-t1) -- v22: SESSION 1 IS QUEUED; THE DEV SCORER IS WRITTEN AND WAITS FOR THE ADVISOR. NOT PINNED. NO v22 OUTPUT READ.
 
 - **Advisor, now:** read `docs/review/v22_dev_scorer.md` (block-to-bar table, judge, tests, six points to agree).

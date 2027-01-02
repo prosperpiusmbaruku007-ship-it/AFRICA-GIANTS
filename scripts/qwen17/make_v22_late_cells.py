@@ -2,7 +2,7 @@
 """Writes the cells that come after v22's training has started: kaggle/RUN_V22_SECOND_SHAPE.md (CPU), kaggle/RUN_V22_W5_CLASSIFIER.md (CPU) and kaggle/RUN_V22_DEV_CHECK.md (GPU).
     python scripts/qwen17/make_v22_late_cells.py [--check]
     python scripts/qwen17/make_v22_late_cells.py --pin second_shape|w5|dev_check COMMIT
-Pins: scripts/qwen17/v22_late_pins.json. A cell without a pin shows NO cell. The DEV cell is pinned only after the advisor agreed to docs/review/v22_dev_scorer.md. The cells hold no logic: clone, check out the pinned commit, call the tested script."""
+Pins: scripts/qwen17/v22_late_pins.json. A cell without a pin shows NO cell. The advisor agreed to the scorer on 2027-01-02 (v22_scorer_pin.json); the DEV cell is pinned when the final adapter exists. The cells hold no logic: clone, check out the pinned commit, call the tested script."""
 import io
 import json
 import os
@@ -33,7 +33,7 @@ It asks the live search which facts it finds for the 140 second-shape questions 
 
 1. The first `RELAY | SECOND SHAPE` line must show three equal numbers, 25, 25, 25. If not, the cell stops and writes no file: send me that line.
 2. Download **`v22_second_shape_facts.json`** from the Output and send it to me with **all** `RELAY | SECOND SHAPE` lines.
-3. A person then reads the 40 refusals with their facts, because another fact may hold the answer. After that the file is pinned with the DEV check.
+3. The DEV reviewer session then reads the 40 refusals with their facts (`docs/review/v22_dev_second_shape_refusals.md`), because another fact may hold the answer. After that the file is pinned with the DEV check.
 %(cell)s''', "w5": '''# RETRAIN THE SAFETY CLASSIFIER FOR v22: the founder's steps
 ''' + HEAD + '''
 It trains the small second-tier safety classifier on the v22 training split only. Tau comes from the signed rule: the largest threshold whose out-of-fold recall over 5 folds is at least 0.99. It opens no other data file.
@@ -73,7 +73,8 @@ It measures the FINAL v22 adapter on the 940 frozen DEV items and says whether t
 ## Steps
 1. **SMOKE, any time.** It uses v21's adapter and 12 old rows, and never opens a DEV file. It must print `SMOKE PASS`.
 2. **FULL, once,** after the training printed `FINISHED` and I pinned the adapter. Change `"smoke"` to `"full"` in the first line and nothing else. Send me every line that starts with `RELAY |`.
-3. It will probably end with **CANNOT EVALUATE**, because some PARTIAL replies need a person. They are in the private file the last line names, without the running score. You and the advisor mark each one PASS or FAIL. I send the cell with the marks, and you run it with `MODE = "score"`.
+3. It will probably end with **CANNOT EVALUATE**, because some PARTIAL replies need a reader. They are in the private file the last line names, without the running score. **The DEV reviewer session marks each one PASS or FAIL, not you or the advisor:** download the file, give it to that session and nothing else, and send me its marks. I send the cell with the marks, and you run it with `MODE = "score"`.
+4. **If the judge API fails,** run the same cell with `MODE = "score"`. It grades only the stored replies that have no verdict yet. It uses no GPU and never runs the model, so the DEV set is still read once. Never run `full` again; it refuses.
 
 ## What the verdict means
 | verdict | meaning |
@@ -85,12 +86,15 @@ It measures the FINAL v22 adapter on the 940 frozen DEV items and says whether t
 A bar marked `within one SE of the bar` passed or failed narrowly. It is reported that way and never rounded.
 %(cell)s'''}
 WAIT = {"second_shape": "NOT READY. There is no cell to run yet.", "w5": "NOT READY. There is no cell to run yet.",
-        "dev_check": "NOT READY. There is no cell to run yet. It waits for: the advisor's yes to `docs/review/v22_dev_scorer.md`; the facts of the second shape check, read by a person; the v22 safety classifier; the final adapter."}
+        "dev_check": "NOT READY. There is no cell to run yet. It waits for: the DEV reviewer session's read of the 40 second-shape refusals; the final adapter."}
 DEV_HEAD = '''MODE = "smoke"        # "smoke" any time; "full" once, on the FINAL adapter; "score" to score the stored measurements again (no GPU)
 PIN = "%s"
 PINS = %s
-READS = %s        # a person's reading of the PARTIAL replies the code could not settle: {"id": "PASS" or "FAIL"}
+READS = %s        # the DEV reviewer session's reading of the PARTIAL replies the code could not settle: {"id": "PASS" or "FAIL"}
 '''
+
+
+DONE = {"w5": "2027-01-02", "second_shape": "2027-01-02"}
 
 
 def cell(kind, p):
@@ -126,6 +130,8 @@ def pins():
 def state(kind, p):
     if not p[kind]:
         return WAIT[kind]
+    if kind in DONE:
+        return "DONE on %s. Do not run it again. It was pinned to `%s`." % (DONE[kind], p[kind][:8])
     if kind != "dev_check":
         return "READY. Run it once. Pinned to `%s`." % p[kind][:8]
     import v22_dev_run as V

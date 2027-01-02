@@ -4,6 +4,7 @@ import collections
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import types
@@ -145,6 +146,7 @@ def world(monkeypatch, tmp_path, capsys):
     import vllm_env
     w = types.SimpleNamespace(api=Api(), ev=[], run=INV.invented(), key="k", J=J)
     monkeypatch.setattr(v22_gates, "require_all", lambda repo=None: w.ev.append("gates"))
+    monkeypatch.setattr(V, "require_scorer", lambda repo: None)
     monkeypatch.setattr(V.T, "hf_token", lambda: "t")
     monkeypatch.setattr(V.T, "gpus", lambda: w.ev.append("gpus"))
     monkeypatch.setattr(D, "judge_key", lambda: w.key)
@@ -195,12 +197,51 @@ def test_partial_replies_go_to_the_private_file_and_come_back_as_marks(world):
         world.go("score", pins=dict(PINS, adapter_revision="9" * 40))
 
 
-def test_a_failed_judge_is_asked_again_without_a_gpu(world, monkeypatch):
-    monkeypatch.setattr(world.J, "load", lambda: INV.StandIn(err=(3, 4)))
-    assert world.go("full")["no_value"] == ["judged_answer_accuracy"]
+@pytest.mark.parametrize("failed", ["two replies", "every reply", "the whole judge step"])
+def test_a_failed_judge_is_asked_again_about_the_stored_replies_and_the_model_never_runs_again(world, monkeypatch, failed):
+    """the judge-only rerun: no GPU, no adapter, no second measurement, and no reply with a verdict is sent again"""
+    class Dead(INV.StandIn):
+        def judge_majority(self, *a, **k):
+            if failed == "the whole judge step":
+                raise ConnectionError("the judge step died")
+            return dict(super().judge_majority(*a, **k), verdict="undetermined", err_count=5)
+    monkeypatch.setattr(world.J, "load", lambda: INV.StandIn(err=(3, 4)) if failed == "two replies" else Dead())
+    if failed == "the whole judge step":
+        with pytest.raises(ConnectionError):
+            world.go("full")
+    else:
+        assert world.go("full")["no_value"] == ["judged_answer_accuracy"]
+    stored, ev = world.api.files[V.STORE], list(world.ev)
+    monkeypatch.setattr(D, "launch", lambda *a, **k: pytest.fail("the model ran again"))
+    monkeypatch.setattr(V, "fetch_final", lambda *a: pytest.fail("the adapter was loaded again"))
     j = INV.StandIn()
     monkeypatch.setattr(world.J, "load", lambda: j)
-    assert world.go("score")["verdict"] == "PREDICTS GO" and len(j.seen) == 2
+    assert world.go("score")["verdict"] == "PREDICTS GO" and len(j.seen) == (2 if failed == "two replies" else 894)
+    assert world.api.files[V.STORE] == stored and world.ev == ev + ["gates", "versions"]
+    assert world.go("score")["verdict"] == "PREDICTS GO" and len(j.seen) == (2 if failed == "two replies" else 894), "a graded reply is never sent twice"
+    with pytest.raises(SystemExit, match="already read"):
+        world.go("full")
+
+
+SCORER_FILES = {"chike/judge.py", "chike/worked_equation.py", "chike/swahili_numbers.py", "scripts/check_locked_facts.py", "scripts/locked_facts.json", "scripts/qwen17/eval_scoring.py", "scripts/qwen17/eval_scoring_v21.py",
+                "scripts/qwen17/judge_dev_v22.py", "scripts/qwen17/judge_v21.py", "scripts/qwen17/score_dev_v21.py", "scripts/qwen17/score_dev_v22.py", "eval/controls/v22_dev_judge_controls.json", "eval/results/v22_dev_engine_items.json"}
+
+
+def test_the_scorer_is_the_one_the_advisor_agreed_to(tmp_path):
+    pin = _json("scripts", "qwen17", "v22_scorer_pin.json")
+    assert set(pin["files"]) == SCORER_FILES
+    code = "import sys, os; sys.path[:0] = ['scripts/qwen17', 'scripts', '.']\nimport score_dev_v22, judge_dev_v22, check_locked_facts\njudge_dev_v22.load()\n" \
+           "print([os.path.relpath(m.__file__) for m in list(sys.modules.values()) if (getattr(m, '__file__', None) or '').startswith(os.getcwd())])"
+    used = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, check=True).stdout
+    assert {x for x in re.findall(r"'([^']+)'", used.replace(os.sep, "/")) if not x.endswith("__init__.py")} <= SCORER_FILES, "a file the scorer loads is not pinned"
+    if not _json("scripts", "qwen17", "v22_stage2_pin.json")["dev_verdict"]:
+        V.require_scorer(REPO)                                                                 # after the DEV verdict the cell's own commit holds these files
+    for f in pin["files"]:
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_bytes(b"x")
+    (tmp_path / V.SCORER_PIN).write_text(json.dumps(pin), encoding="utf-8")
+    with pytest.raises(SystemExit, match="not the agreed one"):
+        V.require_scorer(str(tmp_path))
 
 
 @pytest.mark.parametrize("hole", ["pins", "key", "classifier", "nothing measured", "public"])

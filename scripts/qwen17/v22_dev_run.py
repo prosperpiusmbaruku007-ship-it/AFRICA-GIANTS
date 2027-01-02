@@ -2,7 +2,7 @@
 """THE v22 DEV CHECK on Kaggle: `main(mode, clone, pins, reads)`, called by the one cell of kaggle/RUN_V22_DEV_CHECK.md. Workers, adapter check and vLLM stack are v21's, imported.
   smoke   the whole path on v21's adapter and 12 rows of the old v20 valid file, and the judge on the invented practice items. It never opens a DEV file and uploads nothing.
   full    the FINAL v22 adapter only, by revision, weights hash and dataset; the 940 frozen items once. Everything that can be wrong is checked before the GPU is used. The measurements are stored in the private adapter repo BEFORE any number is printed, and a second full run refuses.
-  score   no GPU: scores the stored measurements again (the judge failed, or a person has read the PARTIAL replies). Judge verdicts are stored too and never asked twice.
+  score   THE JUDGE-ONLY RERUN. No GPU, no adapter, no reply: it reads the stored replies, asks the judge only about those without a verdict, and scores. For a judge API that failed, or after the DEV reviewer session has read the PARTIAL replies.
 PRINTS totals, bars and ids, never a question, a fact or a reply. The PARTIAL replies that need a person go to READ_FILE in the private adapter repo, without the running score.
 ENGINE ANSWERS: the production router runs over every writer item here; the ids it answers without the model must be the committed ones, and they are counted apart. Importing this file does nothing (R40)."""
 import json
@@ -23,7 +23,16 @@ ENGINE, INDEX = "eval/results/v22_dev_engine_items.json", "scripts/v22_index_fin
 ADAPTER = {"repo": "prospAprospA007/africa-giants-adapter-v22", "subdir": "adapter_v22"}
 SMOKE_ADAPTER = {"repo": "prospAprospA007/africa-giants-adapter-v21", "subdir": "adapter_v21", "revision": "0a7bb1c3d7782880e02ad2791f78503aa9845ef7", "weights": "41a949549fbedbd28d1a2a96a146f00f0f882992e7a2d555cf45182de07663e6"}
 STORE, JUDGED, REPORT, READ_FILE = ("dev_check_v22/%s.json" % n for n in ("measurements", "judged", "report", "partial_to_read"))
+SCORER_PIN = "scripts/qwen17/v22_scorer_pin.json"
 NEED = ("dev_frozen_sha256", "second_shape_sha256", "adapter_revision", "adapter_weights_sha256", "dataset_sha256")
+
+
+def require_scorer(repo):
+    """the scorer, the judge and everything they read are the files the advisor agreed to, or a refusal"""
+    pin = D._json(os.path.join(repo, SCORER_PIN))
+    bad = sorted(f for f, h in pin["files"].items() if not os.path.exists(os.path.join(repo, f)) or D.file_sha(os.path.join(repo, f)) != h)
+    if bad or not pin["files"] or not pin["agreed"]:
+        raise SystemExit("REFUSED: the scorer is not the agreed one: %s" % bad)
 
 
 def load_dev(repo, pins):
@@ -117,7 +126,7 @@ def score_and_report(repo, items, second, texts, engine, meas, store, key, tier2
     if res["to_read"]:
         by = {S.pid(i, k): i for i in S.pop(items, "partial_pass_rate") for k in i["shown_keys"]}
         store.put([{"id": p, "question": by[p]["question"], "must_be_answered": by[p]["values"], "must_be_named_as_missing": by[p]["missing_part"], "reply": S.S.answer_of(meas["replies"][p])[1], "verdict": ""} for p in res["to_read"]], READ_FILE)
-        say("%d PARTIAL replies wait for a person in the private file %s/%s" % (len(res["to_read"]), ADAPTER["repo"], READ_FILE))
+        say("%d PARTIAL replies wait for the DEV reviewer session in the private file %s/%s" % (len(res["to_read"]), ADAPTER["repo"], READ_FILE))
     return res
 
 
@@ -130,6 +139,7 @@ def main(mode, clone, pins, reads=None):
     import v22_gates
     assert mode in ("smoke", "full", "score"), mode
     v22_gates.require_all(clone)
+    require_scorer(clone)
     real = mode != "smoke"
     empty = [k for k in NEED if not re.fullmatch(r"[0-9a-f]{%d}" % (40 if k == "adapter_revision" else 64), pins.get(k) or "")] if real else []
     if empty:

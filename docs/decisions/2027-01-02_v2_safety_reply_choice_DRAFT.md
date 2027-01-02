@@ -1,6 +1,6 @@
 # DRAFT, NOT APPLIED: how Chike chooses the two new safety replies in v2
 
-**For the founder and the advisor, 2027-01-02.** Nothing here is wired or deployed. It may be applied only after stage 2, with the founder's recorded approval and the GO for the full v2 change. It adds no new wording: every sentence below was approved on 2026-12-09 or 2027-01-02.
+**For the founder and the advisor, 2027-01-02.** Nothing here is wired or deployed. It may be applied only after stage 2, with the founder's recorded approval and the GO for the full v2 change. **Agreed by the founder with the advisor on 2027-01-02, for after stage 2:** the fix of the word check (section 7, point 3) and the fresh test list (section 5, point 2), written by a fresh session. The other choices in section 7 wait until after stage 2. It adds no new wording: every sentence below was approved on 2026-12-09 or 2027-01-02.
 
 ## 1. The choice
 It runs only after the message was already read as `emergency` or `self_harm`. So it can never turn an ordinary question into a safety reply.
