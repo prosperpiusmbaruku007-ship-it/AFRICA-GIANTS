@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 
 import pytest
@@ -46,8 +47,9 @@ def test_r50_is_drawn_from_train_only(world):
 
 
 def test_sheets_that_hold_verdicts_are_never_drawn_over():
-    with pytest.raises(SystemExit, match="verdicts are written"):
-        M.main()
+    """in its own process: main() switches the DEV-read guard on for good, and that guard may not stay on for the tests that follow here"""
+    p = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "qwen17", "make_v21_g2_sheets.py")], capture_output=True, text=True, encoding="utf-8")
+    assert p.returncode == 1 and "REFUSED: verdicts are written" in p.stderr
 
 
 def test_no_verdict_is_filled_in_by_the_script(world):

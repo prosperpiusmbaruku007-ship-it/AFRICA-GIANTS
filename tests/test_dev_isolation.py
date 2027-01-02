@@ -63,3 +63,21 @@ def test_the_finder_and_the_stop_fire_on_a_planted_breach():
             "for f in (lambda: open(%r), lambda: io.open(%r), lambda: pathlib.Path(%r).read_text()):\n    try:\n        f()\n    except D.DevRead:\n        n += 1\nprint('stopped', n)") % ((Q, os.path.join(REPO, "CLAUDE.md")) + (os.path.join(REPO, "eval", "dev_v21", "nothing.json"),) * 3)
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert r.stdout.strip() == "stopped 3", r.stderr
+
+
+def _guarded_mains_called_in(src, guarded):
+    """the names of guarded builders whose main() a test source calls inside its own process"""
+    tree = ast.parse(src)
+    names = {a.asname or a.name: a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    return [names[n.func.value.id] for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "main" and isinstance(n.func.value, ast.Name) and names.get(n.func.value.id) in guarded]
+
+
+def test_no_test_switches_the_guard_on_in_its_own_process():
+    """it cannot be switched off again, so the tests after it in the same process would be refused their DEV files (found 2027-01-02 by the push gate)"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    folder = os.path.join(os.path.dirname(here), "scripts", "qwen17")
+    read = lambda p: open(p, encoding="utf-8").read()                                          # noqa: E731
+    guarded = {f[:-3] for f in os.listdir(folder) if f.endswith(".py") and "forbid_dev()" in read(os.path.join(folder, f))} - {"dev_isolation"}
+    assert len(guarded) >= 10 and _guarded_mains_called_in("import make_v21_g2_sheets as M\nM.main()", guarded) == ["make_v21_g2_sheets"]
+    bad = {f: x for f in os.listdir(here) if f.startswith("test_") and f.endswith(".py") for x in [_guarded_mains_called_in(read(os.path.join(here, f)), guarded)] if x}
+    assert not bad, bad
