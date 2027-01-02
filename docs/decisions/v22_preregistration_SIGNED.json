@@ -1,0 +1,8 @@
+{
+ "signed_by": "founder",
+ "date": "2027-01-02",
+ "file": "docs/decisions/2026-12-31_v22_preregistration_DRAFT.md",
+ "sha256": "35d5ed58ba176efbfdfb3375a7a7f4fbdbd4b1a928729fa3d78baaa7d1568405",
+ "dataset_sha256": "f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd",
+ "words": "I sign the v22 pre-registration, sha256 35d5ed58ba176efbfdfb3375a7a7f4fbdbd4b1a928729fa3d78baaa7d1568405, dataset f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd. The advisor checked the text and the one-row diff."
+}

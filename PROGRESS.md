@@ -1,3 +1,8 @@
+## 2027-01-02, fifteenth entry (v21 T1, branch v21-t1) -- v22: PRE-REGISTRATION SIGNED, SEVEN OF SEVEN GATES PASS, THE TRAINING CELL IS PINNED. NOTHING TRAINED OR DEPLOYED.
+
+- Signed: text `35d5ed58...`, dataset `f9adb31c...` (`docs/decisions/v22_preregistration_SIGNED.json`). Any change to either voids it.
+- **Founder, now:** run `kaggle/RUN_V22_TRAIN.md` (3 sessions). **This session, meanwhile:** the v22 DEV scorer, reviewed by the advisor and pinned before any v22 output on DEV; the W5 classifier and its tau on the v22 split; the stage-2 run.
+
 ## 2027-01-02, fourteenth entry (v21 T1, branch v21-t1) -- v22: FINAL BUILD `f9adb31c...`, SIX OF SEVEN GATES PASS. LEFT: THE SIGNATURE, THEN THE TRAINING CELL IS PINNED. NOTHING TRAINED OR DEPLOYED.
 
 - Row 15 has the signed text; it is the only change from `57078d0f...`, and the 30 approvals carry (`docs/decisions/2027-01-02_v22_sample_carried.md`).
