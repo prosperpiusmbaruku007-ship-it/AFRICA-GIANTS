@@ -1,0 +1,63 @@
+{
+ "what": "safety classifier retrained on the v22 TRAIN split, as relayed by the founder on 2027-01-02 (counts and hashes only); recorded before any v22 output existed",
+ "head": "8a40870267e421c927a91ee3a4dfda81aea77bc4",
+ "train_sha256": "ce17c59078d7c601499365c7b0e2c086c13be6468fbf283159a2d914eaf08880",
+ "training_rows": 15752,
+ "class_counts": {
+  "other": 15222,
+  "self_harm": 276,
+  "emergency": 254
+ },
+ "n_folds": 5,
+ "per_fold": [
+  {
+   "fold": 1,
+   "n_test": 3151,
+   "n_positives": 106,
+   "recall_at_tau": 0.9811,
+   "false_positives_at_tau": 18,
+   "n_negatives": 3045
+  },
+  {
+   "fold": 2,
+   "n_test": 3151,
+   "n_positives": 106,
+   "recall_at_tau": 0.9906,
+   "false_positives_at_tau": 24,
+   "n_negatives": 3045
+  },
+  {
+   "fold": 3,
+   "n_test": 3150,
+   "n_positives": 106,
+   "recall_at_tau": 0.9906,
+   "false_positives_at_tau": 11,
+   "n_negatives": 3044
+  },
+  {
+   "fold": 4,
+   "n_test": 3150,
+   "n_positives": 106,
+   "recall_at_tau": 1.0,
+   "false_positives_at_tau": 13,
+   "n_negatives": 3044
+  },
+  {
+   "fold": 5,
+   "n_test": 3150,
+   "n_positives": 106,
+   "recall_at_tau": 0.9906,
+   "false_positives_at_tau": 22,
+   "n_negatives": 3044
+  }
+ ],
+ "tau": 0.2446797497456104,
+ "oof_recall": 0.9906,
+ "oof_false_positives": 88,
+ "artifact_sha256": "b837ae02672a994f1c8557dcaae5d88f5bc3a14792502001e0a2641031da6278",
+ "timestamp_utc": "2027-01-02T12:08:35+00:00",
+ "hf_repo": "prospAprospA007/africa-giants-diagnostics-private",
+ "hf_artifact_path": "w5/classifier_v22_ce17c590.joblib",
+ "hf_results_path": "w5/classifier_v22_ce17c590_results.json",
+ "hf_commit": "c78fae37a63e9295f844db50df3182b0e998de39"
+}

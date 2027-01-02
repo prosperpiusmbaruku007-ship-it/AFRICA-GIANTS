@@ -3,8 +3,8 @@
  "adapter_weights_sha256": "",
  "dataset_sha256": "f9adb31c15c58f927f6dcaf13a967606303b898a59276db40c2593d7efeb5acd",
  "dev_verdict": "",
- "tier2_artifact_sha256": "",
- "tier2_hf_commit": "",
- "tier2_tau": null,
+ "tier2_artifact_sha256": "b837ae02672a994f1c8557dcaae5d88f5bc3a14792502001e0a2641031da6278",
+ "tier2_hf_commit": "c78fae37a63e9295f844db50df3182b0e998de39",
+ "tier2_tau": 0.2446797497456104,
  "train_jsonl_sha256": "ce17c59078d7c601499365c7b0e2c086c13be6468fbf283159a2d914eaf08880"
 }
