@@ -1,0 +1,60 @@
+{
+ "hits": [
+  {
+   "jaccard": 0.52,
+   "question_sha": "05523dad8e78ff9a",
+   "row": "v22_306d116fd6ab",
+   "run8": true,
+   "sealed_id": "a051"
+  },
+  {
+   "jaccard": 0.57,
+   "question_sha": "48f060d19ce94734",
+   "row": "v21_06ab920c1e7f",
+   "run8": true,
+   "sealed_id": "a089"
+  },
+  {
+   "jaccard": 0.32,
+   "question_sha": "c1ee9bc3adec1737",
+   "row": "v21_7d1f4bee5dd2",
+   "run8": true,
+   "sealed_id": "a077"
+  },
+  {
+   "jaccard": 0.45,
+   "question_sha": "d11491f6a429f031",
+   "row": "v21_a8a0a9fef25f",
+   "run8": true,
+   "sealed_id": "a065"
+  },
+  {
+   "jaccard": 0.41,
+   "question_sha": "df5b2dd07a509b75",
+   "row": "v21_0f9cc10cf97c",
+   "run8": true,
+   "sealed_id": "a261"
+  },
+  {
+   "jaccard": 0.6,
+   "question_sha": "f7b3df7d67f99c8e",
+   "row": "v21_fc78f3a05873",
+   "run8": true,
+   "sealed_id": "a134"
+  },
+  {
+   "jaccard": 0.62,
+   "question_sha": "f80176d773eab0ff",
+   "row": "v22_1a0ce6f8d968",
+   "run8": true,
+   "sealed_id": "a015"
+  }
+ ],
+ "pin": "25c8a36386ac42edc3b67e6d84b68f2532e90bfa",
+ "questions_checked": 15256,
+ "questions_sha256": "ee7a4f167fa4a3d61df5fcfd7667fe542a00a0ec6d26c36fd5eea0e8678c8f9b",
+ "rule": "word-set Jaccard >= 0.7 or a shared run of 8 words",
+ "sealed_items": 400,
+ "status": "ok",
+ "what": "v22 training questions against the sealed v21 set"
+}
