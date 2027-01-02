@@ -1,7 +1,11 @@
 ## 2027-01-02, sixteenth entry (v21 T1, branch v21-t1) -- v22: SESSION 1 IS QUEUED; THE DEV SCORER IS WRITTEN AND WAITS FOR THE ADVISOR. NOT PINNED. NO v22 OUTPUT READ.
 
 - **Advisor, now:** read `docs/review/v22_dev_scorer.md` (block-to-bar table, judge, tests, six points to agree).
-- **Then, in the founder's order:** the DEV check cell; the W5 classifier; stage 2; the v2 system draft; the GPU plan. The second shape check still needs its facts from one short CPU cell.
+- **Founder, now (CPU, no GPU cost):** `kaggle/RUN_V22_W5_CLASSIFIER.md` and `kaggle/RUN_V22_SECOND_SHAPE.md`.
+- **Written, not pinned:** the DEV check cell (`kaggle/RUN_V22_DEV_CHECK.md`); it waits for the scorer, both CPU results and the final adapter.
+- **Stage 2:** the v22 SMOKE notebook is ready (`kaggle/RUN_V22_STAGE2.md`, about 25 GPU minutes, after training). The real one refuses to be written until every pin is there and the DEV gate PREDICTS GO.
+- **v2 safety replies:** draft only (`docs/decisions/2027-01-02_v2_safety_reply_choice_DRAFT.md`), three points open. Found: today's word check misses "nimemeza vidonge vingi" when the model is down.
+- **GPU plan by quota weeks:** `docs/review/v22_gpu_plan.md`.
 
 ## 2027-01-02, fifteenth entry (v21 T1, branch v21-t1) -- v22: PRE-REGISTRATION SIGNED, SEVEN OF SEVEN GATES PASS, THE TRAINING CELL IS PINNED. NOTHING TRAINED OR DEPLOYED.
 
