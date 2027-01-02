@@ -554,17 +554,6 @@
    ]
   },
   {
-   "card": "v22_306d116fd6ab",
-   "checks": [
-    "A17_reply_claims_grounded_in_shown_facts"
-   ],
-   "digest": "c2ff75437c72cd817a9157fff78857adf12f594ccfaebd4058c5cbd0d71a08df",
-   "rows": [
-    "v22_306d116fd6ab",
-    "v22_e50802438a09"
-   ]
-  },
-  {
    "card": "v22_0b7830a73686",
    "checks": [
     "A10_qualifier_honoured",
@@ -789,18 +778,6 @@
    "digest": "e0864ba7b7e81a1df11f8e4bfe320910df98428a95653062f7c2ad970790e0ff",
    "rows": [
     "v22_088b7811667c"
-   ]
-  },
-  {
-   "card": "v22_1a0ce6f8d968",
-   "checks": [
-    "A10_qualifier_honoured",
-    "A17_reply_claims_grounded_in_shown_facts"
-   ],
-   "digest": "937fc5eaf1270fef6b0f617483b566028f8ba0c16a3180cadd1194159ad1903e",
-   "rows": [
-    "v22_1a0ce6f8d968",
-    "v22_ce989df65f4b"
    ]
   },
   {

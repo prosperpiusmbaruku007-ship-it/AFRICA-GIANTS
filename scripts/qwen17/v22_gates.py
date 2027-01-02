@@ -70,15 +70,17 @@ def dataset(repo=None):
 
 
 def sealed(repo=None):
-    """every question of the BUILT file is among the questions the cell compared, and none was too close."""
+    """every question of the BUILT file is among the questions the cell compared, and none of them is one it found too close (founder, 2027-01-02: those leave training, the sealed items stay)."""
     import v22_sealed_overlap as SO
     d, want = _json(SEALED, repo), _json("docs/v22_new_rows/sealed_questions.json", repo)
     if SO.sha_of(want["hashes"]) != want["sha256"] or SO.problems(d, want):
         return "the relayed result is not of the listed questions"
-    if d["hits"]:
-        return "%d questions are too close to the sealed set" % len(d["hits"])
     with io.open(_p(DATASET + "/train.jsonl", repo), encoding="utf-8") as f:
-        new = set(SO.by_hash(map(json.loads, f))) - set(want["hashes"])
+        built = set(SO.by_hash(map(json.loads, f)))
+    near = built & {h["question_sha"] for h in d["hits"]}
+    if near:
+        return "%d questions of the built file are too close to the sealed set" % len(near)
+    new = built - set(want["hashes"])
     return "%d questions of the built file were not compared" % len(new) if new else ""
 
 

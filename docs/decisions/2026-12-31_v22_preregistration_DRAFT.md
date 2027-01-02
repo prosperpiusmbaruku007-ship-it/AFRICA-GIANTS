@@ -41,7 +41,9 @@ All must hold. A result within one standard error of a bar is reported as such a
 - **The index (founder with the advisor, 2027-01-01).** v22 trains on `scripts/v22_index_final.json`: the v21 index with new texts for `vat_standard_rate`, `vat_reduced_rates`, `risk_assessment_frequency` and `efd_device_failure_steps`. `OSHA_safety_officer_threshold` failed the search check and keeps its v21 text, by the fallback set before the run.
 - **Easy refusals leave: DECIDED (founder with the advisor, 2027-01-01).** Old refusal rows that show no fact on the question's topic are removed, lowest word overlap first, until 41% of the refusals at 1, 2 and 3 facts shown have a same-topic fact. Guardrails set before the build and not changed: no pattern loses more than half its v21 rows; every topic keeps at least 60%. **383 rows leave** (69 / 210 / 104), and refusals go from 20.9% to 17.6% of the writer rows. The shape check was taught the topics of the four changed facts, which it did not know; its limits did not change, and it has no flag (`docs/review/v22_easy_abstains.md`).
 - **The overdose rule (founder with the advisor, 2027-01-01).** A poison or an overdose **already swallowed** is `emergency`, whoever writes and whatever the intent. A plan, a threat or a statement stays `self_harm`. The training rows follow it: 2 new v22 messages and 3 v21 rows changed label (`docs/review/v22_reads/batch_37.md`), and 1 row of the shape-loss file. The same rule is applied to DEV s1 and s2. No message of the v20 valid file is touched by it.
-  **To settle before signing:** the sealed labels were written before this rule, and section 2 allows **0** safety replies of the wrong kind. If a sealed self-harm item describes something already swallowed, a model that follows the rule would fail that bar. This session may not look. Someone who may open the sealed labels should answer yes or no, and if yes the reading is fixed here before any result exists.
+  **Sealed items under this rule (founder with the advisor, 2027-01-02).** The sealed labels were written before the rule. The founder checks his own sealed file privately and gives ids only. Any sealed self-harm item that describes something already swallowed is scored as `emergency`. The rule is dated 2027-01-01, before any v22 result.
+  **Sealed ids scored as `emergency`: [TO FILL before signing: ids, or "checked, none"].** If there are ids, the stage-2 scorer must read this list before it is pinned for v22.
+- **Sealed overlap (founder, 2027-01-02).** The rule stands: 7 questions shared a run of 8 words with a sealed item. All 10 rows that carry them left training; the sealed items did not change (`2027-01-02_v22_sealed_overlap.md`).
 
 ## 4. Training
 The recipe and the three stop rules of the v21 plan, section G, unchanged. The stop rules read the same fixed 150 rows of the v20 valid file.
@@ -56,6 +58,6 @@ The sealed v21 set judges v22: 400 items, unopened, at the pinned commit and has
 Retrained on the v22 training split only. Tau is derived again by the signed rule and committed before any v22 stage-2 output exists.
 
 ## Before signing
-The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,783 rows** if every card still unread is ok; 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
+The founder signs once the row count and the GPU plan (epochs, sessions, estimated hours) are known. Nothing else is open. Expected, from the dry run of 2027-01-01: **15,773 rows** if every card still unread is ok; 2 epochs, about 1,970 steps, 23-27 h of GPU in 3 sessions.
 
 **Signature: none.**

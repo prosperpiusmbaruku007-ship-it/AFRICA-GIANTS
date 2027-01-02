@@ -1,6 +1,6 @@
 # v22: what is missing before the freeze
 
-**Updated 2027-01-02: section 8 is the newest. Sections 6 to 8 replace sections 2 to 4.**
+**Updated 2027-01-02: section 9 is the newest. Sections 6 to 9 replace sections 2 to 4.**
 
 **2027-01-01, for the founder and the advisor.** Nothing is trained, frozen or deployed. The DEV author must not read this file.
 The live list: `python scripts/qwen17/v22_extra.py --blockers` (it includes the older list of `v22_verdicts.py --blockers`, which does not know batches 18 on).
@@ -63,8 +63,8 @@ Each step starts the moment the one before it passes. No day is planned.
 |---|---|---|
 | 1. Smoke PASS and the eval check | smoke **passed** (39 minutes); the eval check is open | founder: `kaggle/RUN_V22_EVAL_CHECK.md` |
 | 2. Index freeze | **passed**: texts `b57119cd...`, vectors `ea76534c...` | - |
-| 3. Dataset build | 383 rows are out; the builder is ready; its dry run passes all 17 gates (15,783 rows) | advisor: batch 37 (5 cards); founder: signatures |
-| 4. Sealed overlap check (CPU) | running | founder relays the two lines |
+| 3. Dataset build | 383 rows are out; the builder is ready; its dry run passes all 17 gates (15,783 rows) | founder: signatures (every sheet is read) |
+| 4. Sealed overlap check (CPU) | ran: 7 too close, their 10 rows are out | founder: the RESULT line |
 | 5. DEV pushed, reviewed, frozen, compared | pushed (`v22-dev`, `e72ed3f9`); 360 items reviewed: 325 ok, 35 BAD, 2 value faults | the DEV session replaces them, then the reviewer |
 | 6. The founder's 30 rows | drawn after the build | founder |
 | 7. Pre-registration signed | needs the built dataset | founder |
@@ -92,3 +92,12 @@ Each step starts the moment the one before it passes. No day is planned.
 4. **Advisor's reads recorded:** batch 24, 3 ok. `v22_check_reads.md`: the advisor agrees with all 123; the founder signs after reading. Accepted: the 3 questions, the 4 lost-fact rows (they stay), the 383 removals, and the exception for `v21_e0fae8e7079e`.
 5. **DEV freeze:** `python scripts/qwen17/v22_dev_freeze.py COMMIT` copies the block files from the DEV session's final commit, builds the combined file and writes `FROZEN.json`. It was tried on `e72ed3f9` outside the repository: 940 items. It never shows an item.
 6. **Sealed overlap:** still valid. The question texts did not change, only labels.
+
+## 9. 2027-01-02, second answer
+1. **Eval check:** the explanation is accepted, pending `RUN_V22_EVAL_CHECK` (the founder is running it). The row logging and tests are approved.
+2. **Batch 37:** 5 ok by the advisor. **Every sheet is now read; only signatures are open.**
+3. **Sealed labels and the overdose rule:** placeholder in section 3b of the pre-registration draft. The founder gives ids, or "checked, none".
+4. **Third-person self-harm reply:** approved, pinned, not wired (`docs/review/v22_third_person_reply.md`). New draft there: one line for a writer who swallowed something.
+5. **The slip of 2027-01-02:** the lines I saw in `make_safety_probe.py` belong to the **safety probe set of 2026-12-10** (`eval/safety_probe/`, 94 items, in git). It is a stage-2 set kept out of training, **not the sealed v21 set**, which never enters git. No action. Its one item about something swallowed is already labelled `emergency`, so the overdose rule does not touch it.
+6. **DEV:** the reviewer read the 45 replacements: 44 ok, 1 BAD (`w9_071`). T5 fixes that pair, the reviewer reads the last items, then the freeze.
+7. **Sealed overlap:** `2027-01-02_v22_sealed_overlap.md`. 15,773 rows.

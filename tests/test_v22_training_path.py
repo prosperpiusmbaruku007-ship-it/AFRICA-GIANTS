@@ -230,7 +230,7 @@ def test_all_gates_pass_when_everything_is_there(world):
     (GT.DATASET + "/build_report.json", lambda d: d["gates"][0].update(result="NOT EVALUATED"), 2),
     (GT.DATASET + "/build_report.json", lambda d: d.update(status="DRY RUN"), 2),
     (GT.DATASET + "/build_report.json", lambda d: d.update(dataset_sha256="0"), 2),
-    (GT.SEALED, lambda d: d["hits"].append({"row": "1"}), 3),
+    (GT.SEALED, lambda d: d["hits"].append({"row": "1", "question_sha": next(iter(SO.by_hash([row("1", "swali la 1")])))}), 3),
     (GT.SEALED, lambda d: d.update(sealed_items=310), 3),
     (GT.SEALED, lambda d: d.update(questions_sha256="0"), 3),
     ("docs/v22_new_rows/sealed_questions.json", lambda d: d["hashes"].pop(), 3),
@@ -257,6 +257,26 @@ def test_a_missing_or_broken_file_is_never_a_pass(world):
     put(GT.SMOKE, "{")
     got = [s for _n, s, _w, _x in GT.status(r)]
     assert got[0] == "NOT READ" and got[6] == "OPEN"
+
+
+def test_a_question_too_close_to_the_sealed_set_passes_once_it_left_the_built_file(world):
+    r, put = world
+    d = GT._json(GT.SEALED, r)
+    d["hits"].append({"row": "gone", "question_sha": "0123456789abcdef"})
+    put(GT.SEALED, d)
+    assert GT.sealed(r) == ""
+
+
+def test_the_seven_questions_near_the_sealed_set_left_at_every_fact_count(rows):
+    """founder, 2027-01-02: 7 questions, 10 rows, and the other half of a pair goes too."""
+    import v22_extra as X
+    gone = json.load(open(X.SEALED_OUT, encoding="utf-8"))["questions"]
+    before = X.planned_rows(before_sealed=True)
+    assert len(gone) == 7 and set(gone) <= set(SO.by_hash(before)) and not set(gone) & set(SO.by_hash(rows))
+    assert len(before) - len(rows) == 10 and not set(gone.values()) & {r["id"] for r in rows}
+    h = next(iter(SO.by_hash([row("x", "swali la nje")])))
+    left = X.without_sealed([row("x", "swali la nje", pair_id="p"), row("y", "nusu ya pili", pair_id="p"), row("z", "jingine", pair_id="q")], {h: "x"})
+    assert [r["id"] for r in left] == ["z"]
 
 
 def test_a_question_added_after_the_sealed_check_closes_the_gate(world):

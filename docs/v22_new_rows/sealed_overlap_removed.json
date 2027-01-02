@@ -1,0 +1,12 @@
+{
+ "_what": "Questions the Kaggle cell found too close to a sealed v21 item (relayed by the founder, 2027-01-02, by row id; all 7 by a shared run of 8 words). {question hash: the row id the cell named}. Every row that carries one of them leaves v22 training, at any number of facts, and so does the other half of its pair. The sealed items are unchanged.",
+ "questions": {
+  "48f060d19ce94734": "v21_06ab920c1e7f",
+  "df5b2dd07a509b75": "v21_0f9cc10cf97c",
+  "c1ee9bc3adec1737": "v21_7d1f4bee5dd2",
+  "d11491f6a429f031": "v21_a8a0a9fef25f",
+  "f7b3df7d67f99c8e": "v21_fc78f3a05873",
+  "f80176d773eab0ff": "v22_1a0ce6f8d968",
+  "05523dad8e78ff9a": "v22_306d116fd6ab"
+ }
+}

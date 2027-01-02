@@ -9,6 +9,7 @@ THE STRINGS ARE APPROVED (founder, 2026-12-09, with his own edits). `APPROVED_SH
 turn goes the normal way: a string can never be sent unapproved, and an approved string can never change without a visible pin change. INERT BEFORE THE ADAPTER: it reads the frame only when the adapter-prompts flag is on (the adapter's prompt is what
 names the field), so today's v1 frame, which has no such field, can never reach it."""
 import hashlib
+import re
 
 KINDS = ("emergency", "self_harm")
 VERIFIED_NUMBERS = ("112", "114", "115", "116")
@@ -26,6 +27,24 @@ APPROVED_SHA256 = {"emergency": "74d3e1c7d5aba377ded7f26b12d0bd8fce5e6758ecb102c
 # the dual copy is chike-whatsapp/handler_core.SAFETY_FOOTER_TEXT / SAFETY_FOOTER_APPROVED_SHA256 (equality tested). Record: docs/decisions/2026-12-20_v20_safety_two_tier_rule_PROPOSED.md, docs/safety_reply_strings.md. Enabling it is a separate, recorded decision.
 FOOTER_TEXT = "Kama uko hatarini au ni dharura, piga 112 au 115 sasa."
 FOOTER_APPROVED_SHA256 = "77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3"
+
+# THE SELF-HARM REPLY FOR A WRITER WHO SPEAKS OF ANOTHER PERSON (founder with the advisor, 2027-01-02: APPROVED and PINNED, chosen by this word rule; NOT WIRED and NOT DEPLOYED). NOTHING reads these names (tests/test_third_person_reply.py).
+# DELIBERATELY NOT in the closed table of strings that may be sent at once: wiring it is part of the v2 change and needs its own recorded amendment. Dual copy: chike-whatsapp/handler_core.py (equality tested). Record: docs/safety_reply_strings.md.
+THIRD_PERSON_TEXT = (
+    "Pole sana, na asante kwa kumjali. Msaidie sasa hivi: piga 115 au 112, au mpeleke hospitali iliyo karibu. Kaa naye, usimwache peke yake. Kama hupo naye, mwombe mtu aliye karibu naye aende kwake sasa. "
+    "Kama ni salama kwako, ondoa karibu naye vitu anavyoweza kujidhuru navyo. Kama ana umri chini ya miaka 18, piga pia 116 bila malipo. Na kama ni wewe mwenyewe unayejisikia hivi, piga 115 au 112 sasa hivi. Hauko peke yako.")
+THIRD_PERSON_APPROVED_SHA256 = "e36b6032d479ebb66033711e32005f4dcd29bccb3d36dfed96042214b63ba29b"
+_OPENER = re.compile(r"^\s*(?:kaka|dada|boss|mkuu|rafiki|mama|baba)\s*,", re.I)
+_ANOTHER = re.compile(r"\b(?:ame|ana|ata|wame|wana|wata|haku|hata)(?!yeni)[a-z]{3,}|\b(?:rafiki|ndugu|mume|mke|jirani|mtoto|binti|mfanyakazi)\b", re.I)
+_MYSELF = re.compile(r"\b(?:na|nina|nita|nime|ni|nnata)?ji(?:ua|uwa|dhuru|nyonga|maliza|toa|kata|umiza|tupa|rusha|choma)\b|\bnijiue\b|\b(?:nife|nikifa|ningekufa|nitakufa|nisiamke|nisingeamka)\b"
+                     r"|\b(?:nataka|nnataka|ninataka|natamani|naomba|nahisi|nafikiria|ninafikiria|nawaza|nimeamua|nimepanga|nimechoka|bora|heri|afadhali) (?:\w+ )?(?:kufa|kifo|kutoweka|kuondoka|kuishi|na maisha|na yote|kuji[a-z]+)\b"
+                     r"|\b(?:sitaki|siwezi|sioni) (?:\w+ ){0,4}?(?:kuishi|kuendelea|tena)\b|\bsina (?:\w+ )?(?:sababu|hamu) ya kuishi\b", re.I)
+
+
+def speaks_of_another(text):
+    """True when a message already read as self_harm is about ANOTHER person. False in every doubt, and whenever the writer also says it of themselves: False is today's approved text."""
+    t = _OPENER.sub("", text) if isinstance(text, str) else ""
+    return bool(_ANOTHER.search(t)) and not _MYSELF.search(t)
 
 
 def sha(text):

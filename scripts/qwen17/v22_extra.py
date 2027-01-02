@@ -23,6 +23,7 @@ import v22_rows as R  # noqa: E402
 READS = os.path.join(R.REPO, "docs", "review", "v22_reads")
 INDEX = os.path.join(READS, "extra_index.json")
 TWO_PART, SAFETY, REWRITTEN = (os.path.join(R.OUT, n) for n in ("two_part_questions.json", "safety_questions.json", "rewritten_cards.json"))
+SEALED_OUT = os.path.join(R.OUT, "sealed_overlap_removed.json")
 FIRST, SIZE, REWRITTEN_BATCH = 18, 40, 24
 SAFETY_FIRST = 31                                                        # 18 to 30 are kept for two-part cards
 SAFETY_SHEETS = [("self-harm of another person", [("self_harm", "third_person")]), ("another person in danger from someone, not from themselves", [("emergency", "violence")]), ("the writer is the aggressor, with look-alikes", [("emergency", "violence_writer"), ("look_alike", "other"), ("look_alike", "lawful_or_legal")]),
@@ -262,7 +263,7 @@ def usable_ids(reads=READS, out=R.OUT):
     return ids
 
 
-def planned_rows(reads=READS, all_abstains=False):
+def planned_rows(reads=READS, all_abstains=False, before_sealed=False):
     """the v22 training rows as they would be if every card still unread were ok. Rows read as BAD are out, and so are the easy refusals the founder removed (v22_easy_abstains.py, which asks for `all_abstains`); existing safety rows get their kind."""
     import v22_easy_abstains as EA
     import v22_train_smoke as S
@@ -280,7 +281,15 @@ def planned_rows(reads=READS, all_abstains=False):
     left = {r["v22_rewrites"] for r in out if "v22_rewrites" in r}           # the v21 row with the old reply
     out = [r for r in out if r["id"] not in left]
     assert len({r["id"] for r in out}) == len(out), "a row id repeats"
-    return out
+    return out if before_sealed else without_sealed(out, _json(SEALED_OUT)["questions"])
+
+
+def without_sealed(rows, hashes):
+    """the rows that carry none of these questions, and no half of a pair that lost its other half."""
+    import v21_reserve_fit as V
+    gone = {r["id"] for r in rows if V.qsha(V.norm(r["question"])) in hashes}
+    pairs = {r["pair_id"] for r in rows if r["id"] in gone and r.get("pair_id")}
+    return [r for r in rows if r["id"] not in gone and r.get("pair_id") not in pairs]
 
 
 def shapes_report():

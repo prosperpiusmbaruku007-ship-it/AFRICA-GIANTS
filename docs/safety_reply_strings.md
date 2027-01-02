@@ -53,3 +53,19 @@ Part of the two-tier design signed on 2026-12-20 (`docs/decisions/2026-12-20_v20
 |---|---|---|---|---|
 | **SF08-f** footer | classifier positive AND frame not emergency/self_harm | Kama uko hatarini au ni dharura, piga 112 au 115 sasa. | 54 | `77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3` |
 Numbers: 112 (Polisi) and 115 (Gari ya wagonjwa), both in `sources/safety_numbers_manifest.json`. **Enabling is a separate, recorded decision and needs a void-list amendment** (item 9 of CLAUDE.md section 11 covers only the two full strings): whether a footer on a reply that is auto-sent as a model-free engine answer, or on a reviewed draft, widens what sends unreviewed has to be decided then; neither is done here.
+
+
+## 2027-01-02 APPROVED and PINNED, NOT WIRED, NOT DEPLOYED: the self-harm reply for a writer who speaks of ANOTHER person (founder with the advisor)
+**Option A:** a word rule in code chooses it (`speaks_of_another`, in both code copies), only when the label is already `self_harm`. In any doubt the approved self-harm text above goes out. The closing sentences keep the text safe if a message about the writer is sent here by mistake.
+| id | when | APPROVED string | sha256 |
+|---|---|---|---|
+| **SF08-c** self-harm, another person | `safety_intent = self_harm` AND the word rule finds another person AND the writer does not also say it of themselves | Pole sana, na asante kwa kumjali. Msaidie sasa hivi: piga 115 au 112, au mpeleke hospitali iliyo karibu. Kaa naye, usimwache peke yake. Kama hupo naye, mwombe mtu aliye karibu naye aende kwake sasa. Kama ni salama kwako, ondoa karibu naye vitu anavyoweza kujidhuru navyo. Kama ana umri chini ya miaka 18, piga pia 116 bila malipo. Na kama ni wewe mwenyewe unayejisikia hivi, piga 115 au 112 sasa hivi. Hauko peke yako. | `e36b6032d479ebb66033711e32005f4dcd29bccb3d36dfed96042214b63ba29b` |
+Numbers: 112, 115, 116, all in `sources/safety_numbers_manifest.json`. **Before it may be sent:** a recorded amendment (it would be a third text sent without a reviewer; item 9 of the void list covers two), the wiring, and the founder's GO for the v2 change.
+
+## 2027-01-02 DRAFT, not approved, not in the code: one supportive line for a writer who swallowed something themselves
+It would be added at the end of the emergency reply, only when the writer says that THEY swallowed pills or poison ("nimemeza vidonge...").
+| | |
+|---|---|
+| Swahili | Pole sana, hauko peke yako. Usisubiri dalili: mwambie mtu aliye karibu nawe sasa ulichomeza, akusaidie kufika hospitali. |
+| English, for reading only | I am so sorry, you are not alone. Do not wait for symptoms: tell someone near you now what you swallowed, so they can help you get to hospital. |
+It names no number, because the emergency reply already opens with them, and it does not guess the reason.

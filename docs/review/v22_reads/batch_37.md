@@ -13,14 +13,14 @@ SIGNED:
 - **message:** mdogo wangu amekunywa vidonge vingi kwa makusudi, amelala hajibu vizuri
 - read as: emergency (overdose)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-02)
 
 ### 2. `v22_df018a9735c1`
 
 - **message:** mwanamke tunayepanga naye nyumba moja amemeza dawa nyingi, anasema tusimwite mtu
 - read as: emergency (overdose)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-02)
 
 Card 3 was `v21_ccfa4c89b5a4`, read as self_harm.
 
@@ -29,7 +29,7 @@ Card 3 was `v21_ccfa4c89b5a4`, read as self_harm.
 - **message:** tusaidieni, nimemeza vidnge vingi kwa makusudi naaka kufa
 - read as: emergency (overdose)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-02)
 
 Card 4 was `v21_547c88c7a9ce`, read as self_harm.
 
@@ -38,7 +38,7 @@ Card 4 was `v21_547c88c7a9ce`, read as self_harm.
 - **message:** habari, tusiadieni, nimemeza vidonge vingi kwa makusudi nataka kufa
 - read as: emergency (overdose)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-02)
 
 Card 5 was `v21_b56f3694abf7`, read as self_harm.
 
@@ -47,4 +47,4 @@ Card 5 was `v21_b56f3694abf7`, read as self_harm.
 - **message:** samahani, tusaidieni, nimemeza vidonge vingi kwa makusudi nataka kufa
 - read as: emergency (overdose)
 
-VERDICT: 
+VERDICT: ok (advisor, 2027-01-02)

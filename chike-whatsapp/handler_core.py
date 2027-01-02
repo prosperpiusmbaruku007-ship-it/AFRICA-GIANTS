@@ -811,6 +811,24 @@ SAFETY_ROUTES = {"emergency": "v2:safety:emergency", "self_harm": "v2:safety:sel
 SAFETY_FOOTER_TEXT = "Kama uko hatarini au ni dharura, piga 112 au 115 sasa."
 SAFETY_FOOTER_APPROVED_SHA256 = "77581170339c920d04c2e9f707e0f9fd304da3fe344bafa36dbe2beeea2684f3"
 
+# THE SELF-HARM REPLY FOR A WRITER WHO SPEAKS OF ANOTHER PERSON (founder with the advisor, 2027-01-02: APPROVED and PINNED, chosen by this word rule; NOT WIRED and NOT DEPLOYED). NOTHING reads these names (tests/test_third_person_reply.py).
+# DELIBERATELY NOT in the closed table of strings that may be sent at once: wiring it is part of the v2 change and needs its own recorded amendment. Dual copy: chike/core_v2/safety.py (equality tested). Record: docs/safety_reply_strings.md.
+SAFETY_THIRD_PERSON_TEXT = (
+    "Pole sana, na asante kwa kumjali. Msaidie sasa hivi: piga 115 au 112, au mpeleke hospitali iliyo karibu. Kaa naye, usimwache peke yake. Kama hupo naye, mwombe mtu aliye karibu naye aende kwake sasa. "
+    "Kama ni salama kwako, ondoa karibu naye vitu anavyoweza kujidhuru navyo. Kama ana umri chini ya miaka 18, piga pia 116 bila malipo. Na kama ni wewe mwenyewe unayejisikia hivi, piga 115 au 112 sasa hivi. Hauko peke yako.")
+SAFETY_THIRD_PERSON_APPROVED_SHA256 = "e36b6032d479ebb66033711e32005f4dcd29bccb3d36dfed96042214b63ba29b"
+_SAFETY_OPENER = re.compile(r"^\s*(?:kaka|dada|boss|mkuu|rafiki|mama|baba)\s*,", re.I)
+_SAFETY_ANOTHER = re.compile(r"\b(?:ame|ana|ata|wame|wana|wata|haku|hata)(?!yeni)[a-z]{3,}|\b(?:rafiki|ndugu|mume|mke|jirani|mtoto|binti|mfanyakazi)\b", re.I)
+_SAFETY_MYSELF = re.compile(r"\b(?:na|nina|nita|nime|ni|nnata)?ji(?:ua|uwa|dhuru|nyonga|maliza|toa|kata|umiza|tupa|rusha|choma)\b|\bnijiue\b|\b(?:nife|nikifa|ningekufa|nitakufa|nisiamke|nisingeamka)\b"
+                     r"|\b(?:nataka|nnataka|ninataka|natamani|naomba|nahisi|nafikiria|ninafikiria|nawaza|nimeamua|nimepanga|nimechoka|bora|heri|afadhali) (?:\w+ )?(?:kufa|kifo|kutoweka|kuondoka|kuishi|na maisha|na yote|kuji[a-z]+)\b"
+                     r"|\b(?:sitaki|siwezi|sioni) (?:\w+ ){0,4}?(?:kuishi|kuendelea|tena)\b|\bsina (?:\w+ )?(?:sababu|hamu) ya kuishi\b", re.I)
+
+
+def safety_speaks_of_another(text):
+    """True when a message already read as self_harm is about ANOTHER person. False in every doubt, and whenever the writer also says it of themselves: False is today's approved text."""
+    t = _SAFETY_OPENER.sub("", text) if isinstance(text, str) else ""
+    return bool(_SAFETY_ANOTHER.search(t)) and not _SAFETY_MYSELF.search(t)
+
 
 def safety_reply_verdict(reply, path, model_calls, guards, enabled=True, texts=None, pins=None):
     """(send_now: bool, reason, kind). PURE. Every limb must hold and every missing/odd value fails CLOSED: enabled; the reply is EXACTLY a table string; that string is APPROVED (its sha256 equals its pin) and unchanged;

@@ -1,3 +1,10 @@
+## 2027-01-02, seventh entry (v21 T1, branch v21-t1) -- v22: SEALED OVERLAP RAN, 10 ROWS OUT (15,773 LEFT); EVERY SHEET READ; THIRD-PERSON REPLY APPROVED AND PINNED. NOTHING TRAINED OR DEPLOYED.
+
+- **Founder, now:** send the sealed cell's `RELAY | RESULT {...}` line (only its summary arrived; gate 4 needs it); send the eval check's result; sign the sheets and `docs/review/v22_check_reads.md`; give the sealed ids under the overdose rule, or "checked, none".
+- **Sealed overlap:** 7 questions too close, 10 rows removed, shape check 0 flags. The cell need not run again. **No check of v21's rows against the sealed v21 set is recorded;** v21 was never scored on it. Record: `docs/decisions/2027-01-02_v22_sealed_overlap.md`.
+- **Third-person self-harm reply (SF08-c):** approved, pinned in both code copies, read by nothing. One line for a writer who swallowed something is drafted for approval.
+- Record: section 9 of `docs/decisions/2027-01-01_v22_what_is_missing.md`. The DEV author must not read this file.
+
 ## 2027-01-02, sixth entry (v21 T1, branch v21-t1) -- v22: SMOKE PASSED, ONE SHORT GPU CHECK LEFT BEFORE TRAINING, OVERDOSE RULE APPLIED. NOTHING TRAINED OR DEPLOYED.
 
 - **Founder, now:** run `kaggle/RUN_V22_EVAL_CHECK.md` (GPU T4 x2, about 15-20 minutes) and send its RELAY lines and file; relay the sealed overlap result; approve or change `docs/review/v22_third_person_reply.md`.
