@@ -6,7 +6,7 @@
 
 A row may go only if it shows no fact on its question's topic. Lowest word overlap first (the highest taken: 0.10).
 
-**Refusals among the writer's rows:** 2024 of 9697 (20.9%) before, 1641 of 9314 (17.6%) after. v21 had 20.0%.
+**Refusals among the writer's rows:** 2024 of 9689 (20.9%) before, 1641 of 9306 (17.6%) after. v21 had 20.0%.
 
 ## By facts shown (pairs apart, as the shape check counts)
 
