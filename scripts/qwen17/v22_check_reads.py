@@ -99,6 +99,11 @@ def waived(signed_only=True):
     return {(i, n) for c in _list() if digest(at[c["card"]]) == c["digest"] for i in c["rows"] for n in c["checks"]}
 
 
+def still_signed(signed, now):
+    """a signature holds while every card is one that was signed, unchanged: cards may leave with their rows (founder, 2027-01-02), but a new or changed card needs another signature."""
+    return all(c in signed for c in now)
+
+
 def problems():
     return [] if signature().startswith("founder") else ["docs/review/v22_check_reads.md: not signed"]
 
@@ -112,8 +117,7 @@ def main(argv):
     forbid_dev()
     cards = build()
     want = outputs(cards)
-    same = os.path.exists(LIST) and io.open(LIST, encoding="utf-8").read() == want[LIST]
-    want = outputs(cards, signature() if same else "")                  # another list needs another signature
+    want = outputs(cards, signature() if os.path.exists(LIST) and still_signed(_list(), json.loads(want[LIST])["cards"]) else "")
     if "--check" in argv:
         bad = [os.path.relpath(p, REPO) for p, t in want.items() if not os.path.exists(p) or io.open(p, encoding="utf-8").read() != t]
         print("OK: current" if not bad else "STALE: %s" % bad)

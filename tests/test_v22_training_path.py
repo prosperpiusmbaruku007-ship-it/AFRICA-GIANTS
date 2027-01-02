@@ -273,10 +273,22 @@ def test_the_seven_questions_near_the_sealed_set_left_at_every_fact_count(rows):
     gone = json.load(open(X.SEALED_OUT, encoding="utf-8"))["questions"]
     before = X.planned_rows(before_sealed=True)
     assert len(gone) == 7 and set(gone) <= set(SO.by_hash(before)) and not set(gone) & set(SO.by_hash(rows))
-    assert len(before) - len(rows) == 10 and not set(gone.values()) & {r["id"] for r in rows}
+    assert len(before) - len(X.without_sealed(before, gone)) == 10 and not set(gone.values()) & {r["id"] for r in rows}
     h = next(iter(SO.by_hash([row("x", "swali la nje")])))
     left = X.without_sealed([row("x", "swali la nje", pair_id="p"), row("y", "nusu ya pili", pair_id="p"), row("z", "jingine", pair_id="q")], {h: "x"})
     assert [r["id"] for r in left] == ["z"]
+
+
+def test_no_training_question_is_too_close_to_the_frozen_dev_set(rows):
+    """founder, 2027-01-02: 21 questions, 24 rows, compared with the frozen file itself and not with the list."""
+    import v21_overlap_guard as G
+    import v22_extra as X
+    gone = json.load(open(X.DEV_OUT, encoding="utf-8"))["questions"]
+    with open(os.path.join(REPO, "eval", "dev_v22", "dev_v22_items.json"), encoding="utf-8") as f:
+        dev = {x["item_id"]: x["question"] for x in json.load(f)["items"]}
+    assert len(dev) == 940 and G.hits(list({r["question"] for r in rows}), dev) == []
+    before = X.without_sealed(X.planned_rows(before_sealed=True), json.load(open(X.SEALED_OUT, encoding="utf-8"))["questions"])
+    assert len(gone) == 21 and len(before) - len(rows) == 24 and {h["question_sha"] for h in G.hits(list({r["question"] for r in before}), dev)} == set(gone)
 
 
 def test_a_question_added_after_the_sealed_check_closes_the_gate(world):
@@ -370,3 +382,9 @@ def test_the_training_pin_refuses_behind_a_closed_gate(monkeypatch, capsys):
     assert M.main(["--pin-train", "HEAD"]) == 1 and "REFUSED" in capsys.readouterr().out
     with open(M.PIN, encoding="utf-8") as f:
         assert f.read() == before
+
+
+def test_the_signature_on_the_card_list_holds_only_while_no_card_is_new_or_changed():
+    a, b = {"card": "a", "digest": "1", "rows": ["a"]}, {"card": "b", "digest": "2", "rows": ["b"]}
+    assert CR.still_signed([a, b], [a]) and CR.still_signed([a, b], [a, b])
+    assert not CR.still_signed([a], [a, b]) and not CR.still_signed([a, b], [dict(a, digest="9")]) and not CR.still_signed([a, b], [dict(a, rows=["a", "c"])])

@@ -90,3 +90,15 @@ def test_a_calculation_item_an_engine_answers_goes_back_to_the_author(tmp_path):
     with pytest.raises(SystemExit, match="back to the author.*x1") as e:
         D.freeze("HEAD", repo_with(tmp_path, dict(GOOD, **{"w3.jsonl": json.dumps(rent) + "\n"})), str(tmp_path / "out"))
     assert "pango" not in str(e.value) and not os.path.exists(str(tmp_path / "out"))
+
+
+def test_the_frozen_set_is_intact_and_the_report_only_list_belongs_to_it():
+    assert D.problem() == ""
+    with open(os.path.join(REPO, *D.ENGINE_ITEMS.split("/")), encoding="utf-8") as f:
+        doc = json.load(f)
+    d = os.path.join(REPO, "eval", "dev_v22")
+    with open(os.path.join(d, D.FROZEN), "rb") as f:
+        assert doc["dev_frozen_sha256"] == D._sha(f.read())
+    with open(os.path.join(d, D.COMBINED), encoding="utf-8") as f:
+        block = {x["item_id"]: x["block"] for x in json.load(f)["items"]}
+    assert doc["n"] == len(set(doc["ids"])) and "w3" not in {block[i] for i in doc["ids"]}

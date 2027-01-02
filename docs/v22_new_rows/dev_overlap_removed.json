@@ -1,0 +1,26 @@
+{
+ "_what": "Training questions too close to an item of the frozen v22 DEV set (a067a3a2; word-set Jaccard >= 0.7 or a shared run of 8 words). {question hash: a row that carries it}. Every row with one of them leaves v22 training, and so does the other half of its pair (founder, 2027-01-02). The DEV items are unchanged.",
+ "questions": {
+  "106a5842fc5fce6f": "v22_bb94334c0e9b",
+  "1bce0d6fddb034b5": "v21_eb4659d2fef0",
+  "1ec0bb74df74d305": "v21_ea383b051cdd",
+  "26dd769c2a0cac75": "v21_263ebe91a311",
+  "28c335c5500d3363": "v21_f6ab9c58909d",
+  "2ccab9b4c97cfaea": "v21_43b58f39c523",
+  "4231cf2dc8b3be36": "v21_4737dbd67cdb",
+  "4890e1dfc6611446": "v21_3fd4ce4f9537",
+  "5761275e6abaf1a6": "v21_663755635644",
+  "59403c6982c0ff3c": "v21_17d6ba6b1595",
+  "6f2d35778eaf8f16": "v21_47f68235704e",
+  "7c0ae4e92bd4b8bc": "v21_2cf8aa0ec5dc",
+  "7fbd039d15612459": "v22_df9314c0e6ff",
+  "a54e91cabe34f2dd": "v21_ef602d74922f",
+  "a8561afd8a5b3438": "v21_a09e13eb07a4",
+  "ace8a7af16bdbf59": "v22_fa8f0d84d5ae",
+  "c0afa54679378bce": "v22_2f9bdc6123bf",
+  "cabaa1949a07e462": "v21_62d842cf746c",
+  "d12d8f9bb237ff09": "v21_f43ec0aa4fc9",
+  "e8169c75f2e3548d": "v21_3f025a7dcae0",
+  "f78c51aaf1f425ca": "v21_c8abcee32664"
+ }
+}

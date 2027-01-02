@@ -52,3 +52,5 @@ eval/dev_v21_full/bank/*.txt text eol=lf
 docs/review/v21_dev_full_review.md text eol=lf
 # the detector the DEV set was frozen with (founder, 2026-12-30, option A): pinned by sha256
 eval/v21_pins/*.py text eol=lf
+# the frozen v22 DEV set is hashed file by file (eval/dev_v22/FROZEN.json)
+eval/dev_v22/* text eol=lf

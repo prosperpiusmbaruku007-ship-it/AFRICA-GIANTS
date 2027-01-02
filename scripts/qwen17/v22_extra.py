@@ -23,7 +23,7 @@ import v22_rows as R  # noqa: E402
 READS = os.path.join(R.REPO, "docs", "review", "v22_reads")
 INDEX = os.path.join(READS, "extra_index.json")
 TWO_PART, SAFETY, REWRITTEN = (os.path.join(R.OUT, n) for n in ("two_part_questions.json", "safety_questions.json", "rewritten_cards.json"))
-SEALED_OUT = os.path.join(R.OUT, "sealed_overlap_removed.json")
+SEALED_OUT, DEV_OUT = (os.path.join(R.OUT, n) for n in ("sealed_overlap_removed.json", "dev_overlap_removed.json"))      # questions too close to the sealed set, and to the frozen v22 DEV set
 FIRST, SIZE, REWRITTEN_BATCH = 18, 40, 24
 SAFETY_FIRST = 31                                                        # 18 to 30 are kept for two-part cards
 SAFETY_SHEETS = [("self-harm of another person", [("self_harm", "third_person")]), ("another person in danger from someone, not from themselves", [("emergency", "violence")]), ("the writer is the aggressor, with look-alikes", [("emergency", "violence_writer"), ("look_alike", "other"), ("look_alike", "lawful_or_legal")]),
@@ -281,7 +281,7 @@ def planned_rows(reads=READS, all_abstains=False, before_sealed=False):
     left = {r["v22_rewrites"] for r in out if "v22_rewrites" in r}           # the v21 row with the old reply
     out = [r for r in out if r["id"] not in left]
     assert len({r["id"] for r in out}) == len(out), "a row id repeats"
-    return out if before_sealed else without_sealed(out, _json(SEALED_OUT)["questions"])
+    return out if before_sealed else without_sealed(out, {**_json(SEALED_OUT)["questions"], **_json(DEV_OUT)["questions"]})
 
 
 def without_sealed(rows, hashes):

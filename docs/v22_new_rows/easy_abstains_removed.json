@@ -3,12 +3,12 @@
  "decided": "founder with the advisor, 2027-01-01, before training",
  "facts_shown_wanted_and_taken": {
   "1": [
-   69,
-   69
+   67,
+   67
   ],
   "2": [
-   210,
-   210
+   209,
+   209
   ],
   "3": [
    104,
@@ -902,20 +902,6 @@
    "id": "v21_37abd8b1475a",
    "pattern": "ABSTAIN_H08",
    "topic": "company_registration",
-   "k": 1,
-   "overlap": 0.0
-  },
-  {
-   "id": "v21_383ebe17996e",
-   "pattern": "ABSTAIN_ADJACENT",
-   "topic": "company_registration",
-   "k": 1,
-   "overlap": 0.0
-  },
-  {
-   "id": "v21_3861e56db7e5",
-   "pattern": "ABSTAIN_SCOPE_TRAP",
-   "topic": "wcf",
    "k": 1,
    "overlap": 0.0
   },
@@ -2099,13 +2085,6 @@
    "id": "v21_c097601e61eb",
    "pattern": "ABSTAIN_ADJACENT",
    "topic": "non_citizen_rules",
-   "k": 2,
-   "overlap": 0.0
-  },
-  {
-   "id": "v21_c0de63dd0fd9",
-   "pattern": "ABSTAIN_UNRELATED",
-   "topic": "nssf",
    "k": 2,
    "overlap": 0.0
   },
